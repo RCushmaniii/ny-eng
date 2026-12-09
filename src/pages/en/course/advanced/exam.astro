@@ -7,6 +7,7 @@ import CourseExam from "@components/course/CourseExam";
 import Button from "@components/ui/Button.astro";
 import { advancedUnits } from "@data/advanced/units";
 import { examQuestions, examMeta, examTiers } from "@data/advanced/exam";
+import { examVariants } from "@data/advanced/exam-variants";
 import { ArrowLeft, GraduationCap, CalendarDays } from "lucide-astro";
 
 const lang = "en";
@@ -58,7 +59,7 @@ const progressUnits = advancedUnits.map((u) => ({
     <div class="site-container mx-auto px-4">
       <CourseExam
         client:load
-        questions={examQuestions}
+        questions={[...examQuestions, ...examVariants]}
         lang="en"
         passingScore={examMeta.passingScore}
         courseBasePath="/en/course/advanced"

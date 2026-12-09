@@ -123,7 +123,7 @@ export const examQuestions: ExamQuestion[] = [
     explanation:
       "For buses, trains, planes and bikes, use 'get ON'. Use 'get IN' only for cars, taxis, and small enclosed vehicles. (Note: 'get off at the next stop' is the natural phrase for leaving a bus or train.)",
     explanationEs:
-      "Para autobuses, trenes, aviones y bicicletas, usa 'get ON'. Usa 'get IN' solo para coches, taxis y vehículos pequeños cerrados. (Nota: 'get off at the next stop' es la frase natural para bajarse de un autobús o tren.)",
+      "Para autobuses, trenes, aviones y bicicletas, usa 'get ON'. Usa 'get IN' solo para carros, taxis y vehículos pequeños cerrados. (Nota: 'get off at the next stop' es la frase natural para bajarse de un autobús o tren.)",
   },
 
   // ─── Unit 4: Making Plans ──────────────────────────────────────────

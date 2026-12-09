@@ -194,6 +194,24 @@ Quiz flow: `/en/quiz/[quizType]/` → questions → report
 - Scoring logic in `src/data/quiz/scoring.ts`
 - Results stored in Neon PostgreSQL via `src/lib/db.ts`
 
+## Course Final Exams — question pools
+
+Eight final exams (Beginner, Elementary, Intermediate, Advanced, Executive, and the three Verb
+Patterns exams) all render through `src/components/course/CourseExam.tsx`. Each exam is a list of
+**slots**, and every slot has **3 interchangeable versions**: the original in `exam*.ts` plus two
+in the matching `exam*-variants.ts`. Each attempt draws one version per slot, so every student
+gets the same skill coverage and difficulty; a retake avoids the versions seen on the last
+attempt (remembered in `localStorage`, same device only). Grading is client-side only — nothing
+is stored or sent.
+
+- Pool contract (ids, `slot`, same unit + category per slot) is documented on `ExamQuestion` in
+  `src/data/course/exam.ts`.
+- `npm run validate:exam-pools` checks every pool and **runs inside `npm run build`** — a slot
+  with the wrong number of versions, two correct options, duplicate option text (the UI matches
+  answers by text) or an Iberian/usted marker in Spanish fails the build.
+- Adding or editing a question: keep all three versions of a slot testing the same skill at the
+  same difficulty, with a different target item — memorising one version must not help on another.
+
 ## Booking System
 
 3-step wizard at `/en/book/`:

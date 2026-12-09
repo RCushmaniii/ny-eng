@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import type { ExamQuestion, ExamResult } from "@data/course/exam";
 
 export type ScoreTier = {
@@ -20,7 +20,13 @@ export type ScoreTierDefinition = ScoreTier & {
 };
 
 interface Props {
+  /** The full question POOL: originals plus their variants (see ExamQuestion.slot).
+   *  Each attempt draws one question per slot. A pool with no variants behaves
+   *  exactly like a fixed exam. */
   questions: ExamQuestion[];
+  /** Key for remembering the last attempt's questions so a retake avoids them.
+   *  Defaults to the page path, which is unique per exam page. */
+  examId?: string;
   lang: "en" | "es";
   passingScore: number;
   courseBasePath: string;
@@ -42,7 +48,90 @@ const CATEGORY_LABELS: Record<string, { en: string; es: string }> = {
   grammar: { en: "Grammar", es: "Gramática" },
   translation: { en: "Translation", es: "Traducción" },
   pattern: { en: "Pattern", es: "Patrón" },
+  phrasing: { en: "Phrasing", es: "Fraseo" },
+  tone: { en: "Tone", es: "Tono" },
+  structure: { en: "Structure", es: "Estructura" },
 };
+
+const CATEGORY_BADGE: Record<string, string> = {
+  vocabulary: "bg-blue-100 text-blue-700",
+  grammar: "bg-purple-100 text-purple-700",
+  translation: "bg-green-100 text-green-700",
+  pattern: "bg-indigo-100 text-indigo-700",
+  phrasing: "bg-blue-100 text-blue-700",
+  tone: "bg-rose-100 text-rose-700",
+  structure: "bg-teal-100 text-teal-700",
+};
+
+function categoryLabel(cat: string, en: boolean): string {
+  const labels = CATEGORY_LABELS[cat];
+  if (!labels) return cat;
+  return en ? labels.en : labels.es;
+}
+
+/** Unbiased Fisher-Yates shuffle (the old `sort(() => Math.random() - 0.5)`
+ *  favoured some orders over others). Returns a new array. */
+function shuffle<T>(items: readonly T[]): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+const slotOf = (q: ExamQuestion) => q.slot ?? q.id;
+
+function groupBySlot(pool: readonly ExamQuestion[]): Map<number, ExamQuestion[]> {
+  const slots = new Map<number, ExamQuestion[]>();
+  for (const q of pool) {
+    const key = slotOf(q);
+    const list = slots.get(key);
+    if (list) list.push(q);
+    else slots.set(key, [q]);
+  }
+  return slots;
+}
+
+const STORAGE_PREFIX = "nyet-exam-last:";
+
+function readLastAttempt(key: string): Set<number> {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFIX + key);
+    const ids: unknown = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(ids) ? ids.filter((n): n is number => typeof n === "number") : []);
+  } catch (err) {
+    // Storage blocked (private mode) or corrupt entry: the exam still works,
+    // the retake just isn't guaranteed to avoid last attempt's questions.
+    console.warn("[CourseExam] could not read last attempt", err);
+    return new Set();
+  }
+}
+
+function writeLastAttempt(key: string, ids: number[]) {
+  try {
+    localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(ids));
+  } catch (err) {
+    console.warn("[CourseExam] could not save attempt", err);
+  }
+}
+
+/** One question per slot, preferring variants the student did not see last
+ *  attempt, then shuffled into a random order. */
+function drawExam(pool: readonly ExamQuestion[], storageKey: string): ExamQuestion[] {
+  const lastSeen = readLastAttempt(storageKey);
+  const drawn: ExamQuestion[] = [];
+  for (const variants of groupBySlot(pool).values()) {
+    const fresh = variants.filter((q) => !lastSeen.has(q.id));
+    const candidates = fresh.length > 0 ? fresh : variants;
+    drawn.push(candidates[Math.floor(Math.random() * candidates.length)]);
+  }
+  writeLastAttempt(
+    storageKey,
+    drawn.map((q) => q.id),
+  );
+  return shuffle(drawn);
+}
 
 function computeResult(questions: ExamQuestion[], answers: Record<number, number>): ExamResult {
   const unitScores: Record<number, { correct: number; total: number }> = {};
@@ -83,6 +172,7 @@ function pickTier(percentage: number, tiers: readonly ScoreTierDefinition[]): Sc
 
 export default function CourseExam({
   questions,
+  examId,
   lang,
   passingScore,
   courseBasePath,
@@ -105,11 +195,32 @@ export default function CourseExam({
 
   const en = lang === "en";
 
-  // Shuffle questions after hydration to avoid server/client mismatch
-  const [shuffledQuestions, setShuffledQuestions] = useState(questions);
+  // The exam is drawn from the pool when the student presses Start (client-only,
+  // so there is no server/client hydration mismatch). Until then it is empty.
+  const [shuffledQuestions, setShuffledQuestions] = useState<ExamQuestion[]>([]);
+  const slotCount = groupBySlot(questions).size;
+  const examTopRef = useRef<HTMLDivElement>(null);
+  const [attempt, setAttempt] = useState(0);
+
+  // A retake starts from the bottom of the long results screen: bring
+  // question 1 back into view.
   useEffect(() => {
-    setShuffledQuestions([...questions].sort(() => Math.random() - 0.5));
-  }, []);
+    if (attempt === 0) return;
+    const el = examTopRef.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+  }, [attempt]);
+
+  const startExam = useCallback(() => {
+    const key = examId ?? window.location.pathname;
+    setShuffledQuestions(drawExam(questions, key));
+    setCurrentIndex(0);
+    setAnswers({});
+    setSelectedOption(null);
+    setShowFeedback(false);
+    setResult(null);
+    setPhase("exam");
+    setAttempt((n) => n + 1);
+  }, [questions, examId]);
 
   const current = shuffledQuestions[currentIndex];
   const totalQuestions = shuffledQuestions.length;
@@ -122,7 +233,7 @@ export default function CourseExam({
   useEffect(() => {
     if (!current) return;
     const indexed = current.options.map((opt, i) => ({ ...opt, originalIndex: i }));
-    setShuffledOptions(indexed.sort(() => Math.random() - 0.5));
+    setShuffledOptions(shuffle(indexed));
   }, [current?.id]);
 
   const handleSelectOption = useCallback(
@@ -132,7 +243,7 @@ export default function CourseExam({
       setSelectedOption(displayIndex);
       setAnswers((prev) => ({
         ...prev,
-        [current.id]: current.options.findIndex((o) => o.text === option.text),
+        [current.id]: option.originalIndex,
       }));
       setShowFeedback(true);
     },
@@ -145,26 +256,20 @@ export default function CourseExam({
       setSelectedOption(null);
       setShowFeedback(false);
     } else {
-      const examResult = computeResult(questions, answers);
+      const examResult = computeResult(shuffledQuestions, answers);
       setResult(examResult);
       setPhase("results");
     }
-  }, [currentIndex, totalQuestions, answers, questions]);
+  }, [currentIndex, totalQuestions, answers, shuffledQuestions]);
 
-  const handleRestart = useCallback(() => {
-    setPhase("intro");
-    setCurrentIndex(0);
-    setAnswers({});
-    setSelectedOption(null);
-    setShowFeedback(false);
-    setResult(null);
-  }, []);
+  // Retake draws a fresh exam straight away (startExam resets all state).
+  const handleRestart = startExam;
 
   // ─── Intro Screen ──────────────────────────────────────────────────
   if (phase === "intro") {
     const distinctCats = Array.from(new Set(questions.map((q) => q.category)));
     const catList = distinctCats
-      .map((c) => (en ? (CATEGORY_LABELS[c]?.en ?? c) : (CATEGORY_LABELS[c]?.es ?? c)))
+      .map((c) => categoryLabel(c, en))
       .join(", ");
     return (
       <div className="max-w-2xl mx-auto text-center space-y-6 py-8">
@@ -197,7 +302,7 @@ export default function CourseExam({
             </p>
             <ul className="space-y-1.5 text-sm">
               <li className="flex items-start gap-2">
-                <span className="text-amber-500 font-bold mt-0.5">{questions.length}</span>
+                <span className="text-amber-500 font-bold mt-0.5">{slotCount}</span>
                 {en ? "multiple-choice questions" : "preguntas de opción múltiple"}
               </li>
               <li className="flex items-start gap-2">
@@ -216,7 +321,7 @@ export default function CourseExam({
             </p>
           </div>
           <button
-            onClick={() => setPhase("exam")}
+            onClick={startExam}
             className="w-full px-6 py-3.5 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors shadow-lg text-lg"
           >
             {en ? "Start Exam" : "Comenzar Examen"}
@@ -270,18 +375,7 @@ export default function CourseExam({
           <div className="space-y-3">
             {Object.entries(result.categoryScores).map(([cat, score]) => {
               const pct = Math.round((score.correct / score.total) * 100);
-              const catLabel =
-                cat === "vocabulary"
-                  ? en
-                    ? "Vocabulary"
-                    : "Vocabulario"
-                  : cat === "grammar"
-                    ? en
-                      ? "Grammar"
-                      : "Gramática"
-                    : en
-                      ? "Translation"
-                      : "Traducción";
+              const catLabel = categoryLabel(cat, en);
               return (
                 <div key={cat}>
                   <div className="flex justify-between text-sm mb-1">
@@ -397,7 +491,7 @@ export default function CourseExam({
   const correctDisplayIndex = showFeedback ? shuffledOptions.findIndex((o) => o.correct) : -1;
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6 py-4">
+    <div ref={examTopRef} className="max-w-2xl mx-auto space-y-6 py-4 scroll-mt-32">
       {/* Progress */}
       <div className="space-y-2">
         <div className="flex justify-between text-sm text-slate-500">
@@ -405,7 +499,7 @@ export default function CourseExam({
             {en ? "Question" : "Pregunta"} {currentIndex + 1} / {totalQuestions}
           </span>
           <span>
-            {en ? "Unit" : "Unidad"} {current.unit}
+            {en ? unitWord : unitWordEs} {current.unit}
           </span>
         </div>
         <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -421,24 +515,10 @@ export default function CourseExam({
         {/* Category badge */}
         <span
           className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-            current.category === "vocabulary"
-              ? "bg-blue-100 text-blue-700"
-              : current.category === "grammar"
-                ? "bg-purple-100 text-purple-700"
-                : "bg-green-100 text-green-700"
+            CATEGORY_BADGE[current.category] ?? "bg-slate-100 text-slate-700"
           }`}
         >
-          {current.category === "vocabulary"
-            ? en
-              ? "Vocabulary"
-              : "Vocabulario"
-            : current.category === "grammar"
-              ? en
-                ? "Grammar"
-                : "Gramática"
-              : en
-                ? "Translation"
-                : "Traducción"}
+          {categoryLabel(current.category, en)}
         </span>
 
         {/* Question text */}

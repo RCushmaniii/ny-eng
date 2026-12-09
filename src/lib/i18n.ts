@@ -138,6 +138,7 @@ export type TKey =
   | "course/executive/unit-8"
   | "course/executive/unit-9"
   | "course/executive/unit-10"
+  | "course/executive/exam"
   | "course/executive/capstone"
   | "course/past-tenses"
   | "course/past-tenses/lesson-1"
@@ -391,6 +392,7 @@ export const routeFor: Record<Locale, Record<TKey, string>> = {
     "course/executive/unit-8": "/en/course/executive/unit-8/",
     "course/executive/unit-9": "/en/course/executive/unit-9/",
     "course/executive/unit-10": "/en/course/executive/unit-10/",
+    "course/executive/exam": "/en/course/executive/exam/",
     "course/executive/capstone": "/en/course/executive/capstone/",
     "course/past-tenses": "/en/course/past-tenses/",
     "course/past-tenses/lesson-1": "/en/course/past-tenses/lesson-1/",
@@ -685,6 +687,7 @@ export const routeFor: Record<Locale, Record<TKey, string>> = {
     "course/executive/unit-8": "/es/curso/ejecutivo/unidad-8/",
     "course/executive/unit-9": "/es/curso/ejecutivo/unidad-9/",
     "course/executive/unit-10": "/es/curso/ejecutivo/unidad-10/",
+    "course/executive/exam": "/es/curso/ejecutivo/examen/",
     "course/executive/capstone": "/es/curso/ejecutivo/reto-final/",
     "course/past-tenses": "/es/curso/tiempos-del-pasado/",
     "course/past-tenses/lesson-1": "/es/curso/tiempos-del-pasado/leccion-1/",

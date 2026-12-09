@@ -6,6 +6,7 @@ import CourseProgress from "@components/course/CourseProgress";
 import CourseExam from "@components/course/CourseExam";
 import { elementaryUnits } from "@data/elementary/units";
 import { examQuestions, examMeta, examTiers } from "@data/elementary/exam";
+import { examVariants } from "@data/elementary/exam-variants";
 import { ArrowLeft, GraduationCap } from "lucide-astro";
 
 const lang = "en";
@@ -57,7 +58,7 @@ const progressUnits = elementaryUnits.map((u) => ({
     <div class="site-container mx-auto px-4">
       <CourseExam
         client:load
-        questions={examQuestions}
+        questions={[...examQuestions, ...examVariants]}
         lang="en"
         passingScore={examMeta.passingScore}
         courseBasePath="/en/course/elementary"
