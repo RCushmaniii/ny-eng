@@ -14,7 +14,8 @@ export const prerender = true;
  * - Price visible on the first phone screen, under the headline and button.
  *
  * Facts and their sources are listed in src/pages/es/clases/index.astro.
- * The USD figure is icp-nyet.json -> pricing.mexico_rate ("~$25 USD").
+ * Price is quoted in pesos only — no USD conversion, it drifts with the
+ * exchange rate (Robert, 2026-12-09).
  * NEVER add a career-year total to the bio (claims-policy hard rule).
  */
 
@@ -111,7 +112,7 @@ const faqs = [
           Book a free 30-minute call
         </Button>
         <p class="mt-5 text-slate-300 text-base">
-          <span class="font-semibold text-white">$500 MXN per hour</span> (about US$25) ·
+          <span class="font-semibold text-white">$500 MXN per hour</span> ·
           <span class="whitespace-nowrap">One-on-one class</span>
         </p>
       </div>
@@ -231,7 +232,7 @@ const faqs = [
         <dl class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
           <div class="p-5 sm:flex sm:gap-6">
             <dt class="font-semibold text-slate-900 sm:w-48 shrink-0">Price</dt>
-            <dd class="text-slate-700 mt-1 sm:mt-0">$500 MXN per hour (about US$25), one-on-one.</dd>
+            <dd class="text-slate-700 mt-1 sm:mt-0">$500 MXN per hour, one-on-one.</dd>
           </div>
           <div class="p-5 sm:flex sm:gap-6">
             <dt class="font-semibold text-slate-900 sm:w-48 shrink-0">Format</dt>
