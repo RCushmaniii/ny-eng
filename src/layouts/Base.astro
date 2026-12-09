@@ -262,7 +262,13 @@ if (translationSlugEs.includes("/es/blog/es/")) {
       alternates.map((a) => (
         <link
           rel="alternate"
-          hreflang={customHreflangs ? a.lang : i18n.getHreflangCode(a.lang)}
+          hreflang={
+            // Bare locale codes ("en"/"es") always become the site's regional
+            // codes (en-US/es-MX). Previously a page that passed customHreflangs
+            // WITHOUT customCanonical took its alternates from the route map but
+            // printed them raw, so the blog category pages emitted hreflang="en".
+            a.lang === "en" || a.lang === "es" ? i18n.getHreflangCode(a.lang) : a.lang
+          }
           href={a.href}
         />
       ))

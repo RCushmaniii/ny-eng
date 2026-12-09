@@ -223,6 +223,10 @@ Cloudflare Worker handles Google Calendar integration.
 
 ## SEO Checklist
 
+- **Every page ships in BOTH English and Spanish**, paired by a `tkey` (Robert, 2026-12-09) —
+  including noindex share pages such as `/en/classes/` ↔ `/es/clases/`. `npm run build` runs
+  `scripts/pre-deploy/audits/bilingual-pairs-gate.mjs`, which fails the build when a page lacks an
+  en-US or es-MX alternate, or when either alternate is not a built page.
 - Every page needs unique title and description
 - Use `tkey` for automatic hreflang generation
 - Blog posts need `translations` in frontmatter

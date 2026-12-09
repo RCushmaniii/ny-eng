@@ -1,0 +1,307 @@
+---
+export const prerender = true;
+
+/**
+ * /en/classes/ — English pair of /es/clases/ (tkey "classes"). The page Robert
+ * links when a prospect writes in and we know almost nothing about them yet.
+ * Keep the two pages section-for-section in step: same structure, same facts,
+ * same warmth — the English is written to sound natural, not translated.
+ *
+ * Deliberately:
+ * - noindex, and excluded from the sitemap (astro.config.mjs). A page to
+ *   SHARE, not to rank: indexing it would compete with /en/ and /en/services/.
+ * - One primary action: the free 30-minute call at /en/book/.
+ * - Price visible on the first phone screen, under the headline and button.
+ *
+ * Facts and their sources are listed in src/pages/es/clases/index.astro.
+ * The USD figure is icp-nyet.json -> pricing.mexico_rate ("~$25 USD").
+ * NEVER add a career-year total to the bio (claims-policy hard rule).
+ */
+
+import Base from "@layouts/Base.astro";
+import Button from "@components/ui/Button.astro";
+import { Image } from "astro:assets";
+import { testimonials } from "@data/testimonials/en";
+import {
+  CalendarDays,
+  MessagesSquare,
+  Presentation,
+  Users,
+  Video,
+  FileText,
+  Clock,
+  ArrowRight,
+} from "lucide-astro";
+
+const BOOK = "/en/book/";
+const ROBERT_WA = "523315590572";
+const teamHref = `https://wa.me/${ROBERT_WA}?text=${encodeURIComponent(
+  "Hi Robert, I'm looking for English classes for my team.",
+)}`;
+const questionHref = `https://wa.me/${ROBERT_WA}?text=${encodeURIComponent(
+  "Hi Robert, I have a question about the classes.",
+)}`;
+
+const TESTIMONIAL_SLUGS = ["humberto-grimaldo-tc-logistics", "jonathan-emmaus-infosys"];
+const quotes = TESTIMONIAL_SLUGS.map((slug) => {
+  const t = testimonials.find((x) => x.slug === slug && x.status !== "draft");
+  if (!t) throw new Error(`[en/classes] testimonial "${slug}" is missing or unpublished`);
+  return t;
+});
+
+const situations = [
+  {
+    icon: Users,
+    title: "Joining a meeting without losing the thread",
+    body: "Following the conversation, jumping in at the right moment, and saying what you think instead of waiting in silence for the perfect sentence.",
+  },
+  {
+    icon: Presentation,
+    title: "Explaining a complex idea to a client",
+    body: "A project, a product, a technical problem: organizing the explanation so it lands the first time.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "Holding a conversation with more ease",
+    body: "Speaking without translating everything in your head, in English that sounds natural, not memorized.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What English level do I need?",
+    a: "These classes are for people who can already hold a conversation in English, even if a word escapes you now and then or it takes a moment to build the sentence. If you understand most of a meeting but find it hard to take part the way you'd like, this is your level. If you're just starting out, the free beginner course is a better place to begin.",
+    link: { href: "/en/course/beginners/", text: "See the beginner course" },
+  },
+  {
+    q: "Is the whole class in English?",
+    a: "Yes. If you get stuck, I won't leave you in silence: I'll give you the word you're looking for or help you say the idea in a simpler way, and you try again. The goal is that you leave every class saying more in English than when you walked in.",
+  },
+  {
+    q: "What happens on the free call?",
+    a: "We talk about your work and what you want to achieve in English, I answer your questions, and we decide together whether the classes are right for you. It's 30 minutes, with no commitment.",
+  },
+];
+---
+
+<Base
+  lang="en"
+  tkey="classes"
+  title="One-on-One English Classes with Robert | NY English"
+  description="One-on-one English classes for professionals who already speak English and want to express themselves clearly. $500 MXN per hour. Book a free call."
+  noindex={true}
+  hideCta={true}
+>
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 pt-32 pb-16 md:pt-40 md:pb-24">
+    <div class="site-container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center text-white">
+        <h1
+          class="text-4xl md:text-6xl font-bold leading-tight mb-6 text-white"
+          style="font-family: 'Noto Sans KR', sans-serif;"
+        >
+          English that keeps up with your ideas
+        </h1>
+        <p class="text-lg md:text-xl text-slate-200 leading-relaxed mb-8 max-w-2xl mx-auto">
+          One-on-one classes for professionals who already speak English and want to express
+          themselves clearly and confidently at work.
+        </p>
+        <Button href={BOOK} variant="primary" size="lg">
+          <CalendarDays class="w-5 h-5" />
+          Book a free 30-minute call
+        </Button>
+        <p class="mt-5 text-slate-300 text-base">
+          <span class="font-semibold text-white">$500 MXN per hour</span> (about US$25) ·
+          <span class="whitespace-nowrap">One-on-one class</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What you can work on -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="site-container mx-auto px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 text-center mb-4">
+          What we work on in class
+        </h2>
+        <p class="text-lg text-slate-600 text-center max-w-2xl mx-auto mb-12">
+          You'll probably recognize yourself in more than one. That's normal: every class is built
+          around what you need that week.
+        </p>
+        <div class="grid gap-6 md:grid-cols-3">
+          {
+            situations.map(({ icon: Icon, title, body }) => (
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-100 text-amber-600 mb-4">
+                  <Icon class="w-5 h-5" />
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">{title}</h3>
+                <p class="text-slate-600 leading-relaxed">{body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What a class feels like -->
+  <section class="py-16 md:py-20 bg-slate-50">
+    <div class="site-container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">What a class is like</h2>
+        <p class="text-lg text-slate-700 leading-relaxed mb-8">
+          If answering questions in meetings is hard for you, we practice with a real question from
+          your work. You give me your answer, I help you polish it, and you try again in your own
+          words, until it comes out naturally.
+        </p>
+        <ul class="grid gap-4 sm:grid-cols-3">
+          <li class="flex items-start gap-3 rounded-xl bg-white border border-slate-200 p-4">
+            <Clock class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <span class="text-slate-700">60 minutes, just you and me</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl bg-white border border-slate-200 p-4">
+            <Video class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <span class="text-slate-700">Online, on Google Meet</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl bg-white border border-slate-200 p-4">
+            <FileText class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <span class="text-slate-700">PDF notes after every class</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who you'll work with -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="site-container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Who you'll work with</h2>
+        <p class="text-lg text-slate-700 leading-relaxed mb-4">
+          I'm Robert. I'm from New York, and I've lived in Guadalajara since 2017. Before teaching, I
+          went from developer to Senior IT Manager at a Fortune 500 company, with teams in 42
+          countries.
+        </p>
+        <p class="text-lg text-slate-700 leading-relaxed mb-12">
+          I know the meetings, presentations, and client calls you're preparing for firsthand,
+          because they were my day-to-day.
+        </p>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          {
+            quotes.map((t) => (
+              <figure class="rounded-2xl border border-slate-200 bg-slate-50 p-6 flex flex-col">
+                <blockquote class="text-slate-700 leading-relaxed space-y-3 flex-1">
+                  {t.content.split("\n\n").map((para) => (
+                    <p>{para}</p>
+                  ))}
+                </blockquote>
+                <figcaption class="mt-5 flex items-center gap-3">
+                  {typeof t.avatar !== "string" && (
+                    <Image
+                      src={t.avatar}
+                      alt={t.author}
+                      width={48}
+                      height={48}
+                      class="w-12 h-12 rounded-full object-cover"
+                    />
+                  )}
+                  <span>
+                    <span class="block font-semibold text-slate-900">{t.author}</span>
+                    <span class="block text-sm text-slate-500">
+                      {t.position}, {t.company}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practical details -->
+  <section class="py-16 md:py-20 bg-slate-50">
+    <div class="site-container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-8">The practical details</h2>
+        <dl class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          <div class="p-5 sm:flex sm:gap-6">
+            <dt class="font-semibold text-slate-900 sm:w-48 shrink-0">Price</dt>
+            <dd class="text-slate-700 mt-1 sm:mt-0">$500 MXN per hour (about US$25), one-on-one.</dd>
+          </div>
+          <div class="p-5 sm:flex sm:gap-6">
+            <dt class="font-semibold text-slate-900 sm:w-48 shrink-0">Format</dt>
+            <dd class="text-slate-700 mt-1 sm:mt-0">60 minutes on Google Meet, at a time we agree on.</dd>
+          </div>
+          <div class="p-5 sm:flex sm:gap-6">
+            <dt class="font-semibold text-slate-900 sm:w-48 shrink-0">Schedule changes</dt>
+            <dd class="text-slate-700 mt-1 sm:mt-0">
+              Give me at least 24 hours' notice to cancel or reschedule. With less notice, the full
+              class fee applies.
+            </dd>
+          </div>
+        </dl>
+        <p class="mt-6 text-slate-600">
+          <a href={teamHref} target="_blank" rel="noopener" class="font-semibold text-amber-700 underline hover:text-amber-600">
+            Looking for classes for your team?
+          </a>
+          Message me on WhatsApp and I'll tell you how it works.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="site-container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-8">Common questions</h2>
+        <div class="space-y-4">
+          {
+            faqs.map((f) => (
+              <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-5 open:bg-white">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-slate-900 text-lg">
+                  {f.q}
+                  <span class="text-amber-600 transition-transform group-open:rotate-90" aria-hidden="true">▸</span>
+                </summary>
+                <p class="mt-3 text-slate-700 leading-relaxed">{f.a}</p>
+                {f.link && (
+                  <a href={f.link.href} class="mt-3 inline-flex items-center gap-1 font-semibold text-amber-700 hover:text-amber-600">
+                    {f.link.text} <ArrowRight class="w-4 h-4" />
+                  </a>
+                )}
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 md:py-20 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800">
+    <div class="site-container mx-auto px-4">
+      <div class="max-w-2xl mx-auto text-center text-white">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Let's talk for 30 minutes</h2>
+        <p class="text-lg text-slate-300 leading-relaxed mb-8">
+          Tell me what you want to achieve in English, I'll answer your questions, and you decide, with
+          no pressure, whether the classes are right for you.
+        </p>
+        <Button href={BOOK} variant="primary" size="lg">
+          <CalendarDays class="w-5 h-5" />
+          Book a free 30-minute call
+        </Button>
+        <p class="mt-6 text-slate-400">
+          Prefer to write?
+          <a href={questionHref} target="_blank" rel="noopener" class="text-amber-300 underline hover:text-amber-200">
+            Send me a WhatsApp message
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -252,7 +252,8 @@ export type TKey =
   | "corporate/english-for-companies"
   | "corporate/audit-guide"
   | "meme-portfolio"
-  | "site-index";
+  | "site-index"
+  | "classes";
 
 export const routeFor: Record<Locale, Record<TKey, string>> = {
   en: {
@@ -547,6 +548,7 @@ export const routeFor: Record<Locale, Record<TKey, string>> = {
     "corporate/audit-guide": "/en/guide/corporate-english-training-audit/",
     "meme-portfolio": "/en/meme-portfolio/all/",
     "site-index": "/en/site-index/",
+    "classes": "/en/classes/",
   },
   es: {
     "404": "/es/404/",
@@ -848,6 +850,7 @@ export const routeFor: Record<Locale, Record<TKey, string>> = {
     "corporate/audit-guide": "/es/guia/auditoria-ingles-corporativo/",
     "meme-portfolio": "/es/meme-portfolio/all/",
     "site-index": "/es/indice-del-sitio/",
+    "classes": "/es/clases/",
   },
 };
 
@@ -1066,5 +1069,6 @@ export function getAllTKeys(): TKey[] {
     "corporate/audit-guide",
     "meme-portfolio",
     "site-index",
+    "classes",
   ];
 }
