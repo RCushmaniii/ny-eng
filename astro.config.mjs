@@ -291,6 +291,7 @@ export default defineConfig({
           !p.includes("/thank-you") && // Exclude thank-you pages (thin content, no SEO value)
           !p.includes("/print/") && // Print layouts that generate PDFs (noindex)
           !p.includes("/chat") && // Exclude chat and chat-test pages (internal tools)
+          !p.startsWith("/es/clases/") && // WhatsApp share page for new prospects (noindex by design)
           !p.match(/\/quiz\/[^\/]+\/question\/\d+/) && // Exclude quiz question pages (e.g., /quiz/it-services/question/1/)
           !p.match(/\/quiz\/question\/\d+/) && // Exclude OLD quiz question pages (e.g., /quiz/question/1/)
           !p.match(/\/quiz\/[^\/]+\/report/) && // Exclude quiz report pages (dynamically generated)
