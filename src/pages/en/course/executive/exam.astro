@@ -1,0 +1,86 @@
+---
+export const prerender = true;
+
+import Base from "@layouts/Base.astro";
+import Button from "@components/ui/Button.astro";
+import CourseExam from "@components/course/CourseExam";
+import { examQuestions, examMeta, examTiers } from "@data/executive/exam";
+import { examVariants } from "@data/executive/exam-variants";
+import { ArrowLeft, ArrowRight, GraduationCap } from "lucide-astro";
+
+const lang = "en";
+const tkey = "course/executive/exam" as const;
+---
+
+<Base lang={lang} tkey={tkey} title={examMeta.seoTitle} description={examMeta.seoDescription}>
+  <section
+    class="relative w-full overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 pt-32 pb-16 md:pt-40 md:pb-20"
+  >
+    <div class="site-container mx-auto px-4 relative z-10 text-white">
+      <div class="max-w-3xl">
+        <a
+          href="/en/course/executive/unit-10/"
+          class="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition-colors mb-6"
+        >
+          <ArrowLeft class="w-4 h-4" />
+          Back to Unit 10
+        </a>
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/20 text-amber-300 text-sm font-semibold mb-6"
+        >
+          <GraduationCap class="w-4 h-4" />
+          Final Exam
+        </div>
+        <h1
+          class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight"
+          style="font-family: 'Noto Sans KR', sans-serif;"
+        >
+          {examMeta.heroTitle}
+        </h1>
+        <p class="text-xl text-slate-200 max-w-2xl leading-relaxed">{examMeta.heroIntro}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-16 bg-slate-50">
+    <div class="site-container mx-auto px-4">
+      <CourseExam
+        client:load
+        questions={[...examQuestions, ...examVariants]}
+        lang="en"
+        passingScore={examMeta.passingScore}
+        courseBasePath="/en/course/executive"
+        tiers={examTiers}
+        introSummary={examMeta.introSummary}
+        completionMessage={examMeta.completionMessage}
+      />
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20 bg-gradient-to-br from-slate-950 to-amber-950">
+    <div class="site-container mx-auto px-4">
+      <div class="max-w-2xl mx-auto text-center text-white">
+        <p class="text-amber-300 text-sm font-semibold uppercase tracking-wider mb-3">
+          {examMeta.nextStepEyebrow}
+        </p>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4 leading-tight">{examMeta.nextStepTitle}</h2>
+        <p class="text-slate-300 text-lg mb-8 leading-relaxed">{examMeta.nextStepBody}</p>
+        <Button href="/en/course/executive/capstone/" variant="primary" size="lg">
+          {examMeta.nextStepCta}
+          <ArrowRight class="w-5 h-5 ml-1" />
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 bg-white border-t border-slate-200">
+    <div class="site-container mx-auto px-4 text-center">
+      <a
+        href="/en/course/executive/"
+        class="inline-flex items-center gap-2 text-slate-500 hover:text-amber-600 transition-colors text-sm"
+      >
+        <ArrowLeft class="w-4 h-4" /> Back to Course Overview
+      </a>
+    </div>
+  </section>
+</Base>

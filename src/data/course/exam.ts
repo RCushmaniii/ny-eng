@@ -1,10 +1,30 @@
 // Final Exam: "First Steps Into English" — Comprehensive Assessment
 // 20 multiple-choice questions covering all 10 units
 
+export type ExamCategory =
+  | "vocabulary"
+  | "grammar"
+  | "translation"
+  // Executive course categories
+  | "phrasing"
+  | "tone"
+  | "structure";
+
+/**
+ * Question pools: an exam is a list of SLOTS. Every slot has several
+ * interchangeable variants that test the same skill at the same difficulty,
+ * and each attempt draws exactly one variant per slot (see CourseExam.tsx).
+ *
+ * - The original question of a slot omits `slot`; its `id` IS the slot number.
+ * - Every extra variant sets `slot` to that original id and uses
+ *   `id = slot * 100 + n` (n = 1, 2, …) so ids stay unique across the pool.
+ * - All variants of a slot share the same `unit` and `category`.
+ */
 export interface ExamQuestion {
   id: number;
+  slot?: number;
   unit: number;
-  category: "vocabulary" | "grammar" | "translation";
+  category: ExamCategory;
   prompt: string;
   promptEs: string;
   options: ExamOption[];
@@ -107,8 +127,8 @@ export const examQuestions: ExamQuestion[] = [
     id: 5,
     unit: 3,
     category: "grammar",
-    prompt: 'Which is correct for third person?',
-    promptEs: '¿Cuál es correcto para la tercera persona?',
+    prompt: "Which is correct for third person?",
+    promptEs: "¿Cuál es correcto para la tercera persona?",
     options: [
       { text: "She wants to call me later.", correct: true },
       { text: "She want to call me later.", correct: false },
@@ -132,8 +152,10 @@ export const examQuestions: ExamQuestion[] = [
       { text: "You must to tell me the truth.", correct: false },
       { text: "You have to say me the truth.", correct: false },
     ],
-    explanation: '"Have to" = tener que. "Tell me" (not "say me") — "tell" needs a person after it.',
-    explanationEs: '"Have to" = tener que. "Tell me" (no "say me") — "tell" necesita una persona después.',
+    explanation:
+      '"Have to" = tener que. "Tell me" (not "say me") — "tell" needs a person after it.',
+    explanationEs:
+      '"Have to" = tener que. "Tell me" (no "say me") — "tell" necesita una persona después.',
   },
   {
     id: 7,
@@ -213,8 +235,10 @@ export const examQuestions: ExamQuestion[] = [
       { text: "Can't = not necessary. Don't have to = impossible.", correct: false },
       { text: "Can't is formal. Don't have to is informal.", correct: false },
     ],
-    explanation: '"Can\'t" means it\'s impossible. "Don\'t have to" means it\'s optional — you have a choice.',
-    explanationEs: '"Can\'t" significa que es imposible. "Don\'t have to" significa que es opcional — tienes opción.',
+    explanation:
+      "\"Can't\" means it's impossible. \"Don't have to\" means it's optional — you have a choice.",
+    explanationEs:
+      '"Can\'t" significa que es imposible. "Don\'t have to" significa que es opcional — tienes opción.',
   },
   {
     id: 12,
@@ -229,7 +253,8 @@ export const examQuestions: ExamQuestion[] = [
       { text: "compacto", correct: false },
     ],
     explanation: '"Comfortable" = cómodo/confortable. Part of the massive -able cognate family.',
-    explanationEs: '"Comfortable" = cómodo/confortable. Parte de la enorme familia de cognados -able.',
+    explanationEs:
+      '"Comfortable" = cómodo/confortable. Parte de la enorme familia de cognados -able.',
   },
 
   // ─── Unit 8: Feelings and Curiosity ──────────────────────────────────
@@ -260,8 +285,10 @@ export const examQuestions: ExamQuestion[] = [
       { text: "I wonder they can come tonight?", correct: false },
       { text: "I wonder can they come tonight.", correct: false },
     ],
-    explanation: '"I wonder IF..." uses statement word order (not question order). It\'s not a direct question.',
-    explanationEs: '"I wonder IF..." usa orden de declaración (no de pregunta). No es una pregunta directa.',
+    explanation:
+      '"I wonder IF..." uses statement word order (not question order). It\'s not a direct question.',
+    explanationEs:
+      '"I wonder IF..." usa orden de declaración (no de pregunta). No es una pregunta directa.',
   },
 
   // ─── Unit 9: Telling Stories ─────────────────────────────────────────
@@ -277,8 +304,10 @@ export const examQuestions: ExamQuestion[] = [
       { text: "I use to work here.", correct: false },
       { text: "I used work here.", correct: false },
     ],
-    explanation: '"Used to" + base verb (no -ing, no extra "to"). Always past tense: "used," not "use."',
-    explanationEs: '"Used to" + verbo base (sin -ing, sin "to" extra). Siempre pasado: "used," no "use."',
+    explanation:
+      '"Used to" + base verb (no -ing, no extra "to"). Always past tense: "used," not "use."',
+    explanationEs:
+      '"Used to" + verbo base (sin -ing, sin "to" extra). Siempre pasado: "used," no "use."',
   },
   {
     id: 16,
@@ -292,8 +321,10 @@ export const examQuestions: ExamQuestion[] = [
       { text: '"Said" is formal. "Told" is informal.', correct: false },
       { text: '"Told" is present tense. "Said" is past tense.', correct: false },
     ],
-    explanation: '"She told ME the truth" vs. "She said THAT it was true." Told = direct recipient. Said = quoting.',
-    explanationEs: '"She told ME the truth" vs. "She said THAT it was true." Told = destinatario directo. Said = citar.',
+    explanation:
+      '"She told ME the truth" vs. "She said THAT it was true." Told = direct recipient. Said = quoting.',
+    explanationEs:
+      '"She told ME the truth" vs. "She said THAT it was true." Told = destinatario directo. Said = citar.',
   },
   {
     id: 17,
@@ -308,7 +339,8 @@ export const examQuestions: ExamQuestion[] = [
       { text: "anteriormente", correct: false },
     ],
     explanation: '"Suddenly" = de repente. Used to introduce unexpected events in a story.',
-    explanationEs: '"Suddenly" = de repente. Se usa para introducir eventos inesperados en una historia.',
+    explanationEs:
+      '"Suddenly" = de repente. Se usa para introducir eventos inesperados en una historia.',
   },
 
   // ─── Unit 10: What's Coming Next ─────────────────────────────────────
@@ -331,16 +363,18 @@ export const examQuestions: ExamQuestion[] = [
     id: 19,
     unit: 10,
     category: "grammar",
-    prompt: 'How do you ask the meaning of a word in English?',
-    promptEs: '¿Cómo preguntas el significado de una palabra en inglés?',
+    prompt: "How do you ask the meaning of a word in English?",
+    promptEs: "¿Cómo preguntas el significado de una palabra en inglés?",
     options: [
       { text: "What does it mean?", correct: true },
       { text: "What it means?", correct: false },
       { text: "What does it means?", correct: false },
       { text: "What is it mean?", correct: false },
     ],
-    explanation: '"What does it MEAN?" — "does" is the helper verb, so "mean" stays in base form (no -s).',
-    explanationEs: '"What does it MEAN?" — "does" es el verbo auxiliar, así que "mean" queda en forma base (sin -s).',
+    explanation:
+      '"What does it MEAN?" — "does" is the helper verb, so "mean" stays in base form (no -s).',
+    explanationEs:
+      '"What does it MEAN?" — "does" es el verbo auxiliar, así que "mean" queda en forma base (sin -s).',
   },
   {
     id: 20,

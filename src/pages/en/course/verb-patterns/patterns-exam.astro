@@ -9,6 +9,7 @@ import {
   patternsExamTiers,
   patternsExamMeta,
 } from "@data/verb-patterns/exam-patterns";
+import { patternsExamVariants } from "@data/verb-patterns/exam-patterns-variants";
 import { ArrowLeft, GraduationCap } from "lucide-astro";
 
 const lang = "en";
@@ -43,7 +44,7 @@ const tkey = "course/verb-patterns/patterns-exam" as const;
     <div class="site-container mx-auto px-4">
       <CourseExam
         client:load
-        questions={patternsExamQuestions}
+        questions={[...patternsExamQuestions, ...patternsExamVariants]}
         lang="en"
         passingScore={patternsExamMeta.passingScore}
         courseBasePath="/en/course/verb-patterns"

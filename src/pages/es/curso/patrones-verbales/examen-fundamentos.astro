@@ -9,6 +9,7 @@ import {
   foundationsExamTiers,
   foundationsExamMeta,
 } from "@data/verb-patterns/exam-foundations";
+import { foundationsExamVariants } from "@data/verb-patterns/exam-foundations-variants";
 import { ArrowLeft, GraduationCap } from "lucide-astro";
 
 const lang = "es";
@@ -43,7 +44,7 @@ const tkey = "course/verb-patterns/foundations-exam" as const;
     <div class="site-container mx-auto px-4">
       <CourseExam
         client:load
-        questions={foundationsExamQuestions}
+        questions={[...foundationsExamQuestions, ...foundationsExamVariants]}
         lang="es"
         passingScore={foundationsExamMeta.passingScore}
         courseBasePath="/es/curso/patrones-verbales"

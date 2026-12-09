@@ -9,6 +9,7 @@ import {
   masteryExamTiers,
   masteryExamMeta,
 } from "@data/verb-patterns/exam-mastery";
+import { masteryExamVariants } from "@data/verb-patterns/exam-mastery-variants";
 import { ArrowLeft, GraduationCap } from "lucide-astro";
 
 const lang = "en";
@@ -44,7 +45,7 @@ const tkey = "course/verb-patterns/mastery-exam" as const;
     <div class="site-container mx-auto px-4">
       <CourseExam
         client:load
-        questions={masteryExamQuestions}
+        questions={[...masteryExamQuestions, ...masteryExamVariants]}
         lang="en"
         passingScore={masteryExamMeta.passingScore}
         courseBasePath="/en/course/verb-patterns"
