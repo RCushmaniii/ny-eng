@@ -36,13 +36,22 @@ const config = getQuizConfig(quizType as QuizType, "es");
 const title = `Informe | ${config.title}`;
 const description =
   "Tu informe personalizado de Confianza en la Comunicación con análisis detallado de brechas, evaluación de fortalezas y hoja de ruta de mejora personalizada.";
+
+// Per-quiz hreflang pair. The shared tkey "quiz/report" pointed both
+// languages at /en/quiz/report/ and /es/quiz/report/, which do not exist.
+const canonicalUrl = `https://www.nyenglishteacher.com/es/quiz/${quizType}/report/`;
+const customHreflangs = [
+  { lang: "en-US", href: `https://www.nyenglishteacher.com/en/quiz/${quizType}/report/` },
+  { lang: "es-MX", href: `https://www.nyenglishteacher.com/es/quiz/${quizType}/report/` },
+];
 ---
 
 <Base
   title={title}
   description={description}
   lang="es"
-  tkey="quiz/report"
+  customCanonical={canonicalUrl}
+  customHreflangs={customHreflangs}
   hideCta={true}
   hideLanguageSwitcher={true}
 >

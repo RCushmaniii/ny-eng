@@ -6,7 +6,8 @@ export const prerender = true;
  * and we know almost nothing about them yet ("Hola, quiero información").
  *
  * Deliberately:
- * - Spanish only, noindex, and excluded from the sitemap (astro.config.mjs).
+ * - Paired with /en/classes/ (tkey "classes") — keep both section-for-section
+ *   in step. noindex, and excluded from the sitemap (astro.config.mjs).
  *   It is a page to SHARE, not to rank: indexing it would compete with /es/
  *   and /es/servicios/ for the same searches.
  * - One primary action: the free 30-minute call at /es/reservar/.
@@ -100,8 +101,7 @@ const faqs = [
 
 <Base
   lang="es"
-  customCanonical="https://www.nyenglishteacher.com/es/clases/"
-  customHreflangs={[{ lang: "es-MX", href: "https://www.nyenglishteacher.com/es/clases/" }]}
+  tkey="classes"
   title="Clases de inglés individuales con Robert | NY English"
   description="Clases individuales de inglés para profesionales que ya hablan inglés y quieren expresarse con claridad. $500 MXN por hora. Agenda una llamada gratuita."
   noindex={true}
@@ -126,7 +126,8 @@ const faqs = [
           Agenda una llamada gratuita de 30 minutos
         </Button>
         <p class="mt-5 text-slate-300 text-base">
-          <span class="font-semibold text-white">$500 MXN por hora</span> · Clase individual
+          <span class="font-semibold text-white">$500 MXN por hora</span> ·
+          <span class="whitespace-nowrap">Clase individual</span>
         </p>
       </div>
     </div>
