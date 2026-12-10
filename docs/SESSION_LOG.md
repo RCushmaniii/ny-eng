@@ -42,6 +42,9 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
   *Added 2026-11-24/25, same status:* three more briefings (workplace conflict, impromptu
   speaking, winning people over, PR #323) and the construction superintendents role bank
   (PR #329), whose first real reader is Robert's superintendent student.
+  *Added 2026-12-09:* the two new versions of every final-exam question (eight exams, files
+  `src/data/**/exam*-variants.ts`, PR #332) and the new Executive final exam. Checked by
+  `validate:exam-pools` and browser runs, not read by a person.
   *Known deliberate oddity:* the last Writing Better lesson leaves small errors in its
   intermediate "after" texts on purpose (proofreading is the final pass) — a reader who skips
   the explanation could take them as correct.
@@ -143,6 +146,32 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 > re-added here on 2026-08-06 and removed again the same day — they are real and still
 > open, they are simply not this repo's business. Their full text is in this file's git
 > history at commit `f81fef9` if they need to be moved rather than rewritten.
+
+---
+
+## Session: 2026-12-09/10 — Final exams draw from question pools, a prospect page in both languages, and every page must now ship EN + ES
+
+### Accomplished
+
+- PR #332: all eight final exams draw one of 3 versions per question slot, avoid the last attempt's versions (localStorage), and shuffle order. New Executive final exam (EN+ES). `validate:exam-pools` runs inside `npm run build`.
+- PR #333 + #334: `/es/clases/` and `/en/classes/`, noindex pages to send WhatsApp prospects, paired by tkey `classes`. New build gate `bilingual-pairs-gate.mjs` fails any page without a built en-US and es-MX twin; it caught 26 pages emitting bare `hreflang="en"`/`"es"` (Base.astro bug, fixed) and a duplicate x-default on chat-test.
+- PR #335: `/en/classes/` quotes $500 MXN only; no USD figure, because the exchange rate drifts (Robert).
+- PR #336: chatbot welcome note shows only at ≥1024px with a mouse; phones and tablets get the bare icon. Uses the embed's `data-show-welcome-message` override; verified live at five device sizes.
+- PR #337: removed "15 years of working with tech executives in Mexico, Colombia, and Brazil" from the sample intro in the 60-second template (EN+ES). A scan of all built pages found no other career-year claim about Robert.
+
+### Decisions Made
+
+- Exam pools: 3 versions per slot, drawn per slot so every attempt has the same coverage and difficulty (Robert chose 3).
+- Every page ships in EN + ES, including noindex share pages (Robert, 2026-12-09; memory `feedback_every_page_bilingual`).
+- Rewriting the other sales pages in the `/classes/` wording: Robert said leave things as they are (2026-12-10). Do not re-propose unprompted.
+
+### Found, not this repo's work
+
+- The ny-ai-chatbot admin Bot tab still carries CushLabs leftovers (name "CushLabs AI Assistant", CushLabs.ai instructions; widget switch is off, so the nyenglishteacher.com bubble is unaffected). `chat.nyenglishteacher.com/` redirects to a CushLabs-branded `/demo`. The live bubble answered "Robert spent 20 years in IT, 17 of them at a Fortune 500 company", which breaks claims-policy. All three are fixed in a ny-ai-chatbot session; Robert chose to leave them for now.
+
+### Technical Debt
+
+- Unused tkey `quiz/report` still in `src/lib/i18n.ts` (both report pages now use customHreflangs).
 
 ---
 
