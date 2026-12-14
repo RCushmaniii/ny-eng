@@ -235,6 +235,51 @@ if (translationSlugEs.includes("/es/blog/es/")) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <!--
+      Page-translator guard. Must run before any React island hydrates.
+
+      Edge's and Chrome's built-in translators replace each text node with
+      <font><font>…</font></font>, detaching the node React still holds. The
+      next React commit that inserts or removes beside that node throws
+      "Failed to execute 'insertBefore' on 'Node'" (or 'removeChild'), and
+      React 19 unmounts the whole island: the student's lesson goes blank.
+      Seen as Sentry NY-ENG-C on 2026-12-14, /es/curso/intermedio/unidad-1/,
+      Edge 159, es-MX visitor, translator <font> tags in the breadcrumbs.
+
+      Both patches change only calls that would otherwise throw; every valid
+      call goes straight to the native method. Known React issue:
+      https://github.com/facebook/react/issues/11538
+    -->
+    <script is:inline>
+      (function () {
+        if (typeof Node !== "function" || !Node.prototype) return;
+        var proto = Node.prototype;
+        var nativeRemoveChild = proto.removeChild;
+        var nativeInsertBefore = proto.insertBefore;
+        function hit() {
+          window.__domGuardHits = (window.__domGuardHits || 0) + 1;
+        }
+        proto.removeChild = function (child) {
+          if (child && child.parentNode !== this) {
+            hit();
+            // The translator moved it (remove it where it is) or detached it
+            // (already gone). Either way React's intent is met.
+            if (child.parentNode) nativeRemoveChild.call(child.parentNode, child);
+            return child;
+          }
+          return nativeRemoveChild.apply(this, arguments);
+        };
+        proto.insertBefore = function (newNode, referenceNode) {
+          if (referenceNode && referenceNode.parentNode !== this) {
+            hit();
+            // The anchor is gone; append so the content still shows.
+            return this.appendChild(newNode);
+          }
+          return nativeInsertBefore.apply(this, arguments);
+        };
+      })();
+    </script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
 
