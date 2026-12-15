@@ -1,0 +1,105 @@
+---
+/**
+ * Article JSON-LD, with real dates, for every course lesson page. Rendered once by Base.astro,
+ * so a new lesson gets it without any page code.
+ *
+ * Why: 338 course pages told search engines and AI tools nothing about what they are, who
+ * publishes them or when (Ahrefs 2026-12-15: "Article page missing Article schema" and
+ * "missing machine-readable dates").
+ *
+ * - Course hubs are skipped: they already emit a Course node.
+ * - Exams, drills and role-plays are skipped: they are exercises, not articles.
+ * - Dates come from src/data/page-dates.json (git history), never from the build clock.
+ * - The author is the organization. Do not put a person's name here: lessons are not
+ *   individually bylined on the page, and structured data must match what the page shows.
+ */
+import pageDates from "@data/page-dates.json";
+import { levelCourseLinks, masterclassLinks, coursesHub } from "@data/courseLinks";
+import { routeFor, type TKey } from "../../lib/i18n";
+
+interface Props {
+  lang: "en" | "es";
+  tkey?: TKey;
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  image: string;
+}
+const { lang, tkey, title, description, canonicalUrl, image } = Astro.props;
+
+// Families whose pages already print their own breadcrumb and LearningResource nodes.
+const SELF_DESCRIBED = new Set([
+  "verb-patterns",
+  "conversation",
+  "persuasive-speaking",
+  "productive-conflict",
+  "business-writing",
+]);
+
+const [root, family, leaf] = (tkey ?? "").split("/");
+const lastPart = (tkey ?? "").split("/").pop() ?? "";
+const isLesson =
+  root === "course" && Boolean(leaf) && !/exam|drill|role-?play|capstone|quiz/.test(lastPart);
+
+const SITE = new URL(canonicalUrl).origin;
+const path = new URL(canonicalUrl).pathname;
+const dates = (pageDates as Record<string, { published: string; modified: string }>)[path];
+if (isLesson && !dates)
+  console.warn(`[LessonArticleSchema] no date for ${path}: run npx tsx scripts/seo/page-dates.ts`);
+
+const hubPath = isLesson ? routeFor[lang][`course/${family}` as TKey] : undefined;
+const org = {
+  "@type": "Organization",
+  "@id": `${SITE}/#org`,
+  name: "New York English Teacher",
+  url: `${SITE}/`,
+};
+
+const article = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${canonicalUrl}#article`,
+  headline: title,
+  description,
+  image,
+  inLanguage: lang === "es" ? "es-MX" : "en-US",
+  ...(dates && { datePublished: dates.published, dateModified: dates.modified }),
+  isAccessibleForFree: true,
+  author: org,
+  publisher: {
+    ...org,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE}/images/logos/logo-512.png`,
+      width: 512,
+      height: 512,
+    },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+  ...(hubPath && { isPartOf: { "@type": "Course", "@id": `${SITE}${hubPath}#course` } }),
+};
+
+const courseName = [...levelCourseLinks(lang), ...masterclassLinks(lang)].find(
+  (c) => c.href === hubPath,
+)?.name;
+const breadcrumb = isLesson &&
+  hubPath &&
+  courseName &&
+  !SELF_DESCRIBED.has(family) && {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { name: lang === "es" ? "Inicio" : "Home", item: `${SITE}/${lang}/` },
+      { name: lang === "es" ? "Cursos" : "Courses", item: SITE + coursesHub(lang).href },
+      { name: courseName, item: SITE + hubPath },
+      { name: title, item: canonicalUrl },
+    ].map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
+  };
+---
+
+{isLesson && <script type="application/ld+json" is:inline set:html={JSON.stringify(article)} />}
+{
+  breadcrumb && (
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumb)} />
+  )
+}

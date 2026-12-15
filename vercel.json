@@ -855,6 +855,195 @@
   ],
   "headers": [
     {
+      "source": "/assets/documents/10-common-mistakes-executive-english.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/10-common-mistakes-executive-english/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/5-minute-negotiation-script.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/5-minute-negotiation-script/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/5-principles-executive-english.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/5-principles-executive-english/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/5-questions.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/5-questions/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/5-quick-wins-executive-english.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/5-quick-wins-executive-english/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/60-second-self-introduction-template.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/60-second-self-introduction-template/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/7-sentences-leadership-english.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/7-sentences-leadership-english/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/client-call-opening-closing-framework.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/client-call-opening-closing-framework/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/difficult-conversation-checklist.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/difficult-conversation-checklist/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/email-templates-difficult-situations.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/email-templates-difficult-situations/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/executive-summary-formula.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/executive-summary-formula/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/feedback-framework.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/feedback-framework/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/interview-answer-templates.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/interview-answer-templates/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/meeting-rescue-phrases.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/meeting-rescue-phrases/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/phrases-aggressive-clients.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/phrases-aggressive-clients/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/professional-apology-framework.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/professional-apology-framework/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/pushback-playbook.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/pushback-playbook/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/questions-that-close-deals.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/questions-that-close-deals/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/salary-negotiation-script.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/salary-negotiation-script/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/status-update-script.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/status-update-script/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/assets/documents/technical-explanation-formula.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.nyenglishteacher.com/en/resources/technical-explanation-formula/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
       "source": "/images/(.*)",
       "headers": [
         {

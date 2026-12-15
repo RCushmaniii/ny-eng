@@ -127,8 +127,9 @@ const backgroundImageMobileType = content.backgroundImageMobile?.src
         )
       }
 
+      {/* No fade-in on the headline: it is the LCP element and stayed invisible until JS ran */}
       <h1
-        class="text-4xl sm:text-5xl lg:text-6xl font-bold text-balance fade-in-up mb-8"
+        class="text-4xl sm:text-5xl lg:text-6xl font-bold text-balance mb-8"
         style="color: #ffffff !important; line-height: 1.2;"
       >
         {content.title}

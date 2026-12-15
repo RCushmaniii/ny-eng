@@ -27,6 +27,19 @@ Each post links to a specific service page to drive conversions.
 
 ## Completed SEO Work
 
+### 2026-12-15 — Ahrefs audit fixes, AI discoverability, speed
+- [x] Real dates: `scripts/seo/page-dates.ts` derives published/modified from git history into `src/data/page-dates.json` (runs in prebuild, commit the JSON). The sitemap had hard-coded dates and the resource pages used the build date.
+- [x] Article schema with dates on 290 course lessons (`LessonArticleSchema.astro`, rendered by `Base.astro`); breadcrumbs for the eight course families that lacked them; resource pages are now Article + LearningResource.
+- [x] `llms.txt` and `llms-full.txt` generated from site data. The hand-written ones placed the business in New York and linked social accounts that do not exist or belong to someone else.
+- [x] Local service posts: provider is the Organization node (fixes "missing address" rich-result errors on three posts).
+- [x] Footer links to the six service pages and the Guadalajara corporate page, from every page, both languages.
+- [x] 21 PDFs send a `Link: rel="canonical"` header pointing at their web page.
+- [x] Speed: correct fonts preloaded, reveal script deferred, blog hero image no longer lazy-loaded, homepage headline visible at first paint.
+- [x] IndexNow and Bing scripts submitted URLs without the trailing slash (non-canonical); fixed. `indexnow-submit.mjs --since YYYY-MM-DD` submits only changed pages.
+- Decided against: Product schema on free lessons (Ahrefs misclassifies them) and a disavow file for the SEOExpress spam links.
+
+**Index coverage baseline, 2026-12-15 (URL Inspection API, all 586 sitemap URLs):** 335 indexed (57%), 196 crawled but not indexed, 34 discovered and never crawled, 18 unknown to Google, 3 noindex.
+
 ### 2026-04-27 — Corporate Lead Magnet: "The Corporate English Training Audit"
 - [x] Built bilingual (EN + ES) lead magnet flow targeting HR managers and corporate decision-makers researching English training providers
 - [x] Two delivery formats: PDF (`/downloads/Corporate_English_Audit_{EN,ES}.pdf`) + video (Vercel Blob) — recipient picks preferred format

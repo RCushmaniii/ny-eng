@@ -197,6 +197,7 @@ If they don't, that's information.
 
 ## Keep Reading
 
+- [Corporate English Training in Guadalajara](/en/corporate-english-training-guadalajara/)
 - [Why Corporate English Training Fails in Mexico (And What Actually Works)](/en/blog/why-corporate-english-training-fails-mexico/) — The structural reasons most programs produce certificates instead of performance.
 - [How One Company Transformed Their C-Suite's English in 12 Months](/en/blog/corporate-english-transformation-case-study/) — A 500+ employee Mexican company's leadership team, before and after.
 - [The Real Cost of Weak English in Mexican Companies](/en/blog/real-cost-weak-english-mexican-companies/) — What unaddressed communication gaps actually cost in lost deals and slowed decisions.
