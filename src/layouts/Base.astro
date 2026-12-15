@@ -14,6 +14,7 @@ import { siteConfig } from "@data/config.ts";
 import OrgSchema from "@components/seo/OrgSchema.astro";
 import WebsiteSchema from "@components/seo/WebsiteSchema.astro";
 import ProfessionalServiceSchema from "@components/seo/ProfessionalServiceSchema.astro";
+import LessonArticleSchema from "@components/seo/LessonArticleSchema.astro";
 import ChatLauncher from "@components/chat/ChatLauncher.astro";
 import * as i18n from "../lib/i18n";
 import { type TKey, type Locale } from "../lib/i18n.ts";
@@ -283,17 +284,17 @@ if (translationSlugEs.includes("/es/blog/es/")) {
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Preload critical fonts for better LCP -->
+    <!-- Preload the body and headline weights declared in global.css, so text does not shift -->
     <link
       rel="preload"
-      href="/fonts/noto-sans-kr-v36-latin-regular.woff2"
+      href="/fonts/noto-sans-v42-latin-regular.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/noto-sans-v42-latin-600.woff2"
+      href="/fonts/noto-sans-v42-latin-700.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -356,9 +357,6 @@ if (translationSlugEs.includes("/es/blog/es/")) {
     <meta name="twitter:image" content={ogImg} />
     <meta name="twitter:image:alt" content={ogAlt} />
 
-    <!-- Self-hosted fonts CSS - loaded FIRST to avoid any processing -->
-    <link rel="stylesheet" href="/fonts.css" />
-
     <!-- Theme color for browser UI -->
     <meta name="theme-color" content="#3557c1" />
 
@@ -404,18 +402,26 @@ if (translationSlugEs.includes("/es/blog/es/")) {
       content="public, max-age=3600, s-maxage=86400"
     />
 
-    <!-- Preconnect / DNS Prefetch -->
-    <link rel="preconnect" href="https://wa.link" crossorigin />
+    <!-- DNS only: these hosts are used after a click, so opening connections on load is waste -->
     <link rel="dns-prefetch" href="https://wa.link" />
-    <link rel="preconnect" href="https://api.whatsapp.com" crossorigin />
-    <link rel="dns-prefetch" href="https://api.whatsapp.com" />
-    <link rel="preconnect" href="https://formspree.io" crossorigin />
     <link rel="dns-prefetch" href="https://formspree.io" />
 
     <!-- JSON-LD Schemas -->
     <OrgSchema />
     <WebsiteSchema />
     <ProfessionalServiceSchema />
+    {
+      !noindex && (
+        <LessonArticleSchema
+          lang={lang}
+          tkey={tkey}
+          title={title}
+          description={description}
+          canonicalUrl={canonicalUrl}
+          image={ogImg}
+        />
+      )
+    }
 
     <!-- Additional head content -->
     <slot name="head" />
@@ -453,18 +459,21 @@ if (translationSlugEs.includes("/es/blog/es/")) {
     {tkey !== "chat" && <ChatLauncher lang={lang} />}
 
     <!-- Scripts -->
-    <script is:inline src="/js/aos.js"></script>
+    <!-- Deferred so it never blocks paint; DOMContentLoaded fires after deferred scripts run -->
+    <script is:inline defer src="/js/aos.js"></script>
     <script is:inline>
-      const prefersReduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (!prefersReduced && window.AOS) {
-        window.AOS.init({
-          duration: 800,
-          easing: "ease-in-out",
-          once: true,
-        });
-      }
+      document.addEventListener("DOMContentLoaded", () => {
+        const prefersReduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        if (!prefersReduced && window.AOS) {
+          window.AOS.init({
+            duration: 800,
+            easing: "ease-in-out",
+            once: true,
+          });
+        }
+      });
     </script>
     <script src="/js/scroll.js" defer></script>
 

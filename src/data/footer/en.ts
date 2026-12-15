@@ -1,5 +1,6 @@
 import type { ConnectItem } from "@components/Footer.astro";
 import { routes } from "@utils/paths";
+import { services } from "@data/services";
 import { footerCourseLinks } from "@data/courseLinks";
 
 export const footerContentEn = (siteConfig: { companyName: string }) => {
@@ -9,11 +10,16 @@ export const footerContentEn = (siteConfig: { companyName: string }) => {
     tagline: "Private English coaching for leaders who won't settle for fluent.",
     sections: {
       about: {
-        title: "About",
+        // Service pages, linked from every page: before 2026-12-15 the footer had three links to
+        // /about/ and none to a service, and Google had never crawled two of the sales pages.
+        title: "Coaching",
         links: [
-          { name: "About Me", href: `${routes.en.about}#about-me` },
-          { name: "My Values", href: `${routes.en.about}#about-values` },
-          { name: "Why Work With Me", href: `${routes.en.about}#about-why` },
+          { name: "About Me", href: routes.en.about },
+          ...services.map((s) => ({ name: s.title, href: s.link })),
+          {
+            name: "Corporate English Training in Guadalajara",
+            href: "/en/corporate-english-training-guadalajara/",
+          },
         ],
       },
       courses: {

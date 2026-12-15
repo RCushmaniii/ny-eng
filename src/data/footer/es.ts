@@ -1,5 +1,6 @@
 import type { ConnectItem } from "@components/Footer.astro";
 import { routes } from "@utils/paths";
+import { serviciosEs } from "@data/services";
 import { footerCourseLinks } from "@data/courseLinks";
 import { whatsappBookingHref } from "../whatsappBooking";
 
@@ -10,13 +11,14 @@ export const footerContentEs = (siteConfig: { companyName: string }) => {
     tagline: "Coaching privado de inglés para líderes que no se conforman con ser fluidos.",
     sections: {
       about: {
-        title: "Sobre Mí",
+        // Service pages, linked from every page. See the note in en.ts.
+        title: "Coaching",
         links: [
-          { name: "Quién Soy", href: `${routes.es.about}#about-me` },
-          { name: "Mis Valores", href: `${routes.es.about}#about-values` },
+          { name: "Quién Soy", href: routes.es.about },
+          ...serviciosEs.map((s) => ({ name: s.title, href: s.link })),
           {
-            name: "Por Qué Trabajar Conmigo",
-            href: `${routes.es.about}#about-why`,
+            name: "Inglés para Empresas en Guadalajara",
+            href: "/es/ingles-para-empresas-guadalajara/",
           },
         ],
       },

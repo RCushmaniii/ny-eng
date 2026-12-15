@@ -623,7 +623,7 @@ const blogTranslationsReverse = Object.fromEntries(
 | `public\robots.txt` | `User-agent: *` / `Disallow:` / `Sitemap: https://.../sitemap-index.xml` |
 | `public\<indexnow-key>.txt` | IndexNow key verification (filename = the public key) |
 | `public\BingSiteAuth.xml` | Bing Webmaster ownership verification |
-| `public\llms.txt`, `public\llms-full.txt` | AI-crawler guidance (emerging llms.txt standard) |
+| `src\pages\llms.txt.ts`, `src\pages\llms-full.txt.ts` | AI-crawler guidance, generated from site data by `src\lib\llms.ts` (never hand-written) |
 | `public\images\logos\*-og.{jpg,webp}` | Default OG images |
 
 ---

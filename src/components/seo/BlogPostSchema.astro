@@ -89,7 +89,7 @@ const article = {
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": url
+    "@id": url.startsWith("http") ? url : `${cleanSiteUrl}${url}`
   },
   ...(categories.length > 0 ? { "keywords": categories.join(", ") } : {})
 };

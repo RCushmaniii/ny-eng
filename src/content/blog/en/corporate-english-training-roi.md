@@ -165,6 +165,7 @@ Reframe it as the operational investment it is. Run the math. Bring the vendor v
 
 ## Keep Reading
 
+- [Corporate English Training in Guadalajara](/en/corporate-english-training-guadalajara/)
 - [7 Questions Every HR Manager Should Ask Before Signing a Corporate English Training Contract](/en/blog/7-questions-corporate-english-vendor/) — The vendor-vetting framework the ROI math depends on.
 - [Why Corporate English Training Fails in Mexico (And What Actually Works)](/en/blog/why-corporate-english-training-fails-mexico/) — The structural reasons most programs produce no measurable change.
 - [The Real Cost of Weak English in Mexican Companies](/en/blog/real-cost-weak-english-mexican-companies/) — A deeper look at the hidden costs that the ROI calculation captures.

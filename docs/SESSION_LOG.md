@@ -32,6 +32,22 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+- [ ] **Google indexes 335 of the 586 sitemap pages, and skips several sales pages.**
+  Baseline from the URL Inspection API, 2026-12-15. Never crawled:
+  `/en/corporate-english-training-guadalajara/`, `/en/services/executive-english/`,
+  `/es/servicios/ingles-para-tecnologia/`, `/es/servicios/ingles-para-fundadores-de-startups/`,
+  `/es/servicios/ingles-para-presentaciones/`. Footer links to the corporate page and the six
+  main services shipped 2026-12-15.
+  *Closes when:* URL Inspection reports those five pages as indexed, or as crawled and
+  rejected (then it is a content problem, not a linking one). First re-check 2027-01-12.
+
+- [ ] **`/en/courses/` fell from about position 5 to about 40 in Google.**
+  It brought in 80 of the 147 clicks on the top 25 pages over the 90 days to 2026-12-15, and 3 in
+  the last 28 days. The slide began in late September; the steep part coincides with Google's
+  November 2026 core update (Nov 10 to 24). That is timing, not proof of cause.
+  *Closes when:* the page is back in the top 10 for "free english classes for spanish speakers",
+  or Robert decides to stop pursuing that query. Re-check 2027-01-12.
+
 - [ ] **Human review of the 2026-11-23 course content — none has happened.**
   92 new pages went live in one day (PRs #319, #320, #321): the collocations reference and
   seven job-role versions, five Conversation Briefings, and three ten-lesson master classes.
@@ -146,6 +162,26 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 > re-added here on 2026-08-06 and removed again the same day — they are real and still
 > open, they are simply not this repo's business. Their full text is in this file's git
 > history at commit `f81fef9` if they need to be moved rather than rewritten.
+
+---
+
+## Session: 2026-12-14/15 — Translator crash fixed; Ahrefs audit, AI discoverability and speed pass
+
+**Shipped:** PR #339 (browser page translators no longer crash React islands; Sentry NY-ENG-C
+resolved) and the 2026-12-15 SEO pass, listed item by item in `docs/SEO-MARKETING-PLAN.md`.
+
+**Measured, local build vs. production before (Lighthouse mobile):** home 85 to 90, courses 85 to
+99, corporate 88 to 99, Spanish unit 1 88 to 96, Spanish logistics interview post 81 to 96.
+
+**Lessons**
+- `public/fonts.css` had overridden the font faces in `global.css`, so the site preloaded a font it
+  otherwise did not need. The faces now live only in `global.css`.
+- All 21 Spanish guides named an author URL (`/es/sobre-mi/`) that returns 404. Now `/es/about/`.
+- Ahrefs crawls about 200 of the 586 pages, so its "one internal link" and hreflang notices are
+  artifacts of that limit. Its "0 traffic" is an estimate; Search Console is the real number.
+
+**Left for Robert:** whether to allow AI companies to train on the site (Cloudflare, Training is
+set to Disallow). AI search is allowed either way.
 
 ---
 

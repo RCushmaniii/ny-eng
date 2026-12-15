@@ -55,7 +55,8 @@ function normalizeUrl(url) {
   const parsed = new URL(url);
   parsed.hash = "";
   parsed.search = "";
-  parsed.pathname = parsed.pathname.replace(/\/$/, "") || "/";
+  // Canonical URLs end in a slash. Stripping it submitted non-canonical duplicates (until 2026-12-15).
+  if (!/\.\w+$|\/$/.test(parsed.pathname)) parsed.pathname += "/";
   return parsed.toString();
 }
 

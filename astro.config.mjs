@@ -25,6 +25,10 @@ const vercelRedirectPaths = new Set(
 
 const SITE = "https://www.nyenglishteacher.com";
 
+const pageDates = JSON.parse(
+  readFileSync(new URL("./src/data/page-dates.json", import.meta.url), "utf-8"),
+);
+
 // Helper usable in serialize()
 const ensureSlashPath = (p = "/") => ("/" + (p || "/")).replace(/\/+/g, "/").replace(/\/?$/, "/");
 
@@ -492,50 +496,39 @@ export default defineConfig({
           }
         }
 
-        // Set priority, changefreq, and lastmod based on content type
-        // Use stable dates to avoid batch-generated timestamps (build time)
+        // Set priority and changefreq based on content type
         let priority = 0.5;
         let changefreq = "monthly";
-        let lastmod = new Date("2025-12-01"); // Default stable date for misc pages
 
         if (u.pathname === "/" || u.pathname.match(/^\/(en|es)\/?$/)) {
           priority = 1.0;
           changefreq = "weekly";
-          lastmod = new Date("2026-01-15"); // Homepage updated recently
         } else if (u.pathname.match(/^\/(en|es)\/blog\/?$/)) {
           // Blog index pages
           priority = 0.7;
           changefreq = "weekly";
-          lastmod = new Date("2026-01-10"); // Blog index updates with new posts
         } else if (u.pathname.includes("/blog/")) {
           // Individual blog posts
           priority = 0.7;
           changefreq = "monthly";
-          lastmod = new Date("2025-11-20"); // Blog posts stable after publishing
         } else if (u.pathname.includes("/services/") || u.pathname.includes("/servicios/")) {
           priority = 0.8;
           changefreq = "yearly";
-          lastmod = new Date("2025-10-15"); // Service pages rarely change
         } else if (u.pathname.includes("/quiz/")) {
           priority = 0.6;
           changefreq = "monthly";
-          lastmod = new Date("2025-11-15"); // Quiz system update date
         } else if (u.pathname.includes("/terms") || u.pathname.includes("/privacy")) {
           priority = 0.3;
           changefreq = "yearly";
-          lastmod = new Date("2025-09-01"); // Legal pages rarely change
         } else if (u.pathname.match(/^\/(en\/category|es\/categoria)\//)) {
           priority = 0.5;
           changefreq = "weekly";
-          lastmod = new Date("2026-03-25"); // Category pages update with new posts
         } else if (u.pathname.includes("/testimonial") || u.pathname.includes("/testimonio")) {
           priority = 0.6;
           changefreq = "monthly";
-          lastmod = new Date("2025-11-10"); // Testimonials update date
         } else if (u.pathname.includes("/resources/") || u.pathname.includes("/recursos/")) {
           priority = 0.6;
           changefreq = "monthly";
-          lastmod = new Date("2025-12-05"); // Resources updated periodically
         } else if (
           u.pathname.includes("/book") ||
           u.pathname.includes("/reservar") ||
@@ -543,32 +536,32 @@ export default defineConfig({
         ) {
           priority = 0.7;
           changefreq = "monthly";
-          lastmod = new Date("2025-11-01"); // Booking/contact pages stable
         } else if (u.pathname.includes("/about")) {
           priority = 0.5;
           changefreq = "yearly";
-          lastmod = new Date("2025-10-01"); // About page rarely changes
         } else if (u.pathname.includes("/faqs")) {
           priority = 0.5;
           changefreq = "monthly";
-          lastmod = new Date("2025-11-20"); // FAQs updated occasionally
         } else if (u.pathname.includes("/assessments")) {
           priority = 0.6;
           changefreq = "monthly";
-          lastmod = new Date("2025-11-01"); // Assessment pages stable
         } else if (u.pathname.includes("/meme-portfolio/")) {
           priority = 0.6;
           changefreq = "weekly";
-          lastmod = new Date("2026-02-18"); // Meme gallery actively growing
         }
 
+        // Real content dates from git history (scripts/seo/page-dates.ts). A page without one
+        // sends no lastmod: Google stops trusting the field once it is wrong.
+        const { lastmod: _buildTime, ...rest } = item;
+        const modified = pageDates[u.pathname]?.modified;
+
         return {
-          ...item,
+          ...rest,
           url: u.toString(),
           links,
           priority,
           changefreq,
-          lastmod,
+          ...(modified && { lastmod: new Date(modified).toISOString() }),
         };
       },
     }),

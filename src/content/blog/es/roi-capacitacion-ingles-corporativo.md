@@ -165,6 +165,7 @@ Replantéalo como la inversión operativa que es. Corre las matemáticas. Trae e
 
 ## Sigue Leyendo
 
+- [Inglés para Empresas en Guadalajara](/es/ingles-para-empresas-guadalajara/)
 - [7 Preguntas Que Debe Hacer Todo Gerente de RH Antes de Firmar un Contrato de Capacitación de Inglés Corporativo](/es/blog/7-preguntas-proveedor-ingles-corporativo/) — El marco de evaluación de proveedores del que dependen las matemáticas de ROI.
 - [Por Qué Fracasa la Capacitación de Inglés Corporativo en México (Y Lo Que Sí Funciona)](/es/blog/por-que-fracasa-la-capacitacion-de-ingles-corporativo-en-mexico/) — Las razones estructurales por las que la mayoría de los programas no producen cambio medible.
 - [El Costo Real del Inglés Débil en Empresas Mexicanas](/es/blog/costo-real-ingles-debil-empresas-mexicanas/) — Una mirada más profunda a los costos ocultos que el cálculo de ROI captura.

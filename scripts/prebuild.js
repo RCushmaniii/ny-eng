@@ -34,6 +34,19 @@ try {
 }
 
 console.log("\n" + "=".repeat(80));
+console.log("STEP 0.5: Page dates from git history");
+console.log("=".repeat(80));
+
+// Refreshes src/data/page-dates.json (sitemap lastmod, schema dates). On Vercel the clone is
+// shallow, so the script keeps the committed file. Commit the JSON with the content change.
+try {
+  execSync("npx tsx scripts/seo/page-dates.ts", { cwd: rootDir, stdio: "inherit" });
+} catch (error) {
+  console.error("\nPage dates failed: " + error.message);
+  process.exit(1);
+}
+
+console.log("\n" + "=".repeat(80));
 console.log("STEP 1: JSON Resource Audit");
 console.log("=".repeat(80));
 

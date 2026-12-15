@@ -197,6 +197,7 @@ Si no lo hace, eso es información.
 
 ## Sigue Leyendo
 
+- [Inglés para Empresas en Guadalajara](/es/ingles-para-empresas-guadalajara/)
 - [Por Qué Fracasa la Capacitación de Inglés Corporativo en México (Y Lo Que Sí Funciona)](/es/blog/por-que-fracasa-la-capacitacion-de-ingles-corporativo-en-mexico/) — Las razones estructurales por las que la mayoría de los programas producen certificados en lugar de desempeño.
 - [Cómo Una Empresa Transformó el Inglés de Su Equipo Directivo en 12 Meses](/es/blog/caso-estudio-transformacion-ingles-corporativo/) — El equipo directivo de una empresa mexicana de 500+ empleados, antes y después.
 - [El Costo Real del Inglés Débil en Empresas Mexicanas](/es/blog/costo-real-ingles-debil-empresas-mexicanas/) — Lo que las brechas de comunicación no atendidas realmente cuestan en negocios perdidos y decisiones ralentizadas.

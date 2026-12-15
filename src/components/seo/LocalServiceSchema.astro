@@ -23,8 +23,10 @@ const service = {
   "description": description,
   "url": url,
   "provider": {
-    "@type": "ProfessionalService",
-    "@id": `${siteUrl}/#professional-service`,
+    // Organization, not ProfessionalService: the latter is a LocalBusiness, and Google requires
+    // an address on every LocalBusiness node (rich results error on the three city posts).
+    "@type": "Organization",
+    "@id": `${siteUrl}/#org`,
     "name": siteConfig.companyName,
     // Machine-readable proof that the longer forms used in the Terms of Service,
     // Privacy Policy and blog prose name the SAME entity as the brand. Meta's

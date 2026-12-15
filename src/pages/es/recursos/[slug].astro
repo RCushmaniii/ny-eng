@@ -11,7 +11,8 @@
 
 import Base from "@layouts/Base.astro";
 import GenericFreeAsset from "@components/free/GenericFreeAsset";
-import type { TKey } from "../../../lib/i18n";
+import { routeFor, type TKey } from "../../../lib/i18n";
+import pageDates from "@data/page-dates.json";
 
 // Generate static paths for all free assets
 export async function getStaticPaths() {
@@ -59,6 +60,11 @@ const description =
 // Determine PDF file name (same as English version)
 const pdfFile = `${content.slugEn || slug}.pdf`;
 const bookingUrl = "/es/reservar/";
+
+// Real dates from git history (scripts/seo/page-dates.ts). This used to be the build date.
+const pagePath = routeFor.es[`resources/${content.slugEn || slug}` as TKey];
+const dates = (pageDates as Record<string, { published: string; modified: string }>)[pagePath];
+if (!dates) throw new Error(`No date for ${pagePath}: run npx tsx scripts/seo/page-dates.ts`);
 ---
 
 <Base
@@ -78,7 +84,8 @@ const bookingUrl = "/es/reservar/";
     slot="head"
     set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "LearningResource",
+      "@type": ["Article", "LearningResource"],
+      headline: esContent.title,
       name: esContent.title,
       description: esContent.subtitle || description,
       learningResourceType: "Guía",
@@ -87,13 +94,13 @@ const bookingUrl = "/es/reservar/";
         "@type": "Audience",
         audienceType: "Profesionales de Negocios",
       },
-      inLanguage: ["en-US", "es-MX"],
+      inLanguage: "es-MX",
       isAccessibleForFree: true,
-      creator: {
+      author: {
         "@type": "Person",
         name: "Robert Cushman",
         jobTitle: "Coach de Inglés de Negocios",
-        url: "https://www.nyenglishteacher.com/es/sobre-mi/",
+        url: "https://www.nyenglishteacher.com/es/about/",
       },
       publisher: {
         "@type": "Organization",
@@ -101,10 +108,11 @@ const bookingUrl = "/es/reservar/";
         url: "https://www.nyenglishteacher.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.nyenglishteacher.com/images/logos/new-york-english-512x512.png",
+          url: "https://www.nyenglishteacher.com/images/logos/logo-512.png",
         },
       },
-      datePublished: new Date().toISOString().split("T")[0],
+      datePublished: dates.published,
+      dateModified: dates.modified,
       keywords: [
         "comunicación ejecutiva",
         "inglés de negocios",
