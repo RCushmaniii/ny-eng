@@ -170,8 +170,13 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 **Shipped:** PR #339 (browser page translators no longer crash React islands; Sentry NY-ENG-C
 resolved) and the 2026-12-15 SEO pass, listed item by item in `docs/SEO-MARKETING-PLAN.md`.
 
-**Measured, local build vs. production before (Lighthouse mobile):** home 85 to 90, courses 85 to
-99, corporate 88 to 99, Spanish unit 1 88 to 96, Spanish logistics interview post 81 to 96.
+**Measured on production, Lighthouse mobile, before to after (two runs):** home 85 to 86-94,
+courses 85 to 87-91, corporate 88 to 90-91, Spanish unit 1 88 to 90-92, Spanish logistics
+interview post 81 to 87-88. Local runs scored 90 to 99, so do not quote local numbers.
+
+**Deployed and verified (PR #340).** Sitemap resubmitted to Google; changed pages and the five
+never-crawled sales pages submitted to Bing and IndexNow. `feedback-framework.pdf` still serves
+an older Cloudflare copy without the canonical header (one-year cache); others checked are fine.
 
 **Lessons**
 - `public/fonts.css` had overridden the font faces in `global.css`, so the site preloaded a font it
