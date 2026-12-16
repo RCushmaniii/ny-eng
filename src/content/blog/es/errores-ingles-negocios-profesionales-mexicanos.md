@@ -346,6 +346,7 @@ Si trabajas en tech y tratas con equipos internacionales todos los días, el [co
 
 ## Sigue Leyendo
 
+- [Room 405 y otras 79 rarezas entre el inglés y el español](/es/blog/room-405-diferencias-ingles-espanol/) — Ochenta diferencias entre los dos idiomas, con audio en cada frase.
 - [7 frases de email que te hacen sonar junior](/es/blog/frases-email-que-te-hacen-sonar-junior/) — Más patrones que minan tu autoridad profesional en la comunicación escrita.
 - [5 formas prácticas de mejorar tu inglés de negocios](/es/blog/5-formas-practicas-mejorar-ingles-negocios/) — Estrategias concretas para comunicar con claridad y confianza.
 - [El costo real del inglés débil en empresas mexicanas](/es/blog/costo-real-ingles-debil-empresas-mexicanas/) — Cuánto le cuestan estos errores a tu empresa en ingresos y oportunidades.

@@ -15,6 +15,13 @@ Ahrefs alert, and add to it every time one is worked. Newest report at the botto
 4. **Prefer Google's own number** when both exist. Search Console: Performance for traffic, Crawl
    stats for server speed, URL Inspection for indexing.
 
+## Crawl limit
+
+Ahrefs stopped at 200 pages because the project setting said 200, not because of the plan. The free
+plan accepts up to 5,000. Set to 800 on 2026-12-16 (the site has 588 pages). Change it under
+project Settings, Site Audit, Crawl settings, "Max number of internal pages". Expect issue counts to
+rise on the first full crawl: it covers about three times as many pages, so compare rates, not counts.
+
 ## What each issue means here
 
 | Ahrefs issue | Verdict | What to do |

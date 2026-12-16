@@ -417,4 +417,6 @@ If you want personalized pronunciation coaching tailored to your industry and ro
 
 ---
 
+For the differences that go beyond pronunciation, see [Room 405 and 79 Other English–Spanish Quirks](/en/blog/room-405-english-spanish-quirks/).
+
 *Found this useful? Share it with a colleague who works in English. And bookmark it — you'll want it before your next big presentation.*

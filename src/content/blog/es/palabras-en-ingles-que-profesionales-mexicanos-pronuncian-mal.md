@@ -417,4 +417,6 @@ Si quieres coaching personalizado de pronunciación adaptado a tu industria y ro
 
 ---
 
+Para las diferencias que van más allá de la pronunciación, lee [Room 405 y otras 79 rarezas entre el inglés y el español](/es/blog/room-405-diferencias-ingles-espanol/).
+
 *¿Te resultó útil? Compártelo con un colega que trabaje en inglés. Y guárdalo — lo vas a querer antes de tu próxima presentación importante.*
