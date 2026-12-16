@@ -50,10 +50,10 @@ interface Props {
 const { voice, voiceOptions, rate, lang = "en" } = Astro.props;
 
 // Switcher chrome is the only visible copy this component owns, and it renders
-// on the Spanish posts too. es-MX, usted register.
+// on the Spanish posts too. es-MX, tú register (AGENTS.md).
 const SWITCH_COPY = {
   en: { label: "Choose a voice", hint: "Tap any speaker icon to hear it." },
-  es: { label: "Elija una voz", hint: "Toque cualquier ícono de audio para escucharla." },
+  es: { label: "Elige una voz", hint: "Toca cualquier ícono de audio para escucharla." },
 } as const;
 const copy = SWITCH_COPY[lang];
 

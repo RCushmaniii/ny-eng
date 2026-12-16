@@ -35,6 +35,7 @@ const ensureSlashPath = (p = "/") => ("/" + (p || "/")).replace(/\/+/g, "/").rep
 // Blog post translations map (EN slug -> ES path)
 // Used by sitemap to generate correct hreflang for blog posts
 const blogTranslations = {
+  "room-405-english-spanish-quirks": "/es/blog/room-405-diferencias-ingles-espanol/",
   "british-english-pronunciation-practice": "/es/blog/practica-pronunciacion-ingles-britanico/",
   "logistics-job-interview-english": "/es/blog/entrevista-trabajo-logistica-ingles/",
   "english-classes-chapalita": "/es/blog/clases-ingles-chapalita/",

@@ -27,6 +27,11 @@ Each post links to a specific service page to drive conversions.
 
 ## Completed SEO Work
 
+### 2026-12-16 — Article: Room 405 and 79 Other English–Spanish Quirks
+- [x] EN + ES article from Robert's class: 80 differences in ten tables, audio on every English phrase, four FAQs, linked from two older posts per language.
+- [x] Facebook and X posts, plus a brief for a content generator: `content-marketing/room-405-english-spanish-quirks-social.md`.
+- Wrap a four-column comparison table in `<div class="quirk-table">` and it becomes readable rows on a phone (`global.css`).
+
 ### 2026-12-15 — Ahrefs audit fixes, AI discoverability, speed
 - [x] Real dates: `scripts/seo/page-dates.ts` derives published/modified from git history into `src/data/page-dates.json` (runs in prebuild, commit the JSON). The sitemap had hard-coded dates and the resource pages used the build date.
 - [x] Article schema with dates on 290 course lessons (`LessonArticleSchema.astro`, rendered by `Base.astro`); breadcrumbs for the eight course families that lacked them; resource pages are now Article + LearningResource.

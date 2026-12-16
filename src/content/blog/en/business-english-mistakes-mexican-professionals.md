@@ -331,6 +331,7 @@ If you work in tech and deal with international teams daily, [tech English coach
 
 ## Keep Reading
 
+- [Room 405 and 79 Other English–Spanish Quirks](/en/blog/room-405-english-spanish-quirks/) — Eighty places where the two languages see the same thing differently, with audio.
 - [5 Practical Ways to Boost Business English Confidence Today](/en/blog/5-practical-ways-to-boost-business-english/) — Pair your corrections with strategies for speaking more confidently at work.
 - [7 Email Phrases That Make You Sound Junior](/en/blog/email-phrases-that-make-you-sound-junior/) — Fix the email habits that undermine your authority alongside these spoken mistakes.
 - [The Real Cost of Weak English: Lost Deals, Blocked Promotions](/en/blog/real-cost-weak-english-mexican-companies/) — The business impact when these mistakes go uncorrected.
