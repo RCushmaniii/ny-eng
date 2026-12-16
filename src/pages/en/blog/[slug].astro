@@ -10,6 +10,7 @@ import CategoryPill from '@components/ui/CategoryPill.astro';
 // FIX: Rename the imported component to avoid conflict with the native Date object
 import DateComponent from '@components/ui/Date.astro';
 import { Image } from 'astro:assets';
+import CardImage from '@components/blog/CardImage.astro';
 import VideoHero from '@components/blog/VideoHero.tsx';
 import BlogImageLightbox from '@components/blog/BlogImageLightbox.tsx';
 import SpeakEnglish from '@components/blog/SpeakEnglish.astro';
@@ -347,15 +348,7 @@ const customHreflangs = [
             class="group block bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 no-underline"
             style="overflow: hidden; padding: 0; margin: 0;"
           >
-            {(() => {
-              const prevObj = previousPost?.data?.featuredImage;
-              const prevUrl = (typeof prevObj === 'object' && prevObj?.src) ? prevObj.src : (previousPost?.data?.seo?.image ?? previousPost?.data?.heroVideoPoster ?? null);
-              return prevUrl ? (
-                <div class="w-full h-48 bg-gray-100" style="margin: 0; padding: 0; display: block;">
-                  <img src={prevUrl} alt={previousPost.data.imageAlt || previousPost.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" style="display: block; margin: 0; padding: 0;" />
-                </div>
-              ) : null;
-            })()}
+            <CardImage image={previousPost.data.featuredImage} fallback={previousPost.data.seo?.image ?? previousPost.data.heroVideoPoster} alt={previousPost.data.imageAlt || previousPost.data.title} height="h-48" />
             <div class="p-5">
               <div class="flex items-center gap-2 mb-2 text-primary">
                 <span>←</span>
@@ -376,15 +369,7 @@ const customHreflangs = [
             class="group block bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 no-underline"
             style="overflow: hidden; padding: 0; margin: 0;"
           >
-            {(() => {
-              const nextObj = nextPost?.data?.featuredImage;
-              const nextUrl = (typeof nextObj === 'object' && nextObj?.src) ? nextObj.src : (nextPost?.data?.seo?.image ?? nextPost?.data?.heroVideoPoster ?? null);
-              return nextUrl ? (
-                <div class="w-full h-48 bg-gray-100" style="margin: 0; padding: 0; display: block;">
-                  <img src={nextUrl} alt={nextPost.data.imageAlt || nextPost.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" style="display: block; margin: 0; padding: 0;" />
-                </div>
-              ) : null;
-            })()}
+            <CardImage image={nextPost.data.featuredImage} fallback={nextPost.data.seo?.image ?? nextPost.data.heroVideoPoster} alt={nextPost.data.imageAlt || nextPost.data.title} height="h-48" />
             <div class="p-5">
               <div class="flex items-center justify-end gap-2 mb-2 text-primary">
                 <span class="text-xs font-semibold uppercase tracking-wide">Next</span>
@@ -412,15 +397,7 @@ const customHreflangs = [
                   class="group block bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 no-underline flex flex-col h-full"
                   style="overflow: hidden; padding: 0; margin: 0;"
                 >
-                  {(() => {
-                    const relObj = related?.data?.featuredImage;
-                    const relUrl = (typeof relObj === 'object' && relObj?.src) ? relObj.src : (related?.data?.seo?.image ?? related?.data?.heroVideoPoster ?? null);
-                    return relUrl ? (
-                      <div class="w-full h-36 bg-gray-100 overflow-hidden" style="margin: 0; padding: 0; display: block;">
-                        <img src={relUrl} alt={related.data.imageAlt || related.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" style="display: block; margin: 0; padding: 0;" />
-                      </div>
-                    ) : null;
-                  })()}
+                  <CardImage image={related.data.featuredImage} fallback={related.data.seo?.image ?? related.data.heroVideoPoster} alt={related.data.imageAlt || related.data.title} height="h-36" />
                   <div class="p-4 flex flex-col flex-grow">
                     <h3 class="font-bold text-sm mb-2 text-gray-900 group-hover:text-primary transition-colors line-clamp-2">{related.data.title}</h3>
                     <p class="text-xs text-gray-600 line-clamp-2 flex-grow">{related.data.excerpt}</p>

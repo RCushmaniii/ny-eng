@@ -246,7 +246,7 @@ export const lesson: Lesson = {
         "Estudia la imagen el minuto completo. Elige tu orden y encuentra seis cosas que puedas nombrar. Luego descríbela durante treinta segundos para alguien que no la puede ver. Solo hechos: qué hay y dónde está. Sin suposiciones sobre el dueño y sin opiniones sobre el taller.",
       ],
       image: {
-        src: "/images/course/persuasive-speaking/bicycle-repair-shop.jpg",
+        src: "/images/course/persuasive-speaking/bicycle-repair-shop.webp",
         alt: [
           "A workbench in a bicycle repair shop, with a bike on a stand, tools on a pegboard and tires hanging overhead.",
           "Una mesa de trabajo en un taller de bicicletas, con una bicicleta en un soporte, herramientas en un tablero y llantas colgadas arriba.",
@@ -282,7 +282,7 @@ export const lesson: Lesson = {
         "Esta imagen tiene más de lo que alguien puede decir en treinta segundos, así que la habilidad está en elegir. En el minuto de pensar, elige un orden, por ejemplo del vendedor hacia afuera, o de un lado del encuadre al otro, y decide por dónde vas a empezar. Luego habla, y cuando te den ganas de brincar a algo interesante del otro lado, quédate en tu ruta. No vas a terminar la imagen. Es lo esperado.",
       ],
       image: {
-        src: "/images/course/persuasive-speaking/street-market.jpg",
+        src: "/images/course/persuasive-speaking/street-market.webp",
         alt: [
           "A street market seen from above, with a vendor weighing tomatoes.",
           "Un mercado en la calle visto desde arriba, con una persona que pesa jitomates en un puesto.",

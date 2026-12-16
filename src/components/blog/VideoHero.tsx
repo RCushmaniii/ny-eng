@@ -27,7 +27,10 @@ export default function VideoHero({ src, poster, alt = "Video" }: VideoHeroProps
             <img
               src={poster}
               alt={alt}
-              className="w-full object-cover rounded-lg"
+              width={1200}
+              height={606}
+              fetchPriority="high"
+              className="w-full h-auto object-cover rounded-lg"
               style={{ display: "block", margin: 0, padding: 0 }}
             />
           )}

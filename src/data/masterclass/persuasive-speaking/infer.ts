@@ -241,7 +241,7 @@ export const lesson: Lesson = {
         "¿Qué pasó aquí, y cómo lo sabes? En el tiempo de pensar, encuentra tres cosas que puedas ver y decide qué te dice cada una. Luego haz tres afirmaciones, cada una con su evidencia, y elige una palabra de certeza para cada una. No describas todo el escritorio; eso fue la lección anterior. Ahora cada oración necesita sus dos mitades.",
       ],
       image: {
-        src: "/images/course/persuasive-speaking/desk-left-in-a-hurry.jpg",
+        src: "/images/course/persuasive-speaking/desk-left-in-a-hurry.webp",
         alt: [
           "An office desk with a full coffee, a half-eaten sandwich, a chair pushed back with a jacket on it, a phone face-down and an open drawer.",
           "Un escritorio de oficina con un café lleno, un sándwich a medio comer, una silla echada hacia atrás con un saco encima, un celular boca abajo y un cajón abierto.",
@@ -278,7 +278,7 @@ export const lesson: Lesson = {
         "Dos preguntas: ¿qué están encontrando, y qué tan cuidadoso es el trabajo? Responde cada una con una afirmación y su evidencia. La segunda pregunta es la más interesante, porque <em>careful</em> es un juicio, y un juicio sobre la calidad es justo lo que te piden en el trabajo.",
       ],
       image: {
-        src: "/images/course/persuasive-speaking/archaeological-dig.jpg",
+        src: "/images/course/persuasive-speaking/archaeological-dig.webp",
         alt: [
           "Archaeologists uncovering a stone wall, with pottery, string grids, numbered bags and measuring rods.",
           "Arqueólogos descubriendo un muro de piedra, con cerámica, cuadrículas de cuerda, bolsas numeradas y varas de medición.",
