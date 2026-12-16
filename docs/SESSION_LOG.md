@@ -185,8 +185,15 @@ an older Cloudflare copy without the canonical header (one-year cache); others c
 - Ahrefs crawls about 200 of the 586 pages, so its "one internal link" and hreflang notices are
   artifacts of that limit. Its "0 traffic" is an estimate; Search Console is the real number.
 
-**Left for Robert:** whether to allow AI companies to train on the site (Cloudflare, Training is
-set to Disallow). AI search is allowed either way.
+**Decided by Robert, 2026-12-15:** AI training and AI agents are both allowed. Cloudflare,
+Security, Settings, "AI Crawler and Agent access policies": Search, Training and Agents are all
+on Allow. Verified live: robots.txt has no AI blocks, and GPTBot, ClaudeBot, ChatGPT-User and
+PerplexityBot user agents get 200. Saving that dialog regenerates robots.txt from every setting in
+it: with Agents on "Block on pages with ads" it disallowed ChatGPT-User and Claude-User sitewide,
+so re-read the live robots.txt after any change there.
+
+**Requested in Search Console, 2026-12-15:** indexing of the five never-crawled sales pages in
+Open Items. All five were accepted into Google's priority crawl queue.
 
 ---
 
