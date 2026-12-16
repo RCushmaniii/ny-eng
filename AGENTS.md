@@ -253,6 +253,12 @@ Claude MUST execute these steps automatically. Never ask Robert to run scripts o
    - Output these in a markdown file at `content-marketing/<slug>-social.md` for Robert to review and post (until social media APIs are integrated)
 7. **Update internal links**: Check if the new post should be linked from existing related posts or pages
 
+### Ahrefs reports — check the lessons file first, then add to it
+
+Before acting on any Ahrefs alert, screenshot or link, read `docs/AHREFS-LESSONS.md`: it records
+which issues are real here, which are noise, and how to verify each one live
+(`node scripts/seo/live-check.mjs`). After working a report, log the result there in the same PR.
+
 ### Redirects — declare BOTH slash forms (CRITICAL)
 
 Vercel matches a redirect `source` literally: `/foo` fires on `/foo` and hard-404s
@@ -296,6 +302,7 @@ When adding ANY new external service or API endpoint that the browser calls via 
 | `scripts/seo/gsc-index-status.mjs` | Check URL index status via Inspection API |
 | `scripts/seo/indexnow-submit.mjs` | Submit URLs to Bing/Yandex/DuckDuckGo via IndexNow |
 | `scripts/seo/bing-submit.mjs` | Submit URLs directly to Bing Webmaster Tools API |
+| `scripts/seo/live-check.mjs` | Check every live page: status, speed, Article schema, internal links |
 
 ### SEO Credentials
 

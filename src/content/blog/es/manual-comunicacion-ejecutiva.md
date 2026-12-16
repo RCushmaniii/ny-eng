@@ -11,7 +11,7 @@ categories:
 readingTime: "7 min de lectura"
 audience: "Para ejecutivos que quieren dominar la comunicación de alto impacto en inglés"
 imageAlt: "Ejecutivo senior liderando con confianza una presentación en una sala de juntas en inglés"
-heroVideoPoster: "/images/blog/playbook/en/video-poster.webp"
+heroVideoPoster: "/images/blog/playbook/en/video-poster-1200.webp"
 publish: true
 translations:
   en: "/en/blog/executive-communication-playbook"

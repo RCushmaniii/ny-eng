@@ -248,7 +248,7 @@ export const lesson: Lesson = {
         "¿Qué lo trajo hasta aquí arriba, y qué pasa después? La imagen te da solo el momento; el antes y el después te toca inventarlos. En el tiempo de pensar, decide cuatro cosas: qué pasó antes, qué está haciendo ahora, qué siente y por qué, y cómo termina. Luego cuéntalo.",
       ],
       image: {
-        src: "/images/course/persuasive-speaking/diving-board.jpg",
+        src: "/images/course/persuasive-speaking/diving-board.webp",
         alt: [
           "A boy standing at the edge of a high diving board.",
           "Un niño parado en la orilla de un trampolín alto.",
@@ -291,7 +291,7 @@ export const lesson: Lesson = {
         "¿Qué está dejando atrás, y qué va a extrañar más? Esta es más callada que la del trampolín; no está por pasar nada dramático. La historia está en la causa de la emoción, así que usa ahí tu tiempo de pensar. Elige una cosa que va a extrañar y decide exactamente por qué esa.",
       ],
       image: {
-        src: "/images/course/persuasive-speaking/moving-day.jpg",
+        src: "/images/course/persuasive-speaking/moving-day.webp",
         alt: [
           "A boy on the front steps of an empty house on moving day, with a box of keepsakes, a truck being closed and a tire swing.",
           "Un niño en los escalones de la entrada de una casa vacía el día de la mudanza, con una caja de recuerdos, un camión que están cerrando y un columpio de llanta.",

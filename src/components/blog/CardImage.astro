@@ -1,0 +1,61 @@
+---
+/**
+ * Thumbnail for the previous / next / related cards under a blog post.
+ *
+ * These cards used to print the original hero file (up to 148 KB, no dimensions) into a box
+ * about 300 to 600 px wide. Astro now serves a card-sized WebP with width and height set.
+ * `fallback` covers posts whose only image is a path under public/.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image?: ImageMetadata | string | null;
+  fallback?: string | null;
+  alt: string;
+  /** Tailwind height class of the card's image box. */
+  height: "h-36" | "h-48";
+}
+const { image, fallback, alt, height } = Astro.props;
+const src = image && typeof image === "object" && image.src ? image : null;
+const imgClass =
+  "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300";
+---
+
+{
+  (src || fallback) && (
+    <div
+      class:list={["w-full bg-gray-100 overflow-hidden", height]}
+      style="margin: 0; padding: 0; display: block;"
+    >
+      {src ? (
+        <Image
+          src={src}
+          alt={alt}
+          width={640}
+          widths={[400, 640, 960]}
+          sizes={
+            height === "h-48"
+              ? "(max-width: 768px) 100vw, 580px"
+              : "(max-width: 640px) 100vw, 380px"
+          }
+          format="webp"
+          quality={75}
+          loading="lazy"
+          class={imgClass}
+          style="display: block; margin: 0; padding: 0;"
+        />
+      ) : (
+        <img
+          src={fallback!}
+          alt={alt}
+          width="640"
+          height="360"
+          loading="lazy"
+          class={imgClass}
+          style="display: block; margin: 0; padding: 0;"
+        />
+      )}
+    </div>
+  )
+}
