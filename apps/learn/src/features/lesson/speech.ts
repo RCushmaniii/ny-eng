@@ -6,9 +6,9 @@
  * only place that would change.
  *
  * Speaking: the browser's own speech recognition (the Web Speech API). In Chrome and Edge the
- * audio is sent to the browser vendor's speech service to be recognised; Safari uses Apple's.
+ * audio is sent to the browser vendor's speech service to be recognized; Safari uses Apple's.
  * Firefox has none, so every speaking exercise also works without it. This app never stores or
- * uploads the audio itself, and never receives it: it only gets the recognised text back.
+ * uploads the audio itself, and never receives it: it only gets the recognized text back.
  */
 
 /* ---------- Listening ---------- */
@@ -106,6 +106,7 @@ interface RecognitionLike {
   onaudiostart: (() => void) | null;
   onsoundstart: (() => void) | null;
   onspeechstart: (() => void) | null;
+  onsoundend: (() => void) | null;
   onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start(): void;
@@ -176,6 +177,8 @@ export interface RecognitionHandlers {
    * the interface must not invite speech until it fires. `waitedMs` is the time since `start`.
    */
   onReady(waitedMs: number): void;
+  /** Sound is reaching the microphone, or has stopped. Drives the level indicator. */
+  onSound?(active: boolean): void;
   /** Text so far, while the learner is still speaking. */
   onInterim(text: string): void;
   /** Final text, best guess first. Called at most once, and never with an empty list. */
@@ -236,7 +239,7 @@ export function listenOnce(
   recognition.maxAlternatives = 3;
 
   let settled = false;
-  let cancelled = false;
+  let canceled = false;
   let ready = false;
   let finals: string[][] = [];
   let interim = "";
@@ -246,7 +249,7 @@ export function listenOnce(
   let quiet: number | undefined;
 
   const markReady = (): void => {
-    if (ready || settled || cancelled) return;
+    if (ready || settled || canceled) return;
     ready = true;
     // The time limit counts speaking time, not the wait for the microphone.
     timer = window.setTimeout(() => recognition.stop(), maxMs);
@@ -254,7 +257,13 @@ export function listenOnce(
   };
   recognition.onaudiostart = markReady;
   // A browser that skips `audiostart` still reports sound, speech or a result.
-  recognition.onsoundstart = markReady;
+  recognition.onsoundstart = () => {
+    markReady();
+    if (!settled && !canceled) handlers.onSound?.(true);
+  };
+  recognition.onsoundend = () => {
+    if (!settled && !canceled) handlers.onSound?.(false);
+  };
   recognition.onspeechstart = markReady;
 
   const settle = (deliver: () => void): void => {
@@ -262,7 +271,7 @@ export function listenOnce(
     settled = true;
     window.clearTimeout(timer);
     window.clearTimeout(quiet);
-    if (!cancelled) deliver();
+    if (!canceled) deliver();
   };
 
   recognition.onresult = (event) => {
@@ -322,7 +331,7 @@ export function listenOnce(
   return {
     finish: () => recognition.stop(),
     cancel: () => {
-      cancelled = true;
+      canceled = true;
       recognition.abort();
     },
   };

@@ -1,9 +1,11 @@
 /**
  * Grading for the lesson exercises. Pure functions, no browser APIs.
  *
- * Everything compares normalised text: lower case, no punctuation, contractions expanded.
+ * Everything compares normalized text: lower case, no punctuation, contractions expanded.
  * "We should've" and "we should have" are the same answer; "we should of" is not.
  */
+
+import type { Concept, Detector } from "./types";
 
 const CONTRACTIONS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bwon't\b/g, "will not"],
@@ -54,12 +56,15 @@ export function tokens(text: string): string[] {
 }
 
 /**
- * Which words of `target` appear, in order, in `heard`. Longest common subsequence, so an extra
- * or a missing word does not throw off everything after it.
+ * Pairs up the words two sequences share, in order: the longest common subsequence. Each pair is
+ * [index in `left`, index in `right`].
  */
-export function matchInOrder(target: readonly string[], heard: readonly string[]): boolean[] {
-  const rows = target.length;
-  const cols = heard.length;
+export function alignWords(
+  left: readonly string[],
+  right: readonly string[],
+): Array<[number, number]> {
+  const rows = left.length;
+  const cols = right.length;
   const table: number[][] = Array.from({ length: rows + 1 }, () =>
     new Array<number>(cols + 1).fill(0),
   );
@@ -70,16 +75,16 @@ export function matchInOrder(target: readonly string[], heard: readonly string[]
       const row = table[r];
       if (row === undefined) continue;
       row[c] =
-        target[r] === heard[c] ? cell(r + 1, c + 1) + 1 : Math.max(cell(r + 1, c), cell(r, c + 1));
+        left[r] === right[c] ? cell(r + 1, c + 1) + 1 : Math.max(cell(r + 1, c), cell(r, c + 1));
     }
   }
 
-  const matched = new Array<boolean>(rows).fill(false);
+  const pairs: Array<[number, number]> = [];
   let r = 0;
   let c = 0;
   while (r < rows && c < cols) {
-    if (target[r] === heard[c]) {
-      matched[r] = true;
+    if (left[r] === right[c]) {
+      pairs.push([r, c]);
       r += 1;
       c += 1;
     } else if (cell(r + 1, c) >= cell(r, c + 1)) {
@@ -88,6 +93,16 @@ export function matchInOrder(target: readonly string[], heard: readonly string[]
       c += 1;
     }
   }
+  return pairs;
+}
+
+/**
+ * Which words of `target` appear, in order, in `heard`. An extra or a missing word does not
+ * throw off everything after it.
+ */
+export function matchInOrder(target: readonly string[], heard: readonly string[]): boolean[] {
+  const matched = new Array<boolean>(target.length).fill(false);
+  for (const [index] of alignWords(target, heard)) matched[index] = true;
   return matched;
 }
 
@@ -118,10 +133,10 @@ export const SPOKEN_PASS_RATIO = 0.85;
 
 export interface SpokenGrade {
   pass: boolean;
-  /** Share of the target words that were recognised, 0 to 1. */
+  /** Share of the target words that were recognized, 0 to 1. */
   ratio: number;
   words: WordMark[];
-  /** Watched words that were not recognised. */
+  /** Watched words that were not recognized. */
   missedWatch: string[];
   /** The recognition alternative that matched best. */
   heard: string;
@@ -129,7 +144,7 @@ export interface SpokenGrade {
 
 /**
  * A spoken sentence passes when recognition understood at least 85% of its words, in order,
- * including every watched word. Ordinary words may come from any of the recogniser's guesses.
+ * including every watched word. Ordinary words may come from any of the recognizer's guesses.
  * Watched words must be in its first guess: measured 2026-12-16 in Chrome, a voice that said
  * "ship" still got "shipped" as a second guess, so a lower guess proves nothing about an ending. This says a listener would catch the words. It is not a
  * pronunciation score: a transcript cannot say how an ending sounded.
@@ -164,7 +179,7 @@ export function gradeSpoken(
     ratio,
     words: markWords(text, best.matched),
     missedWatch,
-    // Show the recogniser's first guess: it is the one the watched words were judged on.
+    // Show the recognizer's first guess: it is the one the watched words were judged on.
     heard: alternatives[0] ?? "",
   };
 }
@@ -191,7 +206,7 @@ export interface DictationGrade {
 }
 
 /**
- * Dictation is exact after normalisation. One typo (a single wrong letter in a word of four or
+ * Dictation is exact after normalization. One typo (a single wrong letter in a word of four or
  * more letters) is forgiven, unless it falls on a word the exercise is testing.
  */
 export function gradeDictation(
@@ -225,6 +240,150 @@ export function gradeDictation(
   return { correct: false, typo: false, words };
 }
 
+/* ------------------------------------------------------------------ */
+/* Quoting the learner                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Finds `pattern` in the normalized answer and returns the learner's own words for that span,
+ * as they were written or heard. Feedback quotes what was said, never a tidied version of it.
+ */
+function quoteMatch(text: string, pattern: RegExp, ignore: readonly string[] = []): string | null {
+  const words = text.split(/\s+/).filter((word) => word !== "");
+  const owner: number[] = [];
+  const all: string[] = [];
+  words.forEach((word, index) => {
+    for (const token of tokens(word)) {
+      all.push(token);
+      owner.push(index);
+    }
+  });
+  const ignored = new Set(ignore.flatMap((word) => tokens(word)));
+  // An ignored word keeps its place, so the words around it do not become neighbours.
+  const haystack = all.map((token) => (ignored.has(token) ? "_" : token)).join(" ");
+  const match = pattern.exec(haystack);
+  if (match === null || match[0].trim() === "") return null;
+
+  const lead = match[0].length - match[0].trimStart().length;
+  const start = match.index + lead;
+  const end = start + match[0].trim().length;
+  const spacesBefore = (index: number): number => haystack.slice(0, index).split(" ").length - 1;
+  const from = owner[spacesBefore(start)];
+  const to = owner[spacesBefore(end)];
+  if (from === undefined || to === undefined) return match[0].trim();
+  return words
+    .slice(from, to + 1)
+    .join(" ")
+    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+}
+
+function phrasePattern(phrases: readonly string[]): RegExp | null {
+  const parts = phrases
+    .map((phrase) => normalize(phrase))
+    .filter((phrase) => phrase !== "")
+    .map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return parts.length === 0 ? null : new RegExp(`\\b(${parts.join("|")})\\b`);
+}
+
+/* ------------------------------------------------------------------ */
+/* Meanings an open answer can carry                                   */
+/* ------------------------------------------------------------------ */
+
+const DAY = "(monday|tuesday|wednesday|thursday|friday|saturday|sunday)";
+const PART = "(morning|afternoon|evening|night)";
+const HOUR =
+  "(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midday|midnight)";
+const COUNT = "(a|an|one|two|three|four|five|six|a few|a couple of|[0-9]+)";
+
+/**
+ * Each pattern reads the normalized answer (lower case, contractions expanded, no punctuation).
+ * They are deliberately wide: an answer that carries the meaning in its own words must be found.
+ * Robert's own answer on 2026-12-17, "it's unknown if we can have it done by then", was reported
+ * as "not heard" by a list of nineteen phrases. That is the failure these replace.
+ */
+const CONCEPTS: Readonly<Record<Concept, RegExp>> = {
+  uncertain: new RegExp(
+    "\\b(" +
+      [
+        "it is (unknown|not known|unclear|uncertain|not certain|not clear|too early|too soon)( (if|whether|to say|to tell))?",
+        "(i|we) (do not|does not|did not|can not|will not) (yet )?know( yet)?",
+        "(nobody|no one) knows",
+        "(i|we|you) will (know|find out|have (an|the|a) (answer|result|results)|be able to (confirm|say|tell))",
+        "not (yet )?(sure|certain|confirmed|guaranteed|clear|ready|known|final|definite|decided|settled)",
+        "not yet",
+        "unknown|uncertain|unsure|unclear|no idea|no guarantee",
+        "can not (promise|confirm|guarantee|commit|say|tell|be sure|be certain)",
+        "(would|should|could|will|do) not (promise|tell|commit|confirm|say|count on|announce)",
+        "hold off|too (early|soon)|up in the air|at risk|in doubt",
+        "it depends|depend(s|ed|ing)? (on|of|from)",
+        "might|maybe|perhaps|possibly|probably|hopefully",
+        "may (not|be|have|need|slip|take|still)",
+        "unless|as long as|provided (that|the|we|it)|assuming|whether",
+        "if (the|we|it|testing|everything|all|they|nothing|there)",
+        "still (waiting|testing|pending|open|working|need|needs|have to|running|in|being)",
+        "pending|waiting (for|on)|wait (until|for|till)|not before",
+        "(have|has|need|needs) to (wait|see|check|confirm|finish)",
+        "more confidence|not confident",
+        "(once|when|until|after|as soon as) (i|we) (know|have|get|hear|see|finish|are sure)",
+        "(once|when|until|after|as soon as) (the )?(tests?|testing|results?)",
+      ].join("|") +
+      ")\\b",
+  ),
+  time: new RegExp(
+    "\\b(" +
+      [
+        `((by|on|until|before|after|this|next|late|early) )?${DAY}( ${PART})?( at ${HOUR})?`,
+        `((by|until|before|after) )?(tomorrow|tonight|today)( ${PART})?`,
+        `(this|tomorrow|in the) ${PART}`,
+        `(by|at|before|around|after) ${HOUR}( (o clock|am|pm|a m|p m))?`,
+        "(by |at |before )?(the )?(end|close) of (the |this |next )?(day|week|business|month)",
+        "eod|first thing|next week|later today",
+        `(in|within) ${COUNT} (minutes?|hours?|days?|weeks?)`,
+        "(by|before|at) [0-9]+( [0-9]+)?( (am|pm|a m|p m))?",
+      ].join("|") +
+      ")\\b",
+  ),
+  reason: new RegExp(
+    "\\b(" +
+      [
+        "because|since|due to|as a result|the reason|caused by|thanks to|on account of",
+        "so (we|i|the|it|you)",
+        "(supplier|vendor|parts|data|numbers|figures|shipment|delivery) (was|were|came|arrived|got|is|are|has|have|did|sent)",
+        "(late|delayed) (parts|data|delivery|shipment|from)",
+        "waiting (on|for)|did not (get|receive|send|have|arrive)",
+        "(sent|got|gave) (us|me) (the|our)",
+        "(arrived|came|sent|delivered|got here) late",
+        "late (from|by) the",
+      ].join("|") +
+      ")\\b",
+  ),
+  "flat-no": new RegExp(
+    "^((well|um|uh|so|oh|ok|okay|unfortunately|sorry|honestly|actually|look|hmm|hi|hey) )*" +
+      "(no|nope)\\b(?! (problem|worries|doubt|later than|more than|sooner than|earlier than|rush))" +
+      "|\\b(the answer is no|no (you|we|i) can not)\\b",
+  ),
+  "flat-yes": new RegExp(
+    "^((well|um|uh|so|oh|ok|okay|hmm|hi|hey) )*" +
+      "(yes|yeah|yep|sure|of course|absolutely|definitely|go ahead|no problem)\\b",
+  ),
+};
+
+/** The learner's words that carry the meaning, or null when it was not found. */
+export function detect(text: string, detector: Detector): string | null {
+  const ignore = detector.ignore ?? [];
+  if (detector.unless !== undefined && CONCEPTS[detector.unless].test(normalize(text))) return null;
+  if (detector.concept !== undefined) {
+    const quote = quoteMatch(text, CONCEPTS[detector.concept], ignore);
+    if (quote !== null) return quote;
+  }
+  const extra = phrasePattern(detector.any ?? []);
+  return extra === null ? null : quoteMatch(text, extra, ignore);
+}
+
+/* ------------------------------------------------------------------ */
+/* Say it better                                                       */
+/* ------------------------------------------------------------------ */
+
 export interface RephraseGrade {
   correct: boolean;
   /** Indexes of the required groups with no phrase present. */
@@ -237,12 +396,12 @@ export interface RephraseGrade {
 /** A free rephrase passes when it has one phrase from every required group and no banned one. */
 export function gradeRephrase(
   text: string,
-  required: ReadonlyArray<readonly string[]>,
+  required: ReadonlyArray<{ any: readonly string[] }>,
   banned: readonly string[],
 ): RephraseGrade {
   const haystack = ` ${normalize(text)} `;
   const has = (phrase: string): boolean => haystack.includes(` ${normalize(phrase)} `);
-  const missing = required.flatMap((group, i) => (group.some(has) ? [] : [i]));
+  const missing = required.flatMap((group, i) => (group.any.some(has) ? [] : [i]));
   const usedBanned = banned.filter(has);
   const tooShort = tokens(text).length < 3;
   return {
@@ -253,6 +412,10 @@ export function gradeRephrase(
   };
 }
 
+/* ------------------------------------------------------------------ */
+/* Single words                                                        */
+/* ------------------------------------------------------------------ */
+
 export interface WordGrade {
   pass: boolean;
   /** Recognition's first guess, as returned. */
@@ -262,7 +425,7 @@ export interface WordGrade {
 /**
  * A single word passes when recognition's first guess is that word and nothing else.
  *
- * Lower guesses do not count: they are where the recogniser lists what it decided against, and
+ * Lower guesses do not count: they are where the recognizer lists what it decided against, and
  * for a pair such as launch and lunch that list holds both. Extra words do not count either:
  * measured 2026-12-17 in Chrome, "eschedule" (the vowel Spanish speakers add before s) came back
  * as "a schedule" and "the schedule", so the extra word is the mispronunciation showing.
@@ -284,40 +447,52 @@ export function gradeWord(
   return { pass, heard };
 }
 
+/* ------------------------------------------------------------------ */
+/* Known errors, and phrasing that could be more natural               */
+/* ------------------------------------------------------------------ */
+
 /** An error Spanish speakers carry into English, and the natural form. */
 export interface Slip {
+  /** The learner's own words. */
   said: string;
   better: string;
+  /** Stable name for the mistakes log. */
+  id: string;
 }
 
-const SLIPS: ReadonlyArray<readonly [RegExp, string]> = [
-  [/\bexplain (me|us)\b/, "explain it to me, or walk me through it"],
-  [/\b(have|has|had|got) (a|one|some|any|a few|many) doubts?\b/, "have a question"],
-  [/\bdepend(s|ed|ing)? (of|from)\b/, "depends on"],
-  [/\b(am|are|is|was|were) (not )?agree\b/, "I agree, I don’t agree (no “am”)"],
-  [/\bpeople (is|was|has)\b/, "people are, people were, people have"],
-  [/\bin this moment\b/, "at the moment, or right now"],
+const SLIPS: ReadonlyArray<readonly [id: string, pattern: RegExp, better: string]> = [
+  ["explain-me", /\bexplain (me|us)\b/, "explain it to me, or walk me through it"],
+  ["have-a-doubt", /\b(have|has|had|got) (a|one|some|any|a few|many) doubts?\b/, "have a question"],
+  ["depend-of", /\bdepend(s|ed|ing)? (of|from)\b/, "depends on"],
+  ["am-agree", /\b(am|are|is|was|were) (not )?agree\b/, "I agree, I don’t agree (no “am”)"],
+  ["people-is", /\bpeople (is|was|has)\b/, "people are, people were, people have"],
+  ["in-this-moment", /\bin this moment\b/, "at the moment, or right now"],
   [
+    "the-last-week",
     /\bthe (last|next) (week|month|year) (i|we|you|they|he|she|it)\b/,
     "last week, next week (no “the”)",
   ],
-  [/\bmake (a|one|some|any) questions?\b/, "ask a question"],
-  [/\b(said|told to|say) (me|us|him|her|them)\b/, "told me"],
+  ["make-a-question", /\bmake (a|one|some|any) questions?\b/, "ask a question"],
+  ["said-me", /\b(said|told to|say) (me|us|him|her|them)\b/, "told me"],
   [
+    "more-late",
     /\bmore (late|early|easy|fast|big|cheap|soon)\b/,
     "later, earlier, easier, faster, bigger, cheaper, sooner",
   ],
-  [/\bwill can\b/, "will be able to"],
+  ["will-can", /\bwill can\b/, "will be able to"],
   [
+    "since-two-days",
     /\bsince (one|two|three|four|five|six|seven|eight|nine|ten|a few|some|many) (minutes|hours|days|weeks|months|years)\b/,
     "for two days (“since” needs a starting point)",
   ],
   [
+    "uncountables",
     /\b(an advice|advices|informations|an information|a feedback|feedbacks)\b/,
     "advice, information, feedback (no “a”, no plural)",
   ],
-  [/\bassist(ed|ing)? to\b/, "attend (a meeting)"],
+  ["assist-to", /\bassist(ed|ing)? to\b/, "attend (a meeting)"],
   [
+    "for-finish",
     /\bfor (finish|send|confirm|solve|know|see|do|make)\b/,
     "to finish, to send (purpose takes “to”)",
   ],
@@ -325,52 +500,119 @@ const SLIPS: ReadonlyArray<readonly [RegExp, string]> = [
 
 /** Finds known Spanish-speaker errors in a spoken or typed answer. */
 export function findSlips(text: string): Slip[] {
-  const haystack = normalize(text);
   const found: Slip[] = [];
-  for (const [pattern, better] of SLIPS) {
-    const match = pattern.exec(haystack);
-    if (match !== null) found.push({ said: match[0], better });
+  for (const [id, pattern, better] of SLIPS) {
+    const said = quoteMatch(text, pattern);
+    if (said !== null) found.push({ id, said, better });
   }
   return found;
 }
 
+/** Correct English that a colleague would say more simply. Advice, never an error. */
+export interface Upgrade {
+  said: string;
+  better: string;
+  why: string;
+}
+
+const UPGRADES: ReadonlyArray<readonly [pattern: RegExp, better: string, why: string]> = [
+  [
+    /\b((i|we) )?(will|shall|would|am going to|are going to|can|could) inform (you|him|her|them|the \w+)\b/,
+    "I’ll let you know, or I’ll get back to you",
+    "“Inform” belongs in a written notice. Out loud, to a colleague, it sounds stiff.",
+  ],
+  [
+    /\bit is (unknown|not known|uncertain|unclear|not certain|not clear) (if|whether)\b/,
+    "we don’t know yet whether…",
+    "Put a person in the sentence. “We don’t know yet” sounds like someone is working on it.",
+  ],
+  [
+    /\b(as soon as possible|asap)\b/,
+    "a real time: “by three”, “by Thursday afternoon”",
+    "“As soon as possible” gives the other person nothing to plan around.",
+  ],
+  [
+    /\b((i|we) will try (to|my best|our best)|do (my|our) best)\b/,
+    "say what you can commit to, and when",
+    "“I’ll try” tells the listener to expect a no. Commit to the part you control.",
+  ],
+];
+
+export function findUpgrades(text: string): Upgrade[] {
+  const found: Upgrade[] = [];
+  for (const [pattern, better, why] of UPGRADES) {
+    const said = quoteMatch(text, pattern);
+    if (said !== null) found.push({ said, better, why });
+  }
+  return found;
+}
+
+/* ------------------------------------------------------------------ */
+/* Open answers                                                        */
+/* ------------------------------------------------------------------ */
+
 export interface ResponseGrade {
-  correct: boolean;
   /** Words in the answer. */
   words: number;
   tooShort: boolean;
-  /** One per `include` item, in order. */
-  checks: Array<{ label: string; ok: boolean }>;
+  /** One per goal, in order. `quote` is the learner's own words when the goal was found. */
+  goals: Array<{ id: string; ok: boolean; quote?: string }>;
+  /** Things a strong answer leaves out, that this one contains. */
+  avoid: Array<{ id: string; quote: string }>;
   slips: Slip[];
+  upgrades: Upgrade[];
   /** Bonus phrases the learner used. */
   used: string[];
 }
 
-/**
- * A free spoken answer passes when it is long enough, contains every required part and none of
- * the known errors. It is a keyword check: a good answer phrased another way can miss it.
- */
 export function gradeResponse(
   text: string,
-  include: ReadonlyArray<{ label: string; any: readonly string[] }>,
+  goals: ReadonlyArray<{ id: string; detect: Detector }>,
+  avoid: ReadonlyArray<{ id: string; detect: Detector }>,
   minWords: number,
   bonus: readonly string[] = [],
 ): ResponseGrade {
   const haystack = ` ${normalize(text)} `;
   const has = (phrase: string): boolean => haystack.includes(` ${normalize(phrase)} `);
   const words = tokens(text).length;
-  const checks = include.map((item) => ({ label: item.label, ok: item.any.some(has) }));
-  const slips = findSlips(text);
-  const tooShort = words < minWords;
   return {
-    correct: !tooShort && checks.every((check) => check.ok) && slips.length === 0,
     words,
-    tooShort,
-    checks,
-    slips,
+    tooShort: words < minWords,
+    goals: goals.map((goal) => {
+      const quote = detect(text, goal.detect);
+      return quote === null ? { id: goal.id, ok: false } : { id: goal.id, ok: true, quote };
+    }),
+    avoid: avoid.flatMap((item) => {
+      const quote = detect(text, item.detect);
+      return quote === null ? [] : [{ id: item.id, quote }];
+    }),
+    slips: findSlips(text),
+    upgrades: findUpgrades(text),
     used: bonus.filter(has),
   };
 }
+
+/**
+ * `strong`: every goal, nothing to improve. `good`: every goal, with advice.
+ * `language`: the message is complete and the English has a known error.
+ * `incomplete`: a goal is missing. `short`: too little to judge.
+ * `accepted` holds goals the learner says they expressed in words the check did not find.
+ */
+export type ResponseVerdict = "strong" | "good" | "language" | "incomplete" | "short";
+
+export function responseVerdict(
+  grade: ResponseGrade,
+  accepted: ReadonlySet<string> = new Set(),
+): ResponseVerdict {
+  if (grade.tooShort) return "short";
+  if (grade.goals.some((goal) => !goal.ok && !accepted.has(goal.id))) return "incomplete";
+  if (grade.slips.length > 0) return "language";
+  return grade.avoid.length > 0 || grade.upgrades.length > 0 ? "good" : "strong";
+}
+
+/* ------------------------------------------------------------------ */
+/* Word tiles and gaps                                                 */
+/* ------------------------------------------------------------------ */
 
 export function gradeBuild(
   chosen: readonly string[],
@@ -378,6 +620,105 @@ export function gradeBuild(
 ): boolean {
   const built = chosen.join(" ");
   return answers.some((answer) => answer.join(" ") === built);
+}
+
+/** A stretch of the learner's sentence that differs from the right one. */
+export interface BuildDifference {
+  yours: string[];
+  correct: string[];
+}
+
+export interface BuildDiagnosis {
+  correct: boolean;
+  /** The accepted sentence nearest to what was built. */
+  closest: readonly string[];
+  /** The pattern the exercise practices appears, with its words together. */
+  targetOk: boolean;
+  /** Where the sentence went wrong, left to right. Empty when it is correct. */
+  differences: BuildDifference[];
+}
+
+function containsRun(words: readonly string[], run: readonly string[]): boolean {
+  if (run.length === 0) return false;
+  for (let start = 0; start + run.length <= words.length; start += 1) {
+    if (run.every((word, offset) => words[start + offset] === word)) return true;
+  }
+  return false;
+}
+
+/**
+ * Says what is wrong with a built sentence, not only that it is wrong. Robert built "Whether
+ * launch we go on Monday depends on how the tests goes" on 2026-12-17 and was told about
+ * "depends on", the one part he had right. This finds the two places that differ.
+ */
+export function diagnoseBuild(
+  chosen: readonly string[],
+  answers: ReadonlyArray<readonly string[]>,
+  target: readonly string[],
+): BuildDiagnosis {
+  const targetOk = containsRun(chosen, target);
+  if (gradeBuild(chosen, answers)) {
+    return { correct: true, closest: chosen, targetOk, differences: [] };
+  }
+
+  let closest = answers[0] ?? [];
+  let pairs: Array<[number, number]> = [];
+  for (const answer of answers) {
+    const found = alignWords(chosen, answer);
+    if (found.length > pairs.length || pairs.length === 0) {
+      closest = answer;
+      pairs = found;
+    }
+  }
+
+  // Walk both sentences between the words they share. What sits in each gap is a difference.
+  type Segment = { shared: string } | BuildDifference;
+  const segments: Segment[] = [];
+  let a = 0;
+  let b = 0;
+  for (const [nextA, nextB] of [...pairs, [chosen.length, closest.length] as [number, number]]) {
+    const yours = chosen.slice(a, nextA);
+    const correct = closest.slice(b, nextB);
+    if (yours.length > 0 || correct.length > 0) segments.push({ yours, correct });
+    const shared = chosen[nextA];
+    if (shared !== undefined) segments.push({ shared });
+    a = nextA + 1;
+    b = nextB + 1;
+  }
+
+  // Two differences with one shared word between them are a single mistake: "launch [we] go"
+  // against "[we] launch" is one word-order slip, not two.
+  const differences: BuildDifference[] = [];
+  segments.forEach((segment, index) => {
+    if ("shared" in segment) return;
+    const bridge = segments[index - 1];
+    const before = segments[index - 2];
+    const last = differences[differences.length - 1];
+    if (
+      last !== undefined &&
+      bridge !== undefined &&
+      "shared" in bridge &&
+      before !== undefined &&
+      !("shared" in before)
+    ) {
+      last.yours.push(bridge.shared, ...segment.yours);
+      last.correct.push(bridge.shared, ...segment.correct);
+    } else {
+      differences.push({ yours: [...segment.yours], correct: [...segment.correct] });
+    }
+  });
+  return { correct: false, closest, targetOk, differences };
+}
+
+/** One result per gap: true when the chosen word is accepted there. */
+export function gradeFill(
+  chosen: ReadonlyArray<string | null>,
+  gaps: ReadonlyArray<{ accept: readonly string[] }>,
+): boolean[] {
+  return gaps.map((gap, index) => {
+    const word = chosen[index];
+    return word !== null && word !== undefined && gap.accept.includes(word);
+  });
 }
 
 /** Deterministic shuffle, so a tile bank is stable across renders and in tests. */

@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import { LiveRegionProvider } from "./components/LiveRegion";
 import { NotFound } from "./components/NotFound";
 import { SiteHeader } from "./components/SiteHeader";
+import { HomeScreen } from "./features/home/HomeScreen";
 import { LessonScreen } from "./features/lesson/LessonScreen";
-import { TodayScreen } from "./features/today/TodayScreen";
 import { VoiceLabScreen } from "./features/voice-lab/VoiceLabScreen";
 import { matchRoute, ROUTES, useLocation } from "./router";
 
@@ -34,8 +34,9 @@ export function App() {
       </a>
       <SiteHeader />
       <main id="main" className="page" tabIndex={-1}>
-        {route === "today" && <TodayScreen search={location.search} />}
-        {route === "lesson" && <LessonScreen />}
+        {route === "home" && <HomeScreen />}
+        {route === "lesson" && <LessonScreen key="lesson" />}
+        {route === "review" && <LessonScreen key="review" mode="review" />}
         {route === "voiceLab" && <VoiceLabScreen />}
         {route === null && <NotFound />}
       </main>

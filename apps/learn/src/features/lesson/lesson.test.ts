@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  diagnoseBuild,
   findSlips,
   gradeBuild,
   gradeDictation,
+  gradeFill,
   gradeRephrase,
   gradeResponse,
   gradeSpoken,
   gradeWord,
+  responseVerdict,
   seededShuffle,
   tokens,
 } from "./grade";
@@ -44,6 +47,8 @@ describe("lesson 1 content", () => {
     expect(new Set(exercises.map((e) => e.id)).size).toBe(exercises.length);
     expect(exercises.filter((e) => e.skill === "listening").length).toBeGreaterThanOrEqual(5);
     expect(of("say").length + of("say-better").length).toBeGreaterThanOrEqual(4);
+    expect(exercises).toHaveLength(16);
+    expect(new Set(exercises.map((e) => e.kind)).size).toBe(8);
   });
 
   // Robert, 2026-12-17: speaking starts with a sentence the learner is given, as in Duolingo;
@@ -77,22 +82,62 @@ describe("lesson 1 content", () => {
   it("asks every impromptu question in so many words, and says what to include", () => {
     for (const exercise of of("respond")) {
       expect(exercise.question.trim(), exercise.id).toMatch(/\?$/);
-      expect(exercise.speaker, exercise.id).not.toBe("");
+      expect(LESSON_1.cast[exercise.speaker], exercise.id).toBeDefined();
       expect(exercise.situation.length, exercise.id).toBeGreaterThan(40);
-      expect(exercise.include.length, exercise.id).toBeGreaterThanOrEqual(2);
+      expect(exercise.goals.length, exercise.id).toBeGreaterThanOrEqual(2);
+      expect(new Set(exercise.goals.map((goal) => goal.id)).size).toBe(exercise.goals.length);
       expect(exercise.question, exercise.id).not.toMatch(/\d/);
     }
   });
 
-  it("passes its own model answers, and fails a bare yes or the question read back", () => {
+  const judge = (exercise: Extract<Exercise, { kind: "respond" }>, text: string) => {
+    const grade = gradeResponse(
+      text,
+      exercise.goals,
+      exercise.avoid,
+      exercise.minWords,
+      exercise.bonus,
+    );
+    return { grade, verdict: responseVerdict(grade) };
+  };
+
+  it("calls its own model answers strong, and fails a bare yes or the question read back", () => {
     for (const exercise of of("respond")) {
-      const grade = (text: string) =>
-        gradeResponse(text, exercise.include, exercise.minWords, exercise.bonus);
-      expect(grade(exercise.model), exercise.id).toMatchObject({ correct: true, slips: [] });
-      expect(grade(exercise.model).used.length, exercise.id).toBeGreaterThanOrEqual(1);
-      expect(grade("Yes, sure.").correct, exercise.id).toBe(false);
-      expect(grade(exercise.question).correct, exercise.id).toBe(false);
+      const model = judge(exercise, exercise.model);
+      expect(model.verdict, exercise.id).toBe("strong");
+      expect(model.grade.used.length, exercise.id).toBeGreaterThanOrEqual(1);
+      for (const weak of ["Yes, sure.", exercise.question, "Yes, sure, no problem, go ahead."]) {
+        expect(["strong", "good"], `${exercise.id}: ${weak}`).not.toContain(
+          judge(exercise, weak).verdict,
+        );
+      }
       expect(findSlips(exercise.situation), exercise.id).toEqual([]);
+    }
+  });
+
+  // Review of 2026-12-17. Robert answered the launch question with a clear statement of
+  // uncertainty and was told "not heard", then "You did not say no" after he had said no.
+  it("grades Robert's real answer to the launch question the way a coach would", () => {
+    const exercise = of("respond").find((item) => item.id === "l1-can-we-launch");
+    if (exercise === undefined) throw new Error("the launch question is gone");
+    const { grade, verdict } = judge(
+      exercise,
+      "Unfortunately no because it's unknown if we can have it done by then. Once I have more confidence in the completion date I will inform you.",
+    );
+    expect(grade.goals.find((goal) => goal.id === "uncertain")?.ok).toBe(true);
+    expect(grade.goals.find((goal) => goal.id === "when")?.ok).toBe(false);
+    expect(grade.avoid.map((item) => item.id)).toEqual(["flat-no"]);
+    expect(verdict).toBe("incomplete");
+  });
+
+  // A note is written before anyone answers. It can explain the language. It cannot know what
+  // this learner said, so it must never claim to.
+  it("never lets a prepared note say what the learner did", () => {
+    const claims = /\byou (did|did not|said|used|avoided|gave|made|kept|were|have|got)\b/i;
+    for (const exercise of exercises) {
+      const prepared =
+        "note" in exercise ? exercise.note : "why" in exercise ? exercise.why : undefined;
+      if (prepared !== undefined) expect(prepared, exercise.id).not.toMatch(claims);
     }
   });
 
@@ -195,15 +240,78 @@ describe("lesson 1 content", () => {
     for (const exercise of of("build")) {
       const answers = [exercise.answer, ...exercise.alsoAccept];
       for (const answer of answers) expect(gradeBuild(answer, answers), exercise.id).toBe(true);
+      const traps = exercise.distractors.map((trap) => trap.word);
       for (const trap of exercise.distractors) {
-        expect(exercise.answer, exercise.id).not.toContain(trap);
+        expect(exercise.answer, exercise.id).not.toContain(trap.word);
+        expect(trap.why.length, `${exercise.id} ${trap.word}`).toBeGreaterThan(15);
       }
-      const inOrder = [...exercise.answer, ...exercise.distractors];
+      // The pattern the exercise practices is in the right answer, with its words together.
+      expect(
+        diagnoseBuild(exercise.answer, answers, exercise.target.words).targetOk,
+        exercise.id,
+      ).toBe(true);
+      const inOrder = [...exercise.answer, ...traps];
       expect(
         seededShuffle(inOrder, exercise.id).join(" "),
         `${exercise.id} tiles arrive already in order`,
       ).not.toBe(inOrder.join(" "));
     }
+  });
+
+  it("gives every gap an accepted word among the choices, and at least two traps", () => {
+    expect(of("fill").length).toBeGreaterThanOrEqual(1);
+    for (const exercise of of("fill")) {
+      expect(exercise.parts.length, exercise.id).toBe(exercise.gaps.length + 1);
+      expect(new Set(exercise.choices).size, exercise.id).toBe(exercise.choices.length);
+      const accepted = new Set(exercise.gaps.flatMap((gap) => gap.accept));
+      for (const gap of exercise.gaps) {
+        expect(exercise.choices, exercise.id).toContain(gap.accept[0]);
+        expect(gap.why.length, exercise.id).toBeGreaterThan(10);
+      }
+      expect(
+        exercise.choices.filter((word) => !accepted.has(word)).length,
+        exercise.id,
+      ).toBeGreaterThanOrEqual(2);
+      const right = exercise.gaps.map((gap) => gap.accept[0] ?? null);
+      expect(gradeFill(right, exercise.gaps).every(Boolean), exercise.id).toBe(true);
+    }
+  });
+
+  // Review of 2026-12-17: sixteen unconnected exercises read as a worksheet. One situation, one
+  // working day, people the learner gets to know.
+  it("is one situation: a setting, a cast, and a place in the day for every exercise", () => {
+    expect(LESSON_1.scenario.setting.length).toBeGreaterThan(80);
+    expect(LESSON_1.scenario.challenge.trim()).toMatch(/\?$/);
+    expect(LESSON_1.goals.length).toBeGreaterThanOrEqual(3);
+    expect(Object.keys(LESSON_1.cast).length).toBeGreaterThanOrEqual(3);
+    for (const exercise of exercises) {
+      expect(exercise.scene?.length ?? 0, exercise.id).toBeGreaterThan(10);
+      if ("speaker" in exercise) {
+        expect(
+          LESSON_1.cast[exercise.speaker],
+          `${exercise.id}: ${exercise.speaker}`,
+        ).toBeDefined();
+      }
+    }
+    const tones = Object.values(LESSON_1.cast).map((member) => member.tone);
+    expect(new Set(tones).size).toBe(tones.length);
+  });
+
+  it("ends with three lines to use at work, each one a phrase the lesson taught", () => {
+    expect(LESSON_1.takeaways).toHaveLength(3);
+    const taught = ["hold off", "depends on", "get back to you"];
+    LESSON_1.takeaways.forEach((line, index) => {
+      expect(tokens(line).join(" "), line).toContain(taught[index] ?? "missing");
+      // Speech recognition and the device voice both stumble on digits.
+      expect(line).not.toMatch(/\d/);
+    });
+  });
+
+  // Robert teaches American English. The review found "recognised" and "Practise again".
+  it("is written in American English", () => {
+    const british =
+      /\b(recognis|practis|cancell|normalis|organis|summaris|apologis|realis|colour|behaviour|favour|centre\b|programme|learnt|whilst|licence)/i;
+    expect(JSON.stringify(LESSON_1)).not.toMatch(british);
   });
 
   it("keeps finance and arithmetic out of the lesson", () => {

@@ -2,25 +2,28 @@
 
 A local, development-only preview of the Executive English learning app (first course: Business Manager). It is a separate Vite + React + TypeScript project with its own `package.json` and lockfile. It does not share a build with the public site in the repository root, and it is not deployed anywhere.
 
-Everything shown is fictional: the learner, the company, the figures and the results. There is no account, no payment and no saved data.
+The situation, the company and the people in the challenge are fictional. There is no account and no payment. Results are kept in this browser only (`localStorage`, key `ee.progress.v1`): scores, practice days and which exercises were missed. What a learner says or types is never stored and never leaves the page, apart from the browser's own speech recognition.
 
 ## What works, what is simulated, what is not built
 
 | Area | Status |
 | --- | --- |
-| Today screen with two fixtures (new learner, returning learner) | Functional, in memory only |
-| M01 sample practice (three steps) and M02 resume (two steps) | Functional |
-| Due review item from "My mistakes" | Functional |
-| Practice, Course and Professional skills kept as three separate measures | Functional, derived by tested pure functions |
-| Microphone capture, 16 kHz mono 16-bit WAV encoding, playback, discard, retry | Functional in desktop Chromium with a simulated microphone. Not yet verified on real phones |
-| Limits: stop at 75 seconds, reject under 1 second, silence and over 2.5 MB | Functional |
-| Typed answer in place of a recording | Functional |
-| Transcript shown after a recording | **Simulated.** A fixed script, not what you said. No speech recognition runs |
-| CEO follow-up question | **Simulated.** Chosen by keyword rules in `src/features/voice-lab/followUp.ts`. No AI runs |
-| Scoring of speech, pronunciation or fluency | Not built |
-| Accounts, saved progress, sync between devices | Not built |
-| Missions other than the M01 sample and the M02 resume | Not built |
-| Upload or storage of audio | Not built, on purpose. Audio stays in the tab's memory and is gone when you leave the page |
+| Training screen: the challenge to do next, practice days this week, days in a row, practice points, the learner's own mistakes | Functional. Every number comes from this browser's record; a first visit shows zeros |
+| Challenge 1, "Delivering bad news without losing credibility": a microphone check, then sixteen exercises of eight kinds, one working day with four recurring colleagues | Functional |
+| Listening | Functional with the device's own voice (`speechSynthesis`). A natural voice is task EE-052 |
+| Speaking: a given sentence, single words, questions answered without a script | Functional in Chrome and Edge through the browser's speech recognition. It checks that the learner was **understood**. It does not score pronunciation (EE-054) |
+| Feedback on an open answer | Functional, rule-based: it finds ideas (uncertainty, a time, a reason) however they are worded, quotes the learner's own words, and lets the learner overrule a point it did not find. No AI runs (EE-060) |
+| Practice my mistakes: every missed exercise returns until it is right twice in a row | Functional |
+| Results: right the first time, after the second try, mistakes corrected, strongest skill, next priority, three lines to use at work | Functional |
+| Accounts, progress on a server, sync between devices | Not built |
+| Challenges after the first | Not built |
+| Recording rig for the phone test (`/lab/m19`): capture, 16 kHz mono WAV, playback, limits | Functional in desktop Chromium with a simulated microphone, not linked from anywhere. Its transcript and follow-up are **simulated** and say so |
+| Upload or storage of audio | Not built, on purpose |
+
+Two rules the test suite enforces, because both were broken once and Robert caught them:
+
+- **Feedback describes what this learner did.** A note written in advance may explain the language. It may never say what the learner said or did (`lesson.test.ts`, "never lets a prepared note say what the learner did"). Robert's own two answers from 17 December 2026 are test cases in `grade.test.ts`.
+- **A recognition pass is never called "Correct".** The screen says "Sentence recognized" and labels the pronunciation note "not scored".
 
 ## Run it
 
@@ -40,9 +43,11 @@ npm run dev
 
 Then open:
 
-- http://localhost:5180/ (Lesson 1, the only screen the preview links to)
+- http://localhost:5180/ (the training screen)
+- http://localhost:5180/lesson (Challenge 1)
+- http://localhost:5180/review (practice on logged mistakes; empty until a challenge has been done)
 
-Two screens from the first build are still routed and no longer linked: http://localhost:5180/today (add `?learner=returning` for the returning-learner fixture) and http://localhost:5180/lab/m19 (the recording rig for the device test, which shows a simulated transcript).
+One screen from the first build is still routed and no longer linked: http://localhost:5180/lab/m19, the recording rig for the device test, which shows a simulated transcript.
 
 Other commands:
 
@@ -118,8 +123,10 @@ apps/learn/
   src/
     main.tsx, App.tsx, router.tsx
     components/               header, live region, not-found view
-    domain/                   progress rules, Today selection, fixtures (pure, tested)
-    features/today/           Today screen, guided practice, due review
+    domain/                   practice points and weekly-goal rules (pure, tested)
+    features/home/            training screen
+    features/lesson/          Challenge 1: content, exercise screens, grading, results
+    features/progress/        the record kept in this browser, and the mistakes log
     features/voice-lab/       recorder hook, WAV helpers, test doubles, M19 screen
     styles/                   theme.css (shared colour values), app.css
 ```

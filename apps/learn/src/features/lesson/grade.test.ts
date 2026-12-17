@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  detect,
+  diagnoseBuild,
   findSlips,
+  findUpgrades,
+  gradeFill,
   gradeBuild,
   gradeDictation,
   gradeRephrase,
   gradeResponse,
+  responseVerdict,
   gradeSpoken,
   gradeWord,
   matchInOrder,
@@ -130,7 +135,7 @@ describe("gradeDictation", () => {
 });
 
 describe("gradeRephrase", () => {
-  const required = [["currently", "right now", "at the moment"], ["working on"]];
+  const required = [{ any: ["currently", "right now", "at the moment"] }, { any: ["working on"] }];
   const banned = ["actually", "working in"];
 
   it("accepts any natural version with the needed parts", () => {
@@ -190,7 +195,7 @@ describe("gradeWord", () => {
   });
 
   // Measured 2026-12-17 in Chrome: a voice that said "lunch" got "lunch" first and "launch"
-  // second. A lower guess is the recogniser's list of what it decided against.
+  // second. A lower guess is the recognizer's list of what it decided against.
   it("does not accept the word from a lower guess", () => {
     expect(gradeWord("launch", [], ["lunch", "launch"])).toEqual({ pass: false, heard: "lunch" });
   });
@@ -218,10 +223,10 @@ describe("findSlips", () => {
       ["Can you explain me the plan?", "explain me"],
       ["I have a doubt about that.", "have a doubt"],
       ["It depends of the tests.", "depends of"],
-      ["I'm agree with you.", "am agree"],
-      ["People is waiting for it.", "people is"],
-      ["In this moment we are testing.", "in this moment"],
-      ["The last week we had problems.", "the last week we"],
+      ["I'm agree with you.", "I'm agree"],
+      ["People is waiting for it.", "People is"],
+      ["In this moment we are testing.", "In this moment"],
+      ["The last week we had problems.", "The last week we"],
       ["Let me make a question.", "make a question"],
       ["He said me it was ready.", "said me"],
       ["It will arrive more late.", "more late"],
@@ -258,53 +263,194 @@ describe("findSlips", () => {
   });
 });
 
+// Robert's own answer on 2026-12-17, heard correctly by Chrome and then graded "not heard" on
+// the one thing it plainly said. These are the cases the open-answer check must get right.
+const ROBERT =
+  "Unfortunately no because it's unknown if we can have it done by then. Once I have more confidence in the completion date I will inform you.";
+
+describe("detect", () => {
+  it("finds uncertainty however it is worded, and quotes the learner's own words", () => {
+    const cases: ReadonlyArray<readonly [string, string]> = [
+      [ROBERT, "it's unknown if"],
+      ["I'd hold off on that for now.", "hold off"],
+      ["I can't promise Monday.", "can't promise"],
+      ["We don't know yet, honestly.", "We don't know yet"],
+      ["It depends on how the tests go.", "It depends"],
+      ["Not yet. Testing is still running.", "Not yet"],
+      ["We'll know after the tests finish.", "We'll know"],
+      ["Nobody knows until testing ends.", "Nobody knows"],
+    ];
+    for (const [answer, quote] of cases) {
+      expect(detect(answer, { concept: "uncertain" }), answer).toBe(quote);
+    }
+  });
+
+  it("does not read a plain yes, or the question itself, as a hedge", () => {
+    expect(detect("Sure, go ahead and tell them Monday.", { concept: "uncertain" })).toBeNull();
+    expect(
+      detect("So can I tell the customer we're launching on Monday?", { concept: "uncertain" }),
+    ).toBeNull();
+    expect(
+      detect("Yes, and I'll let you know if anything changes.", {
+        concept: "uncertain",
+        unless: "flat-yes",
+      }),
+    ).toBeNull();
+  });
+
+  it("finds a specific time, and nothing vague", () => {
+    const when = { concept: "time", ignore: ["monday"] } as const;
+    expect(detect("I'll know by Thursday afternoon.", when)).toBe("by Thursday afternoon");
+    expect(detect("You'll have it tomorrow morning.", when)).toBe("tomorrow morning");
+    expect(detect("I'll confirm at 3 p.m.", when)).toBe("at 3 p.m");
+    expect(detect("Give me until the end of the day.", when)).toBe("the end of the day");
+    expect(detect("We'll know in two days.", when)).toBe("in two days");
+    expect(detect(ROBERT, when)).toBeNull();
+    expect(detect("I'll tell you as soon as I can.", when)).toBeNull();
+  });
+
+  it("ignores a day the question already named", () => {
+    const when = { concept: "time", ignore: ["monday"] } as const;
+    expect(detect("I can't promise Monday.", when)).toBeNull();
+    expect(detect("I can't promise Monday.", { concept: "time" })).toBe("Monday");
+  });
+
+  it("finds a reason, and a flat no", () => {
+    expect(detect("It's late because the parts came in late.", { concept: "reason" })).toBe(
+      "because",
+    );
+    expect(detect("The supplier's parts arrived late.", { concept: "reason" })).not.toBeNull();
+    expect(detect("It is late.", { concept: "reason" })).toBeNull();
+    expect(detect(ROBERT, { concept: "flat-no" })).toBe("Unfortunately no");
+    expect(detect("No.", { concept: "flat-no" })).toBe("No");
+    expect(detect("No later than Thursday.", { concept: "flat-no" })).toBeNull();
+    expect(detect("I'd hold off. There's no guarantee.", { concept: "flat-no" })).toBeNull();
+  });
+
+  it("accepts extra phrases for facts that belong to one situation", () => {
+    expect(detect("The vendor let us down.", { any: ["vendor", "supplier"] })).toBe("vendor");
+    expect(detect("Nothing relevant here.", { any: ["vendor"] })).toBeNull();
+    expect(detect("Nothing relevant here.", {})).toBeNull();
+  });
+});
+
+describe("findUpgrades", () => {
+  it("finds correct English a colleague would say more simply, quoting the learner", () => {
+    expect(findUpgrades(ROBERT).map((item) => item.said)).toEqual([
+      "I will inform you",
+      "it's unknown if",
+    ]);
+    expect(findUpgrades("I'll send it as soon as possible.").map((item) => item.said)).toEqual([
+      "as soon as possible",
+    ]);
+  });
+
+  it("leaves natural phrasing alone", () => {
+    expect(findUpgrades("I'll let you know by Thursday afternoon.")).toEqual([]);
+    expect(findUpgrades("We don't know yet whether Monday works.")).toEqual([]);
+  });
+});
+
 describe("gradeResponse", () => {
-  const include = [
-    { label: "why it is late", any: ["because", "supplier"] },
-    { label: "when it will be ready", any: ["tomorrow"] },
+  const goals = [
+    { id: "uncertain", detect: { concept: "uncertain", unless: "flat-yes" } as const },
+    { id: "when", detect: { concept: "time", ignore: ["monday"] } as const },
   ];
+  const avoid = [{ id: "flat-no", detect: { concept: "flat-no" } as const }];
+  const grade = (text: string) => gradeResponse(text, goals, avoid, 8, ["hold off", "depends on"]);
 
-  it("passes a full answer and reports the lesson phrases used", () => {
-    const grade = gradeResponse(
-      "It's running behind because the supplier was late. You'll have it tomorrow morning.",
-      include,
-      10,
-      ["running behind", "hold off"],
-    );
-    expect(grade).toMatchObject({ correct: true, tooShort: false, slips: [] });
-    expect(grade.used).toEqual(["running behind"]);
-    expect(grade.checks.map((check) => check.ok)).toEqual([true, true]);
+  it("grades Robert's answer the way a coach would", () => {
+    const result = grade(ROBERT);
+    expect(result.goals).toEqual([
+      { id: "uncertain", ok: true, quote: "it's unknown if" },
+      { id: "when", ok: false },
+    ]);
+    expect(result.avoid).toEqual([{ id: "flat-no", quote: "Unfortunately no" }]);
+    expect(result.slips).toEqual([]);
+    expect(responseVerdict(result)).toBe("incomplete");
+    // He can overrule a point the check did not find; the advice stays.
+    expect(responseVerdict(result, new Set(["when"]))).toBe("good");
   });
 
-  it("fails a short answer, a missing part and a known error, and says which", () => {
-    expect(gradeResponse("Yes, tomorrow.", include, 10)).toMatchObject({
-      correct: false,
-      tooShort: true,
-      words: 2,
-    });
-    const noDate = gradeResponse(
-      "The supplier sent the data late and we are still working on the report now.",
-      include,
-      10,
+  it("calls a complete, natural answer strong and notices the lesson phrases", () => {
+    const result = grade(
+      "I'd hold off on that. It depends on how the tests go, and I'll know by Thursday afternoon.",
     );
-    expect(noDate.correct).toBe(false);
-    expect(noDate.checks).toEqual([
-      { label: "why it is late", ok: true },
-      { label: "when it will be ready", ok: false },
-    ]);
-    const slip = gradeResponse(
-      "It is late because it depends of the supplier, but you will have it tomorrow.",
-      include,
-      10,
-    );
-    expect(slip.correct).toBe(false);
+    expect(responseVerdict(result)).toBe("strong");
+    expect(result.used).toEqual(["hold off", "depends on"]);
+  });
+
+  it("separates a complete message with an English error from an incomplete one", () => {
+    const slip = grade("It depends of the tests, but I will know on Thursday afternoon.");
+    expect(slip.goals.every((goal) => goal.ok)).toBe(true);
     expect(slip.slips.map((found) => found.said)).toEqual(["depends of"]);
+    expect(responseVerdict(slip)).toBe("language");
+    expect(responseVerdict(grade("It is not certain yet, we are still testing it all."))).toBe(
+      "incomplete",
+    );
   });
 
-  it("matches whole words only", () => {
-    expect(gradeResponse("The suppliers said tomorrowish", include, 1).checks).toEqual([
-      { label: "why it is late", ok: false },
-      { label: "when it will be ready", ok: false },
+  it("asks for more when there is too little to judge", () => {
+    const result = grade("Not yet.");
+    expect(result).toMatchObject({ tooShort: true, words: 2 });
+    expect(responseVerdict(result)).toBe("short");
+  });
+});
+
+// Robert built this on 2026-12-17 and was told about "depends on", the part he had right.
+describe("diagnoseBuild", () => {
+  const answer = "Whether we launch on Monday depends on how the tests go".split(" ");
+  const target = ["depends", "on"];
+
+  it("finds the two places Robert's sentence differs, and credits what was right", () => {
+    const built = "Whether launch we go on Monday depends on how the tests goes".split(" ");
+    expect(diagnoseBuild(built, [answer], target)).toEqual({
+      correct: false,
+      closest: answer,
+      targetOk: true,
+      differences: [
+        { yours: ["launch", "we", "go"], correct: ["we", "launch"] },
+        { yours: ["goes"], correct: ["go"] },
+      ],
+    });
+  });
+
+  it("says when the pattern itself is the mistake", () => {
+    const built = "Whether we launch on Monday depends of how the tests go".split(" ");
+    expect(diagnoseBuild(built, [answer], target)).toMatchObject({
+      targetOk: false,
+      differences: [{ yours: ["of"], correct: ["on"] }],
+    });
+  });
+
+  it("reports a missing word and an extra word", () => {
+    const missing = "Whether we launch on Monday depends on how tests go".split(" ");
+    expect(diagnoseBuild(missing, [answer], target).differences).toEqual([
+      { yours: [], correct: ["the"] },
     ]);
+    const extra = [...answer, "from"];
+    expect(diagnoseBuild(extra, [answer], target).differences).toEqual([
+      { yours: ["from"], correct: [] },
+    ]);
+  });
+
+  it("has nothing to report for a correct sentence, in any accepted order", () => {
+    const other = "How the tests go decides whether we launch on Monday".split(" ");
+    expect(diagnoseBuild(other, [answer, other], target)).toMatchObject({
+      correct: true,
+      differences: [],
+    });
+  });
+});
+
+describe("gradeFill", () => {
+  const gaps = [{ accept: ["with"] }, { accept: ["on", "about"] }];
+
+  it("marks each gap on its own", () => {
+    expect(gradeFill(["with", "on"], gaps)).toEqual([true, true]);
+    expect(gradeFill(["with", "about"], gaps)).toEqual([true, true]);
+    expect(gradeFill(["to", "on"], gaps)).toEqual([false, true]);
+    expect(gradeFill(["on", "with"], gaps)).toEqual([false, false]);
+    expect(gradeFill([null, "on"], gaps)).toEqual([false, true]);
   });
 });

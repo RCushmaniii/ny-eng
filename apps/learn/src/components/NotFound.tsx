@@ -7,10 +7,10 @@ export function NotFound() {
       <h1 className="page-title" tabIndex={-1}>
         This page is not part of the preview
       </h1>
-      <p>The preview is one lesson.</p>
+      <p>The preview is one challenge and your training screen.</p>
       <p>
-        <Link to={ROUTES.lesson.path} className="text-link">
-          Go to Lesson 1
+        <Link to={ROUTES.home.path} className="text-link">
+          Go to your training
         </Link>
       </p>
     </div>

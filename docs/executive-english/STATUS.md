@@ -1,6 +1,6 @@
 # Executive English: status
 
-**Last updated:** Thursday 17 December 2026, 10:30 Guadalajara.
+**Last updated:** Thursday 17 December 2026, 12:30 Guadalajara.
 **Branch:** `feat/executive-english-foundation`, local only. Nothing is pushed, merged or deployed.
 
 The plan is in [PLAN.md](./PLAN.md). Every task and its evidence is in [BACKLOG.md](./BACKLOG.md).
@@ -9,7 +9,7 @@ This file answers three questions: where are we, what is real, and what happens 
 ## Direction change, 16 December 2026 (read this first)
 
 Robert reviewed the first build and rejected it. In his words, the product is "supposed to be more
-similar to Duolingo": practise **saying** English with voice recognition, **listen** to English, and
+similar to Duolingo": practice **saying** English with voice recognition, **listen** to English, and
 prove **comprehension**. It does not teach finance or calculations, and its questions must be hard
 for an intermediate-advanced speaker: if the audio says "customer complaints doubled", the right
 answer is "client dissatisfaction", never "customer complaints".
@@ -40,71 +40,69 @@ Robert tried the preview and reported four things. Each had a cause in the build
 | "Answer the question, and then there's no question there" and "a transcript example... why not show what the person said" | He had opened **Voice test** in the navigation: the first build's recording rig, which shows a finance case and a simulated transcript | Nothing links to that screen or to Today any more. The lesson is the front door (`/`). `render.test.ts` fails if the header links to either |
 | "It didn't start recording right away... it missed the majority of my words" | The button said "Listening" the instant it was tapped. Chrome fires its `start` event 1 ms after `start()`, before the microphone is open | The button now says "Getting the microphone ready" until Chrome reports `audiostart`, and only then "Speak now". A microphone check before the first exercise takes the permission question and reports how long the microphone took |
 | "Give the person what to say... I would start with that first" | Speaking was two sentences among thirteen exercises, the first one fourth | The first exercise is a sentence to read aloud. `lesson.test.ts` enforces the order: given sentence, then words, then impromptu |
-| "Some of it should practise actual words" and "some of it should be impromptu speaking" | Neither existed | Two new exercise types: **Say each word** and **Answer out loud** |
+| "Some of it should practice actual words" and "some of it should be impromptu speaking" | Neither existed | Two new exercise types: **Say each word** and **Answer out loud** |
 
 Every speaking screen now shows **what was actually heard**, word for word ("You said ..."),
 before and after it is checked.
 
-### Lesson 1, "It's going to be late" (rebuilt, awaiting Robert's second try)
+### Third review, 17 December 2026: credibility before features
 
-Open http://localhost:5180/ after `npm --prefix apps/learn run dev`. A microphone check, then
-sixteen exercises, one per screen, about twelve minutes. Seven are spoken:
+Robert did the rebuilt lesson aloud and sent a product review of ten screenshots. The microphone
+and recognition worked. The review's verdict: a working prototype that is not yet worth paying for,
+and three faults that would cost a learner's trust. All three were in Robert's own answers:
+
+| What Robert met | Cause | What changed |
+| --- | --- | --- |
+| He answered "Unfortunately no because it's unknown if we can have it done by then..." and was told **"That it is not certain yet: not heard"**, then **"You did not say no"** | The open-answer check looked for a list of phrases, and the note under it was written in advance and claimed what he had said | Open answers are checked for **ideas** (uncertainty, a time, a reason, a flat no), however they are worded. Each point quotes the learner's own words. A point the check cannot find reads "Not found", with an **"I said this in other words"** control. His answer now gets: uncertainty found ("it's unknown if"), a time not found, "Unfortunately no" quoted as the opening to soften, and two more natural phrasings |
+| He built "Whether launch we go on Monday depends on how the tests goes" and the feedback explained "depends on", the part he had right | One prepared explanation per exercise | The built sentence is compared with the answer word by word. He is now told he used "depends on" correctly, that "launch we go" should be "we launch", and that "goes" should be "go", with the reason |
+| "Correct" on a spoken sentence, with a pronunciation note under it | Recognition only proves he was understood | It says **"Sentence recognized"**. The note is labeled "Pronunciation tip · not scored" |
+
+Also fixed from the same review: British spelling (the product is American English, enforced by a
+test), the word drill listing its five words twice, the microphone check reporting a start time,
+"7 speaking exercises" against "5" in the results, the Restart control beside the progress bar,
+the administrative opening screen, and results that led with "9 of 16".
+
+**The rule this round adds, enforced in `lesson.test.ts`:** feedback describes what this learner
+did. A note written in advance may explain the language; it may never say what the learner said.
+
+What the review asked for and is **not** built, with the reason:
+
+- **A sound-by-sound pronunciation table.** Browser recognition returns text, not sounds. A real
+  score needs a paid assessment service that receives the audio. Robert's decision (EE-054).
+- **AI coaching on open answers.** The check is rule-based and says so by quoting what it found.
+  An AI coach needs a paid service, a server function and a spending ceiling (EE-060).
+- **A natural voice, photographs of the characters, Robert's own voice and photo.** The device
+  voice still reads the lines (EE-052). The four colleagues have initials, not faces: no
+  photograph of Robert is in the repository and generated faces were not used (EE-061).
+- **A dashboard with history, levels, team rankings.** The training screen shows only what this
+  browser has recorded. Nothing is invented to make it look fuller.
+
+### Challenge 1, "Delivering bad news without losing credibility" (awaiting Robert's third try)
+
+Open http://localhost:5180/ after `npm --prefix apps/learn run dev`. The training screen leads to
+the challenge: one Wednesday at a plant in Guadalajara, a Monday launch for a customer in Chicago,
+and four colleagues who each want a date (Dana Mitchell, Marco Ruiz, Priya Nair, Ben Carter). A
+microphone check, then sixteen exercises, one per screen, about twelve minutes. Seven are answered
+out loud:
 
 | Type | Count | What it trains |
 | --- | --- | --- |
-| Say this sentence | 2 | A given sentence, read aloud. Past-tense endings and a two-clause update. Three tries; missed words are marked in the sentence |
-| Say each word | 1 (five words) | schedule, postponed, Wednesday, comfortable, thoroughly. Each has a model to hear, a tip, two tries, and its own result |
-| Answer out loud | 2 | A situation, a question that is shown and spoken, and what to include. The learner composes the answer. Checked for length, the required parts and fifteen known Spanish-speaker errors ("depends of", "explain me", "I have a doubt") |
+| Say this sentence | 2 | A given sentence, read aloud. Three tries; missed words are marked in the sentence |
+| Say each word | 1 (five words) | schedule, postponed, Wednesday, comfortable, thoroughly. Each has a model to hear, a tip and two tries |
+| Answer out loud | 2 | A situation, a question that is shown and spoken, and what a good answer does. Checked for ideas, length and fifteen known Spanish-speaker errors; four stiff phrasings get a more natural version |
 | Say it better | 2 | Fix a sentence a Spanish speaker tends to produce, spoken or typed, with a short note in Mexican Spanish |
 | Listen, then choose | 5 | Phrasal verbs, hedged commitments, the false friend "eventually". Nothing is shown before it is heard, and the right answer never repeats the audio |
 | Type what you hear | 2 | Reduced forms in fast speech ("should've" is not "should of") |
-| Build the sentence | 2 | Verb patterns from word tiles with trap tiles |
+| Choose the right words | 1 | Two prepositions in "follow up with... on...". One decision per gap |
+| Build the sentence | 1 | "depends on", with a diagnosis of whatever was built |
 
-**Speech recognition is the browser's own** (the Web Speech API): free, no account, no service of
-ours. In Chrome and Edge the audio goes to the browser vendor's speech service; the app receives
-only text and stores nothing. Firefox has none, so each speaking exercise can also be typed or
-skipped, and a skipped one is reported as "practised, not checked", never as right or wrong.
+A missed exercise comes back once before the end. The results show the first try and the second
+try side by side, the strongest skill, the next priority and three lines to use at work. Every
+miss goes to **Your mistakes** on the training screen and stays until it is right twice in a row.
+Results are kept in the browser only; nothing the learner says is stored.
 
-**What this recognition cannot do, measured 2026-12-17.** It answers "was this understood?", not
-"was this pronounced well?". Google's recogniser repairs many mispronunciations before returning
-them. With synthetic voices as the microphone:
-
-| Said | Chrome returned | Caught? |
-| --- | --- | --- |
-| "eschedule" (vowel added before the s) | "a schedule", "the schedule" | Yes: the extra word fails the check |
-| "wed-ness-day" | "what nesting" (one voice), "Wednesday" (the other) | One of two |
-| "postpone-ed" | "postponed" (one voice), nothing (the other) | No |
-| "come-for-table" | "comfortable" | No |
-| "launch" said correctly | "launch" (one voice), nothing (the other) | Unreliable, so it was removed from the drill |
-
-So the word drill is honest practice with a model and a floor ("a listener would understand
-you"), and the screen says it cannot score an accent. Scoring pronunciation sound by sound needs a
-pronunciation-assessment service, which is paid and receives the audio: that is Robert's decision
-(EE-054).
-
-**Listening audio is the device's own voice** for now, which in automated Chrome and Edge on this
-laptop was the robotic "Microsoft David". Pre-rendering the lines once with a natural voice needs
-Robert's approval because the voice service is paid (EE-052).
-
-**Measured with real Chrome speech recognition**, synthetic Windows voices as the microphone:
-
-- 2026-12-17: Chrome's ordinary `start()` path goes "getting ready" then "Speak now" in that
-  order; `audiostart` arrives 0.1 to 0.2 seconds after the tap with a test microphone. A real
-  microphone, a Bluetooth headset above all, can take much longer, which is why the screen waits
-  for the event and not for a timer.
-- 2026-12-17: all 81 checks of the lesson's speaking screens pass across two voices: the microphone
-  check, a sentence spoken four seconds after the tap, a word understood, a word rejected, an
-  impromptu answer accepted, a two-word answer rejected, an answer with two 2.5-second thinking
-  pauses heard whole (it was cut at the first pause until the silence limit for free answers was
-  raised to 3.5 seconds), and an answer with Spanish-speaker errors flagged.
-- Google returned nothing at all in one of about forty recognitions run through the lesson, and
-  heard the same file on three re-runs. The screen then says nothing was heard, and the try is not
-  counted.
-- 2026-12-16: "shipped the" cannot be checked from a transcript, so that sentence was replaced, and
-  watched words are judged on the recogniser's first guess only.
-
-Not measured: a real person's voice, a Mexican accent, a real microphone's start time, a phone,
-Safari. EE-021 covers those.
+Not measured: a Mexican accent, a phone, Safari, a screen reader. EE-021 covers those. Robert's
+own run on 17 December is the only real voice so far.
 
 ## Where we are
 
@@ -112,8 +110,9 @@ Stage S0 (foundation) is built. Stage S1 (validate demand) is **blocked on EE-05
 sample was rejected. Stage S2 (prove the voice path) now has speech recognition working in a real
 desktop browser and is waiting on a real-phone test.
 
-**Next step, and it is Robert's:** do the rebuilt Lesson 1 aloud in Chrome (about twelve minutes)
-and say whether the three kinds of speaking are right. Everything after that depends on it.
+**Next step, and it is Robert's:** do Challenge 1 again in Chrome (about twelve minutes) and say
+whether the feedback on his own answers is now right. The review advises making this one challenge
+excellent before writing more, and that is the plan: EE-053 (more lessons) stays blocked.
 
 ## What exists, by how real it is
 
@@ -126,8 +125,9 @@ and say whether the three kinds of speaking are right. Everything after that dep
 | 60-second CEO challenge, English | `/en/executive-english/ceo-challenge/` |
 | 60-second CEO challenge, Mexican Spanish guidance with English practice | `/es/ingles-ejecutivo/reto-direccion/` |
 | A pointer strip to the new pages on the courses hub and the free executive course, both languages | `/en/courses/`, `/es/cursos/`, `/en/course/executive/`, `/es/curso/ejecutivo/` |
-| Learning app, Lesson 1 | `apps/learn`, `http://localhost:5180/` |
-| Learning app, Today screen with a new-learner and a returning-learner fixture (first build, no longer linked) | `apps/learn`, `http://localhost:5180/today` |
+| Learning app, training screen (progress from this browser's own record) | `apps/learn`, `http://localhost:5180/` |
+| Learning app, Challenge 1 | `apps/learn`, `http://localhost:5180/lesson` |
+| Learning app, practice on logged mistakes | `apps/learn`, `http://localhost:5180/review` |
 | Learning app, recording rig for the device test (first build, no longer linked) | `apps/learn`, `http://localhost:5180/lab/m19` |
 
 The challenge is self-assessed by design: it plays five pre-recorded clips, asks three questions,
@@ -140,11 +140,11 @@ account, storage or an outside service.
 | --- | --- |
 | The transcript of a recording | A fixed script with one planted number error. No speech recognition runs |
 | The CEO's follow-up in the voice test | Keyword rules in `apps/learn/src/features/voice-lab/followUp.ts`. No AI runs |
-| The learner, the company, the figures, the progress numbers | Fixtures in `apps/learn/src/domain/fixtures.ts`, held in memory and reset on reload |
 
 ### Planned (not built)
 
-Accounts and saved progress, the learning database, payments, speech recognition, AI feedback,
+Accounts, progress saved to a server (today it lives in the browser), the learning database,
+payments, AI feedback,
 scoring of speech, the full ten-unit course, teams and rankings, an administration console, the
 teams page and the help page. See BACKLOG.md from EE-022 onward.
 
@@ -172,7 +172,7 @@ npm --prefix apps/learn run dev
 
 Then open http://localhost:5180/
 
-Screenshots taken on 16 December 2026 are in [screenshots/](./screenshots/).
+Screenshots are in [screenshots/](./screenshots/): 01 to 08 from 16 December 2026 (public pages and the recording rig), 15 to 22 from 17 December 2026 (the training screen and Challenge 1 as they are now).
 
 ## What was checked, and the results
 
@@ -198,6 +198,16 @@ real-device or live-service result.
 | Voice test with Chromium's simulated microphone: no request on load, real 16 kHz mono 16-bit WAV, size matches duration, playback, discard revokes the recording, under one second refused, track ends on stop, on leaving the screen and when the page is hidden, nothing uploaded, nothing stored | 28 of 28 pass |
 | Voice test with the microphone refused (simulated): plain explanation, typing still works, the margin claim is flagged, the percentage-point sentence is accepted | 5 of 5 pass |
 | Today screen: M01 sample moves a new learner from 0 XP and 0 of 4 to 20 XP and 1 of 4 while skills stay at "Collecting evidence"; a wrong due review earns nothing and locks; resume opens at the saved step | Pass |
+
+**Third round, 17 December 2026, `apps/learn` only** (one Windows laptop; the root site was not
+changed):
+
+| Check | Result |
+| --- | --- |
+| Type check, ESLint, Prettier, production build | Pass |
+| Unit tests | 206 of 206. They include Robert's two real answers, the stored-record rules and the rule that no prepared note may say what the learner did |
+| Training screen, challenge, results, practice on mistakes, reset, at 390 px and 1440 px, with stand-in speech engines | 195 of 195. Includes: nothing stored before the first session; the stored record holds no answer text; storage refused leaves the app working; no request leaves the app; no console errors; every control at least 44 px |
+| The speaking screens against real Chrome speech recognition, fed synthetic Windows voices | 95 of 95, two voices. The ordinary start path goes “Getting the microphone ready”, then “Speak now”. Robert's launch answer, spoken by each voice and recognized by Chrome, gets “Close. Something is missing.”, his “unknown if” credited, the missing time named, and no “not heard” |
 
 **Not checked, because it cannot be checked here:** any real phone, any screen reader, Safari, the
 production microphone header on a live response, the CI job for `apps/learn` (it runs on the first
@@ -249,22 +259,25 @@ or reverted on its own.
 
 | Decision | Task | Blocks |
 | --- | --- | --- |
-| Is Lesson 1 the product? | EE-050 | Everything |
+| Is Challenge 1 now good enough to build on? | EE-050 | Everything |
+| May open answers be coached by an AI service (paid; the text of the answer leaves the device)? | EE-060 | Feedback beyond the rules |
+| May pronunciation be scored by a paid service that receives the audio? | EE-054 | Any claim about pronunciation |
 | May the lesson audio be pre-rendered with the paid voice service? | EE-052 | Listening quality |
+| Will Robert supply his own coach's notes, voice or photograph? | EE-061 | His presence in the product |
 | What is the pilot offer: contents, price, access period, refunds? | EE-015 | Any honest answer to "how do I join" |
 | One name or three for the "executive" products? | EE-019 | Final titles and search positioning |
 | May recordings be sent to an outside speech service, and which one? | EE-022 | Everything in S2 after the phone test |
 
 ## Next tasks, in order
 
-1. **EE-050** Robert does Lesson 1 aloud in Chrome and says whether this is the product. About
-   eight minutes.
-2. **EE-052** Robert approves or refuses pre-rendering the lesson's thirteen lines with a natural
-   voice. Until then listening uses the device voice.
+1. **EE-050** Robert does Challenge 1 again in Chrome and checks the feedback on his own
+   answers. About twelve minutes.
+2. **EE-060, EE-054, EE-052** Robert decides on the three paid services (AI coaching,
+   pronunciation scoring, natural voice). Each has a cost and sends something off the device.
 3. **EE-051** Rebuild the public sample as a cut of the lesson format, replacing the rejected CEO
    challenge. Speaking on the public site needs the microphone opened for that one path, which is
    a production header change and Robert's decision.
-4. **EE-053** Write lessons 2 and 3 to the same rule, once lesson 1 is approved.
+4. **EE-053** Write lessons 2 and 3 to the same rule, only after Challenge 1 is approved.
 5. **EE-021** Run the phone test, now including one spoken exercise from Lesson 1, on an Android
    phone and an iPhone.
 6. **EE-019** Decide the naming question.

@@ -8,49 +8,71 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { LiveRegionProvider } from "./components/LiveRegion";
 import { NotFound } from "./components/NotFound";
 import { SiteHeader } from "./components/SiteHeader";
-import { TodayScreen } from "./features/today/TodayScreen";
+import { HomeScreen } from "./features/home/HomeScreen";
+import { LessonScreen } from "./features/lesson/LessonScreen";
+import { LESSON_1 } from "./features/lesson/lesson1";
 import { VoiceLabScreen } from "./features/voice-lab/VoiceLabScreen";
 
 function count(html: string, pattern: RegExp): number {
   return (html.match(pattern) ?? []).length;
 }
 
-describe("Today screen", () => {
-  it("renders the new learner with three separate measures and the M01 action", () => {
-    const html = renderToStaticMarkup(createElement(TodayScreen, { search: "" }));
+describe("training screen", () => {
+  // Rendered in Node there is no stored history, which is exactly a learner's first visit.
+  const html = renderToStaticMarkup(createElement(HomeScreen));
+
+  it("opens on the challenge to start, with one heading", () => {
     expect(count(html, /<h1[\s>]/g)).toBe(1);
-    expect(html).toContain("How consistently am I showing up?");
-    expect(html).toContain("How far am I through this path?");
-    expect(html).toContain("What can I do independently?");
-    expect(html).toContain("M01 · Cut a rambling shift report to one key point");
-    expect(html).toContain("Start M01 sample");
-    expect(html).toContain("0 of 3 practice days this week");
-    expect(html).toMatch(/<progress[^>]*max="4"[^>]*value="0"/);
-    expect(html).toContain("Collecting evidence");
-    expect(html).not.toContain("Due for review");
+    expect(html).toContain("Your training");
+    expect(html).toContain(LESSON_1.title);
+    expect(html).toContain("Start challenge");
+    expect(html).toContain('href="/lesson"');
+  });
+
+  it("invents no progress for a learner who has none", () => {
+    expect(html).toMatch(/<span class="numeral">0<\/span><span[^>]*>of 3 this week/);
+    expect(html).toContain("Your first challenge puts today on the board.");
+    expect(html).toContain("This is your personal list.");
+    expect(html).not.toContain("Practice my mistakes");
+    expect(html).not.toContain("Reset my progress");
+    expect(html).not.toContain("Last time");
     expect(html).not.toMatch(/undefined|NaN/);
   });
 
-  it("renders the returning learner with a resume action and a due review", () => {
-    const html = renderToStaticMarkup(createElement(TodayScreen, { search: "?learner=returning" }));
+  it("says where progress is kept, and is honest that one challenge exists", () => {
+    expect(html).toContain("Saved on this device only.");
+    expect(html).toContain("Being written. This preview has one.");
+  });
+});
+
+describe("challenge opening screen", () => {
+  const html = renderToStaticMarkup(
+    createElement(LiveRegionProvider, null, createElement(LessonScreen)),
+  );
+
+  it("opens on the situation and the people, not on administration", () => {
     expect(count(html, /<h1[\s>]/g)).toBe(1);
-    expect(html).toContain("Resume M02 · Explain what changed, who owns it and when you");
-    expect(html).toContain("Saved at step 2 of 3");
-    expect(html).toContain("2 of 3 practice days this week");
-    expect(html).toMatch(/<span class="numeral">25<\/span> XP/);
-    expect(html).toMatch(/<progress[^>]*max="4"[^>]*value="1"/);
-    expect(html).toContain("Collecting evidence (2 of 3)");
-    expect(html).toContain("Due for review");
-    expect(html).toContain("Who will you contact about the invoice?");
+    expect(html).toContain(LESSON_1.title);
+    expect(html).toContain("Who you’ll hear");
+    for (const member of Object.values(LESSON_1.cast)) {
+      expect(html).toContain(member.name);
+      expect(html).toContain(member.role);
+    }
+    expect(html).toContain("Start challenge");
+    expect(html).not.toContain("Restart");
     expect(html).not.toMatch(/undefined|NaN/);
   });
 
-  it("marks the selected fixture with aria-pressed", () => {
-    const html = renderToStaticMarkup(createElement(TodayScreen, { search: "?learner=returning" }));
-    expect(html).toMatch(/aria-pressed="false"[^>]*>New learner/);
-    expect(html).toMatch(/aria-pressed="true"[^>]*>Returning learner/);
+  it("shows an empty review as an explanation, not an error", () => {
+    const review = renderToStaticMarkup(
+      createElement(LiveRegionProvider, null, createElement(LessonScreen, { mode: "review" })),
+    );
+    expect(count(review, /<h1[\s>]/g)).toBe(1);
+    expect(review).toContain("Nothing to practice yet");
+    expect(review).toContain('href="/"');
   });
 });
 
@@ -96,16 +118,17 @@ describe("M19 voice test screen", () => {
 describe("chrome", () => {
   // Robert opened the old recording rig from the navigation and met a simulated transcript.
   // Nothing in the header may lead there again.
-  it("links only to the lesson, and shows the preview strip", () => {
+  it("links only to the training screen, and says where results are kept", () => {
     const html = renderToStaticMarkup(createElement(SiteHeader));
     expect(count(html, /<a /g)).toBe(1);
     expect(html).toContain('href="/"');
     expect(html).not.toContain("/lab/m19");
-    expect(html).not.toContain("/today");
-    expect(html).toContain("Development preview · nothing is saved · no account");
+    expect(html).toContain("Development preview · saved on this device only · no account");
+    // The first build said "nothing is saved". Results are now kept in this browser.
+    expect(html).not.toContain("nothing is saved");
   });
 
-  it("links the not-found view back to the lesson", () => {
+  it("links the not-found view back to the training screen", () => {
     const html = renderToStaticMarkup(createElement(NotFound));
     expect(count(html, /<h1[\s>]/g)).toBe(1);
     expect(html).toContain('href="/"');

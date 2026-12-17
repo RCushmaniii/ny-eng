@@ -354,6 +354,14 @@ A second product is being built in this repo. Read `docs/executive-english/STATU
   speaking screen shows what recognition actually heard, and never says "Speak now" before the
   browser reports that audio is being captured. Browser recognition checks that the learner was
   understood; it cannot score pronunciation (measurements in `docs/executive-english/STATUS.md`).
+- **Feedback describes what this learner did** (third review, 2026-12-17). An open answer is
+  checked for ideas, not phrases, and each point quotes the learner's own words. A note written
+  in advance may explain the language; it must never say what the learner said or did. A
+  recognition pass reads "recognized", never "Correct". All learner-facing text is American
+  English. `lesson.test.ts` and `grade.test.ts` enforce these, using Robert's own two answers.
+- **Progress lives in the learner's browser** (`localStorage`, key `ee.progress.v1`): scores,
+  practice days and which exercises were missed. Never store what a learner said or typed, and
+  never show a number the record does not contain.
 - **Two separate things, on purpose.** The public pages (`/en/executive-english/` ↔
   `/es/ingles-ejecutivo/`, and the 60-second CEO challenge under them) are ordinary pages of this
   Astro site: `src/components/executive-english/`, `src/data/executive-english/`,
