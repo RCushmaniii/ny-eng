@@ -38,6 +38,9 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
   on branch `feat/executive-english-foundation`. What replaced the approach is Lesson 1 in
   `apps/learn` (listening, speaking with browser speech recognition, comprehension). Read the
   "Direction change" section of `docs/executive-english/STATUS.md` before touching any of it.
+  2026-12-17: Robert's first try failed (he reached the old recording rig, and the microphone
+  invited speech before it was open). Speaking was rebuilt as a given sentence, single words and
+  impromptu answers, each showing what was heard; he has not yet tried the rebuild.
   Closes when Robert has done Lesson 1 aloud and either approved the format (EE-050) or the branch
   is dropped. The new page also shares a name with `/en/services/executive-english/`, which Google
   has never crawled (EE-019).

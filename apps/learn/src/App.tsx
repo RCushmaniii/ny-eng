@@ -32,7 +32,7 @@ export function App() {
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <SiteHeader current={route} />
+      <SiteHeader />
       <main id="main" className="page" tabIndex={-1}>
         {route === "today" && <TodayScreen search={location.search} />}
         {route === "lesson" && <LessonScreen />}

@@ -40,10 +40,9 @@ npm run dev
 
 Then open:
 
-- http://localhost:5180/ (Today)
-- http://localhost:5180/lab/m19 (M19 voice test)
+- http://localhost:5180/ (Lesson 1, the only screen the preview links to)
 
-Add `?learner=returning` to the Today address to open the returning-learner fixture directly: http://localhost:5180/?learner=returning
+Two screens from the first build are still routed and no longer linked: http://localhost:5180/today (add `?learner=returning` for the returning-learner fixture) and http://localhost:5180/lab/m19 (the recording rig for the device test, which shows a simulated transcript).
 
 Other commands:
 

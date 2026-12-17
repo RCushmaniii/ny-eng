@@ -349,6 +349,11 @@ A second product is being built in this repo. Read `docs/executive-english/STATU
   of the audio. `apps/learn/src/features/lesson/lesson.test.ts` enforces this; the model is Lesson 1
   in the same folder. The 60-second CEO challenge on the public pages was rejected for breaking
   this rule and must not be published as built.
+- **Speaking has three kinds, in this order** (Robert, 2026-12-17): a sentence the learner is
+  given to read aloud, then single words, then questions answered without a script. Every
+  speaking screen shows what recognition actually heard, and never says "Speak now" before the
+  browser reports that audio is being captured. Browser recognition checks that the learner was
+  understood; it cannot score pronunciation (measurements in `docs/executive-english/STATUS.md`).
 - **Two separate things, on purpose.** The public pages (`/en/executive-english/` ↔
   `/es/ingles-ejecutivo/`, and the 60-second CEO challenge under them) are ordinary pages of this
   Astro site: `src/components/executive-english/`, `src/data/executive-english/`,

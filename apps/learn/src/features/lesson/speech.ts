@@ -103,6 +103,9 @@ interface RecognitionLike {
   interimResults: boolean;
   maxAlternatives: number;
   onresult: ((event: RecognitionEventLike) => void) | null;
+  onaudiostart: (() => void) | null;
+  onsoundstart: (() => void) | null;
+  onspeechstart: (() => void) | null;
   onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start(): void;
@@ -168,6 +171,11 @@ function toProblem(code: string): RecognitionProblem | null {
 }
 
 export interface RecognitionHandlers {
+  /**
+   * The microphone is open and audio is being captured. Anything said before this is lost, so
+   * the interface must not invite speech until it fires. `waitedMs` is the time since `start`.
+   */
+  onReady(waitedMs: number): void;
   /** Text so far, while the learner is still speaking. */
   onInterim(text: string): void;
   /** Final text, best guess first. Called at most once, and never with an empty list. */
@@ -182,20 +190,39 @@ export interface ActiveRecognition {
   cancel(): void;
 }
 
-/** Longest a single spoken answer may run before we stop listening. */
-const MAX_LISTEN_MS = 25_000;
+export interface ListenOptions {
+  /** Longest a single spoken answer may run before we stop listening. */
+  maxMs?: number;
+  /**
+   * How long a pause ends the answer. Without continuous mode Chrome stops at the first comma:
+   * measured 2026-12-16, a two-clause sentence came back cut after its first clause.
+   */
+  silenceMs?: number;
+}
+
+/** A sentence read from the screen. */
+export const READ_ALOUD: Required<ListenOptions> = { maxMs: 25_000, silenceMs: 1_800 };
+/** A single word: short, and nothing follows it. */
+export const ONE_WORD: Required<ListenOptions> = { maxMs: 12_000, silenceMs: 1_200 };
+/** An answer the learner composes while speaking: allow thinking pauses. */
+export const FREE_ANSWER: Required<ListenOptions> = { maxMs: 45_000, silenceMs: 3_500 };
 
 /**
- * How long a pause ends the answer. Without continuous mode Chrome stops at the first comma:
- * measured 2026-12-16, a two-clause sentence came back cut after its first clause.
+ * Listens for one spoken answer. `onReady` fires when the microphone is really capturing. Then
+ * exactly one of `onHeard` or `onProblem` is called, unless the caller cancels. The microphone is
+ * released when recognition ends, which the browser handles.
+ *
+ * Measured 2026-12-17 in Chrome 159: the `start` event fires 1 ms after `start()`, before any
+ * audio exists, and `audiostart` about 0.1 to 0.2 s later with a test microphone. A real one, a
+ * Bluetooth headset above all, can take seconds, and the first use also waits for the permission
+ * question. So `audiostart` is the only honest "speak now" signal.
  */
-const SILENCE_MS = 1_800;
-
-/**
- * Listens for one spoken answer. Exactly one of `onHeard` or `onProblem` is called, unless the
- * caller cancels. The microphone is released when recognition ends, which the browser handles.
- */
-export function listenOnce(handlers: RecognitionHandlers): ActiveRecognition {
+export function listenOnce(
+  handlers: RecognitionHandlers,
+  options: ListenOptions = READ_ALOUD,
+): ActiveRecognition {
+  const maxMs = options.maxMs ?? READ_ALOUD.maxMs;
+  const silenceMs = options.silenceMs ?? READ_ALOUD.silenceMs;
   const Recognition = recognitionConstructor();
   if (Recognition === null) {
     handlers.onProblem("unsupported");
@@ -210,11 +237,25 @@ export function listenOnce(handlers: RecognitionHandlers): ActiveRecognition {
 
   let settled = false;
   let cancelled = false;
+  let ready = false;
   let finals: string[][] = [];
   let interim = "";
 
-  const timer = window.setTimeout(() => recognition.stop(), MAX_LISTEN_MS);
+  const startedAt = performance.now();
+  let timer: number | undefined;
   let quiet: number | undefined;
+
+  const markReady = (): void => {
+    if (ready || settled || cancelled) return;
+    ready = true;
+    // The time limit counts speaking time, not the wait for the microphone.
+    timer = window.setTimeout(() => recognition.stop(), maxMs);
+    handlers.onReady(Math.round(performance.now() - startedAt));
+  };
+  recognition.onaudiostart = markReady;
+  // A browser that skips `audiostart` still reports sound, speech or a result.
+  recognition.onsoundstart = markReady;
+  recognition.onspeechstart = markReady;
 
   const settle = (deliver: () => void): void => {
     if (settled) return;
@@ -225,6 +266,7 @@ export function listenOnce(handlers: RecognitionHandlers): ActiveRecognition {
   };
 
   recognition.onresult = (event) => {
+    markReady();
     const pieces: string[][] = [];
     let running = "";
     for (let i = 0; i < event.results.length; i += 1) {
@@ -245,7 +287,7 @@ export function listenOnce(handlers: RecognitionHandlers): ActiveRecognition {
     handlers.onInterim(interim);
     // Every new word restarts the pause clock. It only runs once something final has arrived.
     window.clearTimeout(quiet);
-    if (finals.length > 0) quiet = window.setTimeout(() => recognition.stop(), SILENCE_MS);
+    if (finals.length > 0) quiet = window.setTimeout(() => recognition.stop(), silenceMs);
   };
 
   recognition.onerror = (event) => {

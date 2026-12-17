@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  findSlips,
   gradeBuild,
   gradeDictation,
   gradeRephrase,
+  gradeResponse,
   gradeSpoken,
+  gradeWord,
   matchInOrder,
   normalize,
   seededShuffle,
@@ -174,5 +177,134 @@ describe("gradeBuild and seededShuffle", () => {
     expect(seededShuffle(items, "seed")).toEqual(once);
     expect([...once].sort()).toEqual(items);
     expect(once).not.toEqual(items);
+  });
+});
+
+describe("gradeWord", () => {
+  it("passes the word when it is recognition's first guess", () => {
+    expect(gradeWord("schedule", [], ["schedule", "scheduled"])).toEqual({
+      pass: true,
+      heard: "schedule",
+    });
+    expect(gradeWord("Wednesday", [], ["Wednesday"]).pass).toBe(true);
+  });
+
+  // Measured 2026-12-17 in Chrome: a voice that said "lunch" got "lunch" first and "launch"
+  // second. A lower guess is the recogniser's list of what it decided against.
+  it("does not accept the word from a lower guess", () => {
+    expect(gradeWord("launch", [], ["lunch", "launch"])).toEqual({ pass: false, heard: "lunch" });
+  });
+
+  it("accepts the same sound split or spelled another way", () => {
+    expect(gradeWord("deadline", [], ["dead line"]).pass).toBe(true);
+    expect(gradeWord("colleague", ["colleagues"], ["colleagues"]).pass).toBe(true);
+  });
+
+  // Measured 2026-12-17 in Chrome: "eschedule", with the vowel Spanish speakers add before an
+  // s, came back as "a schedule" and "the schedule". The extra word is the error.
+  it("fails the word when anything is heard around it, and fails silence", () => {
+    expect(gradeWord("schedule", [], ["a schedule", "schedule"])).toEqual({
+      pass: false,
+      heard: "a schedule",
+    });
+    expect(gradeWord("schedule", [], ["the schedule"]).pass).toBe(false);
+    expect(gradeWord("schedule", [], [])).toEqual({ pass: false, heard: "" });
+  });
+});
+
+describe("findSlips", () => {
+  it("finds the errors Spanish speakers carry into English", () => {
+    const cases: ReadonlyArray<readonly [string, string]> = [
+      ["Can you explain me the plan?", "explain me"],
+      ["I have a doubt about that.", "have a doubt"],
+      ["It depends of the tests.", "depends of"],
+      ["I'm agree with you.", "am agree"],
+      ["People is waiting for it.", "people is"],
+      ["In this moment we are testing.", "in this moment"],
+      ["The last week we had problems.", "the last week we"],
+      ["Let me make a question.", "make a question"],
+      ["He said me it was ready.", "said me"],
+      ["It will arrive more late.", "more late"],
+      ["We will can finish tomorrow.", "will can"],
+      ["We are waiting since two weeks.", "since two weeks"],
+      ["Thanks for the informations.", "informations"],
+      ["I will assist to the meeting.", "assist to"],
+      ["We need two days for finish it.", "for finish"],
+    ];
+    for (const [sentence, said] of cases) {
+      expect(
+        findSlips(sentence).map((slip) => slip.said),
+        sentence,
+      ).toEqual([said]);
+    }
+  });
+
+  it("leaves correct English alone", () => {
+    for (const sentence of [
+      "It depends on how the tests go.",
+      "It depends in part on the supplier.",
+      "Could you explain the plan to me?",
+      "Could you explain them to me?",
+      "I have a question about that.",
+      "I agree with you.",
+      "The last week of the month is busy.",
+      "I sent it for review last week.",
+      "People are waiting for it.",
+      "We have been waiting since Tuesday.",
+      "He told me it was ready.",
+    ]) {
+      expect(findSlips(sentence), sentence).toEqual([]);
+    }
+  });
+});
+
+describe("gradeResponse", () => {
+  const include = [
+    { label: "why it is late", any: ["because", "supplier"] },
+    { label: "when it will be ready", any: ["tomorrow"] },
+  ];
+
+  it("passes a full answer and reports the lesson phrases used", () => {
+    const grade = gradeResponse(
+      "It's running behind because the supplier was late. You'll have it tomorrow morning.",
+      include,
+      10,
+      ["running behind", "hold off"],
+    );
+    expect(grade).toMatchObject({ correct: true, tooShort: false, slips: [] });
+    expect(grade.used).toEqual(["running behind"]);
+    expect(grade.checks.map((check) => check.ok)).toEqual([true, true]);
+  });
+
+  it("fails a short answer, a missing part and a known error, and says which", () => {
+    expect(gradeResponse("Yes, tomorrow.", include, 10)).toMatchObject({
+      correct: false,
+      tooShort: true,
+      words: 2,
+    });
+    const noDate = gradeResponse(
+      "The supplier sent the data late and we are still working on the report now.",
+      include,
+      10,
+    );
+    expect(noDate.correct).toBe(false);
+    expect(noDate.checks).toEqual([
+      { label: "why it is late", ok: true },
+      { label: "when it will be ready", ok: false },
+    ]);
+    const slip = gradeResponse(
+      "It is late because it depends of the supplier, but you will have it tomorrow.",
+      include,
+      10,
+    );
+    expect(slip.correct).toBe(false);
+    expect(slip.slips.map((found) => found.said)).toEqual(["depends of"]);
+  });
+
+  it("matches whole words only", () => {
+    expect(gradeResponse("The suppliers said tomorrowish", include, 1).checks).toEqual([
+      { label: "why it is late", ok: false },
+      { label: "when it will be ready", ok: false },
+    ]);
   });
 });

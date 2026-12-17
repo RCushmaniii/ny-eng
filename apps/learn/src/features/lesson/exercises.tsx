@@ -3,8 +3,11 @@ import {
   gradeBuild,
   gradeDictation,
   gradeRephrase,
+  gradeResponse,
   gradeSpoken,
+  gradeWord,
   seededShuffle,
+  type ResponseGrade,
   type SpokenGrade,
   type WordMark,
 } from "./grade";
@@ -12,11 +15,15 @@ import {
   canRecognize,
   canSpeak,
   describeProblem,
+  FREE_ANSWER,
   listenOnce,
+  ONE_WORD,
+  READ_ALOUD,
   SLOW_RATE,
   speak,
   stopSpeaking,
   type ActiveRecognition,
+  type ListenOptions,
   type RecognitionProblem,
 } from "./speech";
 import type {
@@ -25,8 +32,10 @@ import type {
   ListenChooseExercise,
   ListenTypeExercise,
   Outcome,
+  RespondExercise,
   SayBetterExercise,
   SayExercise,
+  SayWordsExercise,
 } from "./types";
 
 interface ViewProps<T extends Exercise> {
@@ -274,9 +283,17 @@ const BLOCKING: readonly RecognitionProblem[] = [
   "unreachable",
 ];
 
-function useMicrophone(onHeard: (alternatives: string[]) => void) {
-  const [listening, setListening] = useState(false);
+/**
+ * `starting`: the learner tapped, and the browser is still opening the microphone (or asking
+ * permission). Anything said now is lost, so the interface says to wait.
+ * `live`: audio is being captured. Only now does the interface say "Speak now".
+ */
+type MicPhase = "idle" | "starting" | "live";
+
+function useMicrophone(onHeard: (alternatives: string[]) => void, options: ListenOptions) {
+  const [phase, setPhase] = useState<MicPhase>("idle");
   const [interim, setInterim] = useState("");
+  const [readyMs, setReadyMs] = useState<number | null>(null);
   const [problem, setProblem] = useState<RecognitionProblem | null>(
     canRecognize() ? null : "unsupported",
   );
@@ -287,7 +304,7 @@ function useMicrophone(onHeard: (alternatives: string[]) => void) {
   const cancel = (): void => {
     active.current?.cancel();
     active.current = null;
-    setListening(false);
+    setPhase("idle");
   };
 
   // Leaving the exercise, or hiding the page, stops listening and frees the microphone.
@@ -305,30 +322,40 @@ function useMicrophone(onHeard: (alternatives: string[]) => void) {
   }, []);
 
   const start = (): void => {
+    if (active.current !== null) return;
     stopSpeaking();
     setProblem(null);
     setInterim("");
-    setListening(true);
-    active.current = listenOnce({
-      onInterim: setInterim,
-      onHeard: (alternatives) => {
-        active.current = null;
-        setListening(false);
-        heardRef.current(alternatives);
+    setPhase("starting");
+    active.current = listenOnce(
+      {
+        onReady: (waitedMs) => {
+          setReadyMs(waitedMs);
+          setPhase("live");
+        },
+        onInterim: setInterim,
+        onHeard: (alternatives) => {
+          active.current = null;
+          setPhase("idle");
+          heardRef.current(alternatives);
+        },
+        onProblem: (found) => {
+          active.current = null;
+          setPhase("idle");
+          setProblem(found);
+        },
       },
-      onProblem: (found) => {
-        active.current = null;
-        setListening(false);
-        setProblem(found);
-      },
-    });
+      options,
+    );
   };
 
   const finish = (): void => active.current?.finish();
 
   return {
-    listening,
+    phase,
+    busy: phase !== "idle",
     interim,
+    readyMs,
     problem,
     blocked: problem !== null && BLOCKING.includes(problem),
     start,
@@ -336,32 +363,125 @@ function useMicrophone(onHeard: (alternatives: string[]) => void) {
   };
 }
 
-function MicButton({
-  listening,
-  onStart,
-  onFinish,
-  idleLabel,
-}: {
-  listening: boolean;
-  onStart(): void;
-  onFinish(): void;
-  idleLabel: string;
-}) {
+type Microphone = ReturnType<typeof useMicrophone>;
+
+/**
+ * The one microphone control. It never says "Speak now" before the microphone is capturing, and
+ * it shows the words as recognition hears them.
+ */
+function MicControl({ mic, idleLabel }: { mic: Microphone; idleLabel: string }) {
+  const { phase } = mic;
+  const label =
+    phase === "live"
+      ? "Speak now"
+      : phase === "starting"
+        ? "Getting the microphone ready…"
+        : idleLabel;
+  const onClick = (): void => {
+    if (phase === "idle") mic.start();
+    else if (phase === "live") mic.finish();
+  };
+
   return (
-    <button
-      type="button"
-      className={`mic-btn${listening ? " mic-btn--live" : ""}`}
-      onClick={listening ? onFinish : onStart}
-      aria-pressed={listening}
-    >
-      <MicIcon />
-      <span>{listening ? "Listening… tap when you finish" : idleLabel}</span>
-    </button>
+    <div className="mic-control">
+      <button
+        type="button"
+        className={`mic-btn mic-btn--${phase}`}
+        onClick={onClick}
+        aria-pressed={phase === "live"}
+        aria-disabled={phase === "starting"}
+      >
+        {phase === "live" ? <span className="mic-btn__dot" aria-hidden="true" /> : <MicIcon />}
+        <span>{label}</span>
+      </button>
+      <p className="mic-status" role="status">
+        {phase === "starting" && "Wait. Do not speak yet. If the browser asks, choose Allow."}
+        {phase === "live" && "Listening. Stop talking when you finish, or tap the button."}
+      </p>
+      {phase === "live" && (
+        <p className="interim">
+          <span className="heard__label">Hearing</span>
+          {mic.interim === "" ? "…" : mic.interim}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function YouSaid({ text }: { text: string }) {
+  return (
+    <p className="heard">
+      <span className="heard__label">You said</span> “{text}”
+    </p>
   );
 }
 
 const SPEECH_NOTE =
   "Recognition is done by your browser, which sends your voice to its own speech service. This app keeps no audio.";
+
+/* ---------- Microphone check, before the first exercise ---------- */
+
+const CHECK_SENTENCE = "Good morning, everyone.";
+/** Slower than this and the learner should know why the first words can go missing. */
+const SLOW_START_MS = 1_500;
+
+export function MicCheck({ onDone }: { onDone(): void }) {
+  const [heard, setHeard] = useState<string | null>(null);
+  const mic = useMicrophone((alternatives) => setHeard(alternatives[0] ?? ""), READ_ALOUD);
+  const seconds = mic.readyMs === null ? null : (mic.readyMs / 1000).toFixed(1);
+
+  return (
+    <div className="exercise">
+      <p className="exercise__context">
+        Tap the button and wait. When it turns green and says “Speak now”, say this:
+      </p>
+      <div className="say-target">
+        <p className="marked">{CHECK_SENTENCE}</p>
+      </div>
+
+      {!mic.blocked && (
+        <MicControl
+          mic={mic}
+          idleLabel={heard === null ? "Tap to test the microphone" : "Test again"}
+        />
+      )}
+
+      {heard !== null && !mic.busy && (
+        <div className="notice notice--ok" role="status">
+          <YouSaid text={heard} />
+          <p>
+            Your microphone works.
+            {seconds !== null && ` It was ready ${seconds} seconds after you tapped.`}
+            {mic.readyMs !== null &&
+              mic.readyMs > SLOW_START_MS &&
+              " That is slow, which is common with a Bluetooth headset."}{" "}
+            In every speaking exercise, wait for “Speak now” before you talk.
+          </p>
+        </div>
+      )}
+
+      {mic.problem !== null && (
+        <div className="notice notice--retry" role="status">
+          <p>{describeProblem(mic.problem)}</p>
+        </div>
+      )}
+
+      <div className="actions">
+        {heard !== null && !mic.busy && (
+          <button type="button" className="btn btn--primary lesson-check" onClick={onDone}>
+            Start the exercises
+          </button>
+        )}
+        {(heard === null || mic.blocked) && !mic.busy && (
+          <button type="button" className="btn btn--quiet" onClick={onDone}>
+            Continue without the microphone
+          </button>
+        )}
+      </div>
+      <p className="fine">{SPEECH_NOTE}</p>
+    </div>
+  );
+}
 
 /* ---------- Say the sentence ---------- */
 
@@ -376,6 +496,42 @@ function missedSummary(grade: SpokenGrade): string {
   return `Speech recognition caught ${caught} of ${total} words.`;
 }
 
+function SkipSpeaking({
+  blocked,
+  note,
+  onSkip,
+}: {
+  blocked: boolean;
+  note: string;
+  onSkip(reason: string): void;
+}) {
+  return (
+    <div className="actions actions--quiet">
+      {blocked ? (
+        <button
+          type="button"
+          className="btn btn--primary"
+          onClick={() =>
+            onSkip(
+              `Practised without a check, because speech recognition was not available. ${note}`,
+            )
+          }
+        >
+          I said it aloud
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="btn btn--quiet"
+          onClick={() => onSkip(`Skipped. Speaking was not checked. ${note}`)}
+        >
+          I can’t speak right now
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function Say({ exercise, locked, onSubmit }: ViewProps<SayExercise>) {
   const [grade, setGrade] = useState<SpokenGrade | null>(null);
   const [tries, setTries] = useState(0);
@@ -386,18 +542,20 @@ export function Say({ exercise, locked, onSubmit }: ViewProps<SayExercise>) {
     setGrade(result);
     setTries(attempt);
     if (result.pass) {
-      onSubmit({ status: "correct", explanation: exercise.note, given: result.heard });
+      onSubmit({
+        status: "correct",
+        explanation: exercise.note,
+        said: result.heard,
+      });
     } else if (attempt >= MAX_TRIES) {
       onSubmit({
         status: "incorrect",
         answer: exercise.text,
-        given: result.heard,
+        said: result.heard,
         explanation: `${missedSummary(result)} ${exercise.note}`,
       });
     }
-  });
-
-  const skip = (reason: string): void => onSubmit({ status: "unchecked", explanation: reason });
+  }, READ_ALOUD);
 
   return (
     <div className="exercise">
@@ -410,14 +568,12 @@ export function Say({ exercise, locked, onSubmit }: ViewProps<SayExercise>) {
       </div>
       <Clip text={exercise.text} label="Hear it" />
 
-      {grade !== null && !grade.pass && !locked && (
+      {grade !== null && !grade.pass && !locked && !mic.busy && (
         <div className="notice notice--retry" role="status">
+          <YouSaid text={grade.heard} />
           <p>
-            <strong>{missedSummary(grade)}</strong> We heard: “{grade.heard}”
-          </p>
-          <p>
-            Try {MAX_TRIES - tries} more {MAX_TRIES - tries === 1 ? "time" : "times"}. Listen to the
-            model first if it helps.
+            <strong>{missedSummary(grade)}</strong> Try {MAX_TRIES - tries} more{" "}
+            {MAX_TRIES - tries === 1 ? "time" : "times"}. Listen to the model first if it helps.
           </p>
         </div>
       )}
@@ -430,47 +586,276 @@ export function Say({ exercise, locked, onSubmit }: ViewProps<SayExercise>) {
 
       {!locked && !mic.blocked && (
         <>
-          <MicButton
-            listening={mic.listening}
-            onStart={mic.start}
-            onFinish={mic.finish}
-            idleLabel={tries === 0 ? "Tap and say it" : "Tap and try again"}
+          <MicControl
+            mic={mic}
+            idleLabel={tries === 0 ? "Tap, then say it" : "Tap, then try again"}
           />
-          {mic.listening && (
-            <p className="interim" aria-live="off">
-              {mic.interim === "" ? "…" : mic.interim}
-            </p>
-          )}
           <p className="fine">{SPEECH_NOTE}</p>
         </>
       )}
 
+      {!locked && !mic.busy && (
+        <SkipSpeaking
+          blocked={mic.blocked}
+          note={exercise.note}
+          onSkip={(reason) => onSubmit({ status: "unchecked", explanation: reason })}
+        />
+      )}
+    </div>
+  );
+}
+
+/* ---------- Say each word ---------- */
+
+const WORD_TRIES = 2;
+
+interface WordResult {
+  ok: boolean;
+  heard: string;
+}
+
+export function SayWords({ exercise, locked, onSubmit }: ViewProps<SayWordsExercise>) {
+  const [results, setResults] = useState<WordResult[]>([]);
+  const [tries, setTries] = useState(0);
+  const [lastHeard, setLastHeard] = useState<string | null>(null);
+  const index = results.length;
+  const current = exercise.words[index];
+
+  const record = (result: WordResult): void => {
+    const all = [...results, result];
+    setResults(all);
+    setTries(0);
+    setLastHeard(null);
+    if (all.length < exercise.words.length) return;
+
+    const missed = exercise.words.filter((_, i) => all[i]?.ok !== true).map((item) => item.word);
+    const checks = exercise.words.map((item, i) => ({
+      label: item.word,
+      ok: all[i]?.ok === true,
+      detail: `you said “${all[i]?.heard ?? ""}”`,
+    }));
+    onSubmit(
+      missed.length === 0
+        ? { status: "correct", explanation: exercise.note, checks }
+        : {
+            status: "incorrect",
+            answer: missed.join(", "),
+            explanation: `Speech recognition did not understand ${missed.length === 1 ? "that word" : "those words"} as you said ${missed.length === 1 ? "it" : "them"}. ${exercise.note}`,
+            checks,
+          },
+    );
+  };
+
+  const mic = useMicrophone((alternatives) => {
+    if (current === undefined) return;
+    const grade = gradeWord(current.word, current.accept ?? [], alternatives);
+    if (grade.pass) record({ ok: true, heard: grade.heard });
+    else if (tries + 1 >= WORD_TRIES) record({ ok: false, heard: grade.heard });
+    else {
+      setTries(tries + 1);
+      setLastHeard(grade.heard);
+    }
+  }, ONE_WORD);
+
+  return (
+    <div className="exercise">
+      <ol className="word-list" aria-label="Words in this exercise">
+        {exercise.words.map((item, i) => {
+          const result = results[i];
+          const state =
+            result === undefined ? (i === index ? "now" : "next") : result.ok ? "ok" : "miss";
+          return (
+            <li key={item.word} className={`word-chip word-chip--${state}`}>
+              <span className="word-chip__word">{item.word}</span>
+              {result !== undefined && (
+                <span className="word-chip__heard">
+                  {result.ok ? "Understood" : "Not understood"}: you said “{result.heard}”
+                </span>
+              )}
+              {result === undefined && i === index && <span className="word-chip__heard">Now</span>}
+            </li>
+          );
+        })}
+      </ol>
+
+      {current !== undefined && !locked && (
+        <>
+          <div className="say-target">
+            <p className="marked">{current.word}</p>
+            <p className="say-target__tip">{current.tip}</p>
+          </div>
+          <Clip key={current.word} text={current.word} label="Hear it" />
+
+          {lastHeard !== null && !mic.busy && (
+            <div className="notice notice--retry" role="status">
+              <YouSaid text={lastHeard} />
+              <p>
+                <strong>That is not “{current.word}”.</strong> Listen to the model, then try once
+                more.
+              </p>
+            </div>
+          )}
+
+          {mic.problem !== null && (
+            <div className="notice notice--retry" role="status">
+              <p>{describeProblem(mic.problem)}</p>
+            </div>
+          )}
+
+          {!mic.blocked && (
+            <>
+              <MicControl
+                mic={mic}
+                idleLabel={tries === 0 ? `Tap, then say “${current.word}”` : "Tap, then try again"}
+              />
+              <p className="fine">
+                Say only the word. This checks that speech recognition understands it. It cannot
+                score an accent, and it lets some mispronunciations through. {SPEECH_NOTE}
+              </p>
+            </>
+          )}
+
+          {!mic.busy && (
+            <SkipSpeaking
+              blocked={mic.blocked}
+              note={exercise.note}
+              onSkip={(reason) => onSubmit({ status: "unchecked", explanation: reason })}
+            />
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Answer out loud, in your own words ---------- */
+
+function responseExplanation(exercise: RespondExercise, grade: ResponseGrade): string {
+  const parts: string[] = [];
+  if (grade.tooShort) {
+    parts.push(
+      `That was ${grade.words} ${grade.words === 1 ? "word" : "words"}. A full answer here needs at least ${exercise.minWords}.`,
+    );
+  }
+  if (grade.used.length > 0) {
+    parts.push(
+      `You used ${grade.used.map((phrase) => `“${phrase}”`).join(" and ")} from this lesson.`,
+    );
+  }
+  parts.push(exercise.note);
+  parts.push(
+    "This check listens for key phrases and known errors. It can miss a good answer said another way, so compare yours with the model.",
+  );
+  return parts.join(" ");
+}
+
+export function Respond({ exercise, locked, onSubmit }: ViewProps<RespondExercise>) {
+  const inputId = useId();
+  const [typing, setTyping] = useState(!canRecognize());
+  const [text, setText] = useState("");
+
+  const mic = useMicrophone((alternatives) => setText(alternatives[0] ?? ""), FREE_ANSWER);
+  const useTyping = typing || mic.blocked;
+
+  const check = (event?: FormEvent): void => {
+    event?.preventDefault();
+    if (locked || text.trim() === "" || mic.busy) return;
+    const grade = gradeResponse(text, exercise.include, exercise.minWords, exercise.bonus);
+    const spoken = useTyping ? {} : { said: text.trim() };
+    onSubmit({
+      status: grade.correct ? "correct" : "incorrect",
+      answer: exercise.model,
+      open: true,
+      explanation: responseExplanation(exercise, grade),
+      checks: grade.checks.map((item) => ({
+        label: item.label,
+        ok: item.ok,
+        detail: item.ok ? "heard" : "not heard",
+      })),
+      fixes: grade.slips,
+      ...spoken,
+      ...(useTyping && !grade.correct ? { given: text.trim() } : {}),
+    });
+  };
+
+  return (
+    <form className="exercise" onSubmit={check}>
+      <p className="exercise__context">{exercise.situation}</p>
+      <figure className="question">
+        <blockquote>
+          <p>“{exercise.question}”</p>
+        </blockquote>
+        <figcaption>{exercise.speaker} asks</figcaption>
+      </figure>
+      <Clip text={exercise.question} label="Hear the question" />
+
+      <div className="include">
+        <p className="include__title">Answer in two or three sentences. Include:</p>
+        <ul>
+          {exercise.include.map((item) => (
+            <li key={item.label}>{item.label}</li>
+          ))}
+        </ul>
+      </div>
+
+      {useTyping ? (
+        <div className="field">
+          <label htmlFor={inputId}>Your answer</label>
+          <textarea
+            id={inputId}
+            rows={4}
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            readOnly={locked}
+            autoComplete="off"
+            spellCheck={false}
+          />
+          {mic.blocked && mic.problem !== null && (
+            <p className="fine">{describeProblem(mic.problem)} You can type your answer.</p>
+          )}
+        </div>
+      ) : (
+        <>
+          {!locked && (
+            <MicControl
+              mic={mic}
+              idleLabel={text === "" ? "Tap, then answer" : "Tap, then answer again"}
+            />
+          )}
+          {!mic.busy && text !== "" && !locked && <YouSaid text={text} />}
+          {mic.problem !== null && !locked && (
+            <div className="notice notice--retry" role="status">
+              <p>{describeProblem(mic.problem)}</p>
+            </div>
+          )}
+          {!locked && <p className="fine">{SPEECH_NOTE}</p>}
+        </>
+      )}
+
       {!locked && (
-        <div className="actions actions--quiet">
-          {mic.blocked ? (
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={() =>
-                skip(
-                  `Practised without a check, because speech recognition was not available. ${exercise.note}`,
-                )
-              }
-            >
-              I said it aloud
-            </button>
-          ) : (
+        <div className="actions">
+          <button
+            type="submit"
+            className="btn btn--primary lesson-check"
+            disabled={text.trim() === "" || mic.busy}
+          >
+            Check my answer
+          </button>
+          {!mic.blocked && canRecognize() && !mic.busy && (
             <button
               type="button"
               className="btn btn--quiet"
-              onClick={() => skip(`Skipped. Speaking was not checked. ${exercise.note}`)}
+              onClick={() => {
+                setTyping(!typing);
+                setText("");
+              }}
             >
-              I can’t speak right now
+              {typing ? "Speak instead" : "Type instead"}
             </button>
           )}
         </div>
       )}
-    </div>
+    </form>
   );
 }
 
@@ -497,39 +882,42 @@ export function SayBetter({ exercise, locked, onSubmit }: ViewProps<SayBetterExe
   const mic = useMicrophone((heard) => {
     setAlternatives(heard);
     setText(heard[0] ?? "");
-  });
+  }, READ_ALOUD);
+
+  const useTyping = typing || mic.blocked;
 
   const check = (event?: FormEvent): void => {
     event?.preventDefault();
-    if (locked || text.trim() === "") return;
+    if (locked || text.trim() === "" || mic.busy) return;
     // When the answer was spoken, a correct alternative from the recogniser counts.
-    const candidates = typing || alternatives.length === 0 ? [text] : alternatives;
+    const candidates = useTyping || alternatives.length === 0 ? [text] : alternatives;
     const grades = candidates.map((candidate) => ({
       candidate,
       grade: gradeRephrase(candidate, exercise.required, exercise.banned),
     }));
     const best = grades.find((entry) => entry.grade.correct) ?? grades[0];
     if (best === undefined) return;
+    const mine = useTyping ? { given: best.candidate } : { said: best.candidate };
     onSubmit(
       best.grade.correct
         ? {
             status: "correct",
             answer: exercise.model,
+            open: true,
             explanation: exercise.why,
-            given: best.candidate,
             spanish: exercise.spanish,
+            ...mine,
           }
         : {
             status: "incorrect",
             answer: exercise.model,
+            open: true,
             explanation: rephraseExplanation(exercise, best.grade.usedBanned, best.grade.tooShort),
-            given: best.candidate,
             spanish: exercise.spanish,
+            ...mine,
           },
     );
   };
-
-  const useTyping = typing || mic.blocked;
 
   return (
     <form className="exercise" onSubmit={check}>
@@ -560,19 +948,14 @@ export function SayBetter({ exercise, locked, onSubmit }: ViewProps<SayBetterExe
       ) : (
         <>
           {!locked && (
-            <MicButton
-              listening={mic.listening}
-              onStart={mic.start}
-              onFinish={mic.finish}
-              idleLabel={text === "" ? "Tap and say your version" : "Tap and say it again"}
+            <MicControl
+              mic={mic}
+              idleLabel={
+                text === "" ? "Tap, then say the corrected sentence" : "Tap, then say it again"
+              }
             />
           )}
-          {mic.listening && <p className="interim">{mic.interim === "" ? "…" : mic.interim}</p>}
-          {!mic.listening && text !== "" && (
-            <p className="heard">
-              <span className="heard__label">We heard</span> “{text}”
-            </p>
-          )}
+          {!mic.busy && text !== "" && !locked && <YouSaid text={text} />}
           {mic.problem !== null && !locked && (
             <div className="notice notice--retry" role="status">
               <p>{describeProblem(mic.problem)}</p>
@@ -587,11 +970,11 @@ export function SayBetter({ exercise, locked, onSubmit }: ViewProps<SayBetterExe
           <button
             type="submit"
             className="btn btn--primary lesson-check"
-            disabled={text.trim() === "" || mic.listening}
+            disabled={text.trim() === "" || mic.busy}
           >
             Check
           </button>
-          {!mic.blocked && canRecognize() && (
+          {!mic.blocked && canRecognize() && !mic.busy && (
             <button
               type="button"
               className="btn btn--quiet"

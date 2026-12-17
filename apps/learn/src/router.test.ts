@@ -9,8 +9,14 @@ describe("router", () => {
     expect(normalizePath("/lab/m19//")).toBe("/lab/m19");
   });
 
-  it("matches the two routes and nothing else", () => {
-    expect(matchRoute("/")).toBe("today");
+  it("opens the lesson at the root, and keeps the older lesson link working", () => {
+    expect(matchRoute("/")).toBe("lesson");
+    expect(matchRoute("/lesson")).toBe("lesson");
+    expect(matchRoute("/lesson/")).toBe("lesson");
+    expect(matchRoute("/today")).toBe("today");
+  });
+
+  it("matches the routes and nothing else", () => {
     expect(matchRoute("/lab/m19")).toBe("voiceLab");
     expect(matchRoute("/lab/m19/")).toBe("voiceLab");
     expect(matchRoute("/lab")).toBeNull();
@@ -18,7 +24,7 @@ describe("router", () => {
     expect(matchRoute("/LAB/M19")).toBeNull();
   });
 
-  it("has exactly the two routes the navigation links to", () => {
-    expect(Object.values(ROUTES).map((route) => route.path)).toEqual(["/", "/lesson", "/lab/m19"]);
+  it("has exactly three routes", () => {
+    expect(Object.values(ROUTES).map((route) => route.path)).toEqual(["/", "/today", "/lab/m19"]);
   });
 });

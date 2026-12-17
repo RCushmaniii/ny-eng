@@ -9,6 +9,9 @@ import type { Lesson } from "./types";
  * doubt), verb patterns (follow up with / on, depend on, explain something to someone),
  * reduced forms in fast speech (should've, I've) and past-tense endings (shipped, updated).
  *
+ * Speaking comes in three kinds, in the order Robert set on 2026-12-17: first a sentence to read
+ * aloud, then single words, then questions answered in the learner's own words.
+ *
  * Drafted for the preview. Robert has not reviewed it as the coach.
  */
 export const LESSON_1: Lesson = {
@@ -16,7 +19,7 @@ export const LESSON_1: Lesson = {
   unit: "Unit 1 · Status updates",
   title: "It’s going to be late",
   summary: "Understand a delay the first time you hear it, and report one without overpromising.",
-  minutes: 8,
+  minutes: 12,
   phrases: [
     { phrase: "push back (a date)", meaning: "move it later" },
     { phrase: "hold off on (something)", meaning: "wait before doing it" },
@@ -28,6 +31,15 @@ export const LESSON_1: Lesson = {
     { phrase: "eventually", meaning: "in the end, at some point (not “eventualmente”)" },
   ],
   exercises: [
+    {
+      id: "l1-checked-updated",
+      kind: "say",
+      skill: "speaking",
+      focus: "Past-tense endings",
+      text: "We checked everything and updated the client.",
+      watch: ["checked", "updated"],
+      note: "“Checked” ends in /t/ and is one syllable, never “check-ed”. “Updated” ends in /ɪd/ and has three. If the ending is swallowed, a listener hears the present tense.",
+    },
     {
       id: "l1-pushed-back",
       kind: "listen-choose",
@@ -71,6 +83,35 @@ export const LESSON_1: Lesson = {
       why: "You follow up with a person and on an issue. “Follow up to the supplier” and “follow up the supplier” are both wrong.",
     },
     {
+      id: "l1-words",
+      kind: "say-words",
+      skill: "speaking",
+      focus: "Words that get mispronounced in status updates",
+      words: [
+        {
+          word: "schedule",
+          tip: "SKEH-jool. Two syllables, and it starts on the s: no vowel in front of it.",
+        },
+        {
+          word: "postponed",
+          tip: "post-POHND. Two syllables. The ending is only a /d/, never “post-pon-ed”.",
+        },
+        {
+          word: "Wednesday",
+          tip: "WENZ-day. Two syllables. The first d is silent.",
+        },
+        {
+          word: "comfortable",
+          tip: "KUMF-ter-bul. Three syllables, not four: the “or” disappears.",
+        },
+        {
+          word: "thoroughly",
+          tip: "THUR-oh-lee. Start with the tongue between the teeth: “th”, not “t” or “s”.",
+        },
+      ],
+      note: "Each of these gains a syllable or loses a sound in a Spanish accent: “es-schedule”, “post-pon-ed”, “Wed-nes-day”, “com-for-ta-ble”. A listener hears the extra syllable before the word.",
+    },
+    {
       id: "l1-shouldve",
       kind: "listen-type",
       skill: "listening",
@@ -80,15 +121,6 @@ export const LESSON_1: Lesson = {
       accept: ["We should have flagged it sooner."],
       strict: ["should", "have", "flagged"],
       note: "In fast speech “should have” sounds like “should of”. It is always written “should have” or “should’ve”. To “flag” a problem is to point it out early.",
-    },
-    {
-      id: "l1-checked-updated",
-      kind: "say",
-      skill: "speaking",
-      focus: "Past-tense endings",
-      text: "We checked everything and updated the client.",
-      watch: ["checked", "updated"],
-      note: "“Checked” ends in /t/ and is one syllable, never “check-ed”. “Updated” ends in /ɪd/ and has three. If the ending is swallowed, a listener hears the present tense.",
     },
     {
       id: "l1-hold-off",
@@ -122,6 +154,15 @@ export const LESSON_1: Lesson = {
       ],
     },
     {
+      id: "l1-running-behind",
+      kind: "say",
+      skill: "speaking",
+      focus: "A full update, in one breath",
+      text: "The delivery is running behind schedule, and I’ll confirm the new date tomorrow.",
+      watch: ["running", "behind", "schedule", "confirm"],
+      note: "Stress the news: BEHIND schedule, NEW date. “Schedule” starts with /sk/ in American English. Do not add a vowel before it.",
+    },
+    {
       id: "l1-actually",
       kind: "say-better",
       skill: "vocabulary",
@@ -137,6 +178,40 @@ export const LESSON_1: Lesson = {
       why: "“Actually” means “in fact”. For “actualmente” say “currently” or “right now”. And you work on a project, not in it.",
       spanish:
         "“Actually” no significa “actualmente”, significa “en realidad”. Para “actualmente” usa “currently” o “right now”. Además, en inglés trabajas “on” un proyecto, no “in”.",
+    },
+    {
+      id: "l1-where-are-we",
+      kind: "respond",
+      skill: "speaking",
+      focus: "Report a delay in your own words",
+      situation:
+        "The client report was due this morning and it is not finished. The supplier sent you the data late. You can finish tomorrow morning.",
+      speaker: "Your manager",
+      question: "Where are we with the client report?",
+      include: [
+        {
+          label: "why it is late",
+          any: [
+            "because",
+            "since",
+            "due to",
+            "so",
+            "supplier",
+            "data",
+            "waiting on",
+            "waiting for",
+          ],
+        },
+        {
+          label: "when it will be ready",
+          any: ["tomorrow", "in the morning", "first thing", "by nine", "by ten", "by noon"],
+        },
+      ],
+      minWords: 14,
+      bonus: ["running behind", "behind schedule", "get back to you", "at the latest", "follow up"],
+      model:
+        "It’s running behind, I’m afraid. The supplier got us the data late, so you’ll have it by tomorrow morning at the latest.",
+      note: "A good update has three parts: where it stands, why, and the new time. Say the new time last, so it is what your manager remembers.",
     },
     {
       id: "l1-wouldnt-promise",
@@ -293,13 +368,51 @@ export const LESSON_1: Lesson = {
       ],
     },
     {
-      id: "l1-running-behind",
-      kind: "say",
+      id: "l1-can-we-launch",
+      kind: "respond",
       skill: "speaking",
-      focus: "A full update, in one breath",
-      text: "The delivery is running behind schedule, and I’ll confirm the new date tomorrow.",
-      watch: ["running", "behind", "schedule", "confirm"],
-      note: "Stress the news: BEHIND schedule, NEW date. “Schedule” starts with /sk/ in American English. Do not add a vowel before it.",
+      focus: "Say “not yet” without saying no",
+      situation:
+        "The launch is planned for Monday. Testing ends on Thursday and nobody knows the result yet. You will know on Thursday afternoon.",
+      speaker: "A colleague from sales",
+      question: "So can I tell the customer we’re launching on Monday?",
+      include: [
+        {
+          label: "that it is not certain yet",
+          any: [
+            "not yet",
+            "not sure",
+            "not certain",
+            "not confirmed",
+            "depends on",
+            "depend on",
+            "hold off",
+            "too early",
+            "too soon",
+            "can not promise",
+            "can not confirm",
+            "would not promise",
+            "would not tell",
+            "do not tell",
+            "unless",
+            "as long as",
+            "provided",
+            "if the tests",
+            "if testing",
+            "might",
+            "may",
+          ],
+        },
+        {
+          label: "when you will know",
+          any: ["thursday", "after the tests", "once the tests", "when the tests", "once testing"],
+        },
+      ],
+      minWords: 14,
+      bonus: ["hold off", "depends on", "get back to you", "at the earliest", "would not promise"],
+      model:
+        "I’d hold off on that. It depends on how the tests go, and I’ll know by Thursday afternoon. I’ll get back to you then.",
+      note: "You did not say no. You said what it depends on and when you will know, which lets your colleague plan.",
     },
   ],
 };

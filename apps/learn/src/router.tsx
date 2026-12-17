@@ -1,15 +1,22 @@
 /**
  * Minimal path router: History API plus `popstate`, with a typed route table.
  * No dependency, no nested routes, no loaders. Three screens do not need more.
+ *
+ * The lesson is the front door. The two screens from the first build (the Today dashboard and
+ * the M19 recording rig) are still routed for the device test, and nothing links to them: the
+ * rig shows a simulated transcript, which a learner reads as "it did not hear me".
  */
 
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
 export const ROUTES = {
-  today: { path: "/", title: "Today" },
-  lesson: { path: "/lesson", title: "Lesson 1" },
+  lesson: { path: "/", title: "Lesson 1" },
+  today: { path: "/today", title: "Today" },
   voiceLab: { path: "/lab/m19", title: "M19 voice test" },
 } as const;
+
+/** Older links to the lesson keep working. */
+const ALIASES: Readonly<Record<string, RouteId>> = { "/lesson": "lesson" };
 
 export type RouteId = keyof typeof ROUTES;
 
@@ -30,7 +37,7 @@ export function matchRoute(pathname: string): RouteId | null {
   for (const id of Object.keys(ROUTES) as RouteId[]) {
     if (ROUTES[id].path === normalized) return id;
   }
-  return null;
+  return ALIASES[normalized] ?? null;
 }
 
 const NAVIGATE_EVENT = "ee:navigate";

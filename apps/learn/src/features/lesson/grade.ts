@@ -253,6 +253,125 @@ export function gradeRephrase(
   };
 }
 
+export interface WordGrade {
+  pass: boolean;
+  /** Recognition's first guess, as returned. */
+  heard: string;
+}
+
+/**
+ * A single word passes when recognition's first guess is that word and nothing else.
+ *
+ * Lower guesses do not count: they are where the recogniser lists what it decided against, and
+ * for a pair such as launch and lunch that list holds both. Extra words do not count either:
+ * measured 2026-12-17 in Chrome, "eschedule" (the vowel Spanish speakers add before s) came back
+ * as "a schedule" and "the schedule", so the extra word is the mispronunciation showing.
+ *
+ * What this cannot do: recognition repairs many mispronunciations before returning them. In the
+ * same measurement "postpone-ed" came back as "postponed" and "come-for-table" as
+ * "comfortable". A pass means "understood", never "pronounced well".
+ */
+export function gradeWord(
+  word: string,
+  accept: readonly string[],
+  alternatives: readonly string[],
+): WordGrade {
+  const heard = alternatives[0] ?? "";
+  // "dead line" for "deadline" is the same sound, split differently.
+  const said = tokens(heard).join("");
+  const pass =
+    said !== "" && [word, ...accept].some((candidate) => tokens(candidate).join("") === said);
+  return { pass, heard };
+}
+
+/** An error Spanish speakers carry into English, and the natural form. */
+export interface Slip {
+  said: string;
+  better: string;
+}
+
+const SLIPS: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\bexplain (me|us)\b/, "explain it to me, or walk me through it"],
+  [/\b(have|has|had|got) (a|one|some|any|a few|many) doubts?\b/, "have a question"],
+  [/\bdepend(s|ed|ing)? (of|from)\b/, "depends on"],
+  [/\b(am|are|is|was|were) (not )?agree\b/, "I agree, I don’t agree (no “am”)"],
+  [/\bpeople (is|was|has)\b/, "people are, people were, people have"],
+  [/\bin this moment\b/, "at the moment, or right now"],
+  [
+    /\bthe (last|next) (week|month|year) (i|we|you|they|he|she|it)\b/,
+    "last week, next week (no “the”)",
+  ],
+  [/\bmake (a|one|some|any) questions?\b/, "ask a question"],
+  [/\b(said|told to|say) (me|us|him|her|them)\b/, "told me"],
+  [
+    /\bmore (late|early|easy|fast|big|cheap|soon)\b/,
+    "later, earlier, easier, faster, bigger, cheaper, sooner",
+  ],
+  [/\bwill can\b/, "will be able to"],
+  [
+    /\bsince (one|two|three|four|five|six|seven|eight|nine|ten|a few|some|many) (minutes|hours|days|weeks|months|years)\b/,
+    "for two days (“since” needs a starting point)",
+  ],
+  [
+    /\b(an advice|advices|informations|an information|a feedback|feedbacks)\b/,
+    "advice, information, feedback (no “a”, no plural)",
+  ],
+  [/\bassist(ed|ing)? to\b/, "attend (a meeting)"],
+  [
+    /\bfor (finish|send|confirm|solve|know|see|do|make)\b/,
+    "to finish, to send (purpose takes “to”)",
+  ],
+];
+
+/** Finds known Spanish-speaker errors in a spoken or typed answer. */
+export function findSlips(text: string): Slip[] {
+  const haystack = normalize(text);
+  const found: Slip[] = [];
+  for (const [pattern, better] of SLIPS) {
+    const match = pattern.exec(haystack);
+    if (match !== null) found.push({ said: match[0], better });
+  }
+  return found;
+}
+
+export interface ResponseGrade {
+  correct: boolean;
+  /** Words in the answer. */
+  words: number;
+  tooShort: boolean;
+  /** One per `include` item, in order. */
+  checks: Array<{ label: string; ok: boolean }>;
+  slips: Slip[];
+  /** Bonus phrases the learner used. */
+  used: string[];
+}
+
+/**
+ * A free spoken answer passes when it is long enough, contains every required part and none of
+ * the known errors. It is a keyword check: a good answer phrased another way can miss it.
+ */
+export function gradeResponse(
+  text: string,
+  include: ReadonlyArray<{ label: string; any: readonly string[] }>,
+  minWords: number,
+  bonus: readonly string[] = [],
+): ResponseGrade {
+  const haystack = ` ${normalize(text)} `;
+  const has = (phrase: string): boolean => haystack.includes(` ${normalize(phrase)} `);
+  const words = tokens(text).length;
+  const checks = include.map((item) => ({ label: item.label, ok: item.any.some(has) }));
+  const slips = findSlips(text);
+  const tooShort = words < minWords;
+  return {
+    correct: !tooShort && checks.every((check) => check.ok) && slips.length === 0,
+    words,
+    tooShort,
+    checks,
+    slips,
+    used: bonus.filter(has),
+  };
+}
+
 export function gradeBuild(
   chosen: readonly string[],
   answers: ReadonlyArray<readonly string[]>,

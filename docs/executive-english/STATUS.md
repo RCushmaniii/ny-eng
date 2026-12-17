@@ -1,6 +1,6 @@
 # Executive English: status
 
-**Last updated:** Wednesday 16 December 2026, 22:05 Guadalajara.
+**Last updated:** Thursday 17 December 2026, 10:30 Guadalajara.
 **Branch:** `feat/executive-english-foundation`, local only. Nothing is pushed, merged or deployed.
 
 The plan is in [PLAN.md](./PLAN.md). Every task and its evidence is in [BACKLOG.md](./BACKLOG.md).
@@ -31,44 +31,80 @@ What that means for everything below:
   written. The brief's eight-minute session (listen, repair a phrase, say a line, respond) is the
   part that matches.
 
-### Lesson 1, "It's going to be late" (built, awaiting Robert's review as the coach)
+### Second review, 17 December 2026: speaking rebuilt
 
-Open http://localhost:5180/lesson after `npm --prefix apps/learn run dev`. Thirteen exercises,
-one per screen, about eight minutes, with a progress bar, instant feedback and missed items
-returning at the end:
+Robert tried the preview and reported four things. Each had a cause in the build:
+
+| What Robert met | Cause | What changed |
+| --- | --- | --- |
+| "Answer the question, and then there's no question there" and "a transcript example... why not show what the person said" | He had opened **Voice test** in the navigation: the first build's recording rig, which shows a finance case and a simulated transcript | Nothing links to that screen or to Today any more. The lesson is the front door (`/`). `render.test.ts` fails if the header links to either |
+| "It didn't start recording right away... it missed the majority of my words" | The button said "Listening" the instant it was tapped. Chrome fires its `start` event 1 ms after `start()`, before the microphone is open | The button now says "Getting the microphone ready" until Chrome reports `audiostart`, and only then "Speak now". A microphone check before the first exercise takes the permission question and reports how long the microphone took |
+| "Give the person what to say... I would start with that first" | Speaking was two sentences among thirteen exercises, the first one fourth | The first exercise is a sentence to read aloud. `lesson.test.ts` enforces the order: given sentence, then words, then impromptu |
+| "Some of it should practise actual words" and "some of it should be impromptu speaking" | Neither existed | Two new exercise types: **Say each word** and **Answer out loud** |
+
+Every speaking screen now shows **what was actually heard**, word for word ("You said ..."),
+before and after it is checked.
+
+### Lesson 1, "It's going to be late" (rebuilt, awaiting Robert's second try)
+
+Open http://localhost:5180/ after `npm --prefix apps/learn run dev`. A microphone check, then
+sixteen exercises, one per screen, about twelve minutes. Seven are spoken:
 
 | Type | Count | What it trains |
 | --- | --- | --- |
-| Listen, then choose | 5 | Phrasal verbs (pushed back, hold off, sign off), hedged commitments, the false friend "eventually", replying without overpromising. Nothing is shown before it is heard |
+| Say this sentence | 2 | A given sentence, read aloud. Past-tense endings and a two-clause update. Three tries; missed words are marked in the sentence |
+| Say each word | 1 (five words) | schedule, postponed, Wednesday, comfortable, thoroughly. Each has a model to hear, a tip, two tries, and its own result |
+| Answer out loud | 2 | A situation, a question that is shown and spoken, and what to include. The learner composes the answer. Checked for length, the required parts and fifteen known Spanish-speaker errors ("depends of", "explain me", "I have a doubt") |
+| Say it better | 2 | Fix a sentence a Spanish speaker tends to produce, spoken or typed, with a short note in Mexican Spanish |
+| Listen, then choose | 5 | Phrasal verbs, hedged commitments, the false friend "eventually". Nothing is shown before it is heard, and the right answer never repeats the audio |
 | Type what you hear | 2 | Reduced forms in fast speech ("should've" is not "should of") |
-| Say this sentence | 2 | Past-tense endings and a two-clause update, checked by speech recognition |
-| Say it better | 2 | The errors Spanish speakers make ("actually" for "actualmente", "I have a doubt", "explain me"), spoken or typed, with a short note in Mexican Spanish |
-| Build the sentence | 2 | Verb patterns (follow up with / on, depends on) from word tiles with trap tiles |
+| Build the sentence | 2 | Verb patterns from word tiles with trap tiles |
 
 **Speech recognition is the browser's own** (the Web Speech API): free, no account, no service of
 ours. In Chrome and Edge the audio goes to the browser vendor's speech service; the app receives
 only text and stores nothing. Firefox has none, so each speaking exercise can also be typed or
 skipped, and a skipped one is reported as "practised, not checked", never as right or wrong.
 
-**Listening audio is the device's own voice** for now. That is the weak point: on this laptop
-Chrome and Edge chose "Microsoft David", which is robotic. Pre-rendering the thirteen lines once
-with a natural voice needs Robert's approval because the voice service is paid (EE-052).
+**What this recognition cannot do, measured 2026-12-17.** It answers "was this understood?", not
+"was this pronounced well?". Google's recogniser repairs many mispronunciations before returning
+them. With synthetic voices as the microphone:
 
-**Measured with real Chrome speech recognition on 2026-12-16**, using synthetic Windows voices as
-the microphone (36 of 36 checks, two voices):
+| Said | Chrome returned | Caught? |
+| --- | --- | --- |
+| "eschedule" (vowel added before the s) | "a schedule", "the schedule" | Yes: the extra word fails the check |
+| "wed-ness-day" | "what nesting" (one voice), "Wednesday" (the other) | One of two |
+| "postpone-ed" | "postponed" (one voice), nothing (the other) | No |
+| "come-for-table" | "comfortable" | No |
+| "launch" said correctly | "launch" (one voice), nothing (the other) | Unreliable, so it was removed from the drill |
 
-- A correctly spoken sentence passes; the same sentence with both endings dropped is caught and the
-  missed words are named.
-- A two-clause sentence and a two-sentence answer are heard whole. They were cut at the first pause
-  until recognition was switched to continuous mode with a 1.8-second silence limit.
-- "I have a doubt. Can you explain me the new process?" spoken aloud is flagged with both errors
-  named.
-- "Shipped the" cannot be checked from a transcript: Chrome heard "ship the" for a voice that said
-  "shipped", and offered "shipped" as a second guess for a voice that said "ship". The sentence was
-  replaced with "checked everything and updated", which both voices passed and failed correctly,
-  and watched words are now judged on the recogniser's first guess only.
+So the word drill is honest practice with a model and a floor ("a listener would understand
+you"), and the screen says it cannot score an accent. Scoring pronunciation sound by sound needs a
+pronunciation-assessment service, which is paid and receives the audio: that is Robert's decision
+(EE-054).
 
-Not measured: a real person's voice, a Mexican accent, a phone, Safari. EE-021 covers those.
+**Listening audio is the device's own voice** for now, which in automated Chrome and Edge on this
+laptop was the robotic "Microsoft David". Pre-rendering the lines once with a natural voice needs
+Robert's approval because the voice service is paid (EE-052).
+
+**Measured with real Chrome speech recognition**, synthetic Windows voices as the microphone:
+
+- 2026-12-17: Chrome's ordinary `start()` path goes "getting ready" then "Speak now" in that
+  order; `audiostart` arrives 0.1 to 0.2 seconds after the tap with a test microphone. A real
+  microphone, a Bluetooth headset above all, can take much longer, which is why the screen waits
+  for the event and not for a timer.
+- 2026-12-17: all 81 checks of the lesson's speaking screens pass across two voices: the microphone
+  check, a sentence spoken four seconds after the tap, a word understood, a word rejected, an
+  impromptu answer accepted, a two-word answer rejected, an answer with two 2.5-second thinking
+  pauses heard whole (it was cut at the first pause until the silence limit for free answers was
+  raised to 3.5 seconds), and an answer with Spanish-speaker errors flagged.
+- Google returned nothing at all in one of about forty recognitions run through the lesson, and
+  heard the same file on three re-runs. The screen then says nothing was heard, and the try is not
+  counted.
+- 2026-12-16: "shipped the" cannot be checked from a transcript, so that sentence was replaced, and
+  watched words are judged on the recogniser's first guess only.
+
+Not measured: a real person's voice, a Mexican accent, a real microphone's start time, a phone,
+Safari. EE-021 covers those.
 
 ## Where we are
 
@@ -76,8 +112,8 @@ Stage S0 (foundation) is built. Stage S1 (validate demand) is **blocked on EE-05
 sample was rejected. Stage S2 (prove the voice path) now has speech recognition working in a real
 desktop browser and is waiting on a real-phone test.
 
-**Next step, and it is Robert's:** do Lesson 1 aloud in Chrome (eight minutes) and say whether this
-is the product. Everything after that depends on it.
+**Next step, and it is Robert's:** do the rebuilt Lesson 1 aloud in Chrome (about twelve minutes)
+and say whether the three kinds of speaking are right. Everything after that depends on it.
 
 ## What exists, by how real it is
 
@@ -90,8 +126,9 @@ is the product. Everything after that depends on it.
 | 60-second CEO challenge, English | `/en/executive-english/ceo-challenge/` |
 | 60-second CEO challenge, Mexican Spanish guidance with English practice | `/es/ingles-ejecutivo/reto-direccion/` |
 | A pointer strip to the new pages on the courses hub and the free executive course, both languages | `/en/courses/`, `/es/cursos/`, `/en/course/executive/`, `/es/curso/ejecutivo/` |
-| Learning app, Today screen with a new-learner and a returning-learner fixture | `apps/learn`, `http://localhost:5180/` |
-| Learning app, voice test: record, play back, discard, retry, typed alternative | `apps/learn`, `http://localhost:5180/lab/m19` |
+| Learning app, Lesson 1 | `apps/learn`, `http://localhost:5180/` |
+| Learning app, Today screen with a new-learner and a returning-learner fixture (first build, no longer linked) | `apps/learn`, `http://localhost:5180/today` |
+| Learning app, recording rig for the device test (first build, no longer linked) | `apps/learn`, `http://localhost:5180/lab/m19` |
 
 The challenge is self-assessed by design: it plays five pre-recorded clips, asks three questions,
 times a briefing if the learner wants, and offers a model answer. It never uses the microphone, an
@@ -133,7 +170,7 @@ The learning app:
 npm --prefix apps/learn run dev
 ```
 
-Then open http://localhost:5180/ and http://localhost:5180/lab/m19
+Then open http://localhost:5180/
 
 Screenshots taken on 16 December 2026 are in [screenshots/](./screenshots/).
 

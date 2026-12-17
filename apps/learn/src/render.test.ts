@@ -94,21 +94,21 @@ describe("M19 voice test screen", () => {
 });
 
 describe("chrome", () => {
-  it("has exactly three navigation links and the preview strip", () => {
-    const html = renderToStaticMarkup(createElement(SiteHeader, { current: "today" }));
-    expect(count(html, /<a /g)).toBe(3);
+  // Robert opened the old recording rig from the navigation and met a simulated transcript.
+  // Nothing in the header may lead there again.
+  it("links only to the lesson, and shows the preview strip", () => {
+    const html = renderToStaticMarkup(createElement(SiteHeader));
+    expect(count(html, /<a /g)).toBe(1);
     expect(html).toContain('href="/"');
-    expect(html).toContain('href="/lesson"');
-    expect(html).toContain('href="/lab/m19"');
-    expect(html).toMatch(/aria-current="page"[^>]*>Today/);
-    expect(html).toContain(
-      "Development preview · fictional learner · nothing is saved · no account",
-    );
+    expect(html).not.toContain("/lab/m19");
+    expect(html).not.toContain("/today");
+    expect(html).toContain("Development preview · nothing is saved · no account");
   });
 
-  it("links the not-found view back to Today", () => {
+  it("links the not-found view back to the lesson", () => {
     const html = renderToStaticMarkup(createElement(NotFound));
     expect(count(html, /<h1[\s>]/g)).toBe(1);
     expect(html).toContain('href="/"');
+    expect(html).not.toContain("/lab/m19");
   });
 });

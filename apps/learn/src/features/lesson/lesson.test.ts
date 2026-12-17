@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  findSlips,
   gradeBuild,
   gradeDictation,
   gradeRephrase,
+  gradeResponse,
   gradeSpoken,
+  gradeWord,
   seededShuffle,
   tokens,
 } from "./grade";
@@ -41,6 +44,68 @@ describe("lesson 1 content", () => {
     expect(new Set(exercises.map((e) => e.id)).size).toBe(exercises.length);
     expect(exercises.filter((e) => e.skill === "listening").length).toBeGreaterThanOrEqual(5);
     expect(of("say").length + of("say-better").length).toBeGreaterThanOrEqual(4);
+  });
+
+  // Robert, 2026-12-17: speaking starts with a sentence the learner is given, as in Duolingo;
+  // then some single words; then some questions answered without a script.
+  it("opens with a given sentence, and has words and impromptu questions after it", () => {
+    expect(exercises[0]?.kind).toBe("say");
+    const firstOf = (kind: Exercise["kind"]) => exercises.findIndex((e) => e.kind === kind);
+    expect(firstOf("say-words")).toBeGreaterThan(firstOf("say"));
+    expect(firstOf("respond")).toBeGreaterThan(firstOf("say-words"));
+    expect(of("say-words").length).toBeGreaterThanOrEqual(1);
+    expect(of("respond").length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("drills single words, each with a tip, and accepts each as said", () => {
+    for (const exercise of of("say-words")) {
+      expect(exercise.words.length, exercise.id).toBeGreaterThanOrEqual(4);
+      const words = exercise.words.map((item) => item.word.toLowerCase());
+      expect(new Set(words).size, exercise.id).toBe(words.length);
+      for (const item of exercise.words) {
+        expect(tokens(item.word), item.word).toHaveLength(1);
+        expect(item.tip.length, item.word).toBeGreaterThan(20);
+        expect(gradeWord(item.word, item.accept ?? [], [item.word]).pass, item.word).toBe(true);
+        expect(gradeWord(item.word, item.accept ?? [], ["something else"]).pass, item.word).toBe(
+          false,
+        );
+      }
+    }
+  });
+
+  // Robert, 2026-12-17: "he said answer the question and then there's no question there".
+  it("asks every impromptu question in so many words, and says what to include", () => {
+    for (const exercise of of("respond")) {
+      expect(exercise.question.trim(), exercise.id).toMatch(/\?$/);
+      expect(exercise.speaker, exercise.id).not.toBe("");
+      expect(exercise.situation.length, exercise.id).toBeGreaterThan(40);
+      expect(exercise.include.length, exercise.id).toBeGreaterThanOrEqual(2);
+      expect(exercise.question, exercise.id).not.toMatch(/\d/);
+    }
+  });
+
+  it("passes its own model answers, and fails a bare yes or the question read back", () => {
+    for (const exercise of of("respond")) {
+      const grade = (text: string) =>
+        gradeResponse(text, exercise.include, exercise.minWords, exercise.bonus);
+      expect(grade(exercise.model), exercise.id).toMatchObject({ correct: true, slips: [] });
+      expect(grade(exercise.model).used.length, exercise.id).toBeGreaterThanOrEqual(1);
+      expect(grade("Yes, sure.").correct, exercise.id).toBe(false);
+      expect(grade(exercise.question).correct, exercise.id).toBe(false);
+      expect(findSlips(exercise.situation), exercise.id).toEqual([]);
+    }
+  });
+
+  // The situation gives the facts. It must not hand over the phrases the lesson teaches.
+  it("does not put the lesson's phrases into the situation the learner reads", () => {
+    for (const exercise of of("respond")) {
+      const given = ` ${tokens(`${exercise.situation} ${exercise.question}`).join(" ")} `;
+      for (const phrase of exercise.bonus) {
+        expect(given, `${exercise.id} gives away “${phrase}”`).not.toContain(
+          ` ${tokens(phrase).join(" ")} `,
+        );
+      }
+    }
   });
 
   it("gives every listening question four options and exactly one right answer", () => {

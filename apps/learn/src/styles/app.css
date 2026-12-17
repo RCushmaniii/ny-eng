@@ -199,6 +199,15 @@ main:focus {
   gap: var(--space-1) var(--space-3);
 }
 
+.brand__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  color: inherit;
+  text-decoration: none;
+}
+
 .brand__wordmark {
   font-family: var(--font-display);
   font-weight: 600;
@@ -315,6 +324,15 @@ main:focus {
   align-items: center;
   min-height: var(--control-size);
   font-weight: 600;
+}
+
+button.text-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ee-teal-700);
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .not-found {
@@ -1609,13 +1627,18 @@ main:focus {
 
 /* Microphone */
 
+.mic-control {
+  display: grid;
+  gap: var(--space-2);
+}
+
 .mic-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   width: 100%;
-  min-height: 3.75rem;
+  min-height: 4rem;
   padding: 0.75rem 1.25rem;
   background: var(--ee-surface);
   border: 2px solid var(--ee-teal-700);
@@ -1626,29 +1649,63 @@ main:focus {
   cursor: pointer;
 }
 
-.mic-btn:hover {
+.mic-btn--idle:hover {
   background: var(--ee-teal-100);
 }
 
+/* Tapped, microphone not open yet: plainly not a "go" state. */
+.mic-btn--starting {
+  background: var(--ee-paper);
+  border-color: var(--ee-muted);
+  border-style: dashed;
+  color: var(--ee-muted);
+  cursor: progress;
+}
+
+/* Capturing: the only state that says "Speak now". */
 .mic-btn--live {
-  background: var(--ee-navy-900);
-  border-color: var(--ee-navy-900);
+  background: var(--ee-teal-700);
+  border-color: var(--ee-teal-700);
   color: var(--ee-surface);
+  font-size: 1.25rem;
   animation: mic-pulse 1.4s ease-in-out infinite;
 }
 
 .mic-btn--live:hover {
-  background: var(--ee-navy-700);
+  background: var(--ee-teal-600);
+}
+
+.mic-btn__dot {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--ee-surface);
+  animation: mic-dot 1s ease-in-out infinite;
+}
+
+.mic-status {
+  min-height: 1.5em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ee-ink);
+  text-align: center;
 }
 
 @keyframes mic-pulse {
   50% {
-    box-shadow: 0 0 0 6px rgb(7 94 86 / 22%);
+    box-shadow: 0 0 0 7px rgb(7 94 86 / 22%);
+  }
+}
+
+@keyframes mic-dot {
+  50% {
+    opacity: 0.35;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mic-btn--live {
+  .mic-btn--live,
+  .mic-btn__dot {
     animation: none;
   }
 
@@ -1678,6 +1735,157 @@ main:focus {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ee-muted);
+}
+
+.notice--ok {
+  background: var(--ee-teal-100);
+  border-color: var(--ee-teal-700);
+}
+
+.say-target__tip {
+  margin-top: var(--space-2);
+  font-size: 1rem;
+  color: var(--ee-ink);
+}
+
+/* Word drill */
+
+.word-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.word-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--ee-line);
+  border-left: 4px solid var(--ee-line);
+  border-radius: 0 10px 10px 0;
+  color: var(--ee-muted);
+}
+
+.word-chip__word {
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.word-chip__heard {
+  font-size: 0.875rem;
+}
+
+.word-chip--now {
+  border-color: var(--ee-navy-800);
+  color: var(--ee-navy-900);
+}
+
+.word-chip--ok {
+  border-color: var(--ee-teal-700);
+  background: var(--ee-teal-100);
+  color: var(--ee-teal-700);
+}
+
+.word-chip--miss {
+  border-color: var(--ee-amber-700);
+  border-left-style: dashed;
+  background: var(--ee-amber-100);
+  color: var(--ee-amber-700);
+}
+
+/* Spoken answer in the learner's own words */
+
+.question {
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--ee-navy-900);
+  border-radius: var(--control-radius);
+  color: var(--ee-surface);
+}
+
+.question blockquote {
+  margin: 0;
+}
+
+.question blockquote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4.6vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.question figcaption {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--ee-teal-300);
+}
+
+.include {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.include__title {
+  font-weight: 700;
+  color: var(--ee-navy-900);
+}
+
+.include ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+/* Item-by-item results inside the feedback panel */
+
+.checks,
+.fixes {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--ee-surface);
+  border-left: 4px solid var(--ee-teal-700);
+  border-radius: 0 8px 8px 0;
+}
+
+.checks li.checks__miss {
+  border-left-color: var(--ee-amber-700);
+  border-left-style: dashed;
+}
+
+.checks span {
+  font-size: 0.9375rem;
+  color: var(--ee-muted);
+}
+
+.checks__miss span {
+  color: var(--ee-amber-700);
+  font-weight: 700;
+}
+
+.fixes li {
+  padding: var(--space-1) 0;
+}
+
+.fixes s {
+  color: var(--ee-amber-700);
 }
 
 /* Word tiles */

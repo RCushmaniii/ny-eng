@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { useAnnounce } from "../../components/LiveRegion";
-import { Link, ROUTES } from "../../router";
-import { Build, ListenChoose, ListenType, Say, SayBetter } from "./exercises";
+import {
+  Build,
+  ListenChoose,
+  ListenType,
+  MicCheck,
+  Respond,
+  Say,
+  SayBetter,
+  SayWords,
+} from "./exercises";
 import { LESSON_1 } from "./lesson1";
 import { canRecognize } from "./speech";
 import type { Exercise, Lesson, Outcome, Skill } from "./types";
@@ -17,9 +25,14 @@ const INSTRUCTION: Record<Exercise["kind"], string> = {
   "listen-choose": "Listen, then choose",
   "listen-type": "Type what you hear",
   say: "Say this sentence",
+  "say-words": "Say each word",
+  respond: "Answer out loud",
   "say-better": "Say it better",
   build: "Build the sentence",
 };
+
+/** Exercises answered with the voice. */
+const SPOKEN_KINDS: ReadonlyArray<Exercise["kind"]> = ["say", "say-words", "respond", "say-better"];
 
 /** A missed exercise comes back once at the end of the lesson. */
 const MAX_ATTEMPTS = 2;
@@ -48,6 +61,10 @@ function ExerciseView({
       return <ListenType exercise={exercise} locked={locked} onSubmit={onSubmit} />;
     case "say":
       return <Say exercise={exercise} locked={locked} onSubmit={onSubmit} />;
+    case "say-words":
+      return <SayWords exercise={exercise} locked={locked} onSubmit={onSubmit} />;
+    case "respond":
+      return <Respond exercise={exercise} locked={locked} onSubmit={onSubmit} />;
     case "say-better":
       return <SayBetter exercise={exercise} locked={locked} onSubmit={onSubmit} />;
     case "build":
@@ -78,6 +95,33 @@ function Feedback({
   return (
     <div className={`lesson-feedback lesson-feedback--${outcome.status}`}>
       <h3 className="lesson-feedback__title">{HEADLINE[outcome.status]}</h3>
+      {outcome.said !== undefined && (
+        <p>
+          <span className="lesson-feedback__label">You said</span> “{outcome.said}”
+        </p>
+      )}
+      {outcome.checks !== undefined && outcome.checks.length > 0 && (
+        <ul className="checks">
+          {outcome.checks.map((item) => (
+            <li key={item.label} className={item.ok ? "checks__ok" : "checks__miss"}>
+              <strong>{item.label}</strong>
+              {item.detail !== undefined && <span>{item.detail}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {outcome.fixes !== undefined && outcome.fixes.length > 0 && (
+        <div>
+          <span className="lesson-feedback__label">Fix these</span>
+          <ul className="fixes">
+            {outcome.fixes.map((fix) => (
+              <li key={fix.said}>
+                <s>{fix.said}</s> → {fix.better}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {outcome.status === "incorrect" && outcome.given !== undefined && (
         <p>
           <span className="lesson-feedback__label">Your answer</span> {outcome.given}
@@ -86,7 +130,9 @@ function Feedback({
       {outcome.answer !== undefined && (
         <p>
           <span className="lesson-feedback__label">
-            {outcome.status === "incorrect" ? "Correct answer" : "One natural version"}
+            {outcome.status === "incorrect" && outcome.open !== true
+              ? "Correct answer"
+              : "One natural version"}
           </span>{" "}
           <strong>{outcome.answer}</strong>
         </p>
@@ -112,7 +158,7 @@ function Feedback({
 }
 
 function Intro({ lesson, onStart }: { lesson: Lesson; onStart(): void }) {
-  const speaking = lesson.exercises.filter((e) => e.kind === "say" || e.kind === "say-better");
+  const speaking = lesson.exercises.filter((e) => SPOKEN_KINDS.includes(e.kind));
   const listening = lesson.exercises.filter((e) => e.skill === "listening");
   return (
     <div className="lesson-card lesson-intro">
@@ -137,9 +183,10 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart(): void }) {
       </p>
       {canRecognize() ? (
         <p className="fine">
-          Speaking exercises use your browser’s speech recognition. In Chrome and Edge your voice
-          goes to the browser’s speech service to be recognised. This app keeps no audio and saves
-          nothing.
+          You speak in {speaking.length} of them: sentences to read aloud, single words, and
+          questions you answer in your own words. Speech recognition is your browser’s. In Chrome
+          and Edge your voice goes to the browser’s speech service to be recognised. This app keeps
+          no audio and saves nothing.
         </p>
       ) : (
         <div className="notice notice--retry">
@@ -237,9 +284,6 @@ function Results({
         <button type="button" className="btn btn--primary" onClick={onRestart}>
           Practise again
         </button>
-        <Link to={ROUTES.today.path} className="btn btn--secondary">
-          Back to Today
-        </Link>
       </div>
     </div>
   );
@@ -250,7 +294,9 @@ export function LessonScreen() {
   const announce = useAnnounce();
   const total = lesson.exercises.length;
 
-  const [started, setStarted] = useState(false);
+  // intro → microphone check (only where speech recognition exists) → exercises
+  const [stage, setStage] = useState<"intro" | "mic" | "run">("intro");
+  const started = stage === "run";
   const [queue, setQueue] = useState<number[]>(() => lesson.exercises.map((_, i) => i));
   const [cursor, setCursor] = useState(0);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -263,10 +309,10 @@ export function LessonScreen() {
 
   // Each new exercise, and the results screen, takes focus at its heading.
   useEffect(() => {
-    if (!started) return;
+    if (stage === "intro") return;
     if (finished) document.getElementById("results-title")?.focus();
     else heading.current?.focus();
-  }, [started, cursor, finished]);
+  }, [stage, cursor, finished]);
 
   const attemptsSoFar = exercise === undefined ? 0 : (log[exercise.id]?.attempts ?? 0);
   const willReturn = outcome?.status === "incorrect" && attemptsSoFar < MAX_ATTEMPTS;
@@ -307,7 +353,7 @@ export function LessonScreen() {
     setCursor(0);
     setOutcome(null);
     setLog({});
-    setStarted(false);
+    setStage("intro");
   };
 
   return (
@@ -319,7 +365,19 @@ export function LessonScreen() {
         </h1>
       </header>
 
-      {!started && <Intro lesson={lesson} onStart={() => setStarted(true)} />}
+      {stage === "intro" && (
+        <Intro lesson={lesson} onStart={() => setStage(canRecognize() ? "mic" : "run")} />
+      )}
+
+      {stage === "mic" && (
+        <section className="lesson-card" aria-labelledby="mic-check-title">
+          <p className="eyebrow">Before you start</p>
+          <h2 className="lesson-instruction" id="mic-check-title" tabIndex={-1} ref={heading}>
+            Microphone check
+          </h2>
+          <MicCheck onDone={() => setStage("run")} />
+        </section>
+      )}
 
       {started && !finished && exercise !== undefined && (
         <>
@@ -333,9 +391,9 @@ export function LessonScreen() {
             <span className="lesson-count">
               {done} / {total}
             </span>
-            <Link to={ROUTES.today.path} className="text-link">
-              Exit
-            </Link>
+            <button type="button" className="text-link" onClick={restart}>
+              Restart
+            </button>
           </div>
           <section className="lesson-card" aria-labelledby="exercise-title">
             <p className="eyebrow">

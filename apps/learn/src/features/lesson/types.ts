@@ -58,6 +58,40 @@ export interface SayExercise extends ExerciseBase {
   note: string;
 }
 
+/** Say single words, one at a time. Each is checked on its own. */
+export interface SayWordsExercise extends ExerciseBase {
+  kind: "say-words";
+  words: ReadonlyArray<{
+    word: string;
+    /** Other spellings recognition returns for the same sound. */
+    accept?: readonly string[];
+    /** How to say it, shown under the word. */
+    tip: string;
+  }>;
+  note: string;
+}
+
+/**
+ * Answer a spoken question in your own words. Nothing is given to read: the learner composes
+ * the answer while speaking. Checked by keywords and by known Spanish-speaker errors, which is
+ * a floor, not a judgement of the whole answer; the interface says so.
+ */
+export interface RespondExercise extends ExerciseBase {
+  kind: "respond";
+  /** The facts the learner needs, in plain words that are not the target phrases. */
+  situation: string;
+  speaker: string;
+  /** Shown and spoken. */
+  question: string;
+  /** What a complete answer contains. Each item needs one of its phrases. */
+  include: ReadonlyArray<{ label: string; any: readonly string[] }>;
+  minWords: number;
+  /** Lesson phrases worth noticing when the learner uses them. */
+  bonus: readonly string[];
+  model: string;
+  note: string;
+}
+
 /** Fix a sentence a Spanish speaker tends to produce, aloud or typed. */
 export interface SayBetterExercise extends ExerciseBase {
   kind: "say-better";
@@ -87,6 +121,8 @@ export type Exercise =
   | ListenChooseExercise
   | ListenTypeExercise
   | SayExercise
+  | SayWordsExercise
+  | RespondExercise
   | SayBetterExercise
   | BuildExercise;
 
@@ -107,10 +143,18 @@ export interface Outcome {
   status: "correct" | "incorrect" | "unchecked";
   /** The right answer, shown when the learner was wrong. */
   answer?: string;
+  /** True when `answer` is one good version among many, not the only right one. */
+  open?: boolean;
   explanation: string;
   /** The audio text, revealed only after answering. */
   transcript?: string;
-  /** What the learner said or typed, when worth showing back. */
+  /** What the learner typed or chose, shown back when it was wrong. */
   given?: string;
+  /** What speech recognition heard, word for word. Shown whatever the result. */
+  said?: string;
+  /** Item-by-item results: the words of a word drill, or the parts of a spoken answer. */
+  checks?: ReadonlyArray<{ label: string; ok: boolean; detail?: string }>;
+  /** Errors found in a spoken answer, each with the natural form. */
+  fixes?: ReadonlyArray<{ said: string; better: string }>;
   spanish?: string;
 }

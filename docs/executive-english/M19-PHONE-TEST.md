@@ -51,6 +51,8 @@ If Windows asks whether to let Node.js through the firewall, choose **Private ne
 
 ## On the phone
 
+1. This screen is no longer linked from the app (2026-12-17): it shows a simulated transcript,
+   which reads as "it did not hear me". Type its address by hand.
 1. Open the browser under test and type the `Network:` address followed by `lab/m19`, for example
    `https://192.168.1.23:5180/lab/m19`.
 2. The browser warns that the connection is not private, because the certificate was made on the
