@@ -7,7 +7,7 @@ export function NotFound() {
       <h1 className="page-title" tabIndex={-1}>
         This page is not part of the preview
       </h1>
-      <p>The preview has two screens: Today and the M19 voice test.</p>
+      <p>The preview has three screens: Today, Lesson 1 and the M19 voice test.</p>
       <p>
         <Link to={ROUTES.today.path} className="text-link">
           Go to Today

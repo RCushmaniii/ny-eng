@@ -19,6 +19,6 @@ describe("router", () => {
   });
 
   it("has exactly the two routes the navigation links to", () => {
-    expect(Object.values(ROUTES).map((route) => route.path)).toEqual(["/", "/lab/m19"]);
+    expect(Object.values(ROUTES).map((route) => route.path)).toEqual(["/", "/lesson", "/lab/m19"]);
   });
 });

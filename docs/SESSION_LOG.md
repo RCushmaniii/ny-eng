@@ -32,15 +32,15 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
-- [ ] **Executive English (new product) is built locally and waiting on Robert.** Four public
-  pages (`/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and the 60-second CEO challenge)
-  plus a local learning-app preview in `apps/learn` sit on branch
-  `feat/executive-english-foundation`, unpushed, since 2026-12-16. The live position, the
-  evidence and the next step are in `docs/executive-english/STATUS.md`; tasks are `EE-0nn` in
-  `docs/executive-english/BACKLOG.md`. Closes when Robert has read both languages and the pages
-  are either published (EE-013) or the branch is dropped. Note the overlap with the row below:
-  the new page shares a name with `/en/services/executive-english/`, which Google has never
-  crawled (EE-019).
+- [ ] **Executive English (new product): first build rejected, Lesson 1 awaiting Robert.** On
+  2026-12-16 Robert rejected the CEO challenge as not being language practice. The four public
+  pages (`/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and the challenge) stay unpublished
+  on branch `feat/executive-english-foundation`. What replaced the approach is Lesson 1 in
+  `apps/learn` (listening, speaking with browser speech recognition, comprehension). Read the
+  "Direction change" section of `docs/executive-english/STATUS.md` before touching any of it.
+  Closes when Robert has done Lesson 1 aloud and either approved the format (EE-050) or the branch
+  is dropped. The new page also shares a name with `/en/services/executive-english/`, which Google
+  has never crawled (EE-019).
 
 - [ ] **Google indexes 335 of the 586 sitemap pages, and skips several sales pages.**
   Baseline from the URL Inspection API, 2026-12-15. Never crawled:

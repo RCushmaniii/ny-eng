@@ -2,6 +2,7 @@ import { Link, ROUTES, type RouteId } from "../router";
 
 const NAV: ReadonlyArray<{ id: RouteId; label: string }> = [
   { id: "today", label: "Today" },
+  { id: "lesson", label: "Lesson 1" },
   { id: "voiceLab", label: "Voice test" },
 ];
 

@@ -94,10 +94,11 @@ describe("M19 voice test screen", () => {
 });
 
 describe("chrome", () => {
-  it("has exactly two navigation links and the preview strip", () => {
+  it("has exactly three navigation links and the preview strip", () => {
     const html = renderToStaticMarkup(createElement(SiteHeader, { current: "today" }));
-    expect(count(html, /<a /g)).toBe(2);
+    expect(count(html, /<a /g)).toBe(3);
     expect(html).toContain('href="/"');
+    expect(html).toContain('href="/lesson"');
     expect(html).toContain('href="/lab/m19"');
     expect(html).toMatch(/aria-current="page"[^>]*>Today/);
     expect(html).toContain(

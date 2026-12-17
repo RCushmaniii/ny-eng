@@ -1,12 +1,13 @@
 /**
  * Minimal path router: History API plus `popstate`, with a typed route table.
- * No dependency, no nested routes, no loaders. Two screens do not need more.
+ * No dependency, no nested routes, no loaders. Three screens do not need more.
  */
 
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
 export const ROUTES = {
   today: { path: "/", title: "Today" },
+  lesson: { path: "/lesson", title: "Lesson 1" },
   voiceLab: { path: "/lab/m19", title: "M19 voice test" },
 } as const;
 

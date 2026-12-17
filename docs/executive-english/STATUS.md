@@ -6,14 +6,78 @@
 The plan is in [PLAN.md](./PLAN.md). Every task and its evidence is in [BACKLOG.md](./BACKLOG.md).
 This file answers three questions: where are we, what is real, and what happens next.
 
+## Direction change, 16 December 2026 (read this first)
+
+Robert reviewed the first build and rejected it. In his words, the product is "supposed to be more
+similar to Duolingo": practise **saying** English with voice recognition, **listen** to English, and
+prove **comprehension**. It does not teach finance or calculations, and its questions must be hard
+for an intermediate-advanced speaker: if the audio says "customer complaints doubled", the right
+answer is "client dissatisfaction", never "customer complaints".
+
+What that means for everything below:
+
+- **The 60-second CEO challenge is rejected as built.** Its case is a quarterly-results briefing
+  with a percentage-point check, and its questions can be answered by matching words. The four
+  public pages stay on the branch, unpublished, until the challenge is rebuilt from the lesson
+  format (EE-051). Do not publish them (EE-013 is withdrawn).
+- **The model for all content is now Lesson 1** in `apps/learn/src/features/lesson/`, and the rule
+  is written at the top of `types.ts`: an exercise tests English, not the job. A capable manager
+  with weak English must be able to fail it; a strong English speaker who knows nothing about the
+  business topic must be able to pass it.
+- **`lesson.test.ts` enforces it.** The build fails if a right answer repeats two neighbouring
+  words of the audio, if more than half of its content words come from the audio, or if a finance
+  term appears in the lesson.
+- The brief's finance capstone (M19) and its percentage-point feedback are not to be built as
+  written. The brief's eight-minute session (listen, repair a phrase, say a line, respond) is the
+  part that matches.
+
+### Lesson 1, "It's going to be late" (built, awaiting Robert's review as the coach)
+
+Open http://localhost:5180/lesson after `npm --prefix apps/learn run dev`. Thirteen exercises,
+one per screen, about eight minutes, with a progress bar, instant feedback and missed items
+returning at the end:
+
+| Type | Count | What it trains |
+| --- | --- | --- |
+| Listen, then choose | 5 | Phrasal verbs (pushed back, hold off, sign off), hedged commitments, the false friend "eventually", replying without overpromising. Nothing is shown before it is heard |
+| Type what you hear | 2 | Reduced forms in fast speech ("should've" is not "should of") |
+| Say this sentence | 2 | Past-tense endings and a two-clause update, checked by speech recognition |
+| Say it better | 2 | The errors Spanish speakers make ("actually" for "actualmente", "I have a doubt", "explain me"), spoken or typed, with a short note in Mexican Spanish |
+| Build the sentence | 2 | Verb patterns (follow up with / on, depends on) from word tiles with trap tiles |
+
+**Speech recognition is the browser's own** (the Web Speech API): free, no account, no service of
+ours. In Chrome and Edge the audio goes to the browser vendor's speech service; the app receives
+only text and stores nothing. Firefox has none, so each speaking exercise can also be typed or
+skipped, and a skipped one is reported as "practised, not checked", never as right or wrong.
+
+**Listening audio is the device's own voice** for now. That is the weak point: on this laptop
+Chrome and Edge chose "Microsoft David", which is robotic. Pre-rendering the thirteen lines once
+with a natural voice needs Robert's approval because the voice service is paid (EE-052).
+
+**Measured with real Chrome speech recognition on 2026-12-16**, using synthetic Windows voices as
+the microphone (36 of 36 checks, two voices):
+
+- A correctly spoken sentence passes; the same sentence with both endings dropped is caught and the
+  missed words are named.
+- A two-clause sentence and a two-sentence answer are heard whole. They were cut at the first pause
+  until recognition was switched to continuous mode with a 1.8-second silence limit.
+- "I have a doubt. Can you explain me the new process?" spoken aloud is flagged with both errors
+  named.
+- "Shipped the" cannot be checked from a transcript: Chrome heard "ship the" for a voice that said
+  "shipped", and offered "shipped" as a second guess for a voice that said "ship". The sentence was
+  replaced with "checked everything and updated", which both voices passed and failed correctly,
+  and watched words are now judged on the recogniser's first guess only.
+
+Not measured: a real person's voice, a Mexican accent, a phone, Safari. EE-021 covers those.
+
 ## Where we are
 
-Stage S0 (foundation) is built. Stage S1 (validate demand) has its four public pages built and
-checked locally, and is waiting on Robert to read and approve them. Stage S2 (prove the voice path)
-has a working local recorder and is waiting on a real-phone test.
+Stage S0 (foundation) is built. Stage S1 (validate demand) is **blocked on EE-051**: its public
+sample was rejected. Stage S2 (prove the voice path) now has speech recognition working in a real
+desktop browser and is waiting on a real-phone test.
 
-**Next step, and it is Robert's:** read the four pages below and say whether they may be published
-(EE-013). Everything after that depends on it.
+**Next step, and it is Robert's:** do Lesson 1 aloud in Chrome (eight minutes) and say whether this
+is the product. Everything after that depends on it.
 
 ## What exists, by how real it is
 
@@ -148,18 +212,23 @@ or reverted on its own.
 
 | Decision | Task | Blocks |
 | --- | --- | --- |
-| May the four public pages be published? | EE-013 | All of S1 |
+| Is Lesson 1 the product? | EE-050 | Everything |
+| May the lesson audio be pre-rendered with the paid voice service? | EE-052 | Listening quality |
 | What is the pilot offer: contents, price, access period, refunds? | EE-015 | Any honest answer to "how do I join" |
 | One name or three for the "executive" products? | EE-019 | Final titles and search positioning |
 | May recordings be sent to an outside speech service, and which one? | EE-022 | Everything in S2 after the phone test |
 
 ## Next tasks, in order
 
-1. **EE-013** Robert reads the four pages; publish on approval, then notify Google, Bing and
-   IndexNow as the repository's publishing rule requires.
-2. **EE-021** Run [M19-PHONE-TEST.md](./M19-PHONE-TEST.md) on an Android phone, an iPhone and a
-   laptop. About 15 minutes per device. Needs no approval and costs nothing.
-3. **EE-019** Decide the naming question.
-4. **EE-014** Add cookieless counts of sample starts and finishes, once the pages are live.
-5. **EE-015**, then **EE-016**: approve a pilot offer, then record what buyers actually do.
-6. **EE-005** Confirm the `apps/learn` CI job is green on the first push.
+1. **EE-050** Robert does Lesson 1 aloud in Chrome and says whether this is the product. About
+   eight minutes.
+2. **EE-052** Robert approves or refuses pre-rendering the lesson's thirteen lines with a natural
+   voice. Until then listening uses the device voice.
+3. **EE-051** Rebuild the public sample as a cut of the lesson format, replacing the rejected CEO
+   challenge. Speaking on the public site needs the microphone opened for that one path, which is
+   a production header change and Robert's decision.
+4. **EE-053** Write lessons 2 and 3 to the same rule, once lesson 1 is approved.
+5. **EE-021** Run the phone test, now including one spoken exercise from Lesson 1, on an Android
+   phone and an iPhone.
+6. **EE-019** Decide the naming question.
+7. **EE-005** Confirm the `apps/learn` CI job is green on the first push.
