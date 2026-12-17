@@ -67,6 +67,8 @@ Casi toda la lista es para disfrutarla. Estas cinco te pueden costar una junta, 
 
 Los números los aprendiste hace años. Cómo los lee la gente en voz alta es otra habilidad.
 
+![Un edificio de tres niveles con dos nombres para cada piso: first, second y third floor en Estados Unidos; planta baja, primer piso y segundo piso en México](./images/room-405/floors-es.webp)
+
 <div class="quirk-table">
 
 | # | Inglés de Estados Unidos | Español de México | La diferencia |
@@ -130,6 +132,8 @@ Aquí es donde una traducción literal cambia lo que prometiste sin que te des c
 
 Al inglés le importa desde la posición de quién describes el movimiento.
 
+![Un carro con la frase get in the car, súbete al carro, junto a un camión con la frase get on the bus, súbete al camión](./images/room-405/car-bus-es.webp)
+
 <div class="quirk-table">
 
 | # | Inglés de Estados Unidos | Español de México | La diferencia |
@@ -171,6 +175,8 @@ La misma idea, con otra palabra a cargo del verbo.
 ## 6. Una palabra aquí, dos palabras allá
 
 A veces el inglés divide una idea en dos. A veces la divide el español.
+
+![Una guitarra con la frase play guitar, tocar la guitarra, junto a un balón con la frase play soccer, jugar futbol](./images/room-405/play-es.webp)
 
 <div class="quirk-table">
 
@@ -228,6 +234,8 @@ Ninguna se traduce palabra por palabra, porque nunca se trató de las palabras.
 | 64 | <span class="speak-en">I'll do it right now.</span> / <span class="speak-en">I'll do it in a little while.</span> | Lo hago ahorita. | *Ahorita* puede ser en este momento o al rato. En inglés tienes que elegir una de las dos. |
 
 </div>
+
+![Una línea de tiempo en la que el inglés necesita dos frases, right now e in a little while, y la palabra ahorita cubre toda la línea](./images/room-405/ahorita-es.webp)
 
 ---
 
