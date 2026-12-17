@@ -232,6 +232,7 @@ const faqSchema = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
+import ExecutiveEnglishPromo from "@components/executive-english/Promo.astro";
 ---
 
 <Base
@@ -903,6 +904,9 @@ const faqSchema = {
       </div>
     </div>
   </section>
+
+  <!-- Pointer to Executive English (see src/components/executive-english/Promo.astro) -->
+  <ExecutiveEnglishPromo lang="es" />
 
   <!-- Prueba real de clientes — el coaching detrás de los cursos -->
   <section class="py-16 bg-white border-t border-slate-100">

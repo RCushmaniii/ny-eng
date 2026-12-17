@@ -1,0 +1,368 @@
+---
+/**
+ * Executive English product home, shared by
+ *   src/pages/en/executive-english/index.astro
+ *   src/pages/es/ingles-ejecutivo/index.astro
+ *
+ * One component, two languages, so the pages cannot drift apart section by
+ * section. All copy lives in src/data/executive-english/home.ts; read the
+ * rules at the top of that file before changing a word.
+ *
+ * Structured data: BreadcrumbList and FAQPage only. No Course or Offer schema
+ * while the course has no approved public offer (PLAN.md §5).
+ */
+import Base from "@layouts/Base.astro";
+import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
+import FAQSchema from "@components/seo/FAQSchema.astro";
+import { ceoQuestion, facts, type Lang } from "@data/executive-english/challenge";
+import { home, paths, sayItBetter } from "@data/executive-english/home";
+import "@styles/executive-english-theme.css";
+import "@styles/executive-english.css";
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = home[lang];
+const p = paths[lang];
+const SITE = "https://www.nyenglishteacher.com";
+const ogImage = {
+  src: `/images/og/executive-english-${lang}.jpg`,
+  alt: c.hero.h1,
+  width: 1200,
+  height: 630,
+};
+---
+
+<Base
+  lang={lang}
+  tkey="executive-english-program"
+  title={c.seo.title}
+  description={c.seo.description}
+  ogImage={ogImage}
+  hideCta={true}
+>
+  <BreadcrumbSchema
+    items={[
+      { name: c.breadcrumbHome, url: `${SITE}${p.siteHome}` },
+      { name: c.breadcrumbSelf, url: `${SITE}${p.home}` },
+    ]}
+  />
+  <FAQSchema faqs={c.faq.items} />
+
+  <div class="ee">
+    <!-- Hero -->
+    <section class="ee-hero">
+      <div class="ee-wrap ee-hero__grid">
+        <div>
+          <p class="ee-kicker">{c.hero.kicker}</p>
+          <h1 class="ee-h1">{c.hero.h1}</h1>
+          <p class="ee-lede">{c.hero.lede}</p>
+          <div class="ee-hero__actions">
+            <a class="ee-btn ee-btn--amber" href={p.challenge}>
+              {c.hero.cta}
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 10h11m-4-4.5L15.5 10 11 14.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+              </svg>
+            </a>
+            <a class="ee-hero__link" href="#course">{c.hero.secondary}</a>
+          </div>
+          <ul class="ee-hero__terms">
+            {c.hero.terms.map((term) => <li>{term}</li>)}
+          </ul>
+        </div>
+
+        <aside class="ee-memo" aria-label={c.memo.title}>
+          <p class="ee-memo__head">
+            <span>{c.memo.headLeft}</span>
+            <span>{c.memo.headRight}</span>
+          </p>
+          <div class="ee-memo__body">
+            <p class="ee-memo__title">{c.memo.title}</p>
+            <dl class="ee-figures">
+              {
+                facts.map((fact) => (
+                  <div>
+                    <dt>{fact.label[lang]}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <blockquote class="ee-memo__quote" lang="en">
+              <p>“{ceoQuestion.text}”</p>
+            </blockquote>
+            <p class="ee-memo__foot">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"></circle>
+                <path
+                  d="M12 9v4.2l2.6 1.6M9.5 2.5h5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+              </svg>
+              {c.memo.foot}
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- The moment -->
+    <section class="ee-section">
+      <div class="ee-wrap ee-split">
+        <div>
+          <p class="ee-kicker">{c.scenario.kicker}</p>
+          <h2 class="ee-h2">{c.scenario.h2}</h2>
+        </div>
+        <div class="ee-prose">
+          <p>{c.scenario.paragraphs[0]}</p>
+          <p>
+            {c.scenario.quoteLead}
+            <strong lang="en">“{ceoQuestion.text}”</strong>
+          </p>
+          {c.scenario.paragraphs.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- The free sample -->
+    <section class="ee-section ee-section--surface">
+      <div class="ee-wrap">
+        <div class="ee-section__head">
+          <p class="ee-kicker">{c.sample.kicker}</p>
+          <h2 class="ee-h2">{c.sample.h2}</h2>
+          <p class="ee-lede">{c.sample.lede}</p>
+        </div>
+        <ol class="ee-steps">
+          {
+            c.sample.steps.map((step) => (
+              <li>
+                <strong>{step.title}</strong>
+                <span>{step.body}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p style="margin: 2rem 0 0;">
+          <a class="ee-btn ee-btn--primary" href={p.challenge}>{c.sample.cta}</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- What changes -->
+    <section class="ee-section">
+      <div class="ee-wrap">
+        <div class="ee-section__head">
+          <p class="ee-kicker">{c.outcomes.kicker}</p>
+          <h2 class="ee-h2">{c.outcomes.h2}</h2>
+        </div>
+        <ul class="ee-outcomes">
+          {
+            c.outcomes.items.map((item) => (
+              <li>
+                <h3 class="ee-h3">{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="ee-table-wrap" style="margin-top: 3rem;">
+          <table class="ee-table">
+            <caption>{c.outcomes.tableCaption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{c.outcomes.tableHeads[0]}</th>
+                <th scope="col">{c.outcomes.tableHeads[1]}</th>
+              </tr>
+            </thead>
+            <tbody lang="en">
+              {
+                sayItBetter.map(([weak, strong]) => (
+                  <tr>
+                    <td>
+                      <span class="ee-sr-only" lang={lang}>
+                        {c.outcomes.tableHeads[0]}:{" "}
+                      </span>
+                      {weak}
+                    </td>
+                    <td>
+                      <span class="ee-sr-only" lang={lang}>
+                        {c.outcomes.tableHeads[1]}:{" "}
+                      </span>
+                      {strong}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- The course -->
+    <section class="ee-section ee-section--navy ee-on-navy" id="course">
+      <div class="ee-wrap">
+        <div class="ee-section__head">
+          <p class="ee-kicker">{c.course.kicker}</p>
+          <h2 class="ee-h2">{c.course.h2}</h2>
+          <p class="ee-lede">{c.course.lede}</p>
+        </div>
+        <ol class="ee-units">
+          {
+            c.course.units.map((unit, index) => (
+              <li>
+                <span class="ee-units__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span class="ee-units__title">{unit.title}</span>
+                <span class="ee-units__do">{unit.perform}</span>
+                {unit.milestone && <span class="ee-units__milestone">{unit.milestone}</span>}
+              </li>
+            ))
+          }
+        </ol>
+        <p class="ee-note">{c.course.note}</p>
+      </div>
+    </section>
+
+    <!-- Three measures -->
+    <section class="ee-section">
+      <div class="ee-wrap">
+        <div class="ee-section__head">
+          <p class="ee-kicker">{c.measures.kicker}</p>
+          <h2 class="ee-h2">{c.measures.h2}</h2>
+          <p class="ee-lede">{c.measures.lede}</p>
+        </div>
+        <ul class="ee-measures">
+          {
+            c.measures.items.map((item) => (
+              <li>
+                <p class="ee-measures__q">{item.label}</p>
+                <h3 class="ee-h3">{item.question}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Instructor -->
+    <section class="ee-section ee-section--surface">
+      <div class="ee-wrap ee-instructor">
+        <div>
+          <p class="ee-kicker">{c.instructor.kicker}</p>
+          <h2 class="ee-h2">{c.instructor.h2}</h2>
+          <div class="ee-prose" style="margin-top: 1.5rem;">
+            {c.instructor.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+        <aside class="ee-instructor__aside" aria-label={c.instructor.asideTitle}>
+          <p><strong>{c.instructor.asideTitle}</strong></p>
+          {
+            c.instructor.aside.map((item) => (
+              <p>
+                {item.lead}{" "}
+                <a class="ee-link" href={item.href}>
+                  {item.link}
+                </a>
+              </p>
+            ))
+          }
+        </aside>
+      </div>
+    </section>
+
+    <!-- Where things stand / pilot invitation -->
+    <section class="ee-section" id={c.stages.id}>
+      <div class="ee-wrap">
+        <div class="ee-section__head">
+          <p class="ee-kicker">{c.stages.kicker}</p>
+          <h2 class="ee-h2">{c.stages.h2}</h2>
+          <p class="ee-lede">{c.stages.lede}</p>
+        </div>
+        <ul class="ee-stages">
+          <li>
+            <span class="ee-pill" data-tone="now">{c.stages.now.pill}</span>
+            <h3 class="ee-h3">{c.stages.now.title}</h3>
+            <p>{c.stages.now.body}</p>
+            <a class="ee-btn ee-btn--primary" href={p.challenge}>{c.stages.now.action}</a>
+          </li>
+          <li>
+            <span class="ee-pill" data-tone="invite">{c.stages.invite.pill}</span>
+            <h3 class="ee-h3">{c.stages.invite.title}</h3>
+            <p>{c.stages.invite.body}</p>
+            <a
+              class="ee-btn ee-btn--quiet"
+              href={p.pilot}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {c.stages.invite.action}
+              <span class="ee-sr-only">({c.stages.invite.actionNote})</span>
+            </a>
+          </li>
+          <li>
+            <span class="ee-pill" data-tone="later">{c.stages.later.pill}</span>
+            <h3 class="ee-h3">{c.stages.later.title}</h3>
+            <p>{c.stages.later.body}</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="ee-section ee-section--surface">
+      <div class="ee-wrap ee-split">
+        <div>
+          <p class="ee-kicker">{c.privacy.kicker}</p>
+          <h2 class="ee-h2">{c.privacy.h2}</h2>
+        </div>
+        <div class="ee-prose">
+          {c.privacy.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="ee-section">
+      <div class="ee-wrap ee-wrap--narrow">
+        <h2 class="ee-h2" style="margin-bottom: 1.75rem;">{c.faq.h2}</h2>
+        <div class="ee-faq">
+          {
+            c.faq.items.map((item) => (
+              <details>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="ee-section ee-section--navy ee-on-navy ee-closing">
+      <div class="ee-wrap">
+        <h2 class="ee-h2">{c.closing.h2}</h2>
+        <p class="ee-lede">{c.closing.lede}</p>
+        <div class="ee-closing__actions">
+          <a class="ee-btn ee-btn--amber" href={p.challenge}>{c.closing.cta}</a>
+          <a class="ee-btn ee-btn--ghost" href={p.pilot} target="_blank" rel="noopener noreferrer">
+            {c.closing.secondary}
+            <span class="ee-sr-only">({c.stages.invite.actionNote})</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

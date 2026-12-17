@@ -325,17 +325,46 @@ production deploys before. Every project on the account shares these limits.
    after each commit.
 2. **Preview builds stay off.** `vercel.json` `ignoreCommand` starts with
    `if [ "$VERCEL_ENV" = "preview" ]; then exit 0; fi;` (PR #307). Never remove it.
-   Vercel fails the deploy if `ignoreCommand` is over **256 characters**; it is 214 now,
-   so re-measure after any edit.
+   Vercel fails the deploy if `ignoreCommand` is over **256 characters**; it is 238 now
+   (measured 2026-12-16), so re-measure after any edit.
 3. **Branches cut before 2026-10-13 lack that guard** and still build a preview when
    pushed. Merge `main` into them before their first push.
 4. **Docs-only commits skip the build.** The rest of `ignoreCommand` cancels the deploy
-   when the commit touches only `docs/`, `README.md`, `CLAUDE.md`, `LICENSE`,
-   `PORTFOLIO.md` or `.gitignore`. Anything else — including `content-marketing/` and
-   `scripts/` — deploys.
+   when the commit touches only `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `LICENSE`,
+   `PORTFOLIO.md`, `.gitignore` or `apps/`. Anything else — including `content-marketing/`
+   and `scripts/` — deploys. `apps/` is skipped because nothing in it is part of this
+   site's build (see "Executive English" below).
 5. **No preview links.** Verify locally (`npm run build`, `npm run preview`), merge, then
    send Robert the production URL with its full path.
 6. **Merge ready PRs back to back in one sitting**, not spread across the day.
+
+## Executive English (new product, private pilot stage)
+
+A second product is being built in this repo. Read `docs/executive-english/STATUS.md` first, then
+`PLAN.md` and `BACKLOG.md` in the same folder. Task IDs (`EE-0nn`) are stable; cite them.
+
+- **Two separate things, on purpose.** The public pages (`/en/executive-english/` ↔
+  `/es/ingles-ejecutivo/`, and the 60-second CEO challenge under them) are ordinary pages of this
+  Astro site: `src/components/executive-english/`, `src/data/executive-english/`,
+  `src/styles/executive-english*.css`. The learning app is a standalone Vite project in
+  `apps/learn/` with its own `package.json` and lockfile. It is not an npm workspace, the root
+  build never touches it, and it is not deployed anywhere.
+- **The public pages never use the microphone.** This site sends `microphone=()` on every path.
+  Voice capture exists only in `apps/learn`, which will be served from its own origin.
+- **No prices, purchase controls, testimonials or `Course`/`Offer` schema** on the public pages
+  until Robert approves an offer (PLAN.md, open decisions).
+- **Name collision, still open (EE-019).** "Executive English" is also the name of a coaching
+  service (`/en/services/executive-english/`) and close to the free course at
+  `/en/course/executive/`. The new pages link to both and say how they differ. Do not rename
+  anything without Robert.
+- **The private brief is git-ignored** at `docs/executive-english/private/`. It holds commercial
+  and assessment detail. Never copy prices, answer keys or cost figures from it into a tracked file:
+  this repository is public.
+- **Colours** live in `src/styles/executive-english-theme.css`; `apps/learn` mirrors them and its
+  test suite fails if the two drift.
+- **Audio** for the challenge is five static MP3 files in `public/audio/executive-english/`,
+  made by `npx tsx scripts/gen-executive-english-audio.ts`. Re-run it only when the script text in
+  `src/data/executive-english/challenge.ts` changes: each run calls the paid voice service.
 
 ## Vercel Analytics
 

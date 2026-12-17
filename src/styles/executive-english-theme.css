@@ -1,0 +1,32 @@
+/*
+ * Executive English theme values: navy, teal and amber on warm paper.
+ *
+ * This file is the source of truth. apps/learn/src/styles/theme.css carries the
+ * same values for the learning app, and a test there (theme.test.ts) fails when
+ * the two drift. Change a value here, then there.
+ *
+ * Contrast notes (WCAG 2.2 AA): --ee-ink, --ee-muted, --ee-teal-700 and
+ * --ee-amber-700 are safe for body text on --ee-paper and --ee-surface.
+ * --ee-amber-500 is for graphics and large text only. On navy, use
+ * --ee-teal-300 and --ee-amber-300.
+ */
+.ee {
+  --ee-navy-900: #0b1e2c;
+  --ee-navy-800: #122f42;
+  --ee-navy-700: #1d4257;
+  --ee-ink: #14293a;
+  --ee-muted: #44596a;
+  --ee-teal-700: #075e56;
+  --ee-teal-600: #0b7468;
+  --ee-teal-300: #7fd6c8;
+  --ee-teal-100: #e0f1ec;
+  --ee-amber-700: #8a5606;
+  --ee-amber-500: #c08125;
+  --ee-amber-300: #edc078;
+  --ee-amber-100: #fdf3df;
+  --ee-paper: #f6f3ec;
+  --ee-surface: #ffffff;
+  --ee-line: #d5dcdf;
+  --ee-focus: #b34e00;
+  --ee-radius: 14px;
+}
