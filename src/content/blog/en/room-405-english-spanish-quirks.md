@@ -67,6 +67,8 @@ Most of this list is fun. These five can cost you a meeting, a deadline or a lot
 
 You learned the numbers years ago. How people read them out loud is a separate skill.
 
+![A three-story building with its floors labeled twice: first, second and third floor in the United States; planta baja, primer piso and segundo piso in Mexico](./images/room-405/floors-en.webp)
+
 <div class="quirk-table">
 
 | # | American English | Mexican Spanish | The quirk |
@@ -130,6 +132,8 @@ This is where a literal translation quietly changes what you promised.
 
 English cares about whose position you are describing the movement from.
 
+![A car labeled get in the car, súbete al carro, next to a bus labeled get on the bus, súbete al camión](./images/room-405/car-bus-en.webp)
+
 <div class="quirk-table">
 
 | # | American English | Mexican Spanish | The quirk |
@@ -171,6 +175,8 @@ The same idea, with a different word in charge of the verb.
 ## 6. One word here, two words there
 
 Sometimes English splits an idea in two. Sometimes Spanish does.
+
+![A guitar labeled play guitar, tocar la guitarra, next to a soccer ball labeled play soccer, jugar futbol](./images/room-405/play-en.webp)
 
 <div class="quirk-table">
 
@@ -228,6 +234,8 @@ None of these translate word for word, because they were never really about the 
 | 64 | <span class="speak-en">I'll do it right now.</span> / <span class="speak-en">I'll do it in a little while.</span> | Lo hago ahorita. | In everyday Mexican Spanish, *ahorita* can mean right now or a little later. Tone and situation tell you which. |
 
 </div>
+
+![A timeline where English needs two phrases, right now and in a little while, and the Mexican Spanish word ahorita covers the whole line](./images/room-405/ahorita-en.webp)
 
 ---
 
