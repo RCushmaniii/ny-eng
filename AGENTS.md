@@ -253,6 +253,33 @@ Claude MUST execute these steps automatically. Never ask Robert to run scripts o
    - Output these in a markdown file at `content-marketing/<slug>-social.md` for Robert to review and post (until social media APIs are integrated)
 7. **Update internal links**: Check if the new post should be linked from existing related posts or pages
 
+### The live site check — after every deploy, automatically
+
+The build cannot see the site a crawler reads: Cloudflare changes page HTML and `robots.txt` after
+the build. On 2026-12-16 that cost the Ahrefs Health Score a point, for a broken link that exists
+nowhere in `dist/`. `node scripts/seo/live-check.mjs` reads production instead. It fails when:
+
+- a sitemap page is not 200, redirects, is `noindex`, has no title, or does not name itself as canonical;
+- a page links to an internal URL that returns 4xx or 5xx, or a sitemap page has no links in;
+- JSON-LD on a page does not parse;
+- `robots.txt` says anything this repo did not write (the allowed rules are listed in the script);
+- a search or AI crawler (Googlebot, bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot,
+  Claude-User, PerplexityBot) is refused;
+- `/llms.txt` or `/sitemap-index.xml` is not served.
+
+`.github/workflows/live-check.yml` runs it after every production deploy and every Monday. A
+failure opens an issue labelled `seo-live-check`; the next passing run closes it.
+
+**Two rules for every session:**
+
+1. After merging anything that deploys, wait for the deploy, run the check yourself, and do not
+   report the work as done until it prints `PASSED`. The workflow is the backstop, not the proof.
+2. A new kind of live fault gets a new check in that script, in the same PR as the fix. A lesson
+   written down and not enforced is how the same fault comes back.
+
+It does not check images, external links, page speed budgets or how a page ranks. Ahrefs and
+Search Console still cover those.
+
 ### Ahrefs reports — check the lessons file first, then add to it
 
 Before acting on any Ahrefs alert, screenshot or link, read `docs/AHREFS-LESSONS.md`: it records
@@ -302,7 +329,7 @@ When adding ANY new external service or API endpoint that the browser calls via 
 | `scripts/seo/gsc-index-status.mjs` | Check URL index status via Inspection API |
 | `scripts/seo/indexnow-submit.mjs` | Submit URLs to Bing/Yandex/DuckDuckGo via IndexNow |
 | `scripts/seo/bing-submit.mjs` | Submit URLs directly to Bing Webmaster Tools API |
-| `scripts/seo/live-check.mjs` | Check every live page: status, speed, Article schema, internal links |
+| `scripts/seo/live-check.mjs` | Check the live site: every page's status, indexability and links, `robots.txt`, crawler access. Runs after every deploy |
 
 ### SEO Credentials
 
@@ -355,6 +382,9 @@ See **[docs/SEO-MARKETING-PLAN.md](./docs/SEO-MARKETING-PLAN.md)** for the full 
 
 ## Starting a Session — read these two first
 
+- **Open `seo-live-check` issues** — `gh issue list --label seo-live-check --state open`. An open
+  one means the live site is failing a check right now: name it in your first reply and work it
+  before other SEO work.
 - **`docs/SESSION_LOG.md`** — the `## Open Items` register is pinned at the top, above the dated entries. That is the live list of what is actually open. An item leaves it only when verified end to end; "tests pass" and "the config looks right" do not count.
 - **`docs/CORPORATE-ACQUISITION-STRATEGY.md`** — the single owner of "how does NY English get
   corporate accounts." Channels ranked by revenue proximity against the operating vision, the
