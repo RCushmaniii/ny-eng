@@ -851,6 +851,56 @@
       "source": "/es/category/tech-english/",
       "destination": "/es/categoria/ingles-para-tecnologia/",
       "permanent": true
+    },
+    {
+      "source": "/private-english-lessons",
+      "destination": "/en/services/",
+      "permanent": true
+    },
+    {
+      "source": "/private-english-lessons/",
+      "destination": "/en/services/",
+      "permanent": true
+    },
+    {
+      "source": "/schedule-english-lessons",
+      "destination": "/en/book/",
+      "permanent": true
+    },
+    {
+      "source": "/schedule-english-lessons/",
+      "destination": "/en/book/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/en/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/en/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/es/sobre-mi",
+      "destination": "/es/about/",
+      "permanent": true
+    },
+    {
+      "source": "/es/sobre-mi/",
+      "destination": "/es/about/",
+      "permanent": true
     }
   ],
   "headers": [
