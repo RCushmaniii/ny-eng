@@ -63,6 +63,7 @@ jobs:
           node-version: 22
 
       - name: Check the live site
+        id: check
         shell: bash
         run: |
           if [ "$TEST_ALARM" = "true" ]; then
@@ -76,8 +77,11 @@ jobs:
             run_check
           }
 
+      # Only when the check itself failed. A runner that could not fetch the repository says
+      # nothing about the site: on 2026-12-18 GitHub answered 503 during checkout and the
+      # first version of this step reported it as a site failure.
       - name: Open or update the issue when the check fails
-        if: failure()
+        if: failure() && steps.check.conclusion == 'failure'
         shell: bash
         run: |
           {
