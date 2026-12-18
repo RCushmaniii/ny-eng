@@ -32,7 +32,7 @@ rise on the first full crawl: it covers about three times as many pages, so comp
 | Structured data has Google rich results error | **Real.** A `ProfessionalService` node without an address. | Reference the Organization node (`#org`) as provider. |
 | Inconsistent AI training bot policy | **Real, set in Cloudflare, not in the repo.** Robert chose Allow on 2026-12-15. | After any change in that Cloudflare dialog, re-read the live robots.txt: saving rewrites it from every setting. |
 | Changed pages not submitted to IndexNow | **Real but minor.** | `node scripts/seo/indexnow-submit.mjs --since YYYY-MM-DD` after a content deploy. |
-| Slow page | **Mostly noise.** Count swings from 1 to 38 between crawls with no site change. | Compare with Search Console Crawl stats. Act only if Google's average passes 500 ms. |
+| Slow page | **Mostly noise.** Count swings from 1 to 130 between crawls with no site change. | Compare with Search Console Crawl stats. Act only if Google's average passes 500 ms. |
 | Product page missing Product schema | **Wrong.** Ahrefs' page classifier labels free lessons as products. | Never add Product schema to them: it would claim something is for sale. |
 | Page has only one dofollow internal link | **By design.** On the full crawl, all 27 were URLs with a query string: 16 `?role=` drill links, 4 `?notes=` booking links and 7 tracked links to the HR page. Each is linked from one page and has a canonical to the page without the query. | Leave alone. A sitemap page with fewer than 2 links in is the real problem; `live-check.mjs` reports those. |
 | Noindex page, Noindex follow page | **Intended.** The chat pages and the first question of each quiz (`/quiz/…/question/1/`), in both languages. | Leave alone. Investigate only if a page that should rank appears here. |
@@ -102,3 +102,8 @@ one 404, linked from the same 10 pages Ahrefs listed. `live-check.mjs` now runs 
 failed on production before this change for exactly that link.
 
 The score moves only when Ahrefs crawls again. A crawl started by hand works too: Site Audit, New crawl.
+
+**Recrawl on 2026-12-18, started by hand after the deploy:** Health Score 100, 0 errors, 1,005 URLs
+without errors, no 4xx responses, and "Blocked by robots.txt: 10". The date-modified and IndexNow
+notices are gone. A crawl of this size takes about 40 minutes. "Slow page" rose from 1 to 130 on
+this crawl while `live-check.mjs`, run during it, measured a 146 ms median and no page over 500 ms.

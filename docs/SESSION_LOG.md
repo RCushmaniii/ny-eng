@@ -165,6 +165,56 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+## Session: 2026-12-18 — Ahrefs Health Score back to 100: one robots.txt line, and a check that catches the next one
+
+### Accomplished
+
+- **PR #346, deployed and verified.** The 2026-12-16 Ahrefs crawl (the first at the 800-page
+  limit) showed 11 errors and a score of 99. All 11 were one cause: Cloudflare rewrites each
+  `mailto:` link on the FAQ and legal pages to `/cdn-cgi/l/email-protection#…`, and a crawler that
+  drops the `#` part gets a 404. `public/robots.txt` now has `Disallow: /cdn-cgi/`.
+- **Confirmed by a new Ahrefs crawl, started by hand on 2026-12-18:** Health Score 100, 0 errors,
+  1,005 URLs without errors, no 4xx, and "Blocked by robots.txt: 10" (the 10 former broken links).
+- **`scripts/seo/live-check.mjs` now follows internal links that leave the sitemap** and exits 1 on
+  any 4xx or 5xx. It failed on production before the fix, naming this link, and passes after it.
+- **All 588 sitemap pages submitted to IndexNow** (accepted, HTTP 200). That notice is gone.
+- **Every issue in the report has a verdict** in `docs/AHREFS-LESSONS.md`, checked against Ahrefs'
+  own URL lists rather than inferred from the counts.
+
+### Decisions Made
+
+- **Block the path, keep the obfuscation.** Turning Cloudflare's email obfuscation off, or wrapping
+  each address in `email_off` comments, would also clear the error but expose
+  `robert@nyenglishteacher.com` to scrapers. Cloudflare's own documentation recommends the robots rule.
+- **The four-parameter `utm_` links from corporate posts to the HR page stay.** The guide download
+  form saves those values with each lead. The Ahrefs notice has no effect on the score.
+- **`dateModified` is not bumped for a shared-component change.** The 48 flagged posts changed only
+  in the footer.
+
+### Immediate Next Steps
+
+- None from this session. When the next Ahrefs email arrives: `docs/AHREFS-LESSONS.md` first, then
+  `node scripts/seo/live-check.mjs`.
+
+### Technical Debt
+
+- The 2026-12-18 crawl reports 130 slow pages (1 on 2026-12-16). During that crawl, production
+  measured a 146 ms median with 0 of 588 pages over 500 ms. Noise by the rule in the lessons file;
+  compare with Search Console Crawl stats before acting.
+- The two corporate guide pages carry `FAQPage` but no `Article` node. Optional.
+- PR #346 was merged while GitHub CI was still running. The local build had passed, and CI on
+  `main` passed afterwards.
+
+### Open Questions / Blockers
+
+- None. Open Items register reviewed: this session neither opened nor closed an item.
+
+**How the work was kept off the learning app:** everything was done in a separate git worktree cut
+from `main`, because the main checkout was on `feat/executive-english-foundation` with uncommitted
+work. That checkout was not touched.
+
+---
+
 ## Session: 2026-12-14/15 — Translator crash fixed; Ahrefs audit, AI discoverability and speed pass
 
 **Shipped:** PR #339 (browser page translators no longer crash React islands; Sentry NY-ENG-C
