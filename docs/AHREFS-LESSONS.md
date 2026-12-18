@@ -37,7 +37,7 @@ rise on the first full crawl: it covers about three times as many pages, so comp
 | Inconsistent AI training bot policy | **Real, set in Cloudflare, not in the repo.** Robert chose Allow on 2026-12-15. | After any change in that Cloudflare dialog, re-read the live robots.txt: saving rewrites it from every setting. |
 | Changed pages not submitted to IndexNow | **Real but minor.** | `node scripts/seo/indexnow-submit.mjs --since YYYY-MM-DD` after a content deploy. |
 | Slow page | **Mostly noise.** Count swings from 1 to 130 between crawls with no site change. | Compare with Search Console Crawl stats. Act only if Google's average passes 500 ms. |
-| Product page missing Product schema | **Wrong.** Ahrefs' page classifier labels free lessons as products. | Never add Product schema to them: it would claim something is for sale. |
+| Product page missing Product schema | **Wrong.** Ahrefs' page classifier labels free lessons as products. It is also why "Machine readability" reads 60: 11 of 11 "product pages" fail, so that category scores zero. | Never add Product schema to them: it would claim something is for sale. Turning the issue off in Ahrefs is Robert's call. |
 | Page has only one dofollow internal link | **By design.** On the full crawl, all 27 were URLs with a query string: 16 `?role=` drill links, 4 `?notes=` booking links and 7 tracked links to the HR page. Each is linked from one page and has a canonical to the page without the query. | Leave alone. A sitemap page with fewer than 2 links in is the real problem; `live-check.mjs` reports those. |
 | Noindex page, Noindex follow page | **Intended.** The chat pages and the first question of each quiz (`/quiz/…/question/1/`), in both languages. | Leave alone. Investigate only if a page that should rank appears here. |
 | More than three parameters in URL | **Intended.** Seven links from corporate blog posts to the HR page carry four `utm_` values, which the guide download form saves with each lead. | Leave alone: removing one loses lead attribution. |
@@ -66,6 +66,14 @@ rise on the first full crawl: it covers about three times as many pages, so comp
   every production deploy without being asked.
 - **A pre-merge audit could not have caught this one.** The fault is added by Cloudflare after the
   build, so it has to be looked for on the live site, after the deploy.
+- **A perfect Ahrefs score missed a broken logo on every page.** The structured data named
+  `/images/logos/logo-512.png` (and the quiz pages a second file) as the organization and publisher
+  logo. Neither file ever existed. Ahrefs does not fetch URLs inside JSON-LD; Search Console's Crawl
+  stats listed the 404, which is where it was found. The live check now fetches them.
+- **Search Console's "Not found" list is worth reading after any Ahrefs report.** Settings, Crawl
+  stats, By response, Not found (404). On 2026-12-18 it also showed four old addresses
+  (`/private-english-lessons/`, `/schedule-english-lessons/`, `/home/`, `/feed/`) and
+  `/es/sobre-mi/`, all now redirected.
 - **The Health Score counts errors only.** One 404 and the 10 pages linking to it took the score
   from 100 to 99. The other 600 notices and warnings that week did not move it.
 

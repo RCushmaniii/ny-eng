@@ -259,8 +259,11 @@ The build cannot see the site a crawler reads: Cloudflare changes page HTML and 
 the build. On 2026-12-16 that cost the Ahrefs Health Score a point, for a broken link that exists
 nowhere in `dist/`. `node scripts/seo/live-check.mjs` reads production instead. It fails when:
 
-- a sitemap page is not 200, redirects, is `noindex`, has no title, or does not name itself as canonical;
+- a sitemap page is not 200, redirects, is `noindex`, has no title, has no share image, or does
+  not name itself as canonical;
 - a page links to an internal URL that returns 4xx or 5xx, or a sitemap page has no links in;
+- a URL on this site that a page names in its JSON-LD or as its share image does not load (the
+  logo in every page's structured data returned 404 until 2026-12-18, and no crawler report said so);
 - JSON-LD on a page does not parse;
 - `robots.txt` says anything this repo did not write (the allowed rules are listed in the script);
 - a search or AI crawler (Googlebot, bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot,
@@ -277,7 +280,7 @@ failure opens an issue labelled `seo-live-check`; the next passing run closes it
 2. A new kind of live fault gets a new check in that script, in the same PR as the fix. A lesson
    written down and not enforced is how the same fault comes back.
 
-It does not check images, external links, page speed budgets or how a page ranks. Ahrefs and
+It does not check images inside page content, external links, page speed budgets or how a page ranks. Ahrefs and
 Search Console still cover those.
 
 ### Ahrefs reports — check the lessons file first, then add to it

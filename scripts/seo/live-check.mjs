@@ -3,8 +3,11 @@
  * Checks every sitemap page on the LIVE site for the things Ahrefs Site Audit reports:
  * status, server response time, Article schema with dates, and internal links pointing in.
  * It also follows every internal link that leaves the sitemap (PDFs, paginated lists, anything
- * Cloudflare rewrites into the page) and reports the ones that do not resolve, which is what
- * Ahrefs calls "Page has links to broken page". Paths that robots.txt disallows are skipped,
+ * Cloudflare rewrites into the page) and every URL on this site that a page names in its
+ * JSON-LD (logo, images, author page) or as its share image, and reports the ones that do not
+ * resolve. The first is
+ * what Ahrefs calls "Page has links to broken page". No crawler report shows the second: the
+ * logo named on every page returned 404 from the day it was written until 2026-12-18. Paths that robots.txt disallows are skipped,
  * because a crawler never requests them.
  * Ahrefs crawls weekly and may predate the last deploy. This checks all now.
  *
@@ -65,10 +68,15 @@ const CRAWLERS = [
 const FIXED_FILES = ["/llms.txt", "/sitemap-index.xml"];
 const offSitemap = new Map(); // internal path that is not a sitemap page -> first page linking to it
 
-function readSchema(html) {
+function readSchema(html, path) {
   const result = { article: false, broken: 0 };
   const visit = (node) => {
     if (Array.isArray(node)) return node.forEach(visit);
+    // A URL on this site, named in structured data. Templates such as {search_term} are skipped.
+    if (typeof node === "string" && node.startsWith(`${SITE}/`) && !node.includes("{")) {
+      const to = new URL(node).pathname;
+      if (!inlinks.has(to) && !offSitemap.has(to)) offSitemap.set(to, `${path} in JSON-LD`);
+    }
     if (!node || typeof node !== "object") return;
     const types = [node["@type"]].flat();
     if (
@@ -101,14 +109,21 @@ await Promise.all(
       const robotsMeta = html.match(/<meta[^>]+name="robots"[^>]*>/i)?.[0] ?? "";
       const canonical =
         html.match(/<link[^>]+rel="canonical"[^>]*>/i)?.[0].match(/href="([^"]+)"/)?.[1] ?? "";
+      // The share image is what a link to this page shows in a chat or a feed.
+      const shareImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? "";
+      if (shareImage.startsWith(`${SITE}/`)) {
+        const to = new URL(shareImage).pathname;
+        if (!offSitemap.has(to)) offSitemap.set(to, `${path} as og:image`);
+      }
       const faults = [];
+      if (!shareImage) faults.push("no share image");
       if (res.redirected) faults.push("redirects");
       if (/noindex/i.test(robotsMeta + (res.headers.get("x-robots-tag") ?? "")))
         faults.push("noindex");
       if (canonical !== url) faults.push(`canonical is "${canonical}"`);
       if (!(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "").trim())
         faults.push("no title");
-      pages.push({ path, status: res.status, ms, faults, ...readSchema(html) });
+      pages.push({ path, status: res.status, ms, faults, ...readSchema(html, path) });
       for (const [tag] of html.matchAll(/<a\b[^>]*>/g)) {
         const href = tag.match(/href="([^"]+)"/)?.[1];
         if (!href || /rel="[^"]*nofollow/.test(tag) || !URL.canParse(href, url)) continue;
@@ -169,10 +184,10 @@ console.log(`Over 500 ms: ${ms.filter((n) => n > 500).length}`);
 console.log(`Not 200 or broken JSON-LD: ${bad.length}`, bad.map((p) => p.path).join(" "));
 console.log(`No internal links in: ${orphans.length}`, orphans.join(" "));
 console.log(
-  `Linked internal URLs outside the sitemap: ${linked.length} checked, ${skipped} skipped (robots.txt), ${deadLinks.length} broken`,
+  `Internal URLs outside the sitemap (linked, in JSON-LD, or share image): ${linked.length} checked, ${skipped} skipped (robots.txt), ${deadLinks.length} broken`,
 );
 for (const line of deadLinks.sort()) console.log(`  ${line}`);
-console.log(`Sitemap pages a search engine would not index as written: ${unindexable.length}`);
+console.log(`Sitemap pages with an indexing or sharing fault: ${unindexable.length}`);
 for (const p of unindexable) console.log(`  ${p.path}: ${p.faults.join(", ")}`);
 console.log(
   `robots.txt: ${robotsFaults.length ? robotsFaults.join("; ") : "as written in this repo"}`,
