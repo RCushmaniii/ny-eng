@@ -29,8 +29,10 @@ pnpm-debug.log*
 # Local Netlify folder
 .netlify
 
-# Claude Code local settings
-.claude/
+# Claude Code local settings stay local. The feature team's skill and agents are shared (AGENTS.md).
+.claude/*
+!.claude/agents/
+!.claude/skills/
 
 # Temp files
 tmpclaude-*
