@@ -26,6 +26,21 @@ const STATUS_LABEL: Record<MistakeStatus, string> = {
 };
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const ROUND_NAME: Record<string, string> = {
+  lesson: "Challenge 1",
+  practice: "Quick practice",
+  review: "Mistake review",
+};
+/** "2026-12-19" as "Sat, Dec 19". Built from the parts so the time zone cannot move the day. */
+function shortDay(day: string): string {
+  const [year, month, date] = day.split("-").map(Number);
+  if (!year || !month || !date) return day;
+  return new Date(year, month - 1, date).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+}
 const DAY_MS = 86_400_000;
 
 /** The seven days of this week, Monday first, each marked when the learner practiced. */
@@ -253,10 +268,12 @@ export function HomeScreen() {
             .reverse()
             .map((r, i) => (
               <div key={i}>
-                {r.day} · {r.kind} ·{" "}
-                {r.checked ? r.firstTry + "/" + r.checked + " first try" : "Unscored"}
+                {shortDay(r.day)} · {ROUND_NAME[r.kind] ?? "Practice"} ·{" "}
+                {r.checked
+                  ? r.firstTry + " of " + r.checked + " right the first time"
+                  : "Nothing scored"}
                 {r.afterReview > r.firstTry
-                  ? " · " + (r.afterReview - r.firstTry) + " recovered"
+                  ? " · " + (r.afterReview - r.firstTry) + " corrected on a second try"
                   : ""}
               </div>
             ))}

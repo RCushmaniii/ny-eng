@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   detect,
   diagnoseBuild,
+  findRisks,
   findSlips,
   findUpgrades,
   gradeFill,
@@ -16,6 +17,7 @@ import {
   normalize,
   seededShuffle,
 } from "./grade";
+import { LESSON_1 } from "./lesson1";
 
 describe("normalize", () => {
   it("treats contractions and their full forms as the same words", () => {
@@ -454,5 +456,50 @@ describe("gradeFill", () => {
     expect(gradeFill(["to", "on"], gaps)).toEqual([false, true]);
     expect(gradeFill(["on", "with"], gaps)).toEqual([false, false]);
     expect(gradeFill([null, "on"], gaps)).toEqual([false, true]);
+  });
+});
+
+describe("findRisks: promise words in an open reply", () => {
+  const ben = LESSON_1.exercises.find((e) => e.id === "l1-can-we-launch");
+  if (ben?.kind !== "respond") throw new Error("Ben's question is missing");
+  const risks = ben.risks ?? [];
+
+  it("quotes the learner's own promise word about the launch date", () => {
+    const cases: Array<[reply: string, said: string]> = [
+      ["Yes, Monday is guaranteed.", "guaranteed"],
+      ["We are definitely launching on Monday.", "definitely"],
+      ["Go ahead and tell them Monday.", "Go ahead"],
+      ["yes you can tell the customer monday is confirmed", "confirmed"],
+      ["I promise we launch Monday.", "promise"],
+    ];
+    for (const [reply, said] of cases) {
+      const found = findRisks(reply, risks);
+      expect(
+        found.map((risk) => risk.said),
+        reply,
+      ).toEqual([said]);
+    }
+  });
+
+  it("stays silent when the word is taken back, or is about the follow-up", () => {
+    const fine = [
+      "I can't guarantee Monday yet. I'll call you Thursday afternoon.",
+      "I wouldn't promise Monday. It depends on how the tests go.",
+      "Monday isn't confirmed. I'll get back to you Thursday afternoon.",
+      "Nothing is guaranteed until the results come in on Thursday afternoon.",
+      "I'd hold off on that. I'll know for sure on Thursday afternoon.",
+      "I'll definitely get back to you Thursday afternoon.",
+      "I promise to call you Thursday afternoon, as soon as the results are in.",
+      "I'll know for sure Thursday whether Monday works.",
+      "We can definitely tell the customer on Thursday if Monday is realistic.",
+      "Before we promise anything about Monday, let's wait for the test results.",
+      ben.model,
+      "",
+    ];
+    for (const reply of fine) expect(findRisks(reply, risks), reply).toEqual([]);
+  });
+
+  it("never reports the same reply twice for one rule", () => {
+    expect(findRisks("Monday is guaranteed. It is definitely Monday.", risks)).toHaveLength(1);
   });
 });

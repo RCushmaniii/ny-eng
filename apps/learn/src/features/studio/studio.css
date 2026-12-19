@@ -1641,3 +1641,44 @@ html.large {
     top: 76px;
   }
 }
+
+/* EE-067: every activity starts at the same height under the progress track, like the listening
+   layout. A screen that re-centres itself between activities reads as a different design. */
+@media (min-width: 941px) {
+  .sim .session.cinema {
+    justify-content: flex-start;
+  }
+}
+/* Feedback is text to read. On a small screen the portrait behind it competes with the words. */
+@media (max-width: 940px) {
+  .sim .session.scored:not(.office)::before {
+    background: linear-gradient(#021319f2, #07191ff7 35%, var(--ink) 100%) top/100% var(--photo)
+      no-repeat;
+  }
+}
+/* A promise word found in an open reply. Unscored: it quotes the learner and explains the risk. */
+.sim .reply-risk {
+  margin: 0.9rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid #ffda94;
+  border-radius: 0 10px 10px 0;
+  background: #ffda9414;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.sim .reply-risk strong {
+  color: #ffda94;
+}
+/* Starting over is confirmed in the page, not in a browser dialog. */
+.sim .confirm-restart {
+  flex: 1 1 100%;
+  max-width: 40rem;
+  margin: 0.4rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #ffffff2e;
+  border-radius: 12px;
+  background: #0b232dcc;
+}
+.sim .confirm-restart p {
+  margin: 0 0 0.7rem;
+}

@@ -138,6 +138,15 @@ export interface RespondExercise extends ExerciseBase {
   }>;
   /** Things a strong answer leaves out. Finding one is advice, never a fail. */
   avoid: ReadonlyArray<{ id: string; label: string; detect: Detector; advice: string }>;
+  /**
+   * Wording that undoes the reply, such as a promise word about a date that is still open. `any`
+   * lists the risky phrases; `about` lists the subject one of them must share a sentence with.
+   * When one is found the feedback quotes it with this advice. Never scored, and never a claim
+   * about the rest of the reply.
+   */
+  risks?: ReadonlyArray<{ any: readonly string[]; about?: readonly string[]; advice: string }>;
+  /** The facts of the situation, restated beside the self-check so a reply can be held against them. */
+  facts?: string;
   minWords: number;
   /** Lesson phrases worth noticing when the learner uses them. */
   bonus: readonly string[];

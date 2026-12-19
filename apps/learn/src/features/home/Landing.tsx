@@ -83,7 +83,7 @@ export function Membership() {
         <p>Membership is still in development. There’s no payment or sign-up during the pilot.</p>
         <div className="row">
           <Link to="/dashboard" className="main-cta">
-            Go Home <Icon name="arrow" />
+            Go to Home <Icon name="arrow" />
           </Link>
           <a href="https://www.nyenglishteacher.com/en/book/">Book a coaching call</a>
         </div>

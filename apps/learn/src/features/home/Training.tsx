@@ -27,7 +27,7 @@ export function Training({
   const start = (
     <Link className="main-cta" to={pending ? "/lesson?resume" : "/lesson"}>
       {pending
-        ? "Resume challenge · " + pending + "/16"
+        ? "Resume challenge · " + pending + " of " + lesson.exercises.length
         : summary.lessons.length
           ? "Practice again"
           : "Start challenge"}{" "}

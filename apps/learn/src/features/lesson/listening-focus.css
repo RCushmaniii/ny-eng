@@ -326,3 +326,12 @@
     outline: 2px solid Highlight;
   }
 }
+
+/* EE-067: the verdict sits above its actions, which start at the left edge like every other
+   activity, so the main button does not jump across the screen after Check. */
+.focus-actions.reviewed {
+  gap: 14px 24px;
+}
+.focus-actions.reviewed .focus-verdict {
+  flex: 1 1 100%;
+}

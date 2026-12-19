@@ -455,6 +455,53 @@ export function detect(text: string, detector: Detector): string | null {
 }
 
 /* ------------------------------------------------------------------ */
+/* Wording that undoes an open reply                                   */
+/* ------------------------------------------------------------------ */
+
+export interface ReplyRisk {
+  /** The learner's own words. */
+  said: string;
+  advice: string;
+}
+
+/**
+ * A word that takes back, limits or postpones a statement. "I can't guarantee Monday", "before we
+ * promise anything" and "I'll know for sure whether Monday works" are the opposite of a promise,
+ * so a sentence containing one of these is left alone.
+ */
+const TAKES_BACK =
+  /\b(?:not|never|no|nobody|nothing|without|before|until|unless|if|once|whether|hardly|too early|too soon|hold off|rather than|instead of|afraid|wish|hope|hoping|hopefully|depends?|might|may|maybe|probably|possibly)\b/;
+
+/**
+ * Finds wording that works against the point of an open reply, such as "guaranteed" about a date
+ * that is still open. It quotes what the learner wrote and never scores it. The check is narrow on
+ * purpose: the risky word must be in a sentence about the named subject, with nothing in that
+ * sentence taking it back. A reply it says nothing about may still be risky.
+ */
+export function findRisks(
+  text: string,
+  risks: ReadonlyArray<{ any: readonly string[]; about?: readonly string[]; advice: string }>,
+): ReplyRisk[] {
+  const found: ReplyRisk[] = [];
+  const sentences = text.split(/(?<=[.!?;])\s+|\n+/).filter((part) => part.trim() !== "");
+  for (const risk of risks) {
+    const pattern = phrasePattern(risk.any);
+    const subject = phrasePattern(risk.about ?? []);
+    if (pattern === null) continue;
+    for (const sentence of sentences) {
+      const plain = normalize(sentence);
+      if (!pattern.test(plain) || TAKES_BACK.test(plain)) continue;
+      if (subject !== null && !subject.test(plain)) continue;
+      const said = quoteMatch(sentence, pattern);
+      if (said === null) continue;
+      found.push({ said, advice: risk.advice });
+      break;
+    }
+  }
+  return found;
+}
+
+/* ------------------------------------------------------------------ */
 /* Say it better                                                       */
 /* ------------------------------------------------------------------ */
 

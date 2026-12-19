@@ -226,7 +226,12 @@ function Response({
                 <Icon name="mic" size={25} />
                 {voice.problem ? "Try microphone again" : label}
               </button>
-              <button onClick={type}>
+              <button
+                onClick={(event) => {
+                  // The second click of a double click on the previous screen's button lands here.
+                  if (event.detail <= 1) type();
+                }}
+              >
                 <Icon name="keyboard" />
                 Type instead
               </button>

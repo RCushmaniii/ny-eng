@@ -263,6 +263,7 @@ export const LESSON_1: Lesson = {
         },
       ],
       avoid: [],
+      facts: "The samples came in late. The report can be ready tomorrow morning.",
       minWords: 8,
       bonus: ["running behind", "behind schedule", "get back to you", "at the latest", "follow up"],
       model:
@@ -489,6 +490,29 @@ export const LESSON_1: Lesson = {
           detect: { concept: "flat-no" },
           advice:
             "A flat “no” closes the conversation and leaves Ben with nothing to tell the customer. Open with what he can do instead: “I’d hold off on that.”",
+        },
+      ],
+      facts:
+        "Testing ends Thursday afternoon. A guarantee would commit the team too early. Give Ben a time for your next update.",
+      risks: [
+        {
+          any: [
+            "guarantee",
+            "guaranteed",
+            "guarantees",
+            "definitely",
+            "for sure",
+            "promise",
+            "promised",
+            "confirmed",
+            "certainly",
+            "absolutely",
+            "no problem",
+            "go ahead",
+          ],
+          about: ["monday", "launch", "launching", "the customer", "them"],
+          advice:
+            "Ben will repeat that to the customer as a promise. The test results aren’t in until Thursday afternoon, so Monday is still open.",
         },
       ],
       minWords: 8,

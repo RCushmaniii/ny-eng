@@ -1,11 +1,23 @@
 # Executive English: status
 
+**EE-067 · Internal testing only · Saturday, December 19, 2026.** Branch `fix/executive-english-learner-review`, local until Robert has seen it. It answers the second learner walkthrough:
+
+- **A wrong answer leads with Try again.** On every activity the main button after a wrong answer is Try again, with Continue beside it. A right answer, a skipped activity and an unscored open reply still lead with Continue.
+- **Promise words are quoted back.** When an open reply to Ben says the launch is "guaranteed", "confirmed", "definitely" on or similar, the feedback quotes the learner's own word and explains the risk. It is unscored and narrow on purpose: the word must share a sentence with the launch, and a sentence that takes it back ("I can't guarantee Monday") is left alone. The rule lives in the lesson data (`risks`, `facts` on a respond exercise), not in the screen.
+- **One layout.** Every activity now starts at the same height under the progress track. The listening result puts the verdict above its buttons, which start at the left like everywhere else.
+- **Start over asks in the page**, not in a browser dialog, and focus lands on "Keep my place".
+- **Names match the menu.** "Home" always means the training screen. The not-found and empty-review screens link there.
+- **A round with nothing answered** reads "Round ended", says so in one sentence and hides the empty skills list. Performance history reads "Sat, Dec 19 · Challenge 1 · 3 of 5 right the first time".
+- **Small screens:** the portrait is dimmed behind feedback so the text is not laid over a face. A double click on "Begin simulation" cannot start the microphone or open the typing box.
+
+Checked: TypeScript, 263 unit tests, eight offline service tests, lint, and a scripted browser pass at 1440 by 900 and 390 by 844 with typed answers. Not checked by anyone: a real microphone, a real phone, Safari, a screen reader, the recordings by ear, the AI assessment against a live model. Still open from the walkthrough: the report's vocabulary (First try, Recovered, Skipped) and the unpublished-pilot `noindex`, which stays until launch.
+
 **EE-066 · Internal testing only.** Listening activities 2, 6, 10, 13 and 15 now share one interaction. Open-response self-checks are optional and unscored. Report answers exclude skips and reveals. See private/sprint/UX-ACCEPTANCE.md for the review checklist. Visual, physical device, live AI and release gates remain open.
 
 **EE-065 · Internal testing only.** The simulator uses unscored self-review for free replies unless a consented, validated OpenAI result arrives. Earlier accounts of local phrase scoring are historical. Reassess disputed activities with a new attempt. Do not retain learner text. See the ignored private/sprint evidence directory for candidate manifests and independent benchmark data. Browser acceptance and live model validation remain open.
 
-**Last updated:** Friday, December 18, 2026.
-**Branch:** `feat/executive-english-foundation`, local only. Nothing is pushed, merged or deployed.
+**Last updated:** Saturday, December 19, 2026.
+**Branch:** `feat/executive-english-foundation` is pushed as a draft pull request that must not be merged: the public pages on it are the rejected 60-second challenge. `fix/executive-english-learner-review` is local. Nothing is deployed.
 
 The plan is in [PLAN.md](./PLAN.md). Every task and its evidence is in [BACKLOG.md](./BACKLOG.md).
 This file answers three questions: where are we, what is real, and what happens next.

@@ -12,6 +12,7 @@ import { load, localDay, recordSession, reviewQueue, save, summarize } from "../
 import { lessonStats, percent, SKILL_LABEL } from "./results";
 import { asSession, readDraft, record, saveDraft, type Log } from "./session";
 import { solution, evaluateReply } from "./evaluate";
+import { findRisks } from "./grade";
 import type { Exercise, Outcome } from "./types";
 
 type Mode = "practice" | "lesson" | "review" | "sample";
@@ -29,10 +30,15 @@ function CastVoice({ person, name }: { person: string; name: string }) {
 }
 function Intro({ start, draft }: { start: (resume: boolean) => void; draft: number }) {
   const [brief, setBrief] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const keep = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     window.scrollTo(0, 0);
     document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
   }, [brief]);
+  useEffect(() => {
+    if (confirming) keep.current?.focus();
+  }, [confirming]);
   if (brief)
     return (
       <section className="cinema intro" style={{ backgroundImage: "url(" + photos.office + ")" }}>
@@ -86,26 +92,40 @@ function Intro({ start, draft }: { start: (resume: boolean) => void; draft: numb
       <div className="row">
         {draft > 0 && (
           <button className="main-cta" onClick={() => start(true)}>
-            Resume challenge · {draft}/16
+            Resume challenge · {draft} of {lesson.exercises.length}
           </button>
         )}
-        <button
-          className={draft ? "" : "main-cta"}
-          onClick={() => {
-            if (
-              !draft ||
-              window.confirm(
-                "Start over? This replaces the current round (" +
-                  draft +
-                  "/16) when you begin the simulation. Your earlier results will stay saved.",
-              )
-            )
-              setBrief(true);
-          }}
-        >
-          {draft ? "Start over" : "Start challenge"} <Icon name="arrow" />
-        </button>
-        <span className="fine">Up next · Your briefing</span>
+        {!confirming && (
+          <button
+            className={draft ? "" : "main-cta"}
+            onClick={() => (draft ? setConfirming(true) : setBrief(true))}
+          >
+            {draft ? "Start over" : "Start challenge"} <Icon name="arrow" />
+          </button>
+        )}
+        {!confirming && <span className="fine">Up next · Your briefing</span>}
+        {confirming && (
+          <div className="confirm-restart" role="alertdialog" aria-labelledby="restart-question">
+            <p id="restart-question">
+              <strong>Start over?</strong> Your place in this round ({draft} of{" "}
+              {lesson.exercises.length}) will be replaced when you begin the simulation. Results
+              from rounds you finished stay saved.
+            </p>
+            <div className="row">
+              <button ref={keep} onClick={() => setConfirming(false)}>
+                Keep my place
+              </button>
+              <button
+                onClick={() => {
+                  setConfirming(false);
+                  setBrief(true);
+                }}
+              >
+                Start over
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -132,20 +152,29 @@ function Report({
   const stats = lessonStats(items, log);
   const sample = mode === "sample";
   const priority = stats.priority?.focuses[0];
+  const answered = Object.values(log).filter(
+    (r) => !r.assisted && (r.first !== "unchecked" || r.selfReview),
+  ).length;
   const [library, setLibrary] = useState(false);
   return (
     <section className="wrap results">
       <div className="kicker">
-        <Icon name="check" />{" "}
-        {mode === "lesson"
-          ? "Challenge complete"
-          : sample
-            ? items[0]?.kind !== "respond"
-              ? "Preview complete"
-              : "Conversation complete"
-            : mode === "practice"
-              ? "Practice complete"
-              : "Review complete"}
+        {answered > 0 && (
+          <>
+            <Icon name="check" />{" "}
+          </>
+        )}
+        {answered === 0
+          ? "Round ended"
+          : mode === "lesson"
+            ? "Challenge complete"
+            : sample
+              ? items[0]?.kind !== "respond"
+                ? "Preview complete"
+                : "Conversation complete"
+              : mode === "practice"
+                ? "Practice complete"
+                : "Review complete"}
         {award.xp > 0 && <b className="reward">+{award.xp} XP</b>}
       </div>
       <h1 tabIndex={-1}>Your performance report</h1>
@@ -157,30 +186,25 @@ function Report({
               stats.corrected +
               (stats.corrected === 1 ? " activity. " : " activities. ")
             : ""}
-        {stats.checked === 0
-          ? "No first attempts were scored."
-          : priority
-            ? (stats.strongest
-                ? "Your strongest area was " +
-                  SKILL_LABEL[stats.strongest.skill].toLowerCase() +
-                  ". "
-                : "") +
-              "Practice next · " +
-              priority
-            : stats.unchecked
-              ? "Revisit the activities you skipped when you’re ready."
-              : "Every scored first attempt met its goals."}
+        {answered === 0
+          ? "You skipped every activity, so there’s nothing to score yet. Try it again when you have a few minutes."
+          : stats.checked === 0
+            ? "Nothing was scored this round. Open replies are for your own review."
+            : priority
+              ? (stats.strongest
+                  ? "Your strongest area was " +
+                    SKILL_LABEL[stats.strongest.skill].toLowerCase() +
+                    ". "
+                  : "") +
+                "Practice next · " +
+                priority
+              : stats.unchecked
+                ? "Revisit the activities you skipped when you’re ready."
+                : "Every scored first attempt met its goals."}
       </p>
       <div className="metrics">
         {[
-          [
-            "Answered",
-            Object.values(log).filter(
-              (r) => !r.assisted && (r.first !== "unchecked" || r.selfReview),
-            ).length +
-              " / " +
-              items.length,
-          ],
+          ["Answered", answered + " / " + items.length],
           ["First try", stats.checked ? stats.firstTry + " / " + stats.checked : "—"],
           ["Recovered", stats.corrected],
           ["Skipped", stats.unchecked],
@@ -192,7 +216,7 @@ function Report({
         ))}
       </div>
       <div className="report-grid">
-        <section>
+        <section hidden={answered === 0}>
           <h2>First try by skill</h2>
           {stats.skills.map((s) => (
             <div className="skill-line" key={s.skill}>
@@ -342,6 +366,11 @@ function Feedback({
   const recording = e.kind === "listen-choose" || e.kind === "listen-type" ? e.audio : example;
   const pattern = e.kind === "fill" && !skip;
   const waiting = source === pendingLabel;
+  const wrong = !waiting && outcome.status === "incorrect" && !flagged;
+  const risks =
+    e.kind === "respond" && outcome.selfReview
+      ? findRisks(outcome.said ?? outcome.given ?? "", e.risks ?? [])
+      : [];
   const title = waiting
     ? "Checking your reply…"
     : outcome.selfReview
@@ -405,17 +434,15 @@ function Feedback({
                 {label}
               </label>
             ))}
-            {e.id === "l1-can-we-launch" && (
-              <p>
-                Testing ends Thursday afternoon. A guarantee would commit the team too early. Give
-                Ben a time for your next update.
-              </p>
-            )}
-            {e.id === "l1-where-are-we" && (
-              <p>The samples came in late. The report can be ready tomorrow morning.</p>
-            )}
+            {e.kind === "respond" && e.facts && <p>{e.facts}</p>}
           </fieldset>
         )}
+      {!waiting &&
+        risks.map((risk) => (
+          <p className="reply-risk" key={risk.said} role="status">
+            <strong>Look again at “{risk.said}”.</strong> {risk.advice}
+          </p>
+        ))}
       {!waiting && outcome.selfReview && (
         <strong>{outcome.open ? "One natural response" : "Practice model"}</strong>
       )}
@@ -462,15 +489,27 @@ function Feedback({
       {outcome.explanation && source === "AI assessment" && (
         <p role="status">{outcome.explanation}</p>
       )}
-      <div className="row">
-        <button className="main-cta" onClick={next}>
-          {last ? "Finish challenge" : "Continue"} <Icon name="arrow" />
-        </button>
-        <button onClick={retry}>
-          <Icon name="repeat" />
-          Try again
-        </button>
-      </div>
+      {wrong ? (
+        <div className="row">
+          <button className="main-cta" onClick={retry}>
+            <Icon name="repeat" />
+            Try again
+          </button>
+          <button onClick={next}>
+            {last ? "Finish challenge" : "Continue"} <Icon name="arrow" />
+          </button>
+        </div>
+      ) : (
+        <div className="row">
+          <button className="main-cta" onClick={next}>
+            {last ? "Finish challenge" : "Continue"} <Icon name="arrow" />
+          </button>
+          <button onClick={retry}>
+            <Icon name="repeat" />
+            Try again
+          </button>
+        </div>
+      )}
       {!waiting && !skip && (
         <details>
           <summary>View detailed coaching</summary>
@@ -724,8 +763,11 @@ function Session({
   if (!e)
     return (
       <div className="wrap">
-        <h1>Nothing to practice yet</h1>
-        <Link to="/dashboard">Your training</Link> · <Link to="/">Home</Link>
+        <h1 tabIndex={-1}>Nothing to practice yet</h1>
+        <p>Missed activities appear here after a challenge or a quick practice.</p>
+        <Link className="main-cta" to="/dashboard">
+          Go to Home
+        </Link>
       </div>
     );
   const { time, person, channel } = environment(e);

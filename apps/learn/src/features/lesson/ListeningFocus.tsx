@@ -117,6 +117,7 @@ export function ListeningFocus(props: ListeningProps) {
             ? "Nicely recovered!"
             : "Exactly right!"
           : "Not quite";
+  const wrong = result?.status === "incorrect" && !props.flagged;
   const picked = selected === null ? null : exercise.options[selected];
   useEffect(() => {
     if (result) proceed.current?.focus();
@@ -195,11 +196,22 @@ export function ListeningFocus(props: ListeningProps) {
                   )}
                   {!skipped && <p>{picked?.why ?? right.why}</p>}
                 </div>
+                {wrong && (
+                  <button
+                    type="button"
+                    ref={proceed}
+                    aria-describedby={status}
+                    className="main-cta"
+                    onClick={props.retry}
+                  >
+                    <Icon name="repeat" /> Try again
+                  </button>
+                )}
                 <button
                   type="button"
-                  ref={proceed}
-                  aria-describedby={status}
-                  className="main-cta"
+                  ref={wrong ? undefined : proceed}
+                  aria-describedby={wrong ? undefined : status}
+                  className={wrong ? undefined : "main-cta"}
                   onClick={props.next}
                 >
                   {props.last ? "Finish challenge" : "Continue"} <Icon name="arrow" />
@@ -212,11 +224,6 @@ export function ListeningFocus(props: ListeningProps) {
               )}
               {!skipped && (
                 <div className="focus-more">
-                  {!good && !revealed && (
-                    <button type="button" onClick={props.retry}>
-                      Try again
-                    </button>
-                  )}
                   <details>
                     <summary>Why?</summary>
                     <p>{exercise.coaching ?? right.why}</p>

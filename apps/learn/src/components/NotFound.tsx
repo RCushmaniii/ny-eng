@@ -5,12 +5,12 @@ export function NotFound() {
     <div className="not-found">
       <p className="eyebrow">Not found</p>
       <h1 className="page-title" tabIndex={-1}>
-        This page is not part of the preview
+        We couldn’t find that page
       </h1>
-      <p>The preview is one challenge and your training screen.</p>
+      <p>The address may be mistyped, or the page may have moved.</p>
       <p>
-        <Link to={ROUTES.home.path} className="text-link">
-          Go to your training
+        <Link to={ROUTES.dashboard.path} className="text-link">
+          Go to Home
         </Link>
       </p>
     </div>

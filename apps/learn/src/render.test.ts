@@ -72,7 +72,8 @@ describe("challenge opening screen", () => {
     );
     expect(count(review, /<h1[\s>]/g)).toBe(1);
     expect(review).toContain("Nothing to practice yet");
-    expect(review).toContain('href="/"');
+    expect(review).toContain("Missed activities appear here");
+    expect(review).toContain('href="/dashboard"');
   });
 });
 
@@ -122,7 +123,7 @@ describe("chrome", () => {
     const html = renderToStaticMarkup(createElement(SiteHeader));
     expect(count(html, /<a /g)).toBe(2);
     expect(html).toContain('href="/dashboard"');
-    expect(html).toContain('href="/"');
+    expect(html).toContain('href="/dashboard"');
     expect(html).not.toContain("/lab/m19");
     expect(html).toContain("Progress is saved only in this browser. Clearing site data erases it.");
     // The first build said "nothing is saved". Results are now kept in this browser.
@@ -132,7 +133,7 @@ describe("chrome", () => {
   it("links the not-found view back to the training screen", () => {
     const html = renderToStaticMarkup(createElement(NotFound));
     expect(count(html, /<h1[\s>]/g)).toBe(1);
-    expect(html).toContain('href="/"');
+    expect(html).toContain('href="/dashboard"');
     expect(html).not.toContain("/lab/m19");
   });
 });
