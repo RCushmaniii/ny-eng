@@ -5,7 +5,7 @@
  * "We should've" and "we should have" are the same answer; "we should of" is not.
  */
 
-import type { Concept, Detector } from "./types";
+import type { Concept, Detector, ListenTypeExercise } from "./types";
 
 const CONTRACTIONS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bwon't\b/g, "will not"],
@@ -138,6 +138,7 @@ export interface SpokenGrade {
   words: WordMark[];
   /** Watched words that were not recognized. */
   missedWatch: string[];
+  changedNegation: boolean;
   /** The recognition alternative that matched best. */
   heard: string;
 }
@@ -167,7 +168,11 @@ export function gradeSpoken(
   }
 
   const watched = new Set(watch.flatMap((word) => tokens(word)));
-  const first = matchInOrder(target, tokens(alternatives[0] ?? ""));
+  const transcript = tokens(alternatives[0] ?? "");
+  const first = matchInOrder(target, transcript);
+  const negation = (words: string[]) =>
+    words.filter((w) => ["no", "not", "never"].includes(w)).join(" ");
+  const changedNegation = negation(target) !== negation(transcript);
   const missedWatch = [
     ...new Set(target.filter((token, i) => watched.has(token) && first[i] !== true)),
   ];
@@ -175,7 +180,8 @@ export function gradeSpoken(
   best.matched = best.matched.map((ok, i) => ok && !missedWatch.includes(target[i] ?? ""));
   const ratio = target.length === 0 ? 0 : Math.max(best.count, 0) / target.length;
   return {
-    pass: ratio >= SPOKEN_PASS_RATIO && missedWatch.length === 0,
+    pass: !changedNegation && ratio >= SPOKEN_PASS_RATIO && missedWatch.length === 0,
+    changedNegation,
     ratio,
     words: markWords(text, best.matched),
     missedWatch,
@@ -195,6 +201,14 @@ function editDistance(a: string, b: string): number {
     previous = current;
   }
   return previous[b.length] ?? 0;
+}
+
+export function gradeMessage(exercise: ListenTypeExercise, typed: string) {
+  const full = gradeDictation(exercise.audio, exercise.accept, typed, exercise.strict);
+  if (!exercise.excerpt || full.correct) return full;
+  // Diagnose only the missing phrase when the learner wrote a short answer.
+  const short = gradeDictation(exercise.excerpt, [], typed, exercise.strict);
+  return short.correct || tokens(typed).length < tokens(exercise.audio).length / 2 ? short : full;
 }
 
 export interface DictationGrade {
@@ -301,12 +315,37 @@ const COUNT = "(a|an|one|two|three|four|five|six|a few|a couple of|[0-9]+)";
  * Robert's own answer on 2026-12-17, "it's unknown if we can have it done by then", was reported
  * as "not heard" by a list of nineteen phrases. That is the failure these replace.
  */
+// These two conversations need a future commitment, not an isolated day name.
+// Keep the verb and the date together so the feedback can quote both.
+const updateDay = "(?:tomorrow|thursday)";
+const launchTime = updateDay + "(?: afternoon| after lunch| at (?:three|four|five|[345]))?";
+const action =
+  "(?:know|find out|tell you|confirm|call|update you|let you know|get back to you|have (?:it|them|the results|an answer|the answer)|be sure|be ready|finish|send|deliver|wraps? up|ends?|wait|hold off)";
+function commitment(day: string) {
+  return new RegExp(
+    "\\b(?:" +
+      action +
+      "(?: (?:it|to you|the report|for sure|with you|by|on|until|till|around|you|then|again)){0,4} " +
+      day +
+      "|" +
+      day +
+      " (?:i|we|you) (?:will|should|can) " +
+      action +
+      ")\\b",
+  );
+}
+
 const CONCEPTS: Readonly<Record<Concept, RegExp>> = {
+  "launch-time": commitment(launchTime),
+  "report-time": commitment(updateDay + "(?: morning)?"),
+  delay:
+    /\b(?:(?:samples?|parts?|shipment|components?|materials?|supplier|delivery|testing) (?:came in|came|got here|showed up|arrived|ran|was|were|is|are) (?:\w+ days? )?(?:late|behind|delayed)|(?:late|delayed) (?:samples?|parts?|delivery|shipment)|(?:supplier|shipping|delivery) delay|(?:only|just) (?:got|received) (?:the )?(?:samples|parts))\b/,
   uncertain: new RegExp(
     "\\b(" +
       [
         "it is (unknown|not known|unclear|uncertain|not certain|not clear|too early|too soon)( (if|whether|to say|to tell))?",
-        "(i|we) (do not|does not|did not|can not|will not) (yet )?know( yet)?",
+        "(i|we) (still )?(do not|does not|did not|can not) (yet )?know( yet)?",
+        "(i|we) will not know until",
         "(nobody|no one) knows",
         "(i|we|you) will (know|find out|have (an|the|a) (answer|result|results)|be able to (confirm|say|tell))",
         "not (yet )?(sure|certain|confirmed|guaranteed|clear|ready|known|final|definite|decided|settled)",
@@ -316,7 +355,9 @@ const CONCEPTS: Readonly<Record<Concept, RegExp>> = {
         "(would|should|could|will|do) not (promise|tell|commit|confirm|say|count on|announce)",
         "hold off|too (early|soon)|up in the air|at risk|in doubt",
         "it depends|depend(s|ed|ing)? (on|of|from)",
-        "might|maybe|perhaps|possibly|probably|hopefully",
+        "might|maybe|perhaps|possibly|probably|hopefully|monday is (still )?possible",
+        "(would|should) not give (them|the customer) the green light",
+        "(i|we) (should|expect to) know|can not rule (it|monday) out",
         "may (not|be|have|need|slip|take|still)",
         "unless|as long as|provided (that|the|we|it)|assuming|whether",
         "if (the|we|it|testing|everything|all|they|nothing|there)",
@@ -371,7 +412,40 @@ const CONCEPTS: Readonly<Record<Concept, RegExp>> = {
 /** The learner's words that carry the meaning, or null when it was not found. */
 export function detect(text: string, detector: Detector): string | null {
   const ignore = detector.ignore ?? [];
-  if (detector.unless !== undefined && CONCEPTS[detector.unless].test(normalize(text))) return null;
+  const message = normalize(text);
+  const negative =
+    /\b(?:not|never|no way to) (?:(?:be|able|to|really|possibly|yet) ){0,3}(?:know|ready|finish|have|send|confirm|update|tell|call|get back|find out|deliver)\b(?! until)(?: (?:the|it|results|report|you|them|ready|by|on|to|for sure)){0,4} (?:tomorrow|thursday)\b/;
+  if (detector.concept === "launch-time" || detector.concept === "report-time") {
+    if (
+      /\b(?:not|never) (?:going to )?(?:get|give) (?:you |the |an )?(?:answer|results?|update) (?:by )?(?:tomorrow|thursday)\b/.test(
+        message,
+      )
+    )
+      return null;
+    if (negative.test(message) || /\b(?:not (?:by )?|after )(tomorrow|thursday)\b/.test(message))
+      return null;
+    if (
+      detector.concept === "launch-time" &&
+      /\b(?:thursday|tomorrow) (?:afternoon|after lunch)\b/.test(message)
+    ) {
+      const linked = quoteMatch(
+        text,
+        /\b(?:i|we) (?:will|can) (?:get back to you|call you|let you know|update you|follow up|confirm) then\b/,
+      );
+      if (linked) return linked;
+    }
+    const wrongPart = detector.concept === "launch-time" ? "morning" : "afternoon";
+    if (new RegExp("\\b(tomorrow|thursday) " + wrongPart + "\\b").test(message)) return null;
+  }
+  if (
+    detector.concept === "uncertain" &&
+    (/\bmonday is (?:definitely )?(?:confirmed|guaranteed|a sure thing|certain)\b/.test(message) ||
+      /\b(?:do not (?:wait|hold off)|(?:go ahead and |you can )tell (?:them|the customer) (?:that )?(?:we (?:will |are )?launch(?:ing)? (?:on )?)?monday)\b/.test(
+        message,
+      ))
+  )
+    return null;
+  if (detector.unless !== undefined && CONCEPTS[detector.unless].test(message)) return null;
   if (detector.concept !== undefined) {
     const quote = quoteMatch(text, CONCEPTS[detector.concept], ignore);
     if (quote !== null) return quote;
@@ -390,22 +464,42 @@ export interface RephraseGrade {
   missing: number[];
   /** Banned phrases the learner used. */
   usedBanned: string[];
+  meaningIssue?: string;
   tooShort: boolean;
 }
 
 /** A free rephrase passes when it has one phrase from every required group and no banned one. */
 export function gradeRephrase(
   text: string,
-  required: ReadonlyArray<{ any: readonly string[] }>,
+  required: ReadonlyArray<{ any: readonly string[]; meaning?: "active-work" | "process-request" }>,
   banned: readonly string[],
 ): RephraseGrade {
   const haystack = ` ${normalize(text)} `;
   const has = (phrase: string): boolean => haystack.includes(` ${normalize(phrase)} `);
   const missing = required.flatMap((group, i) => (group.any.some(has) ? [] : [i]));
   const usedBanned = banned.filter(has);
+  const message = haystack.trim();
   const tooShort = tokens(text).length < 3;
+  let meaningIssue: string | undefined;
+  // Check what the matched phrase commits to before awarding credit for its wording.
+  if (required.some((group) => group.meaning === "active-work")) {
+    if (
+      /\b(?:not|never|no longer) (?!only\b)(?:\w+ ){0,3}(?:working|developing|building|updating|at work)\b/.test(
+        message,
+      )
+    )
+      meaningIssue = "Say that work is underway now. Check the negative wording.";
+    else if (/\b(?:working on|at work on)(?: right now| now)?$/.test(message) && !has("what"))
+      meaningIssue = "Name what the team is working on.";
+  }
+  if (
+    required.some((group) => group.meaning === "process-request") &&
+    /\b(?:walk|talk|take) me through(?: please)?$|\bshow me how$/.test(message)
+  )
+    meaningIssue = "Tell Marco what you want him to explain.";
   return {
-    correct: missing.length === 0 && usedBanned.length === 0 && !tooShort,
+    correct: missing.length === 0 && !usedBanned.length && !tooShort && !meaningIssue,
+    meaningIssue,
     missing,
     usedBanned,
     tooShort,
@@ -460,9 +554,9 @@ export interface Slip {
   id: string;
 }
 
-const SLIPS: ReadonlyArray<readonly [id: string, pattern: RegExp, better: string]> = [
+export const SLIPS: ReadonlyArray<readonly [id: string, pattern: RegExp, better: string]> = [
   ["explain-me", /\bexplain (me|us)\b/, "explain it to me, or walk me through it"],
-  ["have-a-doubt", /\b(have|has|had|got) (a|one|some|any|a few|many) doubts?\b/, "have a question"],
+
   ["depend-of", /\bdepend(s|ed|ing)? (of|from)\b/, "depends on"],
   ["am-agree", /\b(am|are|is|was|were) (not )?agree\b/, "I agree, I don’t agree (no “am”)"],
   ["people-is", /\bpeople (is|was|has)\b/, "people are, people were, people have"],
@@ -519,7 +613,7 @@ const UPGRADES: ReadonlyArray<readonly [pattern: RegExp, better: string, why: st
   [
     /\b((i|we) )?(will|shall|would|am going to|are going to|can|could) inform (you|him|her|them|the \w+)\b/,
     "I’ll let you know, or I’ll get back to you",
-    "“Inform” belongs in a written notice. Out loud, to a colleague, it sounds stiff.",
+    "“Inform” is fine in formal speech. “I’ll let you know” sounds more conversational here.",
   ],
   [
     /\bit is (unknown|not known|uncertain|unclear|not certain|not clear) (if|whether)\b/,
@@ -656,7 +750,7 @@ export function diagnoseBuild(
   answers: ReadonlyArray<readonly string[]>,
   target: readonly string[],
 ): BuildDiagnosis {
-  const targetOk = containsRun(chosen, target);
+  const targetOk = containsRun(tokens(chosen.join(" ")), tokens(target.join(" ")));
   if (gradeBuild(chosen, answers)) {
     return { correct: true, closest: chosen, targetOk, differences: [] };
   }

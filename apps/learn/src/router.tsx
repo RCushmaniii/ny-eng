@@ -1,6 +1,6 @@
 /**
  * Minimal path router: History API plus `popstate`, with a typed route table.
- * No dependency, no nested routes, no loaders. Four screens do not need more.
+ * No dependency, no nested routes, no loaders.
  *
  * Home is the front door: where the learner is, how they are doing, and what to do next. The
  * M19 recording rig from the first build is still routed for the device test, and nothing links
@@ -10,14 +10,28 @@
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
 export const ROUTES = {
-  home: { path: "/", title: "Your training" },
+  home: { path: "/", title: "Business English practice" },
+  dashboard: { path: "/dashboard", title: "Home" },
+  learn: { path: "/learn", title: "Learn" },
+  practice: { path: "/practice", title: "Practice Center" },
+  drill: { path: "/drill", title: "Quick practice" },
+  simulate: { path: "/simulate", title: "Simulate" },
+  progress: { path: "/progress", title: "Your progress" },
+  sample: { path: "/sample", title: "The launch decision" },
+  membership: { path: "/membership", title: "Membership" },
   lesson: { path: "/lesson", title: "Challenge 1" },
   review: { path: "/review", title: "Practice my mistakes" },
   voiceLab: { path: "/lab/m19", title: "M19 voice test" },
 } as const;
 
 /** Addresses from earlier previews keep working. */
-const ALIASES: Readonly<Record<string, RouteId>> = { "/today": "home" };
+const ALIASES: Readonly<Record<string, RouteId>> = {
+  "/today": "dashboard",
+  "/concepts": "sample",
+  "/concepts/b": "sample",
+  "/concepts/a": "sample",
+  "/concepts/c": "sample",
+};
 
 export type RouteId = keyof typeof ROUTES;
 

@@ -44,7 +44,7 @@ function review(day: string, items: SessionInput["items"]): SessionInput {
 }
 
 describe("recordSession", () => {
-  it("records a lesson: one session, one practice day, 20 XP the first time only", () => {
+  it("records a lesson: one session, one practice day, 20 XP for the first finish plus 5 for the recovery", () => {
     const once = recordSession(
       EMPTY_PROGRESS,
       lesson("2026-12-17", [item("a", "correct"), item("b", "incorrect", "correct")]),
@@ -59,10 +59,10 @@ describe("recordSession", () => {
         afterReview: 2,
       },
     ]);
-    expect(summarize(once, "2026-12-17", [LESSON])).toMatchObject({ xp: 20, streak: 1 });
+    expect(summarize(once, "2026-12-17", [LESSON])).toMatchObject({ xp: 25, streak: 1 });
 
     const twice = recordSession(once, lesson("2026-12-17", [item("a", "correct")]));
-    expect(summarize(twice, "2026-12-17", [LESSON]).xp).toBe(20);
+    expect(summarize(twice, "2026-12-17", [LESSON]).xp).toBe(25);
     expect(twice.sessions).toHaveLength(2);
   });
 
@@ -121,6 +121,15 @@ describe("the mistakes log", () => {
     expect(relapsed.mistakes["ex:actually"]?.misses).toBe(2);
   });
 
+  it("requires first-try success on two distinct later days", () => {
+    const retry = (p: Progress, day: string) =>
+      recordSession(p, review(day, [item("depends-on", "correct")]));
+    const same = retry(retry(missedTwice, "2026-12-16"), "2026-12-16");
+    expect(same.mistakes["ex:depends-on"]?.streak).toBe(0);
+    const one = retry(retry(same, "2026-12-17"), "2026-12-17");
+    expect(reviewQueue(one)).toContain("depends-on");
+    expect(reviewQueue(retry(one, "2026-12-18"))).not.toContain("depends-on");
+  });
   it("lists the most repeated open mistake first, and queues only what is not mastered", () => {
     expect(listMistakes(missedTwice).map((entry) => entry.key)).toEqual([
       "ex:depends-on",
@@ -140,7 +149,7 @@ describe("the mistakes log", () => {
     expect(reviewQueue(clean)).toEqual([]);
   });
 
-  it("logs an error from an open answer by its pattern, and credits a later clean answer", () => {
+  it("logs a pattern without treating unrelated answers as independent recall", () => {
     const slip = { id: "depend-of", said: "depends of", better: "depends on" };
     const made = recordSession(EMPTY_PROGRESS, lesson("2026-12-16", [], { slips: [slip] }));
     expect(made.mistakes["slip:depend-of"]).toMatchObject({
@@ -153,7 +162,7 @@ describe("the mistakes log", () => {
     expect(reviewQueue(made)).toEqual([]);
 
     const clean = recordSession(made, lesson("2026-12-17", []));
-    expect(clean.mistakes["slip:depend-of"]?.streak).toBe(1);
+    expect(clean.mistakes["slip:depend-of"]?.streak).toBe(0);
     // A session with no open answer says nothing about it.
     const silent = recordSession(made, lesson("2026-12-17", [], { hadOpenAnswers: false }));
     expect(silent.mistakes["slip:depend-of"]?.streak).toBe(0);
@@ -214,6 +223,11 @@ describe("dayStreak", () => {
   const on = (...days: string[]) =>
     days.map((day) => ({ kind: "mission_completed", missionId: LESSON, day }) as const);
 
+  it("protects weekends for a weekday schedule", () => {
+    expect(dayStreak(on("2026-12-11", "2026-12-14"), "2026-12-14", true)).toBe(2);
+    expect(dayStreak(on("2026-12-11"), "2026-12-13", true)).toBe(1);
+    expect(dayStreak(on("2026-12-11"), "2026-12-15", true)).toBe(0);
+  });
   it("counts consecutive days ending today", () => {
     expect(dayStreak(on("2026-12-15", "2026-12-16", "2026-12-17"), "2026-12-17")).toBe(3);
   });

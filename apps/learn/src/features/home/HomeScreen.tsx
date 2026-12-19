@@ -1,10 +1,13 @@
+import { preference } from "./drills";
 import { useState } from "react";
 import { weekOf } from "../../domain/progress";
 import { Link, ROUTES } from "../../router";
 import { LESSON_1 } from "../lesson/lesson1";
+import { saveDraft, readDraft } from "../lesson/session";
 import { percent } from "../lesson/results";
 import {
   listMistakes,
+  dayStreak,
   load,
   localDay,
   mistakeStatus,
@@ -19,7 +22,7 @@ import {
 const STATUS_LABEL: Record<MistakeStatus, string> = {
   practice: "Needs practice",
   improving: "Improving",
-  mastered: "Mastered",
+  mastered: "Recalled twice",
 };
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -47,18 +50,22 @@ export function HomeScreen() {
   const [confirming, setConfirming] = useState(false);
   const today = localDay();
   const summary = summarize(progress, today, [lesson.id]);
+  const weekdays = preference("weekdays");
+  const streak = dayStreak(progress.events, today, weekdays);
   const mistakes = listMistakes(progress);
   const queue = reviewQueue(progress);
   const last = summary.lessons[summary.lessons.length - 1];
+  const [pending, setPending] = useState(() => Object.keys(readDraft()).length);
+  const rounds = progress.sessions.filter((s) => s.kind === "lesson").length;
   const started = progress.sessions.length > 0;
   const open = mistakes.filter((entry) => mistakeStatus(entry) !== "mastered").length;
 
   return (
-    <div className="home">
+    <div className="home wrap">
       <header className="page-header">
-        <p className="eyebrow">Executive English · Business Manager</p>
+        <p className="eyebrow">New York English · Executive Learning Course</p>
         <h1 className="page-title" tabIndex={-1}>
-          Your training
+          Your progress
         </h1>
       </header>
 
@@ -71,19 +78,26 @@ export function HomeScreen() {
         </h2>
         <p className="hero__setting">{lesson.scenario.challenge}</p>
         <p className="hero__facts">
-          {lesson.level} · {lesson.minutes} minutes · {lesson.exercises.length} challenges
+          {lesson.level} · {lesson.minutes} minutes · {lesson.exercises.length} activities
         </p>
         {last !== undefined && (
           <p className="hero__facts">
             Last time: {percent(last.firstTry, last.checked)}% right the first time
             {summary.best !== null && summary.lessons.length > 1
-              ? ` · best: ${Math.round(summary.best * 100)}%`
+              ? ` · best full round: ${Math.round(summary.best * 100)}%`
               : ""}
           </p>
         )}
         <div className="actions">
-          <Link to={ROUTES.lesson.path} className="btn btn--light">
-            {last === undefined ? "Start challenge" : "Do it again and beat your score"}
+          <Link to={pending ? "/lesson?resume" : ROUTES.lesson.path} className="btn btn--light">
+            {pending
+              ? (rounds ? "Resume round " + (rounds + 1) + " · " : "Resume challenge · ") +
+                pending +
+                " of " +
+                lesson.exercises.length
+              : last === undefined
+                ? "Start challenge"
+                : "Practice again"}
           </Link>
         </div>
       </section>
@@ -112,13 +126,13 @@ export function HomeScreen() {
             </dd>
           </div>
           <div>
-            <dt>Days in a row</dt>
+            <dt>{weekdays ? "Weekday streak" : "Days in a row"}</dt>
             <dd>
-              <span className="numeral">{summary.streak}</span>
-              <span className="stat-tiles__detail">{summary.streak === 1 ? "day" : "days"}</span>
+              <span className="numeral">{streak}</span>
+              <span className="stat-tiles__detail">{streak === 1 ? "day" : "days"}</span>
             </dd>
           </div>
-          <div>
+          <div className="reward">
             <dt>Practice points</dt>
             <dd>
               <span className="numeral">{summary.xp}</span>
@@ -134,22 +148,44 @@ export function HomeScreen() {
         )}
       </section>
 
-      <section className="lesson-card" aria-labelledby="mistakes-title">
+      {last?.skills && (
+        <section className="lesson-card">
+          <h2 className="card-title">First try by skill</h2>
+          <p>Last scored round · {last.afterReview - last.firstTry} recovered</p>
+          {Object.entries(last.skills).map(([key, row]) => (
+            <div className="skill-line" key={key}>
+              <span>{key}</span>
+              <progress aria-label={key} max={row.total} value={row.right} />
+              <b>
+                {row.right}/{row.total}
+              </b>
+            </div>
+          ))}
+          <p>
+            {last.firstTry === last.checked && last.checked === lesson.exercises.length
+              ? "Clean first round"
+              : last.afterReview > last.firstTry
+                ? "Recovery earned"
+                : "Previous round finished"}
+          </p>
+        </section>
+      )}
+      <section className="lesson-card mistake-list" aria-labelledby="mistakes-title">
         <h2 className="card-title" id="mistakes-title">
           Your mistakes
         </h2>
         {mistakes.length === 0 ? (
           <p>
             {started
-              ? "Nothing logged. Every answer in your last session was right the first time."
-              : "This is your personal list. Each mistake you make in a challenge is kept here until you get it right twice in a row."}
+              ? "Nothing is waiting for review."
+              : "This is your personal list. Missed activities appear here after a session."}
           </p>
         ) : (
           <>
             <p>
               {open === 0
-                ? "All mastered. New mistakes will appear here as you practice."
-                : "Each one stays until you get it right twice in a row."}
+                ? "All caught up. New mistakes will appear here as you practice."
+                : "Recall an answer on two later days to retire it from review."}
             </p>
             <ul className="mistake-log">
               {mistakes.map((entry) => {
@@ -157,7 +193,11 @@ export function HomeScreen() {
                 return (
                   <li key={entry.key} className={`mistake-log__item mistake-log__item--${status}`}>
                     <div>
-                      <p className="mistake-log__label">{entry.label}</p>
+                      <p className="mistake-log__label">
+                        {entry.label}
+                        {entry.flagged ? " · Self-review" : ""}
+                      </p>
+                      {entry.topics?.length ? <small>{entry.topics.join(" · ")}</small> : null}
                       {entry.fix !== "" && <p className="mistake-log__fix">{entry.fix}</p>}
                     </div>
                     <p className="mistake-log__meta">
@@ -199,22 +239,43 @@ export function HomeScreen() {
             <span className="path__marker" aria-hidden="true" />
             <span>
               <span className="path__name">Next challenge</span>
-              <span className="path__state">Being written. This preview has one.</span>
+              <span className="path__state">One challenge is available in this pilot.</span>
             </span>
           </li>
         </ol>
       </section>
 
+      {started && (
+        <section className="lesson-card">
+          <h2>Performance history</h2>
+          {progress.sessions
+            .slice(-8)
+            .reverse()
+            .map((r, i) => (
+              <div key={i}>
+                {r.day} · {r.kind} ·{" "}
+                {r.checked ? r.firstTry + "/" + r.checked + " first try" : "Unscored"}
+                {r.afterReview > r.firstTry
+                  ? " · " + (r.afterReview - r.firstTry) + " recovered"
+                  : ""}
+              </div>
+            ))}
+          <p className="fine">
+            XP rewards practice. Recall measures this activity. Skill mastery requires independent
+            success in different situations.
+          </p>
+        </section>
+      )}
       <footer className="home__footer">
-        <p className="fine">Saved on this device only. No account.</p>
-        {started && !confirming && (
+        <p className="fine">Saved only in this browser. Clearing site data erases your progress.</p>
+        {(started || pending > 0) && !confirming && (
           <button type="button" className="text-link" onClick={() => setConfirming(true)}>
             Reset my progress
           </button>
         )}
         {confirming && (
           <div className="notice notice--retry" role="group" aria-label="Reset my progress?">
-            <p>Erase your practice days, points and mistakes from this device?</p>
+            <p>Erase your current round, history, points and saved reviews from this browser?</p>
             <div className="actions">
               <button type="button" className="btn btn--quiet" onClick={() => setConfirming(false)}>
                 Keep them
@@ -224,6 +285,8 @@ export function HomeScreen() {
                 className="btn btn--quiet"
                 onClick={() => {
                   reset();
+                  saveDraft();
+                  setPending(0);
                   setProgress(load());
                   setConfirming(false);
                 }}

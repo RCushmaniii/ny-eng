@@ -1,12 +1,54 @@
 # Executive English: status
 
-**Last updated:** Thursday 17 December 2026, 12:30 Guadalajara.
+**EE-066 · Internal testing only.** Listening activities 2, 6, 10, 13 and 15 now share one interaction. Open-response self-checks are optional and unscored. Report answers exclude skips and reveals. See private/sprint/UX-ACCEPTANCE.md for the review checklist. Visual, physical device, live AI and release gates remain open.
+
+**EE-065 · Internal testing only.** The simulator uses unscored self-review for free replies unless a consented, validated OpenAI result arrives. Earlier accounts of local phrase scoring are historical. Reassess disputed activities with a new attempt. Do not retain learner text. See the ignored private/sprint evidence directory for candidate manifests and independent benchmark data. Browser acceptance and live model validation remain open.
+
+**Last updated:** Friday, December 18, 2026.
 **Branch:** `feat/executive-english-foundation`, local only. Nothing is pushed, merged or deployed.
 
 The plan is in [PLAN.md](./PLAN.md). Every task and its evidence is in [BACKLOG.md](./BACKLOG.md).
 This file answers three questions: where are we, what is real, and what happens next.
 
-## Direction change, 16 December 2026 (read this first)
+## Current pilot · New York English Executive Learning Course
+
+**EE-064 · Independent instructional review, December 18, 2026.** A fresh-context reviewer examined activities 08, 12, 14 and 15 without the author's findings. This was a code and content review. No student participated. In 08, a negated statement passed while a natural update using “now” failed. In 14, an unfinished request passed and natural alternatives failed. Both local checks now cover these cases. Activity 15 now asks what can realistically be delivered by the deadline. The reviewer found no grading issue in 12.
+
+**Decision.** Continue private evaluation. TypeScript, the local build, 253 unit tests, eight offline service tests and 556 scripted DOM checks passed. Local rules still have limited semantic coverage. Before release, compare unseen replies with independent teacher judgments and observe the interaction on real devices. No live AI benchmark, independent visual acceptance or three-way blind review was performed.
+
+**EE-063 · December 18, 2026.** [Try the four revised tasks](http://localhost:5182/sample?patterns) without saving progress or [start the full challenge](http://localhost:5182/lesson). [Exercise inventory and instructional standards](EXERCISE-DESIGN.md) covers every objective, interaction estimate and audit decision. The standalone evaluation ZIP and earlier 44-screen walkthrough are historical baselines. They still show the old construction task.
+
+**EE-062 · December 18, 2026.** [Try Dana’s shipment update](http://localhost:5182/sample?shipment) on the local pilot server. Only activity 10 uses the new listening layout. [UX standards and clutter audit](UX-STANDARDS.md) describe the review gate. The 44-screen evaluation archive preserves the earlier layout.
+
+Robert selected Simulator. [Open the course](http://localhost:5180/), [compare the cast voices](http://localhost:5180/lesson), [visit Practice](http://localhost:5180/practice) or inspect the [44-view walkthrough](simulator-walkthrough.html). See the [pilot and roadmap](SIMULATOR.md) for EE-050, EE-052 and EE-054 through EE-061. Ben is the sales character.
+
+The EE-063 build passed TypeScript, 243 Vitest tests, eight offline integration tests and 556 jsdom journey checks including full 0/16 and 16/16 runs. The separate sample passed scripted checks at five viewport settings including recovery, Undo, Enter, alternative input and preserving a saved draft. All 29 Gemini audio requests matched cached assets. The restricted Windows environment blocked spawning esbuild, so this run used Vite with an in-process TypeScript transform and no minification. DOM tests do not verify layout. Browser screenshots, real-device keyboard, screen reader, microphone and learner pacing checks remain open. No live AI calls were made.
+
+## Historical desktop design review, 17 December 2026 (EE-050, EE-055, EE-057, EE-059)
+
+The original comparison used the same final question for all three concepts. The learner UI now uses B exclusively. The following notes and test results refer to that earlier comparison.
+
+| Concept | Best use | Trade-off |
+| --- | --- | --- |
+| [A · Academy](desktop/academy.webp) | Read the brief and study the phrasing | Gives the conversation less urgency |
+| [B · Simulator](desktop/simulator.webp) | Respond to Ben as a colleague | The photo needs a careful crop and contrast check for each new setting |
+| [C · Coach](desktop/coach.webp) | See the goals, recover and beat a previous attempt | Visible goals can distract from listening |
+
+[Compare the prompts](desktop/comparison.webp) and [see the feedback and recovery](desktop/feedback.webp).
+Try B for the conversation and C for the debrief. The generated portrait depicts a fictional
+colleague. Ben's question uses local Windows speech synthesis rendered to an MP3. The coaching
+copy is a draft. Recognition returns text, and rules can miss valid paraphrases. The preview
+keeps XP and session bests in memory only. It does not update the training record or claim mastery.
+
+The walkthrough found a stalled counter, an alternate rewrite credited with words the learner
+never used, and a negated deadline accepted as a commitment. The lesson now counts every first
+submission, separates retries, quotes the actual rewrite and checks commitments in context.
+The production build and 231 unit tests passed. Chromium checks covered 1024, 1280, 1440 and
+1920 widths, audio playback, typed replies, simulated recognition, permission denial and recovery.
+Automated accessibility checks found no violations on the six prompt and feedback views at 1440.
+Live microphone and screen reader checks of the concepts remain open.
+
+## Direction change, 16 December 2026
 
 Robert reviewed the first build and rejected it. In his words, the product is "supposed to be more
 similar to Duolingo": practice **saying** English with voice recognition, **listen** to English, and
@@ -77,7 +119,7 @@ What the review asked for and is **not** built, with the reason:
 - **A dashboard with history, levels, team rankings.** The training screen shows only what this
   browser has recorded. Nothing is invented to make it look fuller.
 
-### Challenge 1, "Delivering bad news without losing credibility" (awaiting Robert's third try)
+### Challenge 1, "Delivering bad news without losing credibility" (original lesson)
 
 Open http://localhost:5180/ after `npm --prefix apps/learn run dev`. The training screen leads to
 the challenge: one Wednesday at a plant in Guadalajara, a Monday launch for a customer in Chicago,
@@ -110,9 +152,8 @@ Stage S0 (foundation) is built. Stage S1 (validate demand) is **blocked on EE-05
 sample was rejected. Stage S2 (prove the voice path) now has speech recognition working in a real
 desktop browser and is waiting on a real-phone test.
 
-**Next step, and it is Robert's:** do Challenge 1 again in Chrome (about twelve minutes) and say
-whether the feedback on his own answers is now right. The review advises making this one challenge
-excellent before writing more, and that is the plan: EE-053 (more lessons) stays blocked.
+**Next step** is Robert's desktop design selection. Test the full lesson aloud after applying the
+chosen direction. EE-053 (more lessons) stays blocked.
 
 ## What exists, by how real it is
 

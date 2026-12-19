@@ -1,3 +1,6 @@
+import { LESSON_1 } from "./features/lesson/lesson1";
+import { Training } from "./features/home/Training";
+import { drillFor } from "./features/home/drills";
 import { useEffect, useRef } from "react";
 import { LiveRegionProvider } from "./components/LiveRegion";
 import { NotFound } from "./components/NotFound";
@@ -7,7 +10,14 @@ import { LessonScreen } from "./features/lesson/LessonScreen";
 import { VoiceLabScreen } from "./features/voice-lab/VoiceLabScreen";
 import { matchRoute, ROUTES, useLocation } from "./router";
 
-const SITE_TITLE = "Executive English · Preview";
+import { Landing, Membership } from "./features/home/Landing";
+import { stopAudio } from "./features/studio/Sound";
+// Short, unsaved review of the changed tasks. The regular challenge keeps its workday order.
+const quickPreview = ["l1-depends-on", "l1-follow-up", "l1-actually", "l1-get-back"].map(
+  (id) => LESSON_1.exercises.find((item) => item.id === id)!,
+);
+const shipmentPreview = LESSON_1.exercises.filter((item) => item.id === "l1-wouldnt-promise");
+const SITE_TITLE = "New York English Executive Learning Course";
 
 export function App() {
   const location = useLocation();
@@ -23,6 +33,7 @@ export function App() {
     // when React StrictMode runs effects twice in development.
     if (previousRoute.current === route) return;
     previousRoute.current = route;
+    stopAudio();
     window.scrollTo(0, 0);
     document.querySelector<HTMLElement>("main h1")?.focus();
   }, [route]);
@@ -32,14 +43,43 @@ export function App() {
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <SiteHeader />
-      <main id="main" className="page" tabIndex={-1}>
-        {route === "home" && <HomeScreen />}
-        {route === "lesson" && <LessonScreen key="lesson" />}
-        {route === "review" && <LessonScreen key="review" mode="review" />}
-        {route === "voiceLab" && <VoiceLabScreen />}
-        {route === null && <NotFound />}
-      </main>
+      <div className={route === "voiceLab" ? "lab" : "sim route-" + route}>
+        <SiteHeader key={location.pathname + location.search} route={route} />
+        <main id="main" className={route === "voiceLab" ? "page" : "sim-main"} tabIndex={-1}>
+          {route === "home" && <Landing />}
+          {route === "membership" && <Membership />}
+          {route === "sample" && (
+            <LessonScreen
+              key={location.search}
+              mode="sample"
+              exercises={
+                location.search === "?shipment"
+                  ? shipmentPreview
+                  : location.search === "?patterns"
+                    ? quickPreview
+                    : undefined
+              }
+            />
+          )}
+          {(route === "dashboard" ||
+            route === "practice" ||
+            route === "learn" ||
+            route === "simulate") && <Training section={route} />}
+          {route === "progress" && <HomeScreen />}
+          {route === "drill" && (
+            <LessonScreen
+              key={location.search}
+              mode="practice"
+              exercises={drillFor(location.search).items}
+            />
+          )}
+
+          {route === "lesson" && <LessonScreen key="lesson" />}
+          {route === "review" && <LessonScreen key={"review" + location.search} mode="review" />}
+          {route === "voiceLab" && <VoiceLabScreen />}
+          {route === null && <NotFound />}
+        </main>
+      </div>
     </LiveRegionProvider>
   );
 }

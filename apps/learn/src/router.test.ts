@@ -11,7 +11,7 @@ describe("router", () => {
 
   it("opens the training screen at the root, and keeps the first preview's address working", () => {
     expect(matchRoute("/")).toBe("home");
-    expect(matchRoute("/today")).toBe("home");
+    expect(matchRoute("/today")).toBe("dashboard");
     expect(matchRoute("/lesson")).toBe("lesson");
     expect(matchRoute("/lesson/")).toBe("lesson");
     expect(matchRoute("/review")).toBe("review");
@@ -25,9 +25,17 @@ describe("router", () => {
     expect(matchRoute("/LAB/M19")).toBeNull();
   });
 
-  it("has exactly four routes", () => {
+  it("keeps the customer journey and the private voice lab separate", () => {
     expect(Object.values(ROUTES).map((route) => route.path)).toEqual([
       "/",
+      "/dashboard",
+      "/learn",
+      "/practice",
+      "/drill",
+      "/simulate",
+      "/progress",
+      "/sample",
+      "/membership",
       "/lesson",
       "/review",
       "/lab/m19",

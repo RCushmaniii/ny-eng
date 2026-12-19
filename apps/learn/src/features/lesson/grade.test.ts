@@ -218,10 +218,12 @@ describe("gradeWord", () => {
 });
 
 describe("findSlips", () => {
+  it("permits genuine uncertainty", () =>
+    expect(findSlips("I have doubts about Monday.")).toEqual([]));
   it("finds the errors Spanish speakers carry into English", () => {
     const cases: ReadonlyArray<readonly [string, string]> = [
       ["Can you explain me the plan?", "explain me"],
-      ["I have a doubt about that.", "have a doubt"],
+
       ["It depends of the tests.", "depends of"],
       ["I'm agree with you.", "I'm agree"],
       ["People is waiting for it.", "People is"],

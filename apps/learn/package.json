@@ -13,7 +13,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:server": "node --experimental-strip-types server/assessment.test.mjs",
+    "serve": "node --experimental-strip-types server/index.mjs",
+    "audio:check": "node --experimental-strip-types scripts/audio.mjs && node --experimental-strip-types scripts/waveforms.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

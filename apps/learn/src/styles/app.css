@@ -1186,7 +1186,7 @@ a.btn--quiet {
   color: var(--ee-navy-800);
 }
 
-.quote {
+figure.quote {
   display: grid;
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);

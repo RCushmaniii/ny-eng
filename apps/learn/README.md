@@ -1,73 +1,42 @@
-# Executive English: learning app preview
+# New York English Executive Learning Course
 
-A local, development-only preview of the Executive English learning app (first course: Business Manager). It is a separate Vite + React + TypeScript project with its own `package.json` and lockfile. It does not share a build with the public site in the repository root, and it is not deployed anywhere.
+Private Simulator pilot inside `apps/learn`. This standalone Vite app and optional Node server have separate dependency trees. The parent Astro build and public Vercel project exclude the app. Keep the public microphone policy and deployment guards unchanged. See [pilot scope and roadmap](../../docs/executive-english/SIMULATOR.md).
 
-The situation, the company and the people in the challenge are fictional. There is no account and no payment. Results are kept in this browser only (`localStorage`, key `ee.progress.v1`): scores, practice days and which exercises were missed. What a learner says or types is never stored and never leaves the page, apart from the browser's own speech recognition.
+## Start here
 
-## What works, what is simulated, what is not built
-
-| Area | Status |
-| --- | --- |
-| Training screen: the challenge to do next, practice days this week, days in a row, practice points, the learner's own mistakes | Functional. Every number comes from this browser's record; a first visit shows zeros |
-| Challenge 1, "Delivering bad news without losing credibility": a microphone check, then sixteen exercises of eight kinds, one working day with four recurring colleagues | Functional |
-| Listening | Functional with the device's own voice (`speechSynthesis`). A natural voice is task EE-052 |
-| Speaking: a given sentence, single words, questions answered without a script | Functional in Chrome and Edge through the browser's speech recognition. It checks that the learner was **understood**. It does not score pronunciation (EE-054) |
-| Feedback on an open answer | Functional, rule-based: it finds ideas (uncertainty, a time, a reason) however they are worded, quotes the learner's own words, and lets the learner overrule a point it did not find. No AI runs (EE-060) |
-| Practice my mistakes: every missed exercise returns until it is right twice in a row | Functional |
-| Results: right the first time, after the second try, mistakes corrected, strongest skill, next priority, three lines to use at work | Functional |
-| Accounts, progress on a server, sync between devices | Not built |
-| Challenges after the first | Not built |
-| Recording rig for the phone test (`/lab/m19`): capture, 16 kHz mono WAV, playback, limits | Functional in desktop Chromium with a simulated microphone, not linked from anywhere. Its transcript and follow-up are **simulated** and say so |
-| Upload or storage of audio | Not built, on purpose |
-
-Two rules the test suite enforces, because both were broken once and Robert caught them:
-
-- **Feedback describes what this learner did.** A note written in advance may explain the language. It may never say what the learner said or did (`lesson.test.ts`, "never lets a prepared note say what the learner did"). Robert's own two answers from 17 December 2026 are test cases in `grade.test.ts`.
-- **A recognition pass is never called "Correct".** The screen says "Sentence recognized" and labels the pronunciation note "not scored".
-
-## Run it
-
-All commands run from `apps/learn`. Use Node 22 or later.
-
-Install dependencies (first time only):
+Use Node 22.23 or later and run commands in this directory.
 
 ```powershell
-npm install
-```
-
-Start the preview on this computer:
-
-```powershell
+npm ci
 npm run dev
 ```
 
-Then open:
+The [landing page](http://localhost:5180/) starts the full challenge or a free conversation. [Meet the cast](http://localhost:5180/lesson) plays the actual Google voices. [Home](http://localhost:5180/dashboard), [Learn](http://localhost:5180/learn), [Practice](http://localhost:5180/practice), [Simulate](http://localhost:5180/simulate) and [Progress](http://localhost:5180/progress) share the same first challenge. Local mode runs without a provider account or a database. Membership is informational only.
 
-- http://localhost:5180/ (the training screen)
-- http://localhost:5180/lesson (Challenge 1)
-- http://localhost:5180/review (practice on logged mistakes; empty until a challenge has been done)
+Run `npm run typecheck`, `npm test` and `npm run build`. The [dev-only responsive journey](http://localhost:5180/scripts/check.html) runs isolated tests at four widths with in-memory storage, simulated microphone denial and no live AI. It checks objective scoring, self-review, skips, errors, review, both full-score extremes, resume and the training routes. Its toolbar opens individual scenes. The old M19 lab at `/lab/m19` remains an isolated recording test.
 
-One screen from the first build is still routed and no longer linked: http://localhost:5180/lab/m19, the recording rig for the device test, which shows a simulated transcript.
+Browser storage holds scores, activity IDs and approved categories in `ee.progress.v1` and `ee.challenge.v1`, plus preferences. Only full-challenge checkpoints persist mid-session. Responses and transcripts stay out of browser storage. The browser's own speech service may receive audio. A learner can always type or skip.
 
-Other commands:
+## Server assessment · EE-060
 
-```powershell
-npm test
-```
+Install the isolated server with `pnpm --dir server install --frozen-lockfile`. Run `npm run test:server` for offline tests. Build the client, then use `npm run serve` for a single local process on [localhost:5182](http://localhost:5182/). For custom server settings use `node --experimental-strip-types --env-file=.env.local server/index.mjs`. Preserve existing entries when adding settings from [the template](.env.example). Keep credentials out of VITE_* and out of all tracked files.
 
-```powershell
-npm run typecheck
-```
+The default is local. An explicit `EE_AI_MODE=mock` labels local results as mock. Live requires explicit approval, `EE_AI_MODE=live`, `EE_ALLOW_PAID=yes`, a server-only OpenAI key, positive prices and daily budget, a random session secret of at least 32 characters and user consent. Use a trusted login service to issue an HttpOnly, Secure, SameSite session cookie named `ee_session` or a Bearer token. The format is an opaque ID, Unix expiration in seconds and lowercase hexadecimal HMAC-SHA256 of the first two fields joined by a period, all dot-separated. No account issuer ships in this pilot. Local guest testing is opt-in via EE_ALLOW_GUESTS and a smaller IP quota. Use a persistent private EE_LEDGER path outside the served project for any live run. Keep the configured origin exact.
 
-```powershell
-npm run build
-```
+Objective activities stay local. Open responses and rewrites can call the official OpenAI SDK Responses API via POST /api/assess. The server owns the rubric, validates strict JSON, grounds evidence against the redacted input and rejects inconsistent verdicts. Learner text is separate from instructions and tools are unavailable. No provider request includes microphone audio, account ID or lesson history. Email, URL and long number masking is best effort. Avoid real customer information. Store is false. The five-minute response cache can contain evidence in memory. The SQLite ledger holds keyed digests, timestamps, usage, latency and estimated costs. Matching submissions share pending work. A duplicate after cache expiry falls back locally for that UTC day. Uncertain failures retain their cost reservation. Continue and retry never wait for a response. Only a validated result received before leaving the feedback screen can score a free response. Local mode, mock mode, denied consent and provider failures leave it in unscored self-review. Disputes are separate from mistakes. A fresh scored attempt can resolve a pending item without storing or regrading the original text.
 
-```powershell
-npm run preview
-```
+Set EE_ASSESSMENT_MODEL for ordinary responses and EE_CONVERSATION_MODEL for advanced assessment. EE_ADVANCED_SCENE enables the advanced route for Ben only. These are structured single-turn checks. Multi-turn conversation, shared serverless rate limits and account sync remain open.
 
-`npm run preview` serves the production build at http://localhost:5181/.
+For an example of 1,200 input and 400 output tokens, the template rates give about $0.00032 per [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) evaluation or $0.0064 per [Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) evaluation. Recheck rates after a model change. With authorization, benchmark the fixed cases from practice.test.ts plus unseen paraphrases, contradictions, prompt injection and Spanish transfer errors. Compare objective-level agreement with teacher labels, false positives, unsupported quotes, p50/p95 latency, token usage, fallback rate and estimated spend before choosing production models. The offline tests validate contracts and costs using injected responses. No live benchmark has run.
+
+## Google speech · EE-052
+
+The 29 local WAVs are reusable recording assets. Playback, slow mode, seeking and waveforms need no API key. Scripts use the official Google Gen AI SDK with the Gemini Developer API. The offline generator recognizes GEMINI_API_TTS_KEY in the course environment or the parent .env, then the legacy GEMINI_API_KEY. It never copies site credentials to the browser. No Vercel secret is necessary to serve these assets.
+
+- Dana uses Kore, Marco uses Orus, Priya uses Despina, Ben uses Achird and the narrator uses Sulafat. Voice directions live in src/features/studio/catalog.ts. See [Google speech generation](https://ai.google.dev/gemini-api/docs/speech-generation).
+- The first ten takes use gemini-3.8-flash-tts. The other takes use the explicit per-line overrides in scripts/recordings.mjs. Those preserve the original model when validating the cache. Google quotas prevented using a single model throughout.
+- Run `npm run audio:check` for an offline cache check and waveform regeneration. The generator defaults to dry run. Only a single line ID with --generate can make a paid call. It refuses changed existing assets without --replace. Any further paid generation needs separate approval. A separate Google Cloud adapter accepts --cloud, GOOGLE_ACCESS_TOKEN, EE_CLOUD_PROJECT and EE_CLOUD_MODEL. Only the Developer API path was used.
+- Use local redirects and origins for testing. The parent site uses microphone=() and excludes apps/learn. No public deployment is configured.
 
 ## Test on a phone
 

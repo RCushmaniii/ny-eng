@@ -1,812 +1,912 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useAnnounce } from "../../components/LiveRegion";
-import { Link, navigate, ROUTES } from "../../router";
-import {
-  load,
-  localDay,
-  recordSession,
-  reviewQueue,
-  save,
-  summarize,
-  type SessionInput,
-} from "../progress/store";
-import {
-  Avatar,
-  Build,
-  Clip,
-  Fill,
-  ListenChoose,
-  ListenType,
-  MicCheck,
-  Respond,
-  Say,
-  SayBetter,
-  SayWords,
-} from "./exercises";
-import { LESSON_1 } from "./lesson1";
-import { lessonStats, percent, SKILL_LABEL, type Entry } from "./results";
-import { canRecognize } from "./speech";
-import type { Exercise, Lesson, Outcome, Point } from "./types";
+import { PatternLine } from "./exercises";
+import { ListeningFocus } from "./ListeningFocus";
+import { computeXp } from "../../domain/progress";
+import { reward } from "../home/drills";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "../../router";
+import { Icon, Player, stopAudio } from "../studio/Sound";
+import { ExerciseView, environment, photos } from "../studio/Studio";
+import { task } from "../studio/practice";
+import { LESSON_1 as lesson } from "./lesson1";
+import { load, localDay, recordSession, reviewQueue, save, summarize } from "../progress/store";
+import { lessonStats, percent, SKILL_LABEL } from "./results";
+import { asSession, readDraft, record, saveDraft, type Log } from "./session";
+import { solution, evaluateReply } from "./evaluate";
+import type { Exercise, Outcome } from "./types";
 
-const INSTRUCTION: Record<Exercise["kind"], string> = {
-  "listen-choose": "Listen, then choose",
-  "listen-type": "Type what you hear",
-  say: "Say this sentence",
-  "say-words": "Say each word",
-  respond: "Answer out loud",
-  "say-better": "Say it better",
-  build: "Build the sentence",
-  fill: "Choose the right words",
-};
-
-/** Exercises answered with the voice. */
-const SPOKEN_KINDS: ReadonlyArray<Exercise["kind"]> = ["say", "say-words", "respond", "say-better"];
-
-/** A missed exercise comes back once at the end of the session. */
-const MAX_ATTEMPTS = 2;
-
-type Mode = "lesson" | "review";
-
-function ExerciseView({
-  exercise,
-  locked,
-  cast,
-  onSubmit,
-}: {
-  exercise: Exercise;
-  locked: boolean;
-  cast: Lesson["cast"];
-  onSubmit(outcome: Outcome): void;
-}) {
-  const shared = { locked, cast, onSubmit };
-  switch (exercise.kind) {
-    case "listen-choose":
-      return <ListenChoose exercise={exercise} {...shared} />;
-    case "listen-type":
-      return <ListenType exercise={exercise} {...shared} />;
-    case "say":
-      return <Say exercise={exercise} {...shared} />;
-    case "say-words":
-      return <SayWords exercise={exercise} {...shared} />;
-    case "respond":
-      return <Respond exercise={exercise} {...shared} />;
-    case "say-better":
-      return <SayBetter exercise={exercise} {...shared} />;
-    case "build":
-      return <Build exercise={exercise} {...shared} />;
-    case "fill":
-      return <Fill exercise={exercise} {...shared} />;
-  }
-}
-
-const HEADLINE: Record<Outcome["status"], string> = {
-  correct: "Correct",
-  incorrect: "Not quite",
-  unchecked: "Practiced, not checked",
-};
-
-const TONE_WORD: Record<Point["tone"], string> = {
-  good: "Done well",
-  fix: "To fix",
-  tip: "Tip",
-};
-
-const TONE_PATH: Record<Point["tone"], string> = {
-  good: "M5 12.5l4.5 4.5L19 7.5",
-  fix: "M7 7l10 10M17 7L7 17",
-  tip: "M12 17V7m-4.5 4.5L12 7l4.5 4.5",
-};
-
-function ToneIcon({ tone }: { tone: Point["tone"] }) {
+type Mode = "practice" | "lesson" | "review" | "sample";
+const cast = Object.entries(lesson.cast);
+function CastVoice({ person, name }: { person: string; name: string }) {
+  const line = lesson.exercises.find((item) => "speaker" in item && item.speaker === person);
+  if (!line || !("speaker" in line)) return null;
   return (
-    <svg
-      className="point__icon"
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={TONE_PATH[tone]} />
-    </svg>
+    <Player
+      compact
+      text={line.kind === "respond" ? line.question : line.audio}
+      label={"Hear " + name}
+    />
   );
 }
-
-function Points({
-  points,
-  onAmend,
-}: {
-  points: readonly Point[];
-  onAmend(outcome: Outcome): void;
-}) {
-  return (
-    <ul className="points">
-      {points.map((point, index) => (
-        <li key={`${point.title}-${index}`} className={`point point--${point.tone}`}>
-          <ToneIcon tone={point.tone} />
-          <div className="point__body">
-            <p className="point__title">
-              <span className="visually-hidden">{TONE_WORD[point.tone]}: </span>
-              {point.title}
-            </p>
-            {point.said !== undefined && (
-              <p className="point__words">
-                {point.better === undefined ? (
-                  <q>{point.said}</q>
-                ) : (
-                  <>
-                    <s>{point.said}</s> → <strong>{point.better}</strong>
-                  </>
-                )}
-              </p>
-            )}
-            {point.said === undefined && point.better !== undefined && (
-              <p className="point__words">
-                Add <strong>{point.better}</strong>
-              </p>
-            )}
-            {point.detail !== undefined && <p className="point__detail">{point.detail}</p>}
-            {point.overrule !== undefined && (
-              <button
-                type="button"
-                className="text-link"
-                onClick={() => {
-                  const next = point.overrule?.();
-                  if (next !== undefined) onAmend(next);
-                }}
-              >
-                I said this in other words
-              </button>
-            )}
+function Intro({ start, draft }: { start: (resume: boolean) => void; draft: number }) {
+  const [brief, setBrief] = useState(false);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
+  }, [brief]);
+  if (brief)
+    return (
+      <section className="cinema intro" style={{ backgroundImage: "url(" + photos.office + ")" }}>
+        <div className="story">
+          <div className="kicker">Wednesday · Guadalajara · 8:15 AM</div>
+          <h1 tabIndex={-1}>The delayed launch</h1>
+          <p>
+            You coordinate the launch for Dana, your operations director. Chicago expects a Monday
+            launch, but the test results won’t be in until Thursday afternoon.
+          </p>
+          <p>
+            Your mission is to explain the delay, give a clear next step and keep a tentative date
+            from turning into a promise.
+          </p>
+          <div className="row">
+            <button className="main-cta" onClick={() => start(false)}>
+              Begin simulation <Icon name="arrow" />
+            </button>
+            <button onClick={() => setBrief(false)}>Meet the team</button>
           </div>
-        </li>
-      ))}
-    </ul>
+          <p className="fine">
+            {lesson.exercises.length} activities · About {lesson.minutes} minutes · B2–C1
+          </p>
+          <details>
+            <summary>Voice and privacy</summary>Your browser may send speech to its recognition
+            service. We keep scores on this device, never audio or transcripts. You can type or skip
+            any task.
+          </details>
+        </div>
+      </section>
+    );
+  return (
+    <section className="wrap team">
+      <div className="kicker">Challenge 01 · {lesson.title}</div>
+      <h1 tabIndex={-1}>Meet your colleagues</h1>
+      <p>
+        Who you’ll hear on Wednesday at the Guadalajara plant. Play a message from each colleague.
+      </p>
+      <div className="team-grid">
+        {cast.map(([id, member]) => (
+          <figure key={id}>
+            <img src={photos[id]} alt="" />
+            <figcaption>
+              <CastVoice person={id} name={member.name} />
+              {member.name}
+              <span>{member.role}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="row">
+        {draft > 0 && (
+          <button className="main-cta" onClick={() => start(true)}>
+            Resume challenge · {draft}/16
+          </button>
+        )}
+        <button
+          className={draft ? "" : "main-cta"}
+          onClick={() => {
+            if (
+              !draft ||
+              window.confirm(
+                "Start over? This replaces the current round (" +
+                  draft +
+                  "/16) when you begin the simulation. Your earlier results will stay saved.",
+              )
+            )
+              setBrief(true);
+          }}
+        >
+          {draft ? "Start over" : "Start challenge"} <Icon name="arrow" />
+        </button>
+        <span className="fine">Up next · Your briefing</span>
+      </div>
+    </section>
   );
 }
-
-function Feedback({
-  outcome,
-  willReturn,
-  last,
-  onAmend,
-  onContinue,
+interface Award {
+  xp: number;
+  best: boolean;
+  saved: boolean;
+  count: number;
+}
+function Report({
+  items,
+  log,
+  mode,
+  award,
+  again,
 }: {
-  outcome: Outcome;
-  willReturn: boolean;
-  last: boolean;
-  onAmend(outcome: Outcome): void;
-  onContinue(): void;
+  items: readonly Exercise[];
+  log: Log;
+  mode: Mode;
+  award: Award;
+  again: () => void;
 }) {
-  const button = useRef<HTMLButtonElement>(null);
-  useEffect(() => button.current?.focus(), []);
-
+  const stats = lessonStats(items, log);
+  const sample = mode === "sample";
+  const priority = stats.priority?.focuses[0];
+  const [library, setLibrary] = useState(false);
   return (
-    <div className={`lesson-feedback lesson-feedback--${outcome.status}`}>
-      <h3 className="lesson-feedback__title">{outcome.headline ?? HEADLINE[outcome.status]}</h3>
-      {outcome.said !== undefined && (
-        <p>
-          <span className="lesson-feedback__label">You said</span> “{outcome.said}”
-        </p>
-      )}
-      {outcome.status === "incorrect" && outcome.given !== undefined && (
-        <p>
-          <span className="lesson-feedback__label">Your answer</span> {outcome.given}
-        </p>
-      )}
-      {outcome.points !== undefined && outcome.points.length > 0 && (
-        <Points points={outcome.points} onAmend={onAmend} />
-      )}
-      {outcome.answer !== undefined && (
-        <p>
-          <span className="lesson-feedback__label">
-            {outcome.open === true
-              ? outcome.status === "correct"
-                ? "One natural version"
-                : "A stronger version"
-              : "Correct answer"}
-          </span>{" "}
-          <strong>{outcome.answer}</strong>
-        </p>
-      )}
-      {outcome.transcript !== undefined && (
-        <p>
-          <span className="lesson-feedback__label">What was said</span> “{outcome.transcript}”
-        </p>
-      )}
-      {outcome.explanation !== undefined && (
-        <div className="coach-note">
-          <p className="coach-note__label">{outcome.noteLabel ?? "Coach’s note"}</p>
-          <p>{outcome.explanation}</p>
+    <section className="wrap results">
+      <div className="kicker">
+        <Icon name="check" />{" "}
+        {mode === "lesson"
+          ? "Challenge complete"
+          : sample
+            ? items[0]?.kind !== "respond"
+              ? "Preview complete"
+              : "Conversation complete"
+            : mode === "practice"
+              ? "Practice complete"
+              : "Review complete"}
+        {award.xp > 0 && <b className="reward">+{award.xp} XP</b>}
+      </div>
+      <h1 tabIndex={-1}>Your performance report</h1>
+      <p>
+        {award.best
+          ? "A new personal best on your first attempts. "
+          : stats.corrected
+            ? "You came back and corrected " +
+              stats.corrected +
+              (stats.corrected === 1 ? " activity. " : " activities. ")
+            : ""}
+        {stats.checked === 0
+          ? "No first attempts were scored."
+          : priority
+            ? (stats.strongest
+                ? "Your strongest area was " +
+                  SKILL_LABEL[stats.strongest.skill].toLowerCase() +
+                  ". "
+                : "") +
+              "Practice next · " +
+              priority
+            : stats.unchecked
+              ? "Revisit the activities you skipped when you’re ready."
+              : "Every scored first attempt met its goals."}
+      </p>
+      <div className="metrics">
+        {[
+          [
+            "Answered",
+            Object.values(log).filter(
+              (r) => !r.assisted && (r.first !== "unchecked" || r.selfReview),
+            ).length +
+              " / " +
+              items.length,
+          ],
+          ["First try", stats.checked ? stats.firstTry + " / " + stats.checked : "—"],
+          ["Recovered", stats.corrected],
+          ["Skipped", stats.unchecked],
+        ].map(([label, n]) => (
+          <div key={label}>
+            <strong>{n}</strong>
+            {label}
+          </div>
+        ))}
+      </div>
+      <div className="report-grid">
+        <section>
+          <h2>First try by skill</h2>
+          {stats.skills.map((s) => (
+            <div className="skill-line" key={s.skill}>
+              <span>{SKILL_LABEL[s.skill]}</span>
+              <progress value={s.right} max={s.total} aria-label={s.skill} />
+              <b>
+                {s.right}/{s.total}
+              </b>
+            </div>
+          ))}
+          {stats.checked > 0 && (
+            <p className="fine">
+              First try {percent(stats.firstTry, stats.checked)}% · With corrections{" "}
+              {percent(stats.afterReview, stats.checked)}%
+            </p>
+          )}
+          {stats.reassessed > 0 && (
+            <p>
+              After self-review · {stats.reassessedRight}/{stats.reassessed} correct on retry.
+              Excluded from first attempts.
+            </p>
+          )}
+          {stats.selfReviewed > 0 && <p>Self-review · {stats.selfReviewed} unscored</p>}
+          {stats.disputed > 0 && (
+            <p>
+              Disputed · {stats.disputed} excluded from scoring.{" "}
+              {!sample && award.saved && globalThis.location?.search !== "?disputed" && (
+                <Link to="/review?disputed">Reassess with a new reply</Link>
+              )}
+            </p>
+          )}
+          {stats.unchecked > 0 && <p className="fine">Skipped activities don’t affect accuracy.</p>}
+        </section>
+        <section>
+          <h2>Take it to work</h2>
+          {lesson.takeaways.map((t) => (
+            <div className="take" key={t}>
+              <Player text={t} compact label={"Play " + t} />
+              {t}
+            </div>
+          ))}
+        </section>
+      </div>
+      <div className="row">
+        {sample ? (
+          <Link className="main-cta" to="/lesson">
+            Try the full challenge <Icon name="arrow" />
+          </Link>
+        ) : award.count > 0 && award.saved ? (
+          mode !== "review" ? (
+            <Link className="main-cta" to="/review">
+              Review mistakes · {award.count}
+            </Link>
+          ) : (
+            <button className="main-cta" onClick={again}>
+              Practice again
+            </button>
+          )
+        ) : null}
+        <Link className={sample || (award.count && award.saved) ? "" : "main-cta"} to="/dashboard">
+          Continue training
+        </Link>
+        <Link to="/progress">See progress</Link>
+      </div>
+      {!award.saved && <p role="alert">Your browser could not save these results.</p>}
+      {sample && <p className="fine">This sample doesn’t change your training record.</p>}
+      <details>
+        <summary>More options</summary>
+        <div className="row">
+          <Link to="/membership">Explore membership</Link>
+          <button onClick={again}>
+            <Icon name="repeat" />{" "}
+            {sample
+              ? "Replay scene"
+              : mode === "lesson"
+                ? "Repeat challenge"
+                : mode === "practice"
+                  ? "Repeat drill"
+                  : "Restart review"}
+          </button>
+          <button onClick={() => setLibrary(!library)} aria-expanded={library}>
+            Phrase library {library ? "−" : "+"}
+          </button>
         </div>
-      )}
-      {outcome.spanish !== undefined && (
-        <details className="disclosure">
-          <summary>Explicación en español</summary>
-          <p lang="es-MX">{outcome.spanish}</p>
+        {library && (
+          <dl>
+            {lesson.phrases.map((p) => (
+              <div key={p.phrase}>
+                <dt>{p.phrase}</dt>
+                <dd>{p.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </details>
+      {stats.missed.length > 0 && (
+        <details>
+          <summary>Review first attempts</summary>
+          {stats.missed.map((e) => (
+            <p key={e.id}>
+              <strong>{e.focus}</strong>
+              <br />
+              {solution(e)}
+            </p>
+          ))}
         </details>
       )}
-      {willReturn && <p className="fine">You will get another try at this one before the end.</p>}
-      <button ref={button} type="button" className="btn btn--primary" onClick={onContinue}>
-        {last ? "See your results" : "Continue"}
-      </button>
-    </div>
+    </section>
   );
 }
 
-function LineIcon({ path }: { path: string }) {
+const pendingLabel = "Unscored · AI check pending";
+function Feedback({
+  e,
+  outcome,
+  next,
+  retry,
+  last,
+  source,
+  recovered,
+  flagged,
+  flag,
+  attempts,
+}: {
+  e: Exercise;
+  outcome: Outcome;
+  next: () => void;
+  retry: () => void;
+  last: boolean;
+  source: string;
+  recovered: boolean;
+  flagged: boolean;
+  flag: () => void;
+  attempts: number;
+}) {
+  const good = outcome.status === "correct",
+    skip =
+      outcome.status === "unchecked" &&
+      !outcome.selfReview &&
+      outcome.headline !== "Answer revealed",
+    open = e.kind === "respond";
+  const points = outcome.points ?? [];
+  const summary = points.filter((p) => p.tone !== "tip");
+  const partial = !good && summary.some((p) => p.tone === "good");
+  const fixes = summary.filter((p) => p.tone === "fix");
+  const example = outcome.answer ?? solution(e);
+  const recording = e.kind === "listen-choose" || e.kind === "listen-type" ? e.audio : example;
+  const pattern = e.kind === "fill" && !skip;
+  const waiting = source === pendingLabel;
+  const title = waiting
+    ? "Checking your reply…"
+    : outcome.selfReview
+      ? "Compare your response"
+      : skip
+        ? "Activity skipped"
+        : good && recovered
+          ? "Nicely recovered"
+          : good
+            ? (outcome.headline ?? "Well done")
+            : outcome.status === "unchecked"
+              ? "Answer revealed"
+              : partial
+                ? "Partly right"
+                : "Not quite";
+  const useModel = !waiting && !pattern && !skip && !good && (!open || !partial || attempts > 1);
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={path} />
-    </svg>
-  );
-}
-
-const HEADPHONES =
-  "M4 14v-2a8 8 0 0 1 16 0v2M4.5 14H6a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4.5A1.5 1.5 0 0 1 3 18.5v-3A1.5 1.5 0 0 1 4.5 14zm15 0H18a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1.5a1.5 1.5 0 0 0 1.5-1.5v-3a1.5 1.5 0 0 0-1.5-1.5z";
-const MICROPHONE =
-  "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3";
-
-function Intro({ lesson, onStart }: { lesson: Lesson; onStart(): void }) {
-  const spoken = lesson.exercises.filter((e) => SPOKEN_KINDS.includes(e.kind)).length;
-  const recognizes = canRecognize();
-  return (
-    <>
-      <header className="hero">
-        <p className="hero__eyebrow">Executive English · Business Manager · {lesson.unit}</p>
-        <h1 className="hero__title" tabIndex={-1}>
-          {lesson.title}
-        </h1>
-        <p className="hero__setting">{lesson.scenario.setting}</p>
-        <p className="hero__challenge">{lesson.scenario.challenge}</p>
-      </header>
-
-      <div className="lesson-card lesson-intro">
-        <h2 className="card-title">In this challenge you’ll practice</h2>
-        <ul className="goal-list">
-          {lesson.goals.map((goal) => (
-            <li key={goal}>{goal}</li>
-          ))}
-        </ul>
-
-        <h2 className="card-title">Who you’ll hear</h2>
-        <ul className="cast">
-          {Object.entries(lesson.cast).map(([key, member]) => (
-            <li key={key}>
-              <Avatar member={member} />
-              <span className="person__text">
-                <span className="person__name">{member.name}</span>
-                <span className="person__role">{member.role}</span>
+    <div className="coach">
+      <div className="kicker" role="status">
+        {flagged ? "Disputed · Excluded from accuracy and mistakes" : source}
+        {good && !flagged && <Icon name="check" />}
+      </div>
+      {pattern ? (
+        <>
+          <PatternLine
+            exercise={e}
+            chosen={e.gaps.map((gap, i) =>
+              points[i]?.tone === "good" ? (points[i]?.said ?? gap.accept[0]!) : gap.accept[0]!,
+            )}
+            complete
+          />
+          <p className="pattern-result" role="status">
+            <strong>{title}</strong> {fixes[0]?.title}
+          </p>
+        </>
+      ) : (
+        <h1 tabIndex={-1}>{title}</h1>
+      )}
+      {(outcome.said || outcome.given) && (
+        <p className="submitted-reply">
+          <b>{outcome.said ? "What the browser heard" : "Your reply"}</b>
+          <br />
+          {outcome.said ?? outcome.given}
+        </p>
+      )}
+      {e.kind === "say-words" && points.length > 0 && (
+        <p className="submitted-reply">{points.map((p) => p.said).join(" · ")}</p>
+      )}
+      {!waiting &&
+        outcome.selfReview &&
+        outcome.open &&
+        (e.kind === "respond" || e.kind === "say-better") && (
+          <fieldset className="self-goals">
+            <legend>Check your reply · Unscored</legend>
+            {(e.kind === "respond"
+              ? [...e.goals, ...e.avoid].map((g) => g.label)
+              : [e.instruction]
+            ).map((label) => (
+              <label key={label}>
+                <input type="checkbox" />
+                {label}
+              </label>
+            ))}
+            {e.id === "l1-can-we-launch" && (
+              <p>
+                Testing ends Thursday afternoon. A guarantee would commit the team too early. Give
+                Ben a time for your next update.
+              </p>
+            )}
+            {e.id === "l1-where-are-we" && (
+              <p>The samples came in late. The report can be ready tomorrow morning.</p>
+            )}
+          </fieldset>
+        )}
+      {!waiting && outcome.selfReview && (
+        <strong>{outcome.open ? "One natural response" : "Practice model"}</strong>
+      )}
+      {open && !skip && summary.length > 0 && (
+        <ul className="checklist">
+          {summary.slice(0, 4).map((p, i) => (
+            <li key={i} className={p.tone}>
+              <Icon name={p.tone === "good" ? "check" : "arrow"} />
+              <span>
+                <span className="visually-hidden">{p.tone === "good" ? "Met" : "Try"}</span>
+                {p.title}
+                {p.better && " → " + p.better}
               </span>
             </li>
           ))}
         </ul>
-
-        <dl className="lesson-facts">
-          <div>
-            <dt>Level</dt>
-            <dd>{lesson.level}</dd>
-          </div>
-          <div>
-            <dt>Time</dt>
-            <dd>{lesson.minutes} minutes</dd>
-          </div>
-          <div>
-            <dt>Activities</dt>
-            <dd>{lesson.exercises.length} challenges</dd>
-          </div>
-        </dl>
-
-        <button type="button" className="btn btn--primary lesson-check" onClick={onStart}>
-          Start challenge
+      )}
+      {!pattern && !open && fixes[0] && <p>{fixes[0].detail ?? fixes[0].title}</p>}
+      {e.kind === "build" &&
+        !good &&
+        summary.map((p, i) =>
+          p.tone === "fix" && p.said ? (
+            <p key={i}>
+              <del>{p.said}</del> <strong>{p.better}</strong>
+            </p>
+          ) : null,
+        )}
+      {useModel && (
+        <div className="model">
+          <Player
+            compact
+            text={recording}
+            label={e.kind === "listen-choose" ? "Replay original message" : "Hear the example"}
+          />
+          <span>{example}</span>
+        </div>
+      )}
+      {open && partial && !useModel && (
+        <div className="take">
+          <Player compact text={e.model} label="Listen to example" />
+          {e.model}
+        </div>
+      )}
+      {outcome.explanation && source === "AI assessment" && (
+        <p role="status">{outcome.explanation}</p>
+      )}
+      <div className="row">
+        <button className="main-cta" onClick={next}>
+          {last ? "Finish challenge" : "Continue"} <Icon name="arrow" />
         </button>
-
-        <ul className="needs">
-          <li>
-            <LineIcon path={HEADPHONES} /> Sound on
-          </li>
-          <li>
-            <LineIcon path={MICROPHONE} />{" "}
-            {recognizes
-              ? `You answer out loud in ${spoken} of them`
-              : "Spoken answers are typed here"}
-          </li>
-        </ul>
-
-        <details className="disclosure">
-          <summary>How your voice is handled</summary>
-          {recognizes ? (
-            <p>
-              Speech recognition is your browser’s own. In Chrome and Edge your voice goes to the
-              browser’s speech service to be turned into text. This app receives only the text and
-              keeps no audio. Your results are saved on this device only.
+        <button onClick={retry}>
+          <Icon name="repeat" />
+          Try again
+        </button>
+      </div>
+      {!waiting && !skip && (
+        <details>
+          <summary>View detailed coaching</summary>
+          {outcome.transcript && <p>Transcript · {outcome.transcript}</p>}
+          {points.map((p, i) => (
+            <p key={i}>
+              <strong>{p.title}</strong> {p.said && <q>{p.said}</q>} {p.better && " → " + p.better}{" "}
+              {p.detail}
             </p>
-          ) : (
+          ))}
+          {outcome.explanation && source !== "AI assessment" && (
             <p>
-              This browser has no speech recognition, so spoken answers cannot be checked here. You
-              can type them, or open the challenge in Chrome, Edge or Safari for the full version.
+              <b>{outcome.noteLabel ?? (open ? "Business coaching" : "Language tip")} · </b>
+              {outcome.explanation}
             </p>
           )}
-        </details>
-      </div>
-    </>
-  );
-}
-
-interface Award {
-  xp: number;
-  /** First-try share of the previous full lesson, 0 to 100. Null on a first attempt. */
-  previous: number | null;
-  best: boolean;
-  /** False when the browser refused to store the result. */
-  saved: boolean;
-  /** Mistakes still open after this session, as exercises that can be practiced. */
-  toReview: number;
-}
-
-function Results({
-  lesson,
-  exercises,
-  log,
-  mode,
-  award,
-  onAgain,
-}: {
-  lesson: Lesson;
-  exercises: readonly Exercise[];
-  log: Record<string, Entry>;
-  mode: Mode;
-  award: Award | null;
-  onAgain(): void;
-}) {
-  const stats = lessonStats(exercises, log);
-  const first = percent(stats.firstTry, stats.checked);
-  const after = percent(stats.afterReview, stats.checked);
-  const toReview = award?.toReview ?? 0;
-  const reviewLabel = `Practice my mistakes · about ${Math.max(1, Math.ceil(toReview * 0.75))} min`;
-
-  return (
-    <div className="lesson-card lesson-results">
-      <p className="eyebrow">{mode === "lesson" ? "Challenge complete" : "Practice complete"}</p>
-      <h2 className="lesson-instruction" tabIndex={-1} id="results-title">
-        {mode === "lesson" ? lesson.title : "Your mistakes, practiced"}
-      </h2>
-      {mode === "lesson" && <p>{lesson.recap}</p>}
-
-      <dl className="stat-tiles">
-        <div>
-          <dt>Right the first time</dt>
-          <dd>
-            <span className="numeral">{first}%</span>
-            <span className="stat-tiles__detail">
-              {stats.firstTry} of {stats.checked}
-            </span>
-          </dd>
-        </div>
-        <div>
-          <dt>After your second try</dt>
-          <dd>
-            <span className="numeral">{after}%</span>
-            <span className="stat-tiles__detail">
-              {stats.afterReview} of {stats.checked}
-            </span>
-          </dd>
-        </div>
-        <div>
-          <dt>Mistakes corrected</dt>
-          <dd>
-            <span className="numeral">{stats.corrected}</span>
-            <span className="stat-tiles__detail">of {stats.missed.length}</span>
-          </dd>
-        </div>
-        <div>
-          <dt>Practice points</dt>
-          <dd>
-            <span className="numeral">+{award?.xp ?? 0}</span>
-            <span className="stat-tiles__detail">XP</span>
-          </dd>
-        </div>
-      </dl>
-
-      {mode === "lesson" && award !== null && award.previous !== null && (
-        <p className="result-compare">
-          {award.best
-            ? `A new personal best. Last time you had ${award.previous}% right the first time.`
-            : `Last time you had ${award.previous}% right the first time.`}
-        </p>
-      )}
-      {award !== null && award.xp === 0 && (
-        <p className="fine">
-          Practice points come from the first time you complete a challenge, and from mistakes you
-          get right in practice (up to four a day).
-        </p>
-      )}
-      {stats.unchecked > 0 && (
-        <p className="fine">
-          {stats.unchecked} speaking {stats.unchecked === 1 ? "exercise was" : "exercises were"}{" "}
-          practiced without a check, so {stats.unchecked === 1 ? "it is" : "they are"} not counted.
-        </p>
-      )}
-      {award !== null && !award.saved && (
-        <p className="fine">
-          This browser would not store your result, so it will not appear on your home screen.
-        </p>
-      )}
-
-      {mode === "lesson" && (stats.strongest !== null || stats.priority !== null) && (
-        <div className="insights">
-          {stats.strongest !== null && (
-            <section className="insight insight--strong">
-              <h3 className="insight__label">Your strongest skill</h3>
-              <p className="insight__title">{SKILL_LABEL[stats.strongest.skill]}</p>
-              <p>
-                {stats.strongest.right} of {stats.strongest.total} right the first time.
-              </p>
-            </section>
+          {pattern && e.spokenExample && (
+            <div className="take">
+              <Player compact text={e.spokenExample} label="Hear a longer example" />
+              {e.spokenExample}
+            </div>
           )}
-          {stats.priority !== null && (
-            <section className="insight insight--next">
-              <h3 className="insight__label">Your next priority</h3>
-              <p className="insight__title">{SKILL_LABEL[stats.priority.row.skill]}</p>
-              <p>{stats.priority.focuses.join(" · ")}</p>
-            </section>
+          {!(pattern && e.spokenExample) &&
+            !useModel &&
+            (!open || !partial || e.model !== example) && (
+              <div className="model">
+                <Player
+                  compact
+                  text={recording}
+                  label={e.kind === "listen-choose" ? "Replay original message" : "Play model"}
+                />
+                {example}
+              </div>
+            )}
+          {open && e.model !== example && !partial && (
+            <div className="take">
+              <Player compact text={e.model} label="Play course recording" />
+              {e.model}
+            </div>
           )}
-        </div>
-      )}
-
-      {mode === "lesson" && (
-        <section aria-labelledby="takeaways-title">
-          <h3 className="card-title" id="takeaways-title">
-            Three lines to use at work tomorrow
-          </h3>
-          <ul className="takeaways">
-            {lesson.takeaways.map((line) => (
-              <li key={line}>
-                <Clip text={line} compact />
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <div className="actions">
-        {toReview > 0 && mode === "lesson" && (
-          <Link to={ROUTES.review.path} className="btn btn--primary">
-            {reviewLabel}
-          </Link>
-        )}
-        {toReview > 0 && mode === "review" && (
-          <button type="button" className="btn btn--primary" onClick={onAgain}>
-            {reviewLabel}
-          </button>
-        )}
-        <Link
-          to={ROUTES.home.path}
-          className={`btn ${toReview > 0 ? "btn--quiet" : "btn--primary"}`}
-        >
-          Back to your training
-        </Link>
-        {mode === "lesson" && (
-          <button type="button" className="btn btn--quiet" onClick={onAgain}>
-            Do this challenge again
-          </button>
-        )}
-      </div>
-
-      {stats.missed.length > 0 && (
-        <details className="disclosure">
-          <summary>What you missed the first time ({stats.missed.length})</summary>
-          <ul className="mistakes">
-            {stats.missed.map((exercise) => (
-              <li key={exercise.id}>
-                <span className="mistakes__focus">{exercise.focus}</span>
-                <span>{log[exercise.id]?.answer}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-      {mode === "lesson" && (
-        <details className="disclosure">
-          <summary>All phrases from this challenge ({lesson.phrases.length})</summary>
-          <dl className="phrases">
-            {lesson.phrases.map((item) => (
-              <div key={item.phrase}>
-                <dt>{item.phrase}</dt>
-                <dd>{item.meaning}</dd>
+          {outcome.practice && <p>Try next · {outcome.practice}</p>}
+          {e.kind === "say" &&
+            e.watch.slice(0, 2).map((word) => (
+              <div className="take" key={word}>
+                <Player compact label={"Hear " + word} text={word} />
+                {word}
               </div>
             ))}
-          </dl>
+          {outcome.spanish && (
+            <details>
+              <summary>Explicación en español</summary>
+              <p lang="es-MX">{outcome.spanish}</p>
+            </details>
+          )}
         </details>
       )}
+      {!waiting &&
+        (flagged || (!skip && !outcome.selfReview && outcome.headline !== "Answer revealed")) && (
+          <button className="dispute" aria-pressed={flagged} onClick={flag}>
+            {flagged ? "Disputed · Undo" : "I disagree with this check"}
+          </button>
+        )}
     </div>
   );
 }
 
-function Session({ mode, onAgain }: { mode: Mode; onAgain(): void }) {
-  const lesson = LESSON_1;
-  const announce = useAnnounce();
-
-  // A review session is the exercises behind the learner's open mistakes, read once on arrival.
-  const exercises = useMemo<readonly Exercise[]>(() => {
-    if (mode === "lesson") return lesson.exercises;
-    return reviewQueue(load()).flatMap((id) =>
-      lesson.exercises.filter((exercise) => exercise.id === id),
-    );
-  }, [mode, lesson]);
-  const total = exercises.length;
-
-  // intro → microphone check (only where speech recognition exists) → exercises
-  const [stage, setStage] = useState<"intro" | "mic" | "run">(mode === "lesson" ? "intro" : "run");
-  const started = stage === "run";
-  const [queue, setQueue] = useState<number[]>(() => exercises.map((_, i) => i));
-  const [cursor, setCursor] = useState(0);
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
-  const [log, setLog] = useState<Record<string, Entry>>({});
-  const [slips, setSlips] = useState<SessionInput["slips"]>([]);
-  const [award, setAward] = useState<Award | null>(null);
-  const [leaving, setLeaving] = useState(false);
-  const recorded = useRef(false);
-  const heading = useRef<HTMLHeadingElement>(null);
-
-  const index = queue[cursor];
-  const exercise = index === undefined ? undefined : exercises[index];
-  const finished = started && total > 0 && exercise === undefined;
-
-  // Each new exercise, and the results screen, takes focus at its heading.
+function Session({
+  mode,
+  again,
+  exercises,
+}: {
+  mode: Mode;
+  again: () => void;
+  exercises?: readonly Exercise[];
+}) {
+  const full = mode === "lesson";
+  const [items] = useState<readonly Exercise[]>(() =>
+    exercises
+      ? exercises
+      : full
+        ? lesson.exercises
+        : mode === "sample"
+          ? [task]
+          : (globalThis.location?.search === "?disputed"
+              ? (load().disputes ?? [])
+              : reviewQueue(load())
+            ).flatMap((id) => lesson.exercises.filter((e) => e.id === id)),
+  );
+  const [draft] = useState(() => (full ? readDraft() : {}));
+  const [intro, setIntro] = useState(full);
+  const resumeRequested = useRef(false);
   useEffect(() => {
-    if (stage === "intro") return;
-    if (finished) document.getElementById("results-title")?.focus();
-    else heading.current?.focus();
-  }, [stage, cursor, finished]);
-
-  // A finished session is written to this device once.
-  useEffect(() => {
-    if (!finished || recorded.current) return;
-    recorded.current = true;
-    const day = localDay();
-    const before = load();
-    const after = recordSession(before, {
-      lessonId: lesson.id,
-      kind: mode,
-      day,
-      items: exercises.flatMap((item) => {
-        const entry = log[item.id];
-        if (entry === undefined) return [];
-        return [
-          {
-            exerciseId: item.id,
-            label: item.focus,
-            fix: entry.answer ?? "",
-            first: entry.first,
-            final: entry.last,
-          },
-        ];
-      }),
-      slips,
-      hadOpenAnswers: exercises.some(
-        (item) => item.kind === "respond" && log[item.id]?.first !== "unchecked",
-      ),
-    });
-    const saved = save(after);
-    const was = summarize(before, day, [lesson.id]);
-    const now = summarize(after, day, [lesson.id]);
-    const lastLesson = was.lessons[was.lessons.length - 1];
-    const mine = now.lessons[now.lessons.length - 1];
-    setAward({
-      xp: now.xp - was.xp,
-      previous: lastLesson === undefined ? null : percent(lastLesson.firstTry, lastLesson.checked),
-      best:
-        mode === "lesson" &&
-        mine !== undefined &&
-        was.best !== null &&
-        mine.firstTry / mine.checked > was.best,
-      saved,
-      toReview: reviewQueue(after).length,
-    });
-  }, [finished, exercises, lesson, log, mode, slips]);
-
-  const attemptsSoFar = exercise === undefined ? 0 : (log[exercise.id]?.attempts ?? 0);
-  const willReturn = outcome?.status === "incorrect" && attemptsSoFar < MAX_ATTEMPTS;
-  const done = exercises.filter((e) => {
-    const entry = log[e.id];
-    return entry !== undefined && (entry.last !== "incorrect" || entry.attempts >= MAX_ATTEMPTS);
-  }).length;
-
-  const submit = (result: Outcome): void => {
-    if (exercise === undefined || outcome !== null) return;
-    setOutcome(result);
-    setLog((previous) => {
-      const entry = previous[exercise.id];
-      const answer = result.answer ?? entry?.answer;
-      return {
-        ...previous,
-        [exercise.id]: {
-          first: entry?.first ?? result.status,
-          last: result.status,
-          attempts: (entry?.attempts ?? 0) + 1,
-          ...(answer === undefined ? {} : { answer }),
-        },
-      };
-    });
-    const found = result.slips ?? [];
-    if (found.length > 0) {
-      setSlips((previous) => [
-        ...previous,
-        ...found.filter((slip) => !previous.some((known) => known.id === slip.id)),
-      ]);
+    if (
+      full &&
+      !resumeRequested.current &&
+      location.search === "?resume" &&
+      Object.keys(draft).length
+    ) {
+      resumeRequested.current = true;
+      start(true);
     }
-    const headline = result.headline ?? HEADLINE[result.status];
-    const answer =
-      result.answer !== undefined && result.status === "incorrect" && result.open !== true
-        ? `Correct answer: ${result.answer}. `
-        : "";
-    announce(`${headline}. ${answer}${result.explanation ?? ""}`);
-  };
-
-  /** The learner overruled a "not found" point: the same attempt, judged again. */
-  const amend = (result: Outcome): void => {
-    if (exercise === undefined) return;
-    setOutcome(result);
-    setLog((previous) => {
-      const entry = previous[exercise.id];
-      if (entry === undefined) return previous;
-      return {
-        ...previous,
-        [exercise.id]: {
-          ...entry,
-          first: entry.attempts === 1 ? result.status : entry.first,
-          last: result.status,
-        },
-      };
+  }, []);
+  const [index, setIndex] = useState(0),
+    [turn, setTurn] = useState(0);
+  const [log, setLog] = useState<Log>({});
+  const [result, setResult] = useState<Outcome | null>(null);
+  const [award, setAward] = useState<Award>();
+  const [source, setSource] = useState("");
+  const [practice, setPractice] = useState("");
+  const [freeRewrite, setFreeRewrite] = useState(false);
+  const [ai, setAI] = useState("local"),
+    [consent, setConsent] = useState(false);
+  const pending = useRef<AbortController | null>(null);
+  const screen = useRef<HTMLDivElement>(null);
+  const [canSave, setCanSave] = useState(true);
+  const finished = useRef(false);
+  const e = items[index];
+  const done = Object.keys(log).length;
+  const last = index === items.length - 1;
+  useEffect(() => {
+    const ac = new AbortController();
+    fetch("/api/mode", { signal: ac.signal })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.mode === "live" || data.mode === "mock") setAI(data.mode);
+      })
+      .catch(() => {});
+    return () => {
+      ac.abort();
+      pending.current?.abort();
+      stopAudio();
+    };
+  }, []);
+  useEffect(() => {
+    if (e?.kind === "listen-choose" && result && !award) return;
+    window.scrollTo(0, 0);
+    screen.current?.querySelector("h1")?.focus({ preventScroll: true });
+  }, [index, turn, !!result, intro, award]);
+  function update(value: Log) {
+    setLog(value);
+    if (full) setCanSave(saveDraft(value));
+  }
+  function finish(value: Log) {
+    if (finished.current) return;
+    finished.current = true;
+    if (mode === "sample") {
+      setAward({ xp: 0, best: false, saved: true, count: 0 });
+      return;
+    }
+    const before = load(),
+      after = recordSession(before, asSession(items, value, mode));
+    const saved = save(after);
+    if (full && saved) saveDraft();
+    const old = summarize(before, localDay(), [lesson.id]),
+      now = summarize(after, localDay(), [lesson.id]);
+    setAward({
+      saved,
+      xp: now.xp - old.xp,
+      best: full && old.best !== null && now.best !== null && now.best > old.best,
+      count: reviewQueue(after).length,
     });
-    announce(result.headline ?? HEADLINE[result.status]);
-  };
-
-  const next = (): void => {
-    if (index !== undefined && willReturn) setQueue((previous) => [...previous, index]);
-    setOutcome(null);
-    setCursor((previous) => previous + 1);
-  };
-
-  if (mode === "review" && total === 0) {
+  }
+  function next() {
+    advance(log);
+  }
+  function advance(completed: Log) {
+    pending.current?.abort();
+    stopAudio();
+    if (last) {
+      finish(completed);
+      return;
+    }
+    setFreeRewrite(false);
+    setIndex(index + 1);
+    setResult(null);
+    setPractice("");
+  }
+  function submit(r: Outcome, autoAdvance = false) {
+    if (!e || result) return;
+    stopAudio();
+    const open = r.open && (r.said || r.given);
+    if (r.status === "correct" && !log[e.id]?.flagged) reward();
+    const baseline = record(log, e, r);
+    update(baseline);
+    if (
+      autoAdvance &&
+      (r.status === "correct" || (r.selfReview && e.kind === "say-words")) &&
+      (e.kind === "say" || e.kind === "say-words")
+    ) {
+      advance(baseline);
+      return;
+    }
+    setResult(r);
+    setSource(
+      r.audioUnavailable
+        ? "Audio unavailable · Unscored"
+        : r.selfReview
+          ? ai === "mock" && open
+            ? "Mock mode · Unscored"
+            : open
+              ? "Self-review · No AI score"
+              : "Recognition uncertain · Unscored"
+          : r.status === "unchecked"
+            ? "Unscored"
+            : "Feedback",
+    );
+    if (!open || ai !== "live" || !consent) return;
+    const ac = new AbortController();
+    pending.current = ac;
+    setSource(pendingLabel);
+    const timer = setTimeout(() => {
+      if (ac.signal.aborted) return;
+      ac.abort();
+      setSource("Unscored · AI timed out");
+    }, 9000);
+    void evaluateReply(e, r, ac.signal)
+      .catch(() => null)
+      .then((assessed) => {
+        clearTimeout(timer);
+        if (ac.signal.aborted) return;
+        if (!assessed) {
+          setSource("Unscored · AI unavailable");
+          return;
+        }
+        if (assessed.status === "correct" && !log[e.id]?.flagged) reward();
+        setSource("AI assessment");
+        setResult(assessed);
+        update(record(log, e, assessed));
+      });
+  }
+  function start(resume: boolean) {
+    const state = resume ? draft : {};
+    const count = Object.keys(state).length;
+    update(state);
+    setIntro(false);
+    if (count === items.length) finish(state);
+    else setIndex(count);
+  }
+  if (intro)
     return (
-      <div className="lesson">
-        <header className="lesson-header">
-          <p className="eyebrow">Practice my mistakes</p>
-          <h1 className="page-title" tabIndex={-1}>
-            Nothing to practice yet
-          </h1>
-        </header>
-        <div className="lesson-card">
-          <p>
-            Your mistakes are collected here as you work through a challenge. Each one stays until
-            you get it right twice in a row.
-          </p>
-          <div className="actions">
-            <Link to={ROUTES.home.path} className="btn btn--primary">
-              Back to your training
-            </Link>
-          </div>
-        </div>
+      <div ref={screen}>
+        <Intro start={start} draft={Object.keys(draft).length} />
+      </div>
+    );
+  if (award)
+    return (
+      <div ref={screen}>
+        <Report items={items} mode={mode} log={log} award={award} again={again} />
+      </div>
+    );
+  if (!e)
+    return (
+      <div className="wrap">
+        <h1>Nothing to practice yet</h1>
+        <Link to="/dashboard">Your training</Link> · <Link to="/">Home</Link>
+      </div>
+    );
+  const { time, person, channel } = environment(e);
+  const member = lesson.cast[person];
+  const entry = log[e.id];
+  const guided = e.kind === "say-better" && !!e.repair && !freeRewrite && !practice;
+  const open = e.kind === "respond" || (e.kind === "say-better" && !guided);
+  const track = (
+    <div className="track">
+      <span>
+        {full
+          ? "Challenge 01"
+          : mode === "sample"
+            ? "Free preview"
+            : mode === "practice"
+              ? "Quick practice"
+              : "Personal review"}
+      </span>
+      <progress aria-label="Round progress" value={done} max={items.length} />
+      <span>
+        {done} / {items.length}
+      </span>
+      <Link to="/dashboard">{full && canSave ? "Save & exit" : "Exit"}</Link>
+    </div>
+  );
+  if (e.kind === "listen-choose") {
+    // Project only an eligible recovery. The session ledger remains the sole award writer.
+    let recoveryXp = 0;
+    if (
+      mode !== "sample" &&
+      result?.status === "correct" &&
+      entry?.first === "incorrect" &&
+      canSave
+    ) {
+      const previous = load();
+      const session = asSession(items, log, mode);
+      const projected = recordSession(previous, session);
+      const key = "review:ex:" + e.id + ":" + session.day;
+      const paid = previous.events.some(
+        (event) =>
+          event.kind === "review_succeeded" &&
+          event.itemId === "ex:" + e.id &&
+          event.day === session.day,
+      );
+      if (!paid)
+        recoveryXp =
+          computeXp(projected.events, [lesson.id]).awards.find((award) => award.sourceKey === key)
+            ?.points ?? 0;
+    }
+    return (
+      <div ref={screen}>
+        <ListeningFocus
+          key={e.id + turn}
+          retrying={!!entry}
+          track={track}
+          exercise={e}
+          name={lesson.cast[e.speaker]!.name}
+          portrait={photos[e.speaker]!}
+          result={result}
+          submit={submit}
+          next={next}
+          retry={() => {
+            stopAudio();
+            setResult(null);
+            setTurn(turn + 1);
+          }}
+          recovered={entry?.first === "incorrect"}
+          recoveryXp={recoveryXp}
+          flagged={!!entry?.flagged}
+          flag={() => {
+            if (entry) update({ ...log, [e.id]: { ...entry, flagged: !entry.flagged } });
+          }}
+          last={last}
+          canSave={canSave}
+        />
       </div>
     );
   }
-
   return (
-    <div className="lesson">
-      {stage === "intro" ? (
-        <Intro lesson={lesson} onStart={() => setStage(canRecognize() ? "mic" : "run")} />
-      ) : (
-        <header className="lesson-header lesson-header--compact">
-          <h1 className="lesson-header__title" tabIndex={-1}>
-            {mode === "lesson" ? lesson.title : "Practice my mistakes"}
-          </h1>
-        </header>
-      )}
-
-      {stage === "mic" && (
-        <section className="lesson-card" aria-labelledby="mic-check-title">
-          <p className="eyebrow">Before you start</p>
-          <h2 className="lesson-instruction" id="mic-check-title" tabIndex={-1} ref={heading}>
-            Microphone check
-          </h2>
-          <MicCheck onDone={() => setStage("run")} />
-        </section>
-      )}
-
-      {started && !finished && exercise !== undefined && (
-        <>
-          <div className="lesson-top">
-            <progress
-              className="lesson-progress"
-              max={total}
-              value={done}
-              aria-label="Progress in this session"
-            />
-            <span className="lesson-count">
-              {done} / {total}
-            </span>
-            <button type="button" className="text-link" onClick={() => setLeaving(true)}>
-              Exit
-            </button>
+    <div
+      ref={screen}
+      className={"cinema session " + e.kind + " " + person + (result ? " scored" : "")}
+      style={{ backgroundImage: "url(" + photos[person] + ")" }}
+    >
+      {track}
+      <div className="story" key={e.id}>
+        <div className="place">
+          <Icon name={e.kind === "respond" ? "pin" : "time"} size={17} />
+          {channel} · {time}
+        </div>
+        {member && (
+          <div className="who">
+            {member.name}
+            <span>{member.role.split(",")[0]}</span>
           </div>
-          {leaving && (
-            <div className="notice notice--retry" role="group" aria-label="Leave this session?">
-              <p>Leave now? Your answers in this session will not be saved.</p>
-              <div className="actions">
-                <button type="button" className="btn btn--quiet" onClick={() => setLeaving(false)}>
-                  Keep going
-                </button>
-                <button
-                  type="button"
-                  className="btn btn--quiet"
-                  onClick={() => navigate(ROUTES.home.path)}
-                >
-                  Leave
-                </button>
-              </div>
-            </div>
-          )}
-          <section className="lesson-card" aria-labelledby="exercise-title">
-            {exercise.scene !== undefined && <p className="scene">{exercise.scene}</p>}
-            <p className="eyebrow">
-              {SKILL_LABEL[exercise.skill]} · {exercise.focus}
-            </p>
-            <h2 className="lesson-instruction" id="exercise-title" tabIndex={-1} ref={heading}>
-              {INSTRUCTION[exercise.kind]}
-            </h2>
+        )}
+        {result ? (
+          <Feedback
+            e={e}
+            outcome={result}
+            attempts={entry?.attempts ?? 1}
+            source={source}
+            last={last}
+            recovered={entry?.first === "incorrect"}
+            flagged={!!entry?.flagged}
+            flag={() => {
+              if (entry) update({ ...log, [e.id]: { ...entry, flagged: !entry.flagged } });
+            }}
+            next={next}
+            retry={() => {
+              pending.current?.abort();
+              stopAudio();
+              setPractice(result.practice ?? "");
+              setResult(null);
+              setTurn(turn + 1);
+            }}
+          />
+        ) : (
+          <>
             <ExerciseView
-              key={`${exercise.id}-${cursor}`}
-              exercise={exercise}
-              locked={outcome !== null}
-              cast={lesson.cast}
-              onSubmit={submit}
+              key={turn}
+              e={e}
+              submit={submit}
+              practice={practice}
+              guided={guided}
+              write={() => {
+                setFreeRewrite(true);
+                setTurn(turn + 1);
+              }}
             />
-            {outcome !== null && (
-              <Feedback
-                outcome={outcome}
-                willReturn={willReturn}
-                last={cursor + 1 >= queue.length && !willReturn}
-                onAmend={amend}
-                onContinue={next}
-              />
+            <div className="row assist">
+              {e.kind !== "say" && e.kind !== "say-words" && (
+                <button
+                  onClick={() =>
+                    submit({
+                      status: "unchecked",
+                      headline: "Answer revealed",
+                      answer: solution(e),
+                      explanation: "note" in e ? e.note : undefined,
+                    })
+                  }
+                >
+                  Show answer
+                </button>
+              )}
+              {!entry && <button onClick={() => submit({ status: "unchecked" })}>Skip</button>}
+              {entry && (
+                <button onClick={next}>
+                  {last ? "Finish challenge" : "Continue"} <Icon name="arrow" />
+                </button>
+              )}
+            </div>
+            {open && ai === "live" && (
+              <label className="consent">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(ev) => setConsent(ev.target.checked)}
+                />{" "}
+                Send replies to OpenAI for assessment this session (otherwise unscored)
+              </label>
             )}
-          </section>
-        </>
-      )}
-
-      {finished && (
-        <Results
-          lesson={lesson}
-          exercises={exercises}
-          log={log}
-          mode={mode}
-          award={award}
-          onAgain={onAgain}
-        />
-      )}
+            {open && ai !== "live" && (
+              <small>{ai === "mock" ? "Mock mode · " : ""}Self-review · No AI assessment</small>
+            )}
+          </>
+        )}
+        {!canSave && (
+          <p role="alert">Browser storage unavailable. Stay on this page to keep your place.</p>
+        )}
+      </div>
     </div>
   );
 }
-
-/** One lesson, or one round of practice on logged mistakes. "Again" starts a fresh session. */
-export function LessonScreen({ mode = "lesson" }: { mode?: Mode }) {
+export function LessonScreen({
+  mode = "lesson",
+  exercises,
+}: {
+  mode?: Mode;
+  exercises?: readonly Exercise[];
+}) {
   const [run, setRun] = useState(0);
-  return <Session key={`${mode}-${run}`} mode={mode} onAgain={() => setRun(run + 1)} />;
+  return <Session exercises={exercises} key={run} mode={mode} again={() => setRun(run + 1)} />;
 }

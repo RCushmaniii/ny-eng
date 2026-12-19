@@ -1,0 +1,85 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { extname, resolve, sep } from "node:path";
+import { createService, identity } from "./assessment.mjs";
+
+const root = fileURLToPath(new URL("../dist/", import.meta.url));
+const service = createService();
+const port = Number(process.env.EE_PORT || 5182);
+const origin = process.env.EE_ORIGIN || "http://localhost:" + port;
+const types = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".woff2": "font/woff2",
+  ".webp": "image/webp",
+  ".wav": "audio/wav",
+  ".mp3": "audio/mpeg",
+};
+const limits = new Map();
+createServer(async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.setHeader("Permissions-Policy", "microphone=(self), camera=(), geolocation=()");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'",
+  );
+  const json = (obj, status = 200) => {
+    res.writeHead(status, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(obj));
+  };
+  try {
+    const path = new URL(req.url, "http://localhost").pathname;
+    if (path.startsWith("/api/")) {
+      if (req.headers.origin && req.headers.origin !== origin) return json({}, 403);
+      const actor = identity(req, process.env);
+      const now = Date.now();
+      for (const [k, v] of limits) if (v.until <= now) limits.delete(k);
+      const bucket = limits.get(actor.key) ?? { n: 0, until: now + 60000 };
+      if (++bucket.n > (actor.signed ? 60 : 30) || limits.size > 5000) return json({}, 429);
+      limits.set(actor.key, bucket);
+      if (req.method === "GET" && path === "/api/mode")
+        return json({
+          mode: service.mode === "live" && !service.allowed(actor) ? "local" : service.mode,
+        });
+      if (
+        req.method !== "POST" ||
+        path !== "/api/assess" ||
+        req.headers.origin !== origin ||
+        req.headers["content-type"] !== "application/json"
+      )
+        return json({}, 403);
+      let body = "";
+      req.setEncoding("utf8");
+      for await (const chunk of req) {
+        body += chunk;
+        if (body.length > 4500) return json({}, 413);
+      }
+      const { exerciseId, answer, consent } = JSON.parse(body);
+      if (consent !== true) return json({}, 403);
+      // Only this scenario can opt into the conversation model. No client-controlled model or prompts.
+      return json(
+        await service.evaluate(
+          actor,
+          exerciseId,
+          answer,
+          exerciseId === "l1-can-we-launch" && process.env.EE_ADVANCED_SCENE === "yes",
+        ),
+      );
+    }
+    const file = resolve(root, extname(path) ? "." + path : "index.html");
+    const mime = types[extname(file)];
+    if (req.method !== "GET" || !file.startsWith(resolve(root) + sep) || !mime)
+      return json({}, 404);
+    const data = await readFile(file);
+    res.setHeader("Content-Type", mime);
+    if (path.startsWith("/assets/"))
+      res.setHeader("Cache-Control", "public,max-age=31536000,immutable");
+    res.end(data);
+  } catch {
+    json({ mode: "local" }, 400);
+  }
+}).listen(port, "127.0.0.1", () => console.log("Simulator server", port, service.mode));

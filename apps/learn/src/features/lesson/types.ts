@@ -42,6 +42,8 @@ export interface Option {
 /** Hear a line once or more, then choose what it means or how to answer it. */
 export interface ListenChooseExercise extends ExerciseBase {
   kind: "listen-choose";
+  /** Additional teaching point for an expanded explanation. */
+  coaching?: string;
   /** Spoken, never shown before the answer. */
   audio: string;
   /** A key of the lesson's cast. */
@@ -57,6 +59,8 @@ export interface ListenTypeExercise extends ExerciseBase {
   kind: "listen-type";
   audio: string;
   speaker: string;
+  /** Accept this excerpt or the complete message for a short dictation. */
+  excerpt?: string;
   /** Other spellings that count as correct, besides `audio`. */
   accept: readonly string[];
   /** Words the exercise exists to test. A typo is never forgiven on these. */
@@ -88,7 +92,15 @@ export interface SayWordsExercise extends ExerciseBase {
 }
 
 /** A meaning a spoken answer can carry, found by `grade.ts` whatever the wording. */
-export type Concept = "uncertain" | "time" | "reason" | "flat-no" | "flat-yes";
+export type Concept =
+  | "uncertain"
+  | "time"
+  | "reason"
+  | "flat-no"
+  | "flat-yes"
+  | "launch-time"
+  | "report-time"
+  | "delay";
 
 export interface Detector {
   concept?: Concept;
@@ -138,9 +150,15 @@ export interface RespondExercise extends ExerciseBase {
 export interface SayBetterExercise extends ExerciseBase {
   kind: "say-better";
   flawed: string;
+  /** Optional quick repair in place of an open rewrite. One decision per marked span. */
+  repair?: readonly { original: string; choices: readonly string[] }[];
   instruction: string;
   /** Every group needs at least one of its phrases in the answer. */
-  required: ReadonlyArray<{ label: string; any: readonly string[] }>;
+  required: ReadonlyArray<{
+    label: string;
+    any: readonly string[];
+    meaning?: "active-work" | "process-request";
+  }>;
   /** Phrases that must not appear: the original errors. */
   banned: readonly string[];
   model: string;
@@ -149,7 +167,7 @@ export interface SayBetterExercise extends ExerciseBase {
   spanish: string;
 }
 
-/** Build a sentence from word tiles. Some tiles are traps. */
+/** Arrange three to five meaningful chunks. At most six unique choices including distractors. */
 export interface BuildExercise extends ExerciseBase {
   kind: "build";
   prompt: string;
@@ -166,6 +184,8 @@ export interface BuildExercise extends ExerciseBase {
 export interface FillExercise extends ExerciseBase {
   kind: "fill";
   prompt: string;
+  /** Longer recorded example for optional listening after the decision. */
+  spokenExample?: string;
   /** The sentence around the gaps. A gap sits between each pair of neighbours. */
   parts: readonly string[];
   /** One per gap, in order. */
@@ -225,6 +245,12 @@ export interface Point {
 
 /** What an exercise reports when the learner commits an answer. */
 export interface Outcome {
+  skill?: Skill;
+  practice?: string;
+  topics?: string[];
+  selfReview?: boolean;
+  audioUnavailable?: boolean;
+  firstStatus?: Outcome["status"];
   /** `unchecked`: practiced, but nothing could judge it (no speech recognition, or skipped). */
   status: "correct" | "incorrect" | "unchecked";
   /** Replaces the default headline for this status. */

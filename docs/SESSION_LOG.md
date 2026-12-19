@@ -32,7 +32,7 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
-- [ ] **Executive English (new product): first build rejected, Challenge 1 awaiting Robert's third try.** On
+- [ ] **Executive English needs a spoken pilot of the selected Simulator.** On
   2026-12-16 Robert rejected the CEO challenge as not being language practice. The four public
   pages (`/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and the challenge) stay unpublished
   on branch `feat/executive-english-foundation`. What replaced the approach is Lesson 1 in
@@ -46,10 +46,11 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
   "depends on"). Third rebuild the same day: open answers checked for ideas with his words
   quoted, sentence diagnosis, "recognized" in place of "Correct", one situation with four
   colleagues, results that lead with achievement, and a training screen with practice days,
-  points and a personal mistakes log kept in the browser. He has not yet tried the third rebuild.
+  points and a personal mistakes log kept in the browser. The next review led to three functional
+  desktop concepts of Ben's final question at `/concepts/b`. See the screenshots and audit in
+  [STATUS.md](executive-english/STATUS.md). Robert selected B. [Simulator pilot](executive-english/SIMULATOR.md) covers the updated flow, Home and Practice, offline voice assets, dashboard and open checks.
   Closes when Robert has done Challenge 1 aloud and either approved the format (EE-050) or the
-  branch is dropped. Three paid-service decisions are his: AI coaching (EE-060), pronunciation
-  scoring (EE-054), natural voice (EE-052). The new page also shares a name with `/en/services/executive-english/`, which Google
+  branch is dropped. A paid OpenAI trial (EE-060) and pronunciation scoring (EE-054) remain open. EE-052 has 29 Google recordings for review. The new page also shares a name with `/en/services/executive-english/`, which Google
   has never crawled (EE-019).
 
 - [ ] **Google indexes 335 of the 586 sitemap pages, and skips several sales pages.**

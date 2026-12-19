@@ -1,87 +1,4 @@
-/**
- * The two speech engines the lesson uses, both behind small functions so they can be replaced.
- *
- * Listening: the browser's own speech synthesis reads each line. It costs nothing and needs no
- * service. Production audio should be recorded or pre-rendered once per line; `speak` is the
- * only place that would change.
- *
- * Speaking: the browser's own speech recognition (the Web Speech API). In Chrome and Edge the
- * audio is sent to the browser vendor's speech service to be recognized; Safari uses Apple's.
- * Firefox has none, so every speaking exercise also works without it. This app never stores or
- * uploads the audio itself, and never receives it: it only gets the recognized text back.
- */
-
-/* ---------- Listening ---------- */
-
-export function canSpeak(): boolean {
-  return typeof window !== "undefined" && "speechSynthesis" in window;
-}
-
-/** Natural-sounding US English voices, best first. The first one installed wins. */
-const PREFERRED_VOICES = [
-  /natural.*(united states|en-us)/i,
-  /google us english/i,
-  /samantha/i,
-  /\b(aria|jenny|guy|ava|andrew)\b/i,
-];
-
-/** The installed voices. Chrome loads them late, so wait briefly for the first list. */
-function loadVoices(): Promise<SpeechSynthesisVoice[]> {
-  const synth = window.speechSynthesis;
-  const now = synth.getVoices();
-  if (now.length > 0) return Promise.resolve(now);
-  return new Promise((resolve) => {
-    const done = (): void => {
-      window.clearTimeout(timer);
-      synth.removeEventListener("voiceschanged", done);
-      resolve(synth.getVoices());
-    };
-    const timer = window.setTimeout(done, 1200);
-    synth.addEventListener("voiceschanged", done);
-  });
-}
-
-function pickVoice(all: readonly SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
-  const voices = all.filter((voice) => voice.lang.startsWith("en"));
-  for (const pattern of PREFERRED_VOICES) {
-    const match = voices.find((voice) => pattern.test(voice.name));
-    if (match !== undefined) return match;
-  }
-  return voices.find((voice) => voice.lang === "en-US") ?? voices[0] ?? null;
-}
-
-export const SLOW_RATE = 0.7;
-
-/**
- * Reads `text` aloud. Resolves when it ends. Rejects when the browser cannot speak it, which
- * includes having no English voice installed: the caller then shows the line as text.
- */
-export async function speak(text: string, rate = 1): Promise<void> {
-  if (!canSpeak()) throw new Error("Speech synthesis is not available in this browser.");
-  const synth = window.speechSynthesis;
-  const voice = pickVoice(await loadVoices());
-  if (voice === null) throw new Error("No English voice is installed in this browser.");
-
-  return new Promise((resolve, reject) => {
-    synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-US";
-    utterance.rate = rate;
-    utterance.voice = voice;
-    utterance.onend = () => resolve();
-    utterance.onerror = (event) => {
-      // `cancel()` ends the previous line with an "interrupted" or "canceled" error. That is us.
-      if (event.error === "interrupted" || event.error === "canceled") resolve();
-      else reject(new Error(`Speech synthesis failed: ${event.error}`));
-    };
-    synth.speak(utterance);
-  });
-}
-
-export function stopSpeaking(): void {
-  if (canSpeak()) window.speechSynthesis.cancel();
-}
-
+/** Browser recognition provides a transcript only. Lesson audio uses cached Google recordings. */
 /* ---------- Speaking ---------- */
 
 // The Web Speech API recognition types are not in TypeScript's DOM library.
@@ -181,6 +98,8 @@ export interface RecognitionHandlers {
   onSound?(active: boolean): void;
   /** Text so far, while the learner is still speaking. */
   onInterim(text: string): void;
+  /** A fixed prompt can finish early once all segments are final and the target is complete. */
+  complete?: (transcript: string) => boolean;
   /** Final text, best guess first. Called at most once, and never with an empty list. */
   onHeard(alternatives: string[]): void;
   onProblem(problem: RecognitionProblem): void;
@@ -248,11 +167,19 @@ export function listenOnce(
   let timer: number | undefined;
   let quiet: number | undefined;
 
+  let stopping = false;
+  const stop = () => {
+    if (settled || canceled || stopping) return;
+    stopping = true;
+    window.clearTimeout(quiet);
+    window.clearTimeout(timer);
+    recognition.stop();
+  };
   const markReady = (): void => {
     if (ready || settled || canceled) return;
     ready = true;
     // The time limit counts speaking time, not the wait for the microphone.
-    timer = window.setTimeout(() => recognition.stop(), maxMs);
+    timer = window.setTimeout(stop, maxMs);
     handlers.onReady(Math.round(performance.now() - startedAt));
   };
   recognition.onaudiostart = markReady;
@@ -275,15 +202,20 @@ export function listenOnce(
   };
 
   recognition.onresult = (event) => {
+    if (canceled || settled) return;
     markReady();
     const pieces: string[][] = [];
-    let running = "";
+    const running: string[] = [];
+    let allFinal = true;
     for (let i = 0; i < event.results.length; i += 1) {
       const result = event.results[i];
       if (result === undefined) continue;
       const best = result[0]?.transcript ?? "";
-      running += best;
-      if (!result.isFinal) continue;
+      if (best.trim()) running.push(best.trim());
+      if (!result.isFinal) {
+        allFinal = false;
+        continue;
+      }
       const alternatives: string[] = [];
       for (let k = 0; k < result.length; k += 1) {
         const text = result[k]?.transcript.trim() ?? "";
@@ -292,11 +224,13 @@ export function listenOnce(
       if (alternatives.length > 0) pieces.push(alternatives);
     }
     finals = pieces;
-    interim = running.trim();
+    interim = running.join(" ");
     handlers.onInterim(interim);
     // Every new word restarts the pause clock. It only runs once something final has arrived.
     window.clearTimeout(quiet);
-    if (finals.length > 0) quiet = window.setTimeout(() => recognition.stop(), silenceMs);
+    if (stopping || !finals.length) return;
+    if (allFinal && handlers.complete?.(interim)) stop();
+    else quiet = window.setTimeout(stop, silenceMs);
   };
 
   recognition.onerror = (event) => {
@@ -329,9 +263,11 @@ export function listenOnce(
   }
 
   return {
-    finish: () => recognition.stop(),
+    finish: stop,
     cancel: () => {
+      if (canceled || settled) return;
       canceled = true;
+      settle(() => {});
       recognition.abort();
     },
   };

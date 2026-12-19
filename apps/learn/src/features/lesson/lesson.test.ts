@@ -4,6 +4,7 @@ import {
   findSlips,
   gradeBuild,
   gradeDictation,
+  gradeMessage,
   gradeFill,
   gradeRephrase,
   gradeResponse,
@@ -43,12 +44,32 @@ function contentStems(text: string): Set<string> {
 }
 
 describe("lesson 1 content", () => {
+  it("balances the shipment options across dates and certainty", () => {
+    const shipment = of("listen-choose").find((e) => e.id === "l1-wouldnt-promise")!;
+    const choices = shipment.options.map((o) => o.text);
+    const counts = choices.map((text) => tokens(text).length);
+    expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(2);
+    for (const day of ["Monday", "Wednesday"]) {
+      const pair = choices.filter((text) => text.includes(day));
+      expect(pair).toHaveLength(2);
+      expect(pair.some((text) => text.includes("confirmed"))).toBe(true);
+      expect(pair.some((text) => text.includes("earliest"))).toBe(true);
+    }
+    expect(shipment.options.find((o) => o.correct)?.text).toMatch(/^Wednesday .*earliest/);
+  });
+
   it("has unique ids and a mix of listening and speaking", () => {
     expect(new Set(exercises.map((e) => e.id)).size).toBe(exercises.length);
     expect(exercises.filter((e) => e.skill === "listening").length).toBeGreaterThanOrEqual(5);
     expect(of("say").length + of("say-better").length).toBeGreaterThanOrEqual(4);
     expect(exercises).toHaveLength(16);
-    expect(new Set(exercises.map((e) => e.kind)).size).toBe(8);
+    const formats = exercises.map((e) => {
+      if (e.kind === "fill") return e.gaps.length === 1 ? "single choice" : "paired gaps";
+      if (e.kind === "listen-type" && e.excerpt) return "phrase dictation";
+      if (e.kind === "say-better" && e.repair) return "repair in place";
+      return e.kind;
+    });
+    expect(new Set(formats).size).toBeGreaterThanOrEqual(8);
   });
 
   // Robert, 2026-12-17: speaking starts with a sentence the learner is given, as in Duolingo;
@@ -166,6 +187,17 @@ describe("lesson 1 content", () => {
 
   // Robert, 2026-12-16: if the audio says "customer complaints doubled", the answer must not be
   // "customer complaints". The right option has to be a paraphrase.
+  it("avoids long outliers and extra sentences that signal the right answer", () => {
+    for (const exercise of of("listen-choose")) {
+      const lengths = exercise.options.map((o) => tokens(o.text).length);
+      expect(Math.max(...lengths) - Math.min(...lengths), exercise.id).toBeLessThanOrEqual(3);
+      expect(
+        exercise.options.every((o) => !/[.!?]\s/.test(o.text)),
+        exercise.id,
+      ).toBe(true);
+    }
+  });
+
   it("never lets the right answer repeat the wording of the audio", () => {
     for (const exercise of of("listen-choose")) {
       const right = exercise.options.find((o) => o.correct);
@@ -233,6 +265,104 @@ describe("lesson 1 content", () => {
         gradeRephrase(exercise.flawed, exercise.required, exercise.banned).correct,
         exercise.id,
       ).toBe(false);
+    }
+  });
+
+  it("practices depend on with one decision and keeps the longer spoken example", () => {
+    const item = of("fill").find((e) => e.id === "l1-depends-on")!;
+    expect(item.parts).toEqual(["Monday’s launch depends", "the test results."]);
+    expect(item.gaps).toHaveLength(1);
+    expect(item.choices.filter((word) => gradeFill([word], item.gaps)[0])).toEqual(["on"]);
+    expect(item.spokenExample).toContain("depends on how the tests go");
+  });
+
+  it("checks the excerpt or the complete dictation, including expanded contractions", () => {
+    const item = of("listen-type").find((e) => e.excerpt)!;
+    expect(item.audio).toContain(item.excerpt);
+    for (const text of ["ONCE I've heard.", "once I have heard", item.audio, ...item.accept]) {
+      expect(gradeMessage(item, text).correct, text).toBe(true);
+    }
+    for (const text of ["when I heard", "once I hear", "once I've herd", "once I haven't heard"]) {
+      expect(gradeMessage(item, text).correct, text).toBe(false);
+    }
+  });
+
+  it("does not award a read-aloud match when an added negative reverses the meaning", () => {
+    const first = of("say")[0]!;
+    expect(
+      gradeSpoken(first.text, ["We never checked everything and updated the client."], first.watch)
+        .pass,
+    ).toBe(false);
+  });
+
+  it("accepts natural rewrite alternatives and detects incomplete updates", () => {
+    const [update, request] = of("say-better");
+    expect(gradeRephrase("currently working on", update!.required, update!.banned).correct).toBe(
+      false,
+    );
+    for (const text of [
+      "Could you talk me through the new process?",
+      "Can you explain the new process to me?",
+      "I have a question. Could you walk me through the new process?",
+    ]) {
+      expect(gradeRephrase(text, request!.required, request!.banned).correct, text).toBe(true);
+    }
+    expect(
+      gradeRephrase("Could you explain me the new process?", request!.required, request!.banned)
+        .correct,
+    ).toBe(false);
+  });
+
+  it.each([
+    [8, "We are not currently working on the new version.", false],
+    [8, "We are currently not working on the new version.", false],
+    [8, "We’re working on the new version now.", true],
+    [8, "We are now working on the new version.", true],
+    [8, "We’re not only working on the new version now, we’re testing it too.", true],
+    [8, "We’re working on it now, not next week.", true],
+    [14, "Could you explain the process step by step?", true],
+    [14, "Please walk me through the new process.", true],
+    [14, "Could you walk me through", false],
+    [14, "Could you talk me through it?", true],
+  ] as const)("checks the meaning in activity %i — %s", (position, reply, expected) => {
+    const task = exercises[position - 1];
+    if (task?.kind !== "say-better") throw Error("Expected rewrite");
+    expect(gradeRephrase(reply, task.required, task.banned).correct).toBe(expected);
+  });
+
+  it("finds the target inside a phrase tile", () => {
+    const chunks = ["Monday’s launch", "depends on", "the test results"];
+    expect(diagnoseBuild(chunks, [chunks], ["depends", "on"])).toMatchObject({
+      correct: true,
+      targetOk: true,
+    });
+  });
+
+  it("offers one valid path through each guided rewrite", () => {
+    const guided = of("say-better").filter((e) => e.repair);
+    expect(guided).toHaveLength(1);
+    for (const item of guided) {
+      let answers = [item.flawed];
+      for (const step of item.repair!) {
+        expect(step.choices.length).toBeLessThanOrEqual(6);
+        answers = answers.flatMap((answer) =>
+          step.choices.map((word) =>
+            answer.replace(step.original, (part) => part.replace(part.trim(), word)),
+          ),
+        );
+      }
+      expect(
+        answers.filter((answer) => gradeRephrase(answer, item.required, item.banned).correct),
+      ).toEqual(["Currently, we are working on the new version."]);
+    }
+  });
+
+  it("caps routine construction at six distinct, meaningful chunks", () => {
+    for (const exercise of of("build")) {
+      const tiles = [...exercise.answer, ...exercise.distractors.map((d) => d.word)];
+      expect(tiles.length, exercise.id).toBeLessThanOrEqual(6);
+      expect(new Set(tiles.map((t) => t.toLowerCase())).size).toEqual(tiles.length);
+      expect(exercise.answer.some((chunk) => tokens(chunk).length > 1)).toBe(true);
     }
   });
 
@@ -310,7 +440,9 @@ describe("lesson 1 content", () => {
   // Robert teaches American English. The review found "recognised" and "Practise again".
   it("is written in American English", () => {
     const british =
-      /\b(recognis|practis|cancell|normalis|organis|summaris|apologis|realis|colour|behaviour|favour|centre\b|programme|learnt|whilst|licence)/i;
+      /\b(recognis|practis|cancell|normalis|organis|summaris|apologis|realis(?:e|ing|ation)|colour|behaviour|favour|centre\b|programme|learnt|whilst|licence)/i;
+    expect("realised").toMatch(british);
+    expect("realistically").not.toMatch(british);
     expect(JSON.stringify(LESSON_1)).not.toMatch(british);
   });
 

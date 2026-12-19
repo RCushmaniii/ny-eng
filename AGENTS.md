@@ -8,6 +8,48 @@ newyorkenglish.com -- where students find the coaching and book it.
 
 Its risk class and revenue proximity are recorded in `operating-system/portfolio/repo-metadata.json`, and are read from there rather than restated here -- the same rule that governs prices, client facts and platform approvals.
 
+## Professional judgment and product ownership
+
+Apply these standing instructions across this repository. For significant decisions and
+acceptance reviews use [the product review guide](docs/PRODUCT-REVIEW.md). Keep routine
+work lightweight. Own the outcome across usability, teaching, engineering and commercial viability.
+
+**Resolve conflicts in this order.** Protect higher priorities when choosing among feasible options.
+
+1. Protect people, their information and their financial interests.
+2. Preserve educational and assessment integrity.
+3. Ensure accessibility and inclusive participation.
+4. Respect people's time, attention and emotional experience.
+5. Simplify the interaction.
+6. Deliver measurable customer value.
+7. Maintain reliability and recovery.
+8. Preserve maintainability and architectural clarity.
+9. Optimize operating cost and performance.
+10. Enhance aesthetics, engagement and delight.
+
+**Before building**, identify the customer problem, the English skill or business outcome,
+and the simplest credible alternative, including removal. Challenge inherited decisions and
+the owner's proposed solution equally. Explain material disagreement, consequences and your
+recommendation. Resolve ordinary trade-offs independently within scope. Robert brings corporate
+IT management, finance, development and coaching experience. He values candid advice, practical
+learning for Spanish-speaking professionals, and recurring revenue without heavy support overhead.
+Treat preferences as context. Test assumptions against evidence.
+
+**During design**, try the task as a tired, distracted first-time mobile user with limited
+English and five minutes. Consider paying customers, administrators, support staff, the owner
+and future maintainers. Justify every visible element. Prefer one obvious action, progressive
+disclosure and a meaningful language decision. Keep implementation complexity off the learner.
+Evaluate privacy, security, accessibility, failure recovery, performance, ongoing cost and
+maintenance before settling the design. Avoid speculative infrastructure and predictable debt.
+
+**Before acceptance**, conduct a separate critical pass on significant changes as if someone
+else built them. Use fresh-context specialist reviewers where available and permitted. Look for
+wrong assumptions, unnecessary work, misleading feedback, unhandled failures, missing safeguards
+and tests that merely encode the implementation. Fix verified issues within scope and retest.
+Occasionally run a blind review before sharing opinions. Report what was implemented, what
+evidence supports each important claim, what remains uncertain and what that means for release.
+Passing tests alone cannot establish product acceptance. Label self-review accurately.
+
 ## Project Overview
 
 Professional English coaching and training platform for Robert Cushman's "NY English Teacher" business. A lead generation and conversion platform targeting executive professionals, tech workers, startup founders, and corporate clients.
@@ -349,6 +391,19 @@ A second product is being built in this repo. Read `docs/executive-english/STATU
   of the audio. `apps/learn/src/features/lesson/lesson.test.ts` enforces this; the model is Lesson 1
   in the same folder. The 60-second CEO challenge on the public pages was rejected for breaking
   this rule and must not be published as built.
+- **Make the English challenging and the application effortless** (EE-062). Follow
+  [the Simulator UX standard](docs/executive-english/UX-STANDARDS.md) for every exercise.
+  Lead with the real question, give answers room to breathe, and show one primary action
+  per state. Preserve keyboard access, speaker identity, quiet and reduced-motion settings,
+  optional coaching and an unconditional way forward. Keep distractors parallel and plausible.
+  Validate the six listening states and four viewport classes before rolling out a new pattern.
+- **Instructional design (EE-063).** Follow the [exercise standards and Challenge 1
+  inventory](docs/executive-english/EXERCISE-DESIGN.md). Give each routine task one English
+  decision. Prefer a short, natural prompt and immediate feedback. Default to three to five
+  meaningful chunks for construction, six unique choices at most including distractors, with
+  easy undo. Avoid arbitrary wording puzzles. Accept equivalent language in open tasks.
+  Treat timing estimates as design targets. Never impose a countdown. Record each activity’s
+  objective, format, time and actions when changing a lesson. Test the fast and recovery paths.
 - **Speaking has three kinds, in this order** (Robert, 2026-12-17): a sentence the learner is
   given to read aloud, then single words, then questions answered without a script. Every
   speaking screen shows what recognition actually heard, and never says "Speak now" before the

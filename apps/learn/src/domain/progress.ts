@@ -15,6 +15,7 @@
 /* ------------------------------------------------------------------ */
 
 export type LearnerEvent =
+  | { kind: "practice_day"; day: string }
   | { kind: "mission_completed"; missionId: string; day: string }
   | { kind: "milestone_passed"; milestoneId: string; day: string }
   | { kind: "review_succeeded"; itemId: string; day: string }

@@ -10,6 +10,12 @@
 import type { Exercise, Outcome, Skill } from "./types";
 
 export interface Entry {
+  skill?: Skill;
+  assisted?: boolean;
+  topics?: string[];
+  selfReview?: boolean;
+  flagged?: boolean;
+  slipIds?: string[];
   first: Outcome["status"];
   last: Outcome["status"];
   attempts: number;
@@ -34,6 +40,10 @@ export interface LessonStats {
   /** Exercises that could be judged. A skipped speaking exercise is not one of them. */
   checked: number;
   unchecked: number;
+  disputed: number;
+  selfReviewed: number;
+  reassessed: number;
+  reassessedRight: number;
   firstTry: number;
   /** Right the first time, or put right on the second attempt. */
   afterReview: number;
@@ -58,14 +68,21 @@ export function lessonStats(
   log: Readonly<Record<string, Entry>>,
 ): LessonStats {
   const answered = exercises.filter((exercise) => log[exercise.id] !== undefined);
-  const checked = answered.filter((exercise) => log[exercise.id]?.first !== "unchecked");
+  const eligible = answered.filter((e) => !log[e.id]?.flagged);
+  const checked = eligible.filter((e) => !log[e.id]?.assisted && log[e.id]?.first !== "unchecked");
+  const selfReviewed = eligible.filter((e) => log[e.id]?.assisted || log[e.id]?.selfReview).length;
+  const retries = eligible.filter(
+    (e) => log[e.id]?.selfReview && !log[e.id]?.assisted && log[e.id]?.last !== "unchecked",
+  );
   const missed = checked.filter((exercise) => log[exercise.id]?.first === "incorrect");
   const firstTry = checked.length - missed.length;
   const corrected = missed.filter((exercise) => log[exercise.id]?.last === "correct").length;
 
   const skills = (Object.keys(SKILL_LABEL) as Skill[])
     .map((skill) => {
-      const items = checked.filter((exercise) => exercise.skill === skill);
+      const items = checked.filter(
+        (exercise) => (log[exercise.id]?.skill ?? exercise.skill) === skill,
+      );
       return {
         skill,
         total: items.length,
@@ -90,7 +107,11 @@ export function lessonStats(
 
   return {
     checked: checked.length,
-    unchecked: answered.length - checked.length,
+    unchecked: eligible.length - checked.length - selfReviewed,
+    disputed: answered.length - eligible.length,
+    selfReviewed: selfReviewed - retries.length,
+    reassessed: retries.length,
+    reassessedRight: retries.filter((e) => log[e.id]?.last === "correct").length,
     firstTry,
     afterReview: firstTry + corrected,
     missed,
@@ -103,7 +124,7 @@ export function lessonStats(
         : {
             row: weakest,
             focuses: missed
-              .filter((exercise) => exercise.skill === weakest.skill)
+              .filter((exercise) => (log[exercise.id]?.skill ?? exercise.skill) === weakest.skill)
               .map((exercise) => exercise.focus),
           },
   };

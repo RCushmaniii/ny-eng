@@ -26,7 +26,7 @@ describe("training screen", () => {
 
   it("opens on the challenge to start, with one heading", () => {
     expect(count(html, /<h1[\s>]/g)).toBe(1);
-    expect(html).toContain("Your training");
+    expect(html).toContain("Your progress");
     expect(html).toContain(LESSON_1.title);
     expect(html).toContain("Start challenge");
     expect(html).toContain('href="/lesson"');
@@ -43,8 +43,8 @@ describe("training screen", () => {
   });
 
   it("says where progress is kept, and is honest that one challenge exists", () => {
-    expect(html).toContain("Saved on this device only.");
-    expect(html).toContain("Being written. This preview has one.");
+    expect(html).toContain("Saved only in this browser.");
+    expect(html).toContain("One challenge is available in this pilot.");
   });
 });
 
@@ -118,12 +118,13 @@ describe("M19 voice test screen", () => {
 describe("chrome", () => {
   // Robert opened the old recording rig from the navigation and met a simulated transcript.
   // Nothing in the header may lead there again.
-  it("links only to the training screen, and says where results are kept", () => {
+  it("links to home and training, with accessibility and storage details", () => {
     const html = renderToStaticMarkup(createElement(SiteHeader));
-    expect(count(html, /<a /g)).toBe(1);
+    expect(count(html, /<a /g)).toBe(2);
+    expect(html).toContain('href="/dashboard"');
     expect(html).toContain('href="/"');
     expect(html).not.toContain("/lab/m19");
-    expect(html).toContain("Development preview · saved on this device only · no account");
+    expect(html).toContain("Progress is saved only in this browser. Clearing site data erases it.");
     // The first build said "nothing is saved". Results are now kept in this browser.
     expect(html).not.toContain("nothing is saved");
   });
