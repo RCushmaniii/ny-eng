@@ -573,7 +573,7 @@
   },
   "/en/course/executive/": {
     "published": "2026-04-16",
-    "modified": "2026-07-01"
+    "modified": "2026-12-16"
   },
   "/en/course/executive/capstone/": {
     "published": "2026-04-16",
@@ -921,7 +921,15 @@
   },
   "/en/courses/": {
     "published": "2026-04-07",
-    "modified": "2026-11-24"
+    "modified": "2026-12-16"
+  },
+  "/en/executive-english/": {
+    "published": "2026-12-16",
+    "modified": "2026-12-16"
+  },
+  "/en/executive-english/ceo-challenge/": {
+    "published": "2026-12-16",
+    "modified": "2026-12-16"
   },
   "/en/faqs/": {
     "published": "2025-02-19",
@@ -1549,7 +1557,7 @@
   },
   "/es/curso/ejecutivo/": {
     "published": "2026-04-16",
-    "modified": "2026-07-01"
+    "modified": "2026-12-16"
   },
   "/es/curso/ejecutivo/examen/": {
     "published": "2026-12-09",
@@ -2037,7 +2045,7 @@
   },
   "/es/cursos/": {
     "published": "2026-04-07",
-    "modified": "2026-11-24"
+    "modified": "2026-12-16"
   },
   "/es/faqs/": {
     "published": "2025-02-19",
@@ -2050,6 +2058,14 @@
   "/es/indice-del-sitio/": {
     "published": "2026-01-19",
     "modified": "2026-11-24"
+  },
+  "/es/ingles-ejecutivo/": {
+    "published": "2026-12-16",
+    "modified": "2026-12-16"
+  },
+  "/es/ingles-ejecutivo/reto-direccion/": {
+    "published": "2026-12-16",
+    "modified": "2026-12-16"
   },
   "/es/ingles-para-empresas-guadalajara/": {
     "published": "2026-09-01",

@@ -1,0 +1,10 @@
+{
+  "name": "@nyet/assessment",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "2.29.1",
+    "openai": "4.104.0"
+  }
+}

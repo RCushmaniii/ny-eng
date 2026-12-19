@@ -1,0 +1,47 @@
+name: Learn app
+
+# Checks apps/learn (the Executive English learning app). It is a standalone
+# project, so this runs only when that folder or this file changes, and the
+# main CI job never installs or builds it.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/learn/**"
+      - "src/styles/executive-english-theme.css"
+      - ".github/workflows/learn.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/learn/**"
+      - "src/styles/executive-english-theme.css"
+      - ".github/workflows/learn.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: apps/learn
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/learn/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
