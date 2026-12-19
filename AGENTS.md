@@ -355,14 +355,14 @@ production deploys before. Every project on the account shares these limits.
    after each commit.
 2. **Preview builds stay off.** `vercel.json` `ignoreCommand` starts with
    `if [ "$VERCEL_ENV" = "preview" ]; then exit 0; fi;` (PR #307). Never remove it.
-   Vercel fails the deploy if `ignoreCommand` is over **256 characters**; it is 214 now,
-   so re-measure after any edit.
+   Vercel fails the deploy if `ignoreCommand` is over **256 characters**; it is 241 now
+   (measured 2026-12-19), so re-measure after any edit.
 3. **Branches cut before 2026-10-13 lack that guard** and still build a preview when
    pushed. Merge `main` into them before their first push.
 4. **Docs-only commits skip the build.** The rest of `ignoreCommand` cancels the deploy
-   when the commit touches only `docs/`, `README.md`, `CLAUDE.md`, `LICENSE`,
-   `PORTFOLIO.md` or `.gitignore`. Anything else — including `content-marketing/` and
-   `scripts/` — deploys.
+   when the commit touches only `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `LICENSE`,
+   `PORTFOLIO.md`, `.gitignore` or `.claude/`. Anything else — including
+   `content-marketing/` and `scripts/` — deploys.
 5. **No preview links.** Verify locally (`npm run build`, `npm run preview`), merge, then
    send Robert the production URL with its full path.
 6. **Merge ready PRs back to back in one sitting**, not spread across the day.
@@ -402,3 +402,24 @@ Replaces the former `docs/HANDOFF.md` (retired 2026-08-06).
 Consultation bookings get a day-before confirm email, an opt-in WhatsApp reminder, and feed Robert's
 08:00 summary. Read [`docs/BOOKING-CONFIRMATIONS.md`](docs/BOOKING-CONFIRMATIONS.md) before touching
 `cloudflare-worker.js`, `lib/booking-confirm.js` or the booking form.
+
+## Feature team (specialist review, for larger work only)
+
+A set of review-only specialist agents that check a larger feature or update before Robert sees
+it. The main session stays the only one that edits files; the specialists write acceptance
+criteria, review the plan, and then verify the finished commit without being told what was built
+or why.
+
+- **Robert starts it, never the session.** He says "run this through the team" (or "use the
+  feature team", "have QA and the auditor look at this") or types `/feature-team` followed by the
+  objective. It is not for everyday prompts, copy fixes or blog posts.
+- **The flow** is in `.claude/skills/feature-team/SKILL.md`: scope, fixed acceptance criteria,
+  plan review, implementation, a frozen commit, independent verification, at most three rounds,
+  one delivery report led by the criteria table. Merging stays Robert's call.
+- **The specialists** are in `.claude/agents/`: `project-manager`, `solution-architect`,
+  `security-specialist`, `ux-designer`, `accessibility-specialist`, `language-specialist`,
+  `assessment-specialist`, `seo-specialist`, `qa-engineer`, `code-auditor`. Each file carries this
+  repository's facts (who uses it, what is decided, how to test, what a local pass does not
+  prove). When one of those facts changes, change it in every agent file that states it.
+- `.claude/agents/` and `.claude/skills/` are tracked; everything else under `.claude/` stays
+  git-ignored. A commit that touches only `.claude/` does not deploy.
