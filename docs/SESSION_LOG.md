@@ -186,6 +186,82 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+## Session: 2026-12-18 — Ahrefs Health Score back to 100, a live check that runs after every deploy, and the missing logo it found
+
+### Accomplished
+
+- **PR #346, deployed and verified.** The 2026-12-16 Ahrefs crawl (the first at the 800-page
+  limit) showed 11 errors and a score of 99. All 11 were one cause: Cloudflare rewrites each
+  `mailto:` link on the FAQ and legal pages to `/cdn-cgi/l/email-protection#…`, and a crawler that
+  drops the `#` part gets a 404. `public/robots.txt` now has `Disallow: /cdn-cgi/`.
+- **Confirmed by a new Ahrefs crawl, started by hand on 2026-12-18:** Health Score 100, 0 errors,
+  1,005 URLs without errors, no 4xx, and "Blocked by robots.txt: 10" (the 10 former broken links).
+- **`scripts/seo/live-check.mjs` now follows internal links that leave the sitemap** and exits 1 on
+  any 4xx or 5xx. It failed on production before the fix, naming this link, and passes after it.
+- **All 588 sitemap pages submitted to IndexNow** (accepted, HTTP 200). That notice is gone.
+- **Every issue in the report has a verdict** in `docs/AHREFS-LESSONS.md`, checked against Ahrefs'
+  own URL lists rather than inferred from the counts.
+
+**Second half of the session, after Robert asked how to stop this recurring (PRs #348, #350):**
+
+- **The live check now runs by itself.** `.github/workflows/live-check.yml` runs it after every
+  production deploy and every Monday. A failure opens an issue labelled `seo-live-check`; the next
+  passing run closes it. Proven end to end: a deliberate failure opened #349 and the next deploy's
+  run closed it. `AGENTS.md` tells every session to run the check after a deploying merge and to
+  look for that label at session start.
+- **The check covers more:** `noindex`, redirected, untitled or non-canonical sitemap pages; a
+  missing share image; any `robots.txt` rule this repo did not write; refused search and AI
+  crawlers; `/llms.txt`; and every URL a page names in JSON-LD or as its share image.
+- **That last check found a fault Ahrefs never reported.** The organization and publisher logo in
+  every page's structured data (`/images/logos/logo-512.png`, and a second file on quiz pages)
+  returned 404; neither file was ever in git. Found in Search Console's Crawl stats. All seven
+  schema files now name `/images/logos/new-york-english-sq-og.jpg`.
+- **Five old addresses Google still requests are redirected** (`/private-english-lessons`,
+  `/schedule-english-lessons`, `/home`, `/feed`, `/es/sobre-mi`). `npm run validate:redirects`:
+  176 of 176 land on a 200. The bare domain still sends Spanish browsers to `/es/`.
+
+### Decisions Made
+
+- **Not a skill, and not a pre-merge audit.** The faults were on the live site only, so the check
+  has to read production after the deploy, and it has to run without anyone remembering it.
+- **Block the path, keep the obfuscation.** Turning Cloudflare's email obfuscation off, or wrapping
+  each address in `email_off` comments, would also clear the error but expose
+  `robert@nyenglishteacher.com` to scrapers. Cloudflare's own documentation recommends the robots rule.
+- **The four-parameter `utm_` links from corporate posts to the HR page stay.** The guide download
+  form saves those values with each lead. The Ahrefs notice has no effect on the score.
+- **`dateModified` is not bumped for a shared-component change.** The 48 flagged posts changed only
+  in the footer.
+
+### Immediate Next Steps
+
+- [ ] **Robert's call: turn off "Product page missing Product schema" in Ahrefs.** It is why
+      "Machine readability" reads 60: Ahrefs labels 11 free lessons as product pages. Adding the
+      schema would claim something is for sale. Claude can switch it off through Chrome on a yes.
+- [ ] Next Ahrefs email: `docs/AHREFS-LESSONS.md` first, then `node scripts/seo/live-check.mjs`.
+
+### Technical Debt
+
+- The 2026-12-18 crawl reports 130 slow pages (1 on 2026-12-16). During that crawl, production
+  measured a 146 ms median with 0 of 588 pages over 500 ms. Noise by the rule in the lessons file;
+  compare with Search Console Crawl stats before acting.
+- The two corporate guide pages carry `FAQPage` but no `Article` node. Optional.
+- The first alarm step fired on a GitHub 503 during checkout, not on a site fault. Fixed in #350;
+  the checkout-failure path itself could not be re-tested.
+- Ahrefs measured 624 of its URLs slower than 300 ms on the 2026-12-18 crawl; Search Console's
+  90-day average is 169 ms and the live check's median was 96 to 146 ms. Cause unknown.
+- PR #346 was merged while GitHub CI was still running. The local build had passed, and CI on
+  `main` passed afterwards.
+
+### Open Questions / Blockers
+
+- None. Open Items register reviewed: this session neither opened nor closed an item.
+
+**How the work was kept off the learning app:** everything was done in a separate git worktree cut
+from `main`, because the main checkout was on `feat/executive-english-foundation` with uncommitted
+work. That checkout was not touched.
+
+---
+
 ## Session: 2026-12-14/15 — Translator crash fixed; Ahrefs audit, AI discoverability and speed pass
 
 **Shipped:** PR #339 (browser page translators no longer crash React islands; Sentry NY-ENG-C

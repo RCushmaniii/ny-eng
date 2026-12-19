@@ -851,6 +851,56 @@
       "source": "/es/category/tech-english/",
       "destination": "/es/categoria/ingles-para-tecnologia/",
       "permanent": true
+    },
+    {
+      "source": "/private-english-lessons",
+      "destination": "/en/services/",
+      "permanent": true
+    },
+    {
+      "source": "/private-english-lessons/",
+      "destination": "/en/services/",
+      "permanent": true
+    },
+    {
+      "source": "/schedule-english-lessons",
+      "destination": "/en/book/",
+      "permanent": true
+    },
+    {
+      "source": "/schedule-english-lessons/",
+      "destination": "/en/book/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/en/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/en/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/es/sobre-mi",
+      "destination": "/es/about/",
+      "permanent": true
+    },
+    {
+      "source": "/es/sobre-mi/",
+      "destination": "/es/about/",
+      "permanent": true
     }
   ],
   "headers": [
@@ -1100,5 +1150,5 @@
       ]
     }
   ],
-  "ignoreCommand": "if [ \"$VERCEL_ENV\" = \"preview\" ]; then exit 0; fi; git rev-parse --verify HEAD^ > /dev/null 2>&1 && git diff --quiet HEAD^ HEAD -- . ':!docs/' ':!README.md' ':!CLAUDE.md' ':!AGENTS.md' ':!LICENSE' ':!PORTFOLIO.md' ':!.gitignore' ':!apps/'"
+  "ignoreCommand": "if [ \"$VERCEL_ENV\" = \"preview\" ]; then exit 0; fi; git rev-parse --verify HEAD^ > /dev/null 2>&1 && git diff --quiet HEAD^ HEAD -- . ':!docs/' ':!README.md' ':!CLAUDE.md' ':!AGENTS.md' ':!LICENSE' ':!PORTFOLIO.md' ':!.gitignore' ':!apps/' ':!.claude/'"
 }

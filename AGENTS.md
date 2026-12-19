@@ -295,6 +295,36 @@ Claude MUST execute these steps automatically. Never ask Robert to run scripts o
    - Output these in a markdown file at `content-marketing/<slug>-social.md` for Robert to review and post (until social media APIs are integrated)
 7. **Update internal links**: Check if the new post should be linked from existing related posts or pages
 
+### The live site check — after every deploy, automatically
+
+The build cannot see the site a crawler reads: Cloudflare changes page HTML and `robots.txt` after
+the build. On 2026-12-16 that cost the Ahrefs Health Score a point, for a broken link that exists
+nowhere in `dist/`. `node scripts/seo/live-check.mjs` reads production instead. It fails when:
+
+- a sitemap page is not 200, redirects, is `noindex`, has no title, has no share image, or does
+  not name itself as canonical;
+- a page links to an internal URL that returns 4xx or 5xx, or a sitemap page has no links in;
+- a URL on this site that a page names in its JSON-LD or as its share image does not load (the
+  logo in every page's structured data returned 404 until 2026-12-18, and no crawler report said so);
+- JSON-LD on a page does not parse;
+- `robots.txt` says anything this repo did not write (the allowed rules are listed in the script);
+- a search or AI crawler (Googlebot, bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot,
+  Claude-User, PerplexityBot) is refused;
+- `/llms.txt` or `/sitemap-index.xml` is not served.
+
+`.github/workflows/live-check.yml` runs it after every production deploy and every Monday. A
+failure opens an issue labelled `seo-live-check`; the next passing run closes it.
+
+**Two rules for every session:**
+
+1. After merging anything that deploys, wait for the deploy, run the check yourself, and do not
+   report the work as done until it prints `PASSED`. The workflow is the backstop, not the proof.
+2. A new kind of live fault gets a new check in that script, in the same PR as the fix. A lesson
+   written down and not enforced is how the same fault comes back.
+
+It does not check images inside page content, external links, page speed budgets or how a page ranks. Ahrefs and
+Search Console still cover those.
+
 ### Ahrefs reports — check the lessons file first, then add to it
 
 Before acting on any Ahrefs alert, screenshot or link, read `docs/AHREFS-LESSONS.md`: it records
@@ -344,7 +374,7 @@ When adding ANY new external service or API endpoint that the browser calls via 
 | `scripts/seo/gsc-index-status.mjs` | Check URL index status via Inspection API |
 | `scripts/seo/indexnow-submit.mjs` | Submit URLs to Bing/Yandex/DuckDuckGo via IndexNow |
 | `scripts/seo/bing-submit.mjs` | Submit URLs directly to Bing Webmaster Tools API |
-| `scripts/seo/live-check.mjs` | Check every live page: status, speed, Article schema, internal links |
+| `scripts/seo/live-check.mjs` | Check the live site: every page's status, indexability and links, `robots.txt`, crawler access. Runs after every deploy |
 
 ### SEO Credentials
 
@@ -367,15 +397,15 @@ production deploys before. Every project on the account shares these limits.
    after each commit.
 2. **Preview builds stay off.** `vercel.json` `ignoreCommand` starts with
    `if [ "$VERCEL_ENV" = "preview" ]; then exit 0; fi;` (PR #307). Never remove it.
-   Vercel fails the deploy if `ignoreCommand` is over **256 characters**; it is 238 now
-   (measured 2026-12-16), so re-measure after any edit.
+   Vercel fails the deploy if `ignoreCommand` is over **256 characters**; it is 251 now
+   (measured 2026-12-19), so re-measure after any edit.
 3. **Branches cut before 2026-10-13 lack that guard** and still build a preview when
    pushed. Merge `main` into them before their first push.
 4. **Docs-only commits skip the build.** The rest of `ignoreCommand` cancels the deploy
    when the commit touches only `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `LICENSE`,
-   `PORTFOLIO.md`, `.gitignore` or `apps/`. Anything else — including `content-marketing/`
-   and `scripts/` — deploys. `apps/` is skipped because nothing in it is part of this
-   site's build (see "Executive English" below).
+   `PORTFOLIO.md`, `.gitignore`, `apps/` or `.claude/`. Anything else — including
+   `content-marketing/` and `scripts/` — deploys. `apps/` is skipped because nothing in it is
+   part of this site's build (see "Executive English" below).
 5. **No preview links.** Verify locally (`npm run build`, `npm run preview`), merge, then
    send Robert the production URL with its full path.
 6. **Merge ready PRs back to back in one sitting**, not spread across the day.
@@ -458,6 +488,9 @@ See **[docs/SEO-MARKETING-PLAN.md](./docs/SEO-MARKETING-PLAN.md)** for the full 
 
 ## Starting a Session — read these two first
 
+- **Open `seo-live-check` issues** — `gh issue list --label seo-live-check --state open`. An open
+  one means the live site is failing a check right now: name it in your first reply and work it
+  before other SEO work.
 - **`docs/SESSION_LOG.md`** — the `## Open Items` register is pinned at the top, above the dated entries. That is the live list of what is actually open. An item leaves it only when verified end to end; "tests pass" and "the config looks right" do not count.
 - **`docs/CORPORATE-ACQUISITION-STRATEGY.md`** — the single owner of "how does NY English get
   corporate accounts." Channels ranked by revenue proximity against the operating vision, the
@@ -472,3 +505,24 @@ Replaces the former `docs/HANDOFF.md` (retired 2026-08-06).
 Consultation bookings get a day-before confirm email, an opt-in WhatsApp reminder, and feed Robert's
 08:00 summary. Read [`docs/BOOKING-CONFIRMATIONS.md`](docs/BOOKING-CONFIRMATIONS.md) before touching
 `cloudflare-worker.js`, `lib/booking-confirm.js` or the booking form.
+
+## Feature team (specialist review, for larger work only)
+
+A set of review-only specialist agents that check a larger feature or update before Robert sees
+it. The main session stays the only one that edits files; the specialists write acceptance
+criteria, review the plan, and then verify the finished commit without being told what was built
+or why.
+
+- **Robert starts it, never the session.** He says "run this through the team" (or "use the
+  feature team", "have QA and the auditor look at this") or types `/feature-team` followed by the
+  objective. It is not for everyday prompts, copy fixes or blog posts.
+- **The flow** is in `.claude/skills/feature-team/SKILL.md`: scope, fixed acceptance criteria,
+  plan review, implementation, a frozen commit, independent verification, at most three rounds,
+  one delivery report led by the criteria table. Merging stays Robert's call.
+- **The specialists** are in `.claude/agents/`: `project-manager`, `solution-architect`,
+  `security-specialist`, `ux-designer`, `accessibility-specialist`, `language-specialist`,
+  `assessment-specialist`, `seo-specialist`, `qa-engineer`, `code-auditor`. Each file carries this
+  repository's facts (who uses it, what is decided, how to test, what a local pass does not
+  prove). When one of those facts changes, change it in every agent file that states it.
+- `.claude/agents/` and `.claude/skills/` are tracked; everything else under `.claude/` stays
+  git-ignored. A commit that touches only `.claude/` does not deploy.

@@ -1,0 +1,112 @@
+name: Live site check
+
+# Runs scripts/seo/live-check.mjs against production:
+#   - after every production deploy (Vercel reports each one to GitHub),
+#   - every Monday, for changes that never pass through this repo. Cloudflare rewrites
+#     robots.txt and page HTML on its own, so the site can break with no deploy at all,
+#   - on demand, from the Actions tab.
+#
+# A failing run opens an issue labelled seo-live-check, or adds a comment to the open one.
+# The next passing run closes it. AGENTS.md tells every session to look for that label.
+#
+# This repository is public, so these minutes are not billed.
+#
+# If this workflow stops running, nothing here can say so. The second line of defence is the
+# rule in AGENTS.md: run the check by hand after merging anything that deploys.
+
+on:
+  deployment_status:
+  schedule:
+    # Mondays 13:17 UTC = 07:17 in Guadalajara (UTC-6 all year). The check does not depend
+    # on any market or business hour, so the hour it drifts against US time does not matter.
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+    inputs:
+      test_alarm:
+        description: "Fail on purpose, to prove that a failure opens an issue"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  # One group per kind of event. Vercel sends several deployment_status events for one deploy
+  # (pending, success, then inactive for the deploy it replaced). Each of those starts a run
+  # that the job condition below skips. Keeping the states in separate groups stops a skipped
+  # run from cancelling the real one. A newer successful deploy does cancel an older check.
+  group: ${{ github.workflow }}-${{ github.event.deployment_status.state || github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    # A normal run takes about two minutes, and a failed first attempt is retried once.
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TEST_ALARM: ${{ inputs.test_alarm || false }}
+    steps:
+      # Always the checker from the default branch, whatever commit was deployed.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Check the live site
+        id: check
+        shell: bash
+        run: |
+          if [ "$TEST_ALARM" = "true" ]; then
+            echo "This is a test of the alarm, started by hand. The site was not checked." | tee live-check.txt
+            exit 1
+          fi
+          run_check() { node scripts/seo/live-check.mjs 2>&1 | tee live-check.txt; }
+          run_check || {
+            echo "The first attempt failed. Trying once more in 60 seconds."
+            sleep 60
+            run_check
+          }
+
+      # Only when the check itself failed. A runner that could not fetch the repository says
+      # nothing about the site: on 2026-12-18 GitHub answered 503 during checkout and the
+      # first version of this step reported it as a site failure.
+      - name: Open or update the issue when the check fails
+        if: failure() && steps.check.conclusion == 'failure'
+        shell: bash
+        run: |
+          {
+            echo "The live site check failed."
+            echo
+            echo "Run: $RUN_URL"
+            echo
+            echo "Read \`docs/AHREFS-LESSONS.md\` first, then reproduce with \`node scripts/seo/live-check.mjs\`."
+            echo
+            echo '```'
+            if [ -s live-check.txt ]; then head -n 200 live-check.txt; else echo "The check produced no output. Open the run."; fi
+            echo '```'
+          } > issue-body.md
+          open_issue=$(gh issue list --label seo-live-check --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open_issue" ]; then
+            gh issue comment "$open_issue" --body-file issue-body.md
+          else
+            gh issue create --title "Live site check failed" --label seo-live-check --body-file issue-body.md
+          fi
+
+      - name: Close the issue when the check passes again
+        if: success()
+        shell: bash
+        run: |
+          open_issue=$(gh issue list --label seo-live-check --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open_issue" ]; then
+            gh issue close "$open_issue" --comment "The live site check passes again. Run: $RUN_URL"
+          fi

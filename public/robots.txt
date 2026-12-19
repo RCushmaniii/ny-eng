@@ -1,4 +1,4 @@
 User-agent: *
-Disallow:
+Disallow: /cdn-cgi/
 
 Sitemap: https://www.nyenglishteacher.com/sitemap-index.xml
