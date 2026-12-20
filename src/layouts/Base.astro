@@ -456,13 +456,7 @@ if (translationSlugEs.includes("/es/blog/es/")) {
       <Footer content={footerData} />
     </div>
 
-    {
-      /* No chat launcher on the chat page itself, or on the Executive English
-         sample: that page is anonymous practice with no AI service in it. */
-      tkey !== "chat" && tkey !== "executive-english-program/ceo-challenge" && (
-        <ChatLauncher lang={lang} />
-      )
-    }
+    {tkey !== "chat" && <ChatLauncher lang={lang} />}
 
     <!-- Scripts -->
     <!-- Deferred so it never blocks paint; DOMContentLoaded fires after deferred scripts run -->

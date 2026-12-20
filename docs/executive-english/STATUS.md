@@ -1,6 +1,10 @@
 # Executive English: status
 
-**EE-067 · Internal testing only · Saturday, December 19, 2026.** Branch `fix/executive-english-learner-review`, local until Robert has seen it. It answers the second learner walkthrough:
+**On `main` since Sunday, December 20, 2026: the learning app and these documents only.** The app is still not deployed. Its approved address is `learn.nyenglishteacher.com` (EE-024); the access gate (EE-068) and the hosting terms (EE-069) are open. The public pages and the rejected CEO challenge stayed behind on the branch `feat/executive-english-foundation` and are not part of the website. Sections below that describe those pages describe that branch.
+
+**Scripted journey check, December 20.** It failed at random in the mock-voice steps. The development build mounts each screen twice, and the second pass canceled a session the script had started a few milliseconds after the screen appeared. The script now waits for the screen to settle, and the voice hook clears its own state on teardown. Eight passes in eight runs. Learners were not affected.
+
+**EE-067 · Internal testing only · Saturday, December 19, 2026.** It answers the second learner walkthrough:
 
 - **A wrong answer leads with Try again.** On every activity the main button after a wrong answer is Try again, with Continue beside it. A right answer, a skipped activity and an unscored open reply still lead with Continue.
 - **Promise words are quoted back.** When an open reply to Ben says the launch is "guaranteed", "confirmed", "definitely" on or similar, the feedback quotes the learner's own word and explains the risk. It is unscored and narrow on purpose: the word must share a sentence with the launch, and a sentence that takes it back ("I can't guarantee Monday") is left alone. The rule lives in the lesson data (`risks`, `facts` on a respond exercise), not in the screen.

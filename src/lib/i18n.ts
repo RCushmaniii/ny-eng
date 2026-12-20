@@ -13,9 +13,7 @@ type CategorySlug =
   | "tech-english"
   | "logistics-english"
   | "professional-english"
-  | "high-stakes-english"
-  | "pronunciation"
-  | "corporate-english-training";
+  | "high-stakes-english";
 
 // Build a translation key per content page and map to per-locale paths
 export type TKey =
@@ -255,9 +253,7 @@ export type TKey =
   | "corporate/audit-guide"
   | "meme-portfolio"
   | "site-index"
-  | "classes"
-  | "executive-english-program"
-  | "executive-english-program/ceo-challenge";
+  | "classes";
 
 export const routeFor: Record<Locale, Record<TKey, string>> = {
   en: {
@@ -553,8 +549,6 @@ export const routeFor: Record<Locale, Record<TKey, string>> = {
     "meme-portfolio": "/en/meme-portfolio/all/",
     "site-index": "/en/site-index/",
     "classes": "/en/classes/",
-    "executive-english-program": "/en/executive-english/",
-    "executive-english-program/ceo-challenge": "/en/executive-english/ceo-challenge/",
   },
   es: {
     "404": "/es/404/",
@@ -857,8 +851,6 @@ export const routeFor: Record<Locale, Record<TKey, string>> = {
     "meme-portfolio": "/es/meme-portfolio/all/",
     "site-index": "/es/indice-del-sitio/",
     "classes": "/es/clases/",
-    "executive-english-program": "/es/ingles-ejecutivo/",
-    "executive-english-program/ceo-challenge": "/es/ingles-ejecutivo/reto-direccion/",
   },
 };
 
@@ -1078,7 +1070,5 @@ export function getAllTKeys(): TKey[] {
     "meme-portfolio",
     "site-index",
     "classes",
-    "executive-english-program",
-    "executive-english-program/ceo-challenge",
   ];
 }

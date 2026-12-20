@@ -449,28 +449,27 @@ A second product is being built in this repo. Read `docs/executive-english/STATU
 - **Progress lives in the learner's browser** (`localStorage`, key `ee.progress.v1`): scores,
   practice days and which exercises were missed. Never store what a learner said or typed, and
   never show a number the record does not contain.
-- **Two separate things, on purpose.** The public pages (`/en/executive-english/` ↔
-  `/es/ingles-ejecutivo/`, and the 60-second CEO challenge under them) are ordinary pages of this
-  Astro site: `src/components/executive-english/`, `src/data/executive-english/`,
-  `src/styles/executive-english*.css`. The learning app is a standalone Vite project in
+- **Only the learning app is on `main`** (2026-12-20). It is a standalone Vite project in
   `apps/learn/` with its own `package.json` and lockfile. It is not an npm workspace, the root
-  build never touches it, and it is not deployed anywhere.
-- **The public pages never use the microphone.** This site sends `microphone=()` on every path.
-  Voice capture exists only in `apps/learn`, which will be served from its own origin.
+  build never touches it, and it is not deployed anywhere. Its approved address is
+  `learn.nyenglishteacher.com` (EE-024); no DNS record or deployment exists yet.
+- **The public pages are not on `main`.** `/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and
+  the rejected CEO challenge exist only on the branch `feat/executive-english-foundation` (draft
+  pull request 353), with their components, data, audio and share images. Do not merge that
+  branch. New public pages get written against the product as it is now.
+- **This site never uses the microphone.** It sends `microphone=()` on every path. Voice capture
+  exists only in `apps/learn`, which will be served from its own origin.
 - **No prices, purchase controls, testimonials or `Course`/`Offer` schema** on the public pages
   until Robert approves an offer (PLAN.md, open decisions).
 - **Name collision, still open (EE-019).** "Executive English" is also the name of a coaching
   service (`/en/services/executive-english/`) and close to the free course at
-  `/en/course/executive/`. The new pages link to both and say how they differ. Do not rename
+  `/en/course/executive/`. Any new public page must link to both and say how they differ. Do not rename
   anything without Robert.
 - **The private brief is git-ignored** at `docs/executive-english/private/`. It holds commercial
   and assessment detail. Never copy prices, answer keys or cost figures from it into a tracked file:
   this repository is public.
 - **Colours** live in `src/styles/executive-english-theme.css`; `apps/learn` mirrors them and its
-  test suite fails if the two drift.
-- **Audio** for the challenge is five static MP3 files in `public/audio/executive-english/`,
-  made by `npx tsx scripts/gen-executive-english-audio.ts`. Re-run it only when the script text in
-  `src/data/executive-english/challenge.ts` changes: each run calls the paid voice service.
+  test suite fails if the two drift. Nothing on this site imports that file yet.
 
 ## Vercel Analytics
 
