@@ -18,7 +18,8 @@
  *
  * Usage: node scripts/seo/live-check.mjs [--page https://www.nyenglishteacher.com/en/some-page/]
  * Read-only. Run it after a deploy has finished, not during one. Exits 1 on any fault listed
- * above. Response time and missing Article schema are reported and never fail the run.
+ * above, and on a course page whose structured data does not say what the page is. Response
+ * time and a lesson without Article dates are reported and never fail the run.
  * .github/workflows/live-check.yml runs it after every production deploy and every Monday.
  */
 const SITE = "https://www.nyenglishteacher.com";
@@ -69,7 +70,7 @@ const FIXED_FILES = ["/llms.txt", "/sitemap-index.xml"];
 const offSitemap = new Map(); // internal path that is not a sitemap page -> first page linking to it
 
 function readSchema(html, path) {
-  const result = { article: false, broken: 0 };
+  const result = { article: false, described: false, broken: 0 };
   const visit = (node) => {
     if (Array.isArray(node)) return node.forEach(visit);
     // A URL on this site, named in structured data. Templates such as {search_term} are skipped.
@@ -85,6 +86,9 @@ function readSchema(html, path) {
       node.dateModified
     )
       result.article = true;
+    // A node that says what this page is, beyond the site-wide Organization and WebSite nodes.
+    if (types.some((t) => /Article|BlogPosting|LearningResource|Course|Quiz/.test(t ?? "")))
+      result.described = true;
     Object.values(node).forEach(visit);
   };
   for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
@@ -198,6 +202,16 @@ console.log(
   `Lessons with Article + dates: ${lessons.length - noArticle.length} of ${lessons.length}`,
 );
 console.log(`Lessons without (exams and drills are expected here):\n  ${noArticle.join("\n  ")}`);
+// Twelve exams and drills carried only the site-wide nodes until 2026-12-20, and Ahrefs counted
+// one of them. A course page has to say what it is.
+const undescribed = pages
+  .filter((p) => /^\/(en\/course|es\/curso)\//.test(p.path) && !p.described)
+  .map((p) => p.path)
+  .sort();
+console.log(
+  `Course pages with no Article, LearningResource or Course schema: ${undescribed.length}`,
+  undescribed.join(" "),
+);
 if (target) {
   const page = pages.find((p) => p.path === target);
   if (!page) throw new Error(`${target} is not in the sitemap`);
@@ -208,6 +222,7 @@ const failures =
   orphans.length +
   deadLinks.length +
   unindexable.length +
+  undescribed.length +
   robotsFaults.length +
   refused.length +
   notServed.length;

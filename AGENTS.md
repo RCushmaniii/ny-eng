@@ -265,6 +265,8 @@ nowhere in `dist/`. `node scripts/seo/live-check.mjs` reads production instead. 
 - a URL on this site that a page names in its JSON-LD or as its share image does not load (the
   logo in every page's structured data returned 404 until 2026-12-18, and no crawler report said so);
 - JSON-LD on a page does not parse;
+- a course page carries no Article, LearningResource or Course node (ten final exams and two
+  drills said nothing about themselves until 2026-12-20);
 - `robots.txt` says anything this repo did not write (the allowed rules are listed in the script);
 - a search or AI crawler (Googlebot, bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot,
   Claude-User, PerplexityBot) is refused;
