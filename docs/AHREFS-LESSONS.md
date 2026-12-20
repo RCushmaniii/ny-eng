@@ -37,7 +37,7 @@ rise on the first full crawl: it covers about three times as many pages, so comp
 | Inconsistent AI training bot policy | **Real, set in Cloudflare, not in the repo.** Robert chose Allow on 2026-12-15. | After any change in that Cloudflare dialog, re-read the live robots.txt: saving rewrites it from every setting. |
 | Changed pages not submitted to IndexNow | **Real but minor.** | `node scripts/seo/indexnow-submit.mjs --since YYYY-MM-DD` after a content deploy. |
 | Slow page | **Mostly noise.** Count swings from 1 to 130 between crawls with no site change. | Compare with Search Console Crawl stats. Act only if Google's average passes 500 ms. |
-| Product page missing Product schema | **Wrong.** Ahrefs' page classifier labels free lessons as products. It is also why "Machine readability" reads 60: 11 of 11 "product pages" fail, so that category scores zero. | Never add Product schema to them: it would claim something is for sale. Turning the issue off in Ahrefs is Robert's call. |
+| Product page missing Product schema | **Wrong, with one real finding behind it.** Ahrefs labels a few free course pages "Listing, Product": 11 of 169 English ones and none of the 169 Spanish ones built from the same templates. It is probably why "Machine readability" reads 60 (Ahrefs does not publish the formula). | Do not add Product schema: the pages already say what they are (Article, LearningResource or Course, with `isAccessibleForFree`), and a second, conflicting type helps no reader. A price of 0 would not be a false claim, and Google's penalty for misleading markup is loss of rich results, not ranking. Do open the list: on 2026-12-19 one flagged page had no page-level schema at all, and so did 11 others. Leave the issue on in Ahrefs: it becomes useful the day a paid product page ships. |
 | Page has only one dofollow internal link | **By design.** On the full crawl, all 27 were URLs with a query string: 16 `?role=` drill links, 4 `?notes=` booking links and 7 tracked links to the HR page. Each is linked from one page and has a canonical to the page without the query. | Leave alone. A sitemap page with fewer than 2 links in is the real problem; `live-check.mjs` reports those. |
 | Noindex page, Noindex follow page | **Intended.** The chat pages and the first question of each quiz (`/quiz/…/question/1/`), in both languages. | Leave alone. Investigate only if a page that should rank appears here. |
 | More than three parameters in URL | **Intended.** Seven links from corporate blog posts to the HR page carry four `utm_` values, which the guide download form saves with each lead. | Leave alone: removing one loses lead attribution. |
@@ -74,6 +74,12 @@ rise on the first full crawl: it covers about three times as many pages, so comp
   stats, By response, Not found (404). On 2026-12-18 it also showed four old addresses
   (`/private-english-lessons/`, `/schedule-english-lessons/`, `/home/`, `/feed/`) and
   `/es/sobre-mi/`, all now redirected.
+- **A wrong label can sit on top of a real gap.** "Product page missing Product schema" was the
+  wrong diagnosis, but one of its 11 pages carried nothing except the site-wide nodes. Scanning
+  all 338 course pages found 12 like it (the five level exams and the reflex drill, in both
+  languages), and the two corporate audit guide pages had no Article node or dates.
+  `LessonArticleSchema.astro` now covers all 14, and `live-check.mjs` fails on a course page
+  that does not say what it is.
 - **The Health Score counts errors only.** One 404 and the 10 pages linking to it took the score
   from 100 to 99. The other 600 notices and warnings that week did not move it.
 
