@@ -88,8 +88,8 @@ export function useVoice(
     document.addEventListener("visibilitychange", hide);
     return () => {
       document.removeEventListener("visibilitychange", hide);
-      active.current?.cancel();
-      capture(false);
+      // Leave nothing behind: a canceled session still held here would block the next start.
+      cancel();
     };
   }, []);
   function start() {

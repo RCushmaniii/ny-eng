@@ -29,6 +29,19 @@ export async function voiceFlow({ w, find, assert, wait, go, click }) {
   };
   const matched = () => w.document.querySelectorAll(".read-token.matched").length;
   const controls = () => find(".response")?.textContent || "";
+  const by = (label) =>
+    [...w.document.querySelectorAll("button")].find((n) => n.textContent.trim().startsWith(label));
+  // The development build mounts each screen twice (React StrictMode), and the
+  // second pass cancels a session started in between. A person cannot click
+  // that fast, so let the screen settle before clicking, then wait for the new
+  // session before speaking into it.
+  const listen = async (label) => {
+    await until(() => !!by(label), label + " is offered");
+    await wait();
+    const before = starts;
+    await go(label);
+    await until(() => starts > before, "microphone starts after " + label);
+  };
   const practice = async (id) => {
     await click(find('a[href="/practice"]'));
     await click(find('a[href="/drill?set=' + id + '"]'));
@@ -36,7 +49,7 @@ export async function voiceFlow({ w, find, assert, wait, go, click }) {
   try {
     await go("Continue training");
     await practice("speaking");
-    await go("Say the sentence");
+    await listen("Say the sentence");
     assert(!controls().includes("Speak now"), "wait for actual capture");
     active.onaudiostart();
     await wait();
@@ -61,16 +74,16 @@ export async function voiceFlow({ w, find, assert, wait, go, click }) {
     first.say(["noise", true]);
     await until(() => find(".track progress")?.value === 1, "auto advance in speaking practice");
     assert(starts === 1 && !find(".coach"), "sentence advances once and stops the mic");
-    await go("Say the sentence");
+    await listen("Say the sentence");
     active.say(["The delivery is running behind schedule", true]);
-    await wait();
-    assert(!active.stops && matched() === 6, "pause between clauses");
+    await until(() => matched() === 6, "first clause shown");
+    assert(!active.stops, "pause between clauses");
     active.say(
       ["The delivery is running behind schedule", true],
       ["and I will confirm the new date tomorrow", true],
     );
     await until(() => find(".track progress")?.value === 2, "expanded contraction");
-    await go("Answer Dana");
+    await listen("Answer Dana");
     active.say(["The samples arrived late. You will have it tomorrow morning.", true]);
     await go("Finish speaking");
     assert(
@@ -79,12 +92,12 @@ export async function voiceFlow({ w, find, assert, wait, go, click }) {
     );
     await go("Exit");
     await practice("pronunciation");
-    await go("Say this word");
+    await listen("Say this word");
     active.say(["scheduled", true]);
     await go("Finish speaking");
     assert(find("[role=status]")?.textContent.includes("scheduled"), "word miss shows transcript");
     await go("Try again");
-    await go("Say this word");
+    await listen("Say this word");
     const before = starts;
     for (const [i, word] of [
       "schedule",
@@ -110,7 +123,7 @@ export async function voiceFlow({ w, find, assert, wait, go, click }) {
     );
     await go("Continue training");
     await practice("pronunciation");
-    await go("Say this word");
+    await listen("Say this word");
     const take = active;
     await go("Cancel");
     take.say(["schedule", true]);
@@ -119,7 +132,7 @@ export async function voiceFlow({ w, find, assert, wait, go, click }) {
       take.aborted && matched() === 0 && !find(".read-success"),
       "cancel ignores late results",
     );
-    await go("Say this word");
+    await listen("Say this word");
     active.say(["schedule", true]);
     await wait();
     const end = starts;
