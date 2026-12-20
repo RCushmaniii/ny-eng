@@ -271,7 +271,7 @@ push), and everything that needs a speech or AI service.
 | Specification assumes | Repository has | Handling |
 | --- | --- | --- |
 | Astro 5.5 (as the README says) | Astro 6.3 | No impact. README left alone |
-| A `learn` address serving the app | No such deployment, and no DNS change is authorized | App runs locally only; deployment shape is EE-024 |
+| A `learn` address serving the app | No such deployment, and no DNS change is authorized | App runs locally only. Address approved 2026-12-20 (EE-024); creating it is still not authorized |
 | The name "Executive English" is free | It already names a coaching service page, and a free course uses "executive" | Interim: distinct titles, cross-links and an FAQ answer. Decision is EE-019 |
 | A microphone-capable public site | `microphone=()` on every path, on purpose | Kept. The public sample is self-assessed; capture lives only in `apps/learn` |
 | `ignoreCommand` documented at 214 characters | It was 228 | Now 238 after adding `apps/`; AGENTS.md corrected |

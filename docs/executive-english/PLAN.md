@@ -42,7 +42,7 @@ access, get help and leave with control of their data.
 | Public pages (this site) | `/en/executive-english/` ↔ `/es/ingles-ejecutivo/` |
 | Free sample | `/en/executive-english/ceo-challenge/` ↔ `/es/ingles-ejecutivo/reto-direccion/` |
 | Learning app | `apps/learn` (package `@nyet/executive-english`), own build root |
-| Proposed app address | `learn.nyenglishteacher.com` (not created; a measured decision, see §6) |
+| App address | `learn.nyenglishteacher.com`, approved by Robert on 2026-12-20. Not created: no DNS record or deployment exists, and creating either needs his separate go-ahead |
 | Planning | `docs/executive-english/` |
 
 ## 3. Stages
