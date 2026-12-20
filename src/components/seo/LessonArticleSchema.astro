@@ -8,7 +8,10 @@
  * "missing machine-readable dates").
  *
  * - Course hubs are skipped: they already emit a Course node.
- * - Exams, drills and role-plays are skipped: they are exercises, not articles.
+ * - Exams and drills are exercises, not articles: they get a LearningResource node instead.
+ *   Until 2026-12-20 they got nothing, so ten final exams and two drills told a crawler no more
+ *   than the site name.
+ * - The corporate audit guide is an article outside the course tree and gets the same Article node.
  * - Dates come from src/data/page-dates.json (git history), never from the build clock.
  * - The author is the organization. Do not put a person's name here: lessons are not
  *   individually bylined on the page, and structured data must match what the page shows.
@@ -36,18 +39,27 @@ const SELF_DESCRIBED = new Set([
   "business-writing",
 ]);
 
+// Exercise pages that print their own LearningResource node in the page file.
+const OWN_RESOURCE = new Set<string>(["course/executive/capstone"]);
+// Articles outside the course tree: no course hub, no breadcrumb.
+const STANDALONE_ARTICLES = new Set<string>(["corporate/audit-guide"]);
+
 const [root, family, leaf] = (tkey ?? "").split("/");
 const lastPart = (tkey ?? "").split("/").pop() ?? "";
-const isLesson =
-  root === "course" && Boolean(leaf) && !/exam|drill|role-?play|capstone|quiz/.test(lastPart);
+const inCourse = root === "course" && Boolean(leaf);
+const isExerciseKey = /exam|drill|role-?play|capstone|quiz/.test(lastPart);
+const isLesson = inCourse && !isExerciseKey;
+const isExercise =
+  inCourse && isExerciseKey && !SELF_DESCRIBED.has(family) && !OWN_RESOURCE.has(tkey ?? "");
+const isArticle = isLesson || STANDALONE_ARTICLES.has(tkey ?? "");
 
 const SITE = new URL(canonicalUrl).origin;
 const path = new URL(canonicalUrl).pathname;
 const dates = (pageDates as Record<string, { published: string; modified: string }>)[path];
-if (isLesson && !dates)
+if (isArticle && !dates)
   console.warn(`[LessonArticleSchema] no date for ${path}: run npx tsx scripts/seo/page-dates.ts`);
 
-const hubPath = isLesson ? routeFor[lang][`course/${family}` as TKey] : undefined;
+const hubPath = isLesson || isExercise ? routeFor[lang][`course/${family}` as TKey] : undefined;
 const org = {
   "@type": "Organization",
   "@id": `${SITE}/#org`,
@@ -82,7 +94,21 @@ const article = {
 const courseName = [...levelCourseLinks(lang), ...masterclassLinks(lang)].find(
   (c) => c.href === hubPath,
 )?.name;
-const breadcrumb = isLesson &&
+const resource = {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": `${canonicalUrl}#resource`,
+  name: title,
+  description,
+  url: canonicalUrl,
+  inLanguage: lang === "es" ? "es-MX" : "en-US",
+  learningResourceType: /exam|quiz/.test(lastPart) ? "Quiz" : "Practice drill",
+  isAccessibleForFree: true,
+  provider: org,
+  ...(hubPath && { isPartOf: { "@type": "Course", "@id": `${SITE}${hubPath}#course` } }),
+};
+
+const breadcrumb = (isLesson || isExercise) &&
   hubPath &&
   courseName &&
   !SELF_DESCRIBED.has(family) && {
@@ -97,7 +123,8 @@ const breadcrumb = isLesson &&
   };
 ---
 
-{isLesson && <script type="application/ld+json" is:inline set:html={JSON.stringify(article)} />}
+{isArticle && <script type="application/ld+json" is:inline set:html={JSON.stringify(article)} />}
+{isExercise && <script type="application/ld+json" is:inline set:html={JSON.stringify(resource)} />}
 {
   breadcrumb && (
     <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumb)} />

@@ -186,6 +186,42 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+## Session: 2026-12-20 — Lesson schema for 14 pages that had none
+
+### Accomplished
+
+- Robert asked what Ahrefs "Machine readability" (60) means and whether to add Product schema to
+  the 11 free course pages it flags. Answer: no. The pages already say what they are, and the
+  label is a classifier error (11 of 169 English course pages, none of the 169 Spanish twins).
+- Opening the list found a real gap behind the wrong label: 12 course pages (five level exams
+  and the reflex drill, both languages) carried only the site-wide nodes, and the two corporate
+  audit guide pages had no Article node or dates. PR #354 fixed all 14 in
+  `LessonArticleSchema.astro`.
+- `live-check.mjs` now fails on a course page with no Article, LearningResource or Course node.
+  Live check after the deploy: PASSED, 588 pages, 0 such pages. The 14 URLs went to IndexNow.
+
+### Decisions Made
+
+- No Product schema on free lessons: a second, conflicting type helps no reader. A price of 0
+  would not be a false claim, and Google's penalty is loss of rich results, not ranking.
+- The Ahrefs issue stays switched on: it becomes useful when a paid product page ships.
+
+### Immediate Next Steps
+
+- [ ] After the next Ahrefs crawl, read Machine readability again. The two "Article page" counts
+      should fall by the two guide pages; the Product count may not move.
+
+### Technical Debt
+
+- None
+
+### Open Questions / Blockers
+
+- Ahrefs' 2026-12-18 crawl added "Slow server response for AI crawlers: 8". Google's own average
+  is 169 ms and the live check's median is 123 ms; the cause of Ahrefs' reading is still unknown.
+
+---
+
 ## Session: 2026-12-18 — Ahrefs Health Score back to 100, a live check that runs after every deploy, and the missing logo it found
 
 ### Accomplished
