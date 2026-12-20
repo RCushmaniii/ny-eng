@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Private test frame</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      // Isolate browser checks from learner data, microphone and paid services.
+      const store = new Map();
+      Object.defineProperty(window, "localStorage", {
+        value: {
+          getItem: (k) => store.get(k) ?? null,
+          setItem: (k, v) => store.set(k, v),
+          removeItem: (k) => store.delete(k),
+        },
+      });
+      window.SpeechRecognition = window.webkitSpeechRecognition = class {
+        start() {
+          this.onerror({ error: "not-allowed" });
+        }
+        stop() {}
+        abort() {}
+      };
+      window.fetch = async () => Response.json({ mode: "local" });
+      history.replaceState({}, "", "/");
+      store.set("ee.calm", "yes");
+      await import("../src/main.tsx");
+    </script>
+  </body>
+</html>

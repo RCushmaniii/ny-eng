@@ -1,0 +1,35 @@
+{
+  "name": "@nyet/executive-english",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Development-only preview of the Executive English learning app.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:phone": "vite --mode phone --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:server": "node --experimental-strip-types server/assessment.test.mjs",
+    "serve": "node --experimental-strip-types server/index.mjs",
+    "audio:check": "node --experimental-strip-types scripts/audio.mjs && node --experimental-strip-types scripts/waveforms.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-basic-ssl": "^2.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -8,6 +8,48 @@ newyorkenglish.com -- where students find the coaching and book it.
 
 Its risk class and revenue proximity are recorded in `operating-system/portfolio/repo-metadata.json`, and are read from there rather than restated here -- the same rule that governs prices, client facts and platform approvals.
 
+## Professional judgment and product ownership
+
+Apply these standing instructions across this repository. For significant decisions and
+acceptance reviews use [the product review guide](docs/PRODUCT-REVIEW.md). Keep routine
+work lightweight. Own the outcome across usability, teaching, engineering and commercial viability.
+
+**Resolve conflicts in this order.** Protect higher priorities when choosing among feasible options.
+
+1. Protect people, their information and their financial interests.
+2. Preserve educational and assessment integrity.
+3. Ensure accessibility and inclusive participation.
+4. Respect people's time, attention and emotional experience.
+5. Simplify the interaction.
+6. Deliver measurable customer value.
+7. Maintain reliability and recovery.
+8. Preserve maintainability and architectural clarity.
+9. Optimize operating cost and performance.
+10. Enhance aesthetics, engagement and delight.
+
+**Before building**, identify the customer problem, the English skill or business outcome,
+and the simplest credible alternative, including removal. Challenge inherited decisions and
+the owner's proposed solution equally. Explain material disagreement, consequences and your
+recommendation. Resolve ordinary trade-offs independently within scope. Robert brings corporate
+IT management, finance, development and coaching experience. He values candid advice, practical
+learning for Spanish-speaking professionals, and recurring revenue without heavy support overhead.
+Treat preferences as context. Test assumptions against evidence.
+
+**During design**, try the task as a tired, distracted first-time mobile user with limited
+English and five minutes. Consider paying customers, administrators, support staff, the owner
+and future maintainers. Justify every visible element. Prefer one obvious action, progressive
+disclosure and a meaningful language decision. Keep implementation complexity off the learner.
+Evaluate privacy, security, accessibility, failure recovery, performance, ongoing cost and
+maintenance before settling the design. Avoid speculative infrastructure and predictable debt.
+
+**Before acceptance**, conduct a separate critical pass on significant changes as if someone
+else built them. Use fresh-context specialist reviewers where available and permitted. Look for
+wrong assumptions, unnecessary work, misleading feedback, unhandled failures, missing safeguards
+and tests that merely encode the implementation. Fix verified issues within scope and retest.
+Occasionally run a blind review before sharing opinions. Report what was implemented, what
+evidence supports each important claim, what remains uncertain and what that means for release.
+Passing tests alone cannot establish product acceptance. Label self-review accurately.
+
 ## Project Overview
 
 Professional English coaching and training platform for Robert Cushman's "NY English Teacher" business. A lead generation and conversion platform targeting executive professionals, tech workers, startup founders, and corporate clients.
@@ -357,17 +399,77 @@ production deploys before. Every project on the account shares these limits.
    after each commit.
 2. **Preview builds stay off.** `vercel.json` `ignoreCommand` starts with
    `if [ "$VERCEL_ENV" = "preview" ]; then exit 0; fi;` (PR #307). Never remove it.
-   Vercel fails the deploy if `ignoreCommand` is over **256 characters**; it is 241 now
+   Vercel fails the deploy if `ignoreCommand` is over **256 characters**; it is 251 now
    (measured 2026-12-19), so re-measure after any edit.
 3. **Branches cut before 2026-10-13 lack that guard** and still build a preview when
    pushed. Merge `main` into them before their first push.
 4. **Docs-only commits skip the build.** The rest of `ignoreCommand` cancels the deploy
    when the commit touches only `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `LICENSE`,
-   `PORTFOLIO.md`, `.gitignore` or `.claude/`. Anything else — including
-   `content-marketing/` and `scripts/` — deploys.
+   `PORTFOLIO.md`, `.gitignore`, `apps/` or `.claude/`. Anything else — including
+   `content-marketing/` and `scripts/` — deploys. `apps/` is skipped because nothing in it is
+   part of this site's build (see "Executive English" below).
 5. **No preview links.** Verify locally (`npm run build`, `npm run preview`), merge, then
    send Robert the production URL with its full path.
 6. **Merge ready PRs back to back in one sitting**, not spread across the day.
+
+## Executive English (new product, private pilot stage)
+
+A second product is being built in this repo. Read `docs/executive-english/STATUS.md` first, then
+`PLAN.md` and `BACKLOG.md` in the same folder. Task IDs (`EE-0nn`) are stable; cite them.
+
+- **It is language practice in the Duolingo style, not a business case study** (Robert,
+  2026-12-16). Learners speak with voice recognition, listen, and prove comprehension. An exercise
+  tests English, never finance or business reasoning, and a right answer never repeats the wording
+  of the audio. `apps/learn/src/features/lesson/lesson.test.ts` enforces this; the model is Lesson 1
+  in the same folder. The 60-second CEO challenge on the public pages was rejected for breaking
+  this rule and must not be published as built.
+- **Make the English challenging and the application effortless** (EE-062). Follow
+  [the Simulator UX standard](docs/executive-english/UX-STANDARDS.md) for every exercise.
+  Lead with the real question, give answers room to breathe, and show one primary action
+  per state. Preserve keyboard access, speaker identity, quiet and reduced-motion settings,
+  optional coaching and an unconditional way forward. Keep distractors parallel and plausible.
+  Validate the six listening states and four viewport classes before rolling out a new pattern.
+- **Instructional design (EE-063).** Follow the [exercise standards and Challenge 1
+  inventory](docs/executive-english/EXERCISE-DESIGN.md). Give each routine task one English
+  decision. Prefer a short, natural prompt and immediate feedback. Default to three to five
+  meaningful chunks for construction, six unique choices at most including distractors, with
+  easy undo. Avoid arbitrary wording puzzles. Accept equivalent language in open tasks.
+  Treat timing estimates as design targets. Never impose a countdown. Record each activity’s
+  objective, format, time and actions when changing a lesson. Test the fast and recovery paths.
+- **Speaking has three kinds, in this order** (Robert, 2026-12-17): a sentence the learner is
+  given to read aloud, then single words, then questions answered without a script. Every
+  speaking screen shows what recognition actually heard, and never says "Speak now" before the
+  browser reports that audio is being captured. Browser recognition checks that the learner was
+  understood; it cannot score pronunciation (measurements in `docs/executive-english/STATUS.md`).
+- **Feedback describes what this learner did** (third review, 2026-12-17). An open answer is
+  checked for ideas, not phrases, and each point quotes the learner's own words. A note written
+  in advance may explain the language; it must never say what the learner said or did. A
+  recognition pass reads "recognized", never "Correct". All learner-facing text is American
+  English. `lesson.test.ts` and `grade.test.ts` enforce these, using Robert's own two answers.
+- **Progress lives in the learner's browser** (`localStorage`, key `ee.progress.v1`): scores,
+  practice days and which exercises were missed. Never store what a learner said or typed, and
+  never show a number the record does not contain.
+- **Only the learning app is on `main`** (2026-12-20). It is a standalone Vite project in
+  `apps/learn/` with its own `package.json` and lockfile. It is not an npm workspace, the root
+  build never touches it, and it is not deployed anywhere. Its approved address is
+  `learn.nyenglishteacher.com` (EE-024); no DNS record or deployment exists yet.
+- **The public pages are not on `main`.** `/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and
+  the rejected CEO challenge exist only on the branch `feat/executive-english-foundation` (draft
+  pull request 353), with their components, data, audio and share images. Do not merge that
+  branch. New public pages get written against the product as it is now.
+- **This site never uses the microphone.** It sends `microphone=()` on every path. Voice capture
+  exists only in `apps/learn`, which will be served from its own origin.
+- **No prices, purchase controls, testimonials or `Course`/`Offer` schema** on the public pages
+  until Robert approves an offer (PLAN.md, open decisions).
+- **Name collision, still open (EE-019).** "Executive English" is also the name of a coaching
+  service (`/en/services/executive-english/`) and close to the free course at
+  `/en/course/executive/`. Any new public page must link to both and say how they differ. Do not rename
+  anything without Robert.
+- **The private brief is git-ignored** at `docs/executive-english/private/`. It holds commercial
+  and assessment detail. Never copy prices, answer keys or cost figures from it into a tracked file:
+  this repository is public.
+- **Colours** live in `src/styles/executive-english-theme.css`; `apps/learn` mirrors them and its
+  test suite fails if the two drift. Nothing on this site imports that file yet.
 
 ## Vercel Analytics
 

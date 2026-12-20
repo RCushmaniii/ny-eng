@@ -65,3 +65,6 @@ project-reports/
 
 # Lighthouse CI local reports
 .lighthouseci/
+
+# Executive English: private working brief (commercial and assessment detail). NEVER commit.
+docs/executive-english/private/

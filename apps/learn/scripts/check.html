@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Simulator QA</title>
+    <style>
+      body {
+        background: #223239;
+        color: white;
+        font: 16px system-ui;
+        margin: 0;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 8px 16px;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 0.4rem 0.65rem;
+      }
+      main {
+        display: flex;
+        gap: 8px;
+        transform-origin: top left;
+        width: max-content;
+      }
+      iframe {
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header><b id="status">Loading test frames</b></header>
+    <main></main>
+    <script type="module" src="./check.mjs"></script>
+  </body>
+</html>
