@@ -1912,6 +1912,34 @@
   color: var(--bk2-text-secondary);
 }
 
+/* Below the two-column layout the question comes before the figures, so a phone
+   shows the challenge on its first screen. The photograph becomes a short strip. */
+@media (max-width: 999.98px) {
+  .bk2-scn-hero__grid {
+    gap: var(--bk2-space-5);
+  }
+
+  .bk2-scn-hero__body {
+    display: contents;
+  }
+
+  .bk2-scn-hero__grid > .bk2-stage {
+    order: 1;
+  }
+
+  .bk2-scn-hero__grid .bk2-stakes {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bk2-space-5);
+    max-width: none;
+  }
+
+  .bk2-scn-hero__grid .bk2-photo {
+    aspect-ratio: 16 / 7;
+  }
+}
+
 /* The pause — the learner answers before reading on. */
 .bk2-pause {
   display: grid;

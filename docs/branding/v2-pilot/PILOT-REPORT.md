@@ -153,6 +153,14 @@ refinement pass below and were not re-scored.
 - Smaller: a stray leading dot in wrapped detail lines, uneven card footers, two-tone card
   headers, an uneven step rule, misaligned chooser rows, two restored sentences of original copy.
 
+### Changed after the outside review of 2026-12-20
+
+Robert passed on a written review of the branch. One point was acted on at once: on a phone the
+board member's question sat below the setup, the two figures and the photograph. Below the
+two-column layout the question now follows the setup directly, the photograph is a short strip
+behind it, and the figures come after. The question is on the first screen at 390px. Desktop is
+unchanged.
+
 ### What was not fixed, and why
 
 | Finding | Why it stands |
