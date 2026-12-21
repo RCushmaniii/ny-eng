@@ -13,6 +13,8 @@ import Facts from "@components/brand-v2/Facts.astro";
 import Faq from "@components/brand-v2/Faq.astro";
 import Outcomes from "@components/brand-v2/Outcomes.astro";
 import Persona from "@components/brand-v2/Persona.astro";
+import Voices from "@components/brand-v2/Voices.astro";
+import CastPreview from "@components/brand-v2/CastPreview.astro";
 import robert from "../../../assets/images/about/me-blue-shirt.jpg";
 import { courseInfo, units } from "@data/course/units";
 import { elementaryInfo, elementaryUnits } from "@data/elementary/units";
@@ -427,7 +429,7 @@ const mcHours = (workload: string) => {
 
   <BrandScope>
     <!-- Introduction -->
-    <header class="bk2-intro">
+    <header class="bk2-intro bk2-intro--levels">
       <div class="bk2-wrap bk2-intro__grid">
         <div class="bk2-intro__body">
           <p class="bk2-eyebrow">Free courses · A1 to C2</p>
@@ -435,18 +437,22 @@ const mcHours = (workload: string) => {
             Free Online English Classes That Work for <span class="bk2-mark">Spanish Speakers</span>
           </h1>
           <p class="bk2-lead">
-            Free, interactive English courses you take entirely online — five leveled tracks from A1
-            beginner through C2 executive, plus focused master classes in verb patterns, past
-            tenses, executive decisions, pushback, everyday American conversation, public speaking,
-            conflict and writing. Every lesson runs in your browser. No textbook drudgery. Just real
-            progress from the first lesson.
+            Free, interactive English courses you take entirely online<span class="bk2-more">
+              — five leveled tracks from A1 beginner through C2 executive, plus focused master
+              classes in verb patterns, past tenses, executive decisions, pushback, everyday
+              American conversation, public speaking, conflict and writing</span
+            >. Every lesson runs in your browser.<span class="bk2-more">
+              No textbook drudgery. Just real progress from the first lesson.</span
+            >
           </p>
           <div class="bk2-actions">
             <a class="bk2-btn bk2-btn--primary" href="#levels">
               Find your level
               <ArrowRight aria-hidden="true" />
             </a>
-            <a class="bk2-btn bk2-btn--secondary" href="#master-classes">Browse master classes</a>
+            <a class="bk2-btn bk2-btn--secondary" href="#master-classes"
+              >Professional master classes</a
+            >
           </div>
           <Facts items={facts} />
         </div>
@@ -740,6 +746,40 @@ const mcHours = (workload: string) => {
       </div>
     </section>
 
+    <!-- Executive English: a product in development. No link to it, no claim it is open. -->
+    <CastPreview
+      id="cast"
+      status="In development"
+      title="Next: Executive English, with four colleagues who don't make it easy."
+      lead="I'm building a speaking simulator for the moments these courses prepare you for: one real situation at a plant in Guadalajara, the same four colleagues every time, and a different kind of answer needed for each. It isn't open yet."
+      people={{
+        dana: {
+          role: "Director of Operations, your manager",
+          line: "“The parts have been pushed back to Friday.”",
+        },
+        marco: { role: "Purchasing", line: "“We should’ve flagged it sooner.”" },
+        priya: { role: "Communications", line: "“Let’s hold off on the announcement.”" },
+        ben: {
+          role: "Sales",
+          line: "“So can I tell the customer we’re launching on Monday?”",
+        },
+      }}
+      note="Dana, Marco, Priya and Ben are fictional, illustrated colleagues. The lines are from the first lesson."
+      nowLabel="Available today"
+      nowLinks={[
+        {
+          text: "Communicate Like a Leader",
+          href: "/en/course/executive/",
+          detail: "The free C1–C2 course: ten units you read, hear and repeat on your own.",
+        },
+        {
+          text: "Executive English coaching",
+          href: "/en/services/executive-english/",
+          detail: "Private sessions with me, built around your own meetings.",
+        },
+      ]}
+    />
+
     <!-- Real client proof — the coaching behind the courses -->
     <section class="bk2-band bk2-band--lavender" aria-labelledby="coaching">
       <div class="bk2-wrap bk2-teacher">
@@ -763,27 +803,7 @@ const mcHours = (workload: string) => {
             These free courses come from the same methods Robert uses to coach executives and
             founders one-on-one. Here's what a few of them say.
           </p>
-          <div class="bk2-voices">
-            {
-              featuredTestimonials.map((t) => (
-                <figure class="bk2-voice">
-                  <blockquote>“{t.shortContent ?? t.content}”</blockquote>
-                  <figcaption>
-                    {typeof t.avatar === "string" ? (
-                      <img src={t.avatar} alt="" width="40" height="40" loading="lazy" />
-                    ) : (
-                      <Image src={t.avatar} alt="" width={80} height={80} loading="lazy" />
-                    )}
-                    <span>
-                      <strong>{t.author}</strong>
-                      <br />
-                      {t.position}, {t.company}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))
-            }
-          </div>
+          <Voices items={featuredTestimonials} />
         </div>
       </div>
     </section>

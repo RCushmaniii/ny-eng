@@ -32,6 +32,8 @@ interface AudioButtonProps {
   loadingLabel?: string;
   /** Visible text for variant="labelled" while the audio plays. */
   playingLabel?: string;
+  /** Announced to screen readers, for variant="labelled", when the audio starts. */
+  playingStatusLabel?: string;
 }
 
 type Status = "idle" | "loading" | "playing";
@@ -50,6 +52,7 @@ export default function AudioButton({
   idleLabel = "Listen",
   loadingLabel = "Loading audio…",
   playingLabel = "Stop playback",
+  playingStatusLabel = "Playing",
 }: AudioButtonProps) {
   const [status, setStatus] = useState<Status>("idle");
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -200,7 +203,7 @@ export default function AudioButton({
           )}
         </button>
         <span role="status" className="bk2-visually-hidden">
-          {status === "loading" ? loadingLabel : status === "playing" ? "Playing" : ""}
+          {status === "loading" ? loadingLabel : status === "playing" ? playingStatusLabel : ""}
         </span>
       </>
     );

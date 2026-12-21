@@ -217,3 +217,62 @@ Changed:
 - `src/data/drive-the-decision/scenarios.ts` — two optional fields, filled for scenario 2
 - `src/data/page-dates.json` — the build stamped the three pages as modified today
 - `docs/SESSION_LOG.md`
+
+
+---
+
+## Brand Kit 2.1 — six-page pilot (added 2026-12-20)
+
+**Still a pilot. Not merged, not deployed.** Screenshots: [`screens/v21/`](screens/v21/).
+
+### What changed since the three-page pilot
+
+- **Three Spanish pages added**: `/es/cursos/`, `/es/curso/dirige-la-decision/` and
+  `/es/curso/dirige-la-decision/junta-directiva-burn-rate/`. Titles, descriptions, canonical,
+  hreflang, structured data and every link are carried over from the pages they replace.
+- **Header, footer and chat launcher restyled on the six pages only**, through
+  `src/styles/brand-v2/chrome.css`. The shared header, footer and chat components are not edited.
+  The chat greeting bubble is hidden on these pages and the launcher is smaller on phones.
+- **Typography-first scenario and course heroes.** The decorative photographs are gone. No
+  character was given the board member's role.
+- **Real testimonials on the master-class page**, from the published data.
+- **A labelled "in development" preview of Executive English** on the library pages, with the four
+  approved portraits and lines from the first lesson. One component; removable in one edit.
+- **Library on a phone**: shorter introduction, level ladder first.
+- **"5-sentence" corrected** in the scenario 2 practice prompt, both languages. The model answer has six.
+- Wording fixes found in review: "Sostén numerado" (reads as "bra") is now "Respaldo numerado";
+  "Abrir la división" is "Ver la comparación"; the scenario title no longer wraps with the dash
+  starting a line.
+
+### Checks run
+
+| Check | Result |
+| --- | --- |
+| `npm run build` | Passed. 728 pages, bilingual-pairs gate passed (712 pages), description gate passed. |
+| Pages outside the pilot, against a fresh build of `main` | 728 pages in both builds, none added or lost. Ignoring hashed file names and whitespace, 36 pages differ: the 6 pilot pages; 18 sibling scenario pages, which gain invisible HTML comments from the slot change and nothing a visitor or crawler reads; and 12 pages whose only difference is a random component id or a clock, which change on every build. None of the 30 non-pilot pages mentions a brand class or the new font. |
+| Shared stylesheet on pages outside the pilot | **Changed, and smaller**: 23 Tailwind utilities were dropped and none added (about/EN: 160,392 → 158,620 bytes). They were used only by the three old Spanish pages. No built page still uses any of them (checked 14 class names across the build: 0 pages). No brand rule was added to it. |
+| Metadata on the three English pages against production | Title, description, robots, canonical, hreflang, share image and H1 the same; JSON-LD identical apart from `dateModified`; no body link lost. |
+| Horizontal overflow, six pages, 1440 and 390 px | None. |
+
+### Independent review
+
+Three fresh reviewers, none told what was built or why: design from screenshots only, language
+from the text, code from the diff. Design and language both returned "revise"; their findings
+and what was done are in [`../homepage/README.md`](../homepage/README.md) section 9 and below.
+
+### Open after this pass
+
+- **The closing call to action in the footer has a different name and channel per language**
+  ("Book My Strategy Session" in English, "Agendar por WhatsApp" in Spanish) and neither matches
+  "30-minute diagnostic". It comes from shared footer data, so changing it changes every page.
+- **"Master class" and "clase magistral" are both used in Spanish**, including in live titles and
+  descriptions. A site-wide term decision, not a pilot edit.
+- **Pre-existing Spanish calques** carried over from the live pages ("arquitectura de entrega",
+  "defensividad", "items" without an accent, title case in course names). Listed by the language
+  reviewer; not rewritten here because the pilot preserves content.
+- **The Spanish scenario shows the board member's question and the weak answer in Spanish**, as
+  the live page does. The model answer is in English.
+- **The library is long on a phone** (about 17,000 px). Collapsing the course cards is the fix.
+- **Not verified**: the production speech service, a screen reader, real phones, and any customer.
+- **`:has()`** carries the header, footer and chat restyle. Browsers without it (before 2023)
+  show the six pages with the current header and footer, which is a safe fallback.

@@ -6,8 +6,10 @@
 // a page passes this component into that template's "body" slot. The template
 // itself must not import it (see the comment at the top of that file).
 //
-// English only for the pilot: every string below is English and written inline.
-// Do not pass this into a Spanish page until those strings are translated.
+// Both languages: pass lang="es" for the Spanish page. The layout's own words
+// are in ./labels.ts; the scenario's words come from its `…Es` fields. The
+// model reply, its sentences and its audio are English in both languages,
+// because the English delivery is what the learner is practising.
 //
 // What is the same as the classic page: every sentence of the scenario, the
 // order (setup, challenge, weak default, model reply, why it works, your turn),
@@ -15,27 +17,56 @@
 // What is different: the learner is asked to answer before the two replies are
 // shown (a native <details>, so it works without script), and the model reply
 // is laid out move by move when the scenario provides `modelMoves`.
-import { Image } from "astro:assets";
 import { ArrowRight, ChevronDown, CheckCircle2, XCircle } from "lucide-astro";
 import AudioButton from "@components/course/AudioButton";
-import boardroom from "../../assets/images/services/corporate-meeting-pressure.jpg";
-import { driveInfo, scenarios, type ScenarioContent } from "@data/drive-the-decision/scenarios";
+import {
+  driveBonuses,
+  driveInfo,
+  scenarios,
+  type ScenarioContent,
+} from "@data/drive-the-decision/scenarios";
 import BrandScope from "./BrandScope.astro";
+import { scenarioLabels, type Lang } from "./labels";
 import Pager from "./Pager.astro";
 import Persona from "./Persona.astro";
 import ScenarioRail from "./ScenarioRail.astro";
 
 interface Props {
   scenario: ScenarioContent;
+  lang?: Lang;
 }
 
-const { scenario } = Astro.props;
+const { scenario, lang = "en" } = Astro.props;
+const es = lang === "es";
+const t = scenarioLabels[lang];
 
-const base = driveInfo.basePath.en;
+const base = driveInfo.basePath[lang];
 const total = scenarios.length;
 const prev = scenarios.find((s) => s.id === scenario.id - 1);
 const next = scenarios.find((s) => s.id === scenario.id + 1);
-const drillHref = `${base}/${driveInfo.drillSlug.en}/`;
+const drillHref = `${base}/${driveInfo.drillSlug[lang]}/`;
+
+const slugOf = (s: ScenarioContent) => (es ? s.slugEs : s.slug);
+const titleOf = (s: ScenarioContent) => (es ? s.titleEs : s.title);
+const courseTitle = es ? driveInfo.titleEs : driveInfo.title;
+
+// What this scenario says, in the page's language.
+const view = {
+  title: titleOf(scenario),
+  subtitle: es ? scenario.subtitleEs : scenario.subtitle,
+  setting: es ? scenario.settingEs : scenario.setting,
+  setup: es ? scenario.setupEs : scenario.setup,
+  challenger: es ? scenario.challengerEs : scenario.challenger,
+  challenge: es ? scenario.challengeEs : scenario.challenge,
+  weakResponse: es ? scenario.weakResponseEs : scenario.weakResponse,
+  modelResponse: es ? scenario.modelResponseEs : scenario.modelResponse,
+  yourTurnPrompt: es ? scenario.yourTurnPromptEs : scenario.yourTurnPrompt,
+  yourTurnStarter: es ? scenario.yourTurnStarterEs : scenario.yourTurnStarter,
+  stakes: scenario.stakes?.map((s) => ({
+    value: es ? (s.valueEs ?? s.value) : s.value,
+    label: es ? (s.labelEs ?? s.label) : s.label,
+  })),
+};
 
 // The audio reads `modelResponse`. The moves are only a way of laying that same
 // text out, so they must add up to it exactly.
@@ -46,16 +77,27 @@ if (moves && moves.map((m) => m.text).join(" ") !== scenario.modelResponse) {
   );
 }
 
+// The button's other states. English keeps the button's own defaults, so the
+// English page sends it the same props as before.
+const listenStates = es
+  ? {
+      loadingLabel: t.listenLoading,
+      playingLabel: t.listenPlaying,
+      playingStatusLabel: t.listenStatus,
+    }
+  : {};
+
 // A move with several sentences (three levers, say) is shown one per line.
 const sentences = (text: string) => text.split(/(?<=[.!?])\s+(?=[A-Z])/);
 
 const prevLink = prev
-  ? { href: `${base}/${prev.slug}/`, label: "Previous scenario", title: prev.title }
-  : { href: `${base}/`, label: "Overview", title: driveInfo.title };
+  ? { href: `${base}/${slugOf(prev)}/`, label: t.prevScenario, title: titleOf(prev) }
+  : { href: `${base}/`, label: t.overview, title: courseTitle };
 
+const drill = driveBonuses[0];
 const nextLink = next
-  ? { href: `${base}/${next.slug}/`, label: "Next scenario", title: next.title }
-  : { href: drillHref, label: "Finish with the drill", title: "The 12-Item Reflex Drill" };
+  ? { href: `${base}/${slugOf(next)}/`, label: t.nextScenario, title: titleOf(next) }
+  : { href: drillHref, label: t.finishWithDrill, title: es ? drill.titleEs : drill.title };
 ---
 
 <BrandScope as="article">
@@ -63,21 +105,26 @@ const nextLink = next
     <div class="bk2-wrap bk2-scn-hero__grid">
       <div class="bk2-scn-hero__body">
         <ScenarioRail
-          courseTitle={driveInfo.title}
+          courseTitle={courseTitle}
           courseHref={`${base}/`}
-          positionLabel={`Scenario ${scenario.id} of ${total}`}
-          navLabel="All scenarios in this course"
+          positionLabel={t.position(scenario.id, total)}
+          navLabel={t.railNav}
           current={scenario.id}
-          items={scenarios.map((s) => ({ id: s.id, title: s.title, href: `${base}/${s.slug}/` }))}
+          items={scenarios.map((s) => ({
+            id: s.id,
+            title: titleOf(s),
+            href: `${base}/${slugOf(s)}/`,
+          }))}
         />
-        <h1 class="bk2-h1">{scenario.title}</h1>
-        <p class="bk2-scn-hero__sub">{scenario.subtitle}</p>
-        <h2 class="bk2-visually-hidden">The setup</h2>
-        <p class="bk2-scn-hero__setup">{scenario.setup}</p>
+        {/* A non-breaking space keeps the dash on the line it belongs to. */}
+        <h1 class="bk2-h1">{view.title.replace(" — ", "\u00a0— ")}</h1>
+        <p class="bk2-scn-hero__sub">{view.subtitle}</p>
+        <h2 class="bk2-visually-hidden">{t.setupHeading}</h2>
+        <p class="bk2-scn-hero__setup">{view.setup}</p>
         {
-          scenario.stakes && (
+          view.stakes && (
             <dl class="bk2-stakes">
-              {scenario.stakes.map((s) => (
+              {view.stakes.map((s) => (
                 <div>
                   <dt>{s.label}</dt>
                   <dd>{s.value}</dd>
@@ -88,21 +135,11 @@ const nextLink = next
         }
       </div>
 
-      <div class="bk2-stage">
-        <figure class="bk2-photo bk2-photo--toned">
-          <Image
-            src={boardroom}
-            alt="A boardroom mid-meeting. One executive leans in with a question while another, hand to his mouth, weighs the answer. A chart is on the screen behind them."
-            widths={[480, 720, 960, 1280]}
-            sizes="(min-width: 1000px) 46vw, 100vw"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </figure>
+      <div class="bk2-stage bk2-stage--plain">
         <div class="bk2-stage__card bk2-said">
-          <h2 class="bk2-visually-hidden">The challenge</h2>
-          <Persona name={scenario.challenger} role={scenario.setting} />
-          <blockquote class="bk2-said__quote">“{scenario.challenge}”</blockquote>
+          <h2 class="bk2-visually-hidden">{t.challengeHeading}</h2>
+          <Persona name={view.challenger} role={view.setting} />
+          <blockquote class="bk2-said__quote">“{view.challenge}”</blockquote>
         </div>
       </div>
     </div>
@@ -111,13 +148,9 @@ const nextLink = next
   <section class="bk2-band bk2-pause-band" aria-labelledby="bk2-your-move">
     <div class="bk2-wrap">
       <div class="bk2-pause">
-        <p class="bk2-eyebrow">Your move</p>
-        <h2 class="bk2-h2" id="bk2-your-move">Answer out loud before you read on.</h2>
-        <p class="bk2-lead">
-          The question is on the table and the room is waiting. Say what you would say. Then open
-          the answers and compare: the weak default, the model reply, why it works, and your turn to
-          build your own.
-        </p>
+        <p class="bk2-eyebrow">{t.pauseEyebrow}</p>
+        <h2 class="bk2-h2" id="bk2-your-move">{t.pauseTitle}</h2>
+        <p class="bk2-lead">{t.pauseLead}</p>
       </div>
     </div>
   </section>
@@ -125,28 +158,28 @@ const nextLink = next
   <details class="bk2-reveal">
     <summary>
       <span class="bk2-btn bk2-btn--primary">
-        <span class="bk2-reveal__when-closed">I've answered — show me</span>
-        <span class="bk2-reveal__when-open">Hide the answers</span>
+        <span class="bk2-reveal__when-closed">{t.revealClosed}</span>
+        <span class="bk2-reveal__when-open">{t.revealOpen}</span>
         <ChevronDown aria-hidden="true" />
       </span>
     </summary>
 
-    <section class="bk2-band bk2-reveal__first" aria-label="The two answers">
+    <section class="bk2-band bk2-reveal__first" aria-label={t.answersLabel}>
       <div class="bk2-wrap">
         <div class="bk2-compare">
           <div class="bk2-answer bk2-answer--weak">
             <div class="bk2-answer__head">
-              <h3 class="bk2-answer__tag"><XCircle aria-hidden="true" />The weak default</h3>
-              <p class="bk2-small">What most leaders say when caught off guard.</p>
+              <h3 class="bk2-answer__tag"><XCircle aria-hidden="true" />{t.weakTitle}</h3>
+              <p class="bk2-small">{t.weakHint}</p>
             </div>
-            <p class="bk2-answer__text">“{scenario.weakResponse}”</p>
-            <p class="bk2-caption">No audio here, on purpose — don't drill the wrong pattern.</p>
+            <p class="bk2-answer__text">“{view.weakResponse}”</p>
+            <p class="bk2-caption">{t.weakNoAudio}</p>
           </div>
 
           <div class="bk2-answer bk2-answer--model">
             <div class="bk2-answer__head">
-              <h3 class="bk2-answer__tag"><CheckCircle2 aria-hidden="true" />The model reply</h3>
-              <p class="bk2-small">Outcome-first. Structured. Decisive.</p>
+              <h3 class="bk2-answer__tag"><CheckCircle2 aria-hidden="true" />{t.modelTitle}</h3>
+              <p class="bk2-small">{t.modelHint}</p>
             </div>
             <div class="bk2-answer__panel">
               {
@@ -154,7 +187,9 @@ const nextLink = next
                   <ol class="bk2-moves">
                     {moves.map((m) => (
                       <li>
-                        <span class="bk2-moves__label">{m.label}</span>
+                        <span class="bk2-moves__label">
+                          {es ? (m.labelEs ?? m.label) : m.label}
+                        </span>
                         <span class="bk2-moves__text">
                           {sentences(m.text).map((line) => (
                             <span>{line} </span>
@@ -164,7 +199,7 @@ const nextLink = next
                     ))}
                   </ol>
                 ) : (
-                  <p class="bk2-answer__plain">“{scenario.modelResponse}”</p>
+                  <p class="bk2-answer__plain">“{view.modelResponse}”</p>
                 )
               }
               <div class="bk2-answer__audio">
@@ -173,9 +208,10 @@ const nextLink = next
                   variant="labelled"
                   text={scenario.modelResponse}
                   lang="en-US"
-                  idleLabel="Listen to the model delivery"
+                  idleLabel={t.listenIdle}
+                  {...listenStates}
                 />
-                <span class="bk2-small">Hear the cadence, then say it yourself.</span>
+                <span class="bk2-small">{t.listenAside}</span>
               </div>
             </div>
           </div>
@@ -186,14 +222,14 @@ const nextLink = next
     <section class="bk2-band bk2-band--tint" aria-labelledby="bk2-why">
       <div class="bk2-wrap">
         <div class="bk2-opener">
-          <p class="bk2-eyebrow">The communication strategy</p>
-          <h2 class="bk2-h2" id="bk2-why">Why it works</h2>
+          <p class="bk2-eyebrow">{t.whyEyebrow}</p>
+          <h2 class="bk2-h2" id="bk2-why">{t.whyTitle}</h2>
         </div>
         <ol class="bk2-strategy">
           {
             scenario.whyItWorks.map((point) => (
               <li>
-                <span set:html={point.en} />
+                <span set:html={es ? point.es : point.en} />
               </li>
             ))
           }
@@ -204,39 +240,43 @@ const nextLink = next
     <section class="bk2-band bk2-band--inverse" aria-labelledby="bk2-turn">
       <div class="bk2-wrap bk2-turn">
         <div class="bk2-turn__body">
-          <p class="bk2-eyebrow">Your turn</p>
-          <h2 class="bk2-h2" id="bk2-turn">Now build your own.</h2>
-          <p class="bk2-turn__prompt">{scenario.yourTurnPrompt}</p>
+          <p class="bk2-eyebrow">{t.turnEyebrow}</p>
+          <h2 class="bk2-h2" id="bk2-turn">{t.turnTitle}</h2>
+          <p class="bk2-turn__prompt">{view.yourTurnPrompt}</p>
           <div class="bk2-turn__starter">
-            <p class="bk2-eyebrow">Starter phrase</p>
-            <p>{scenario.yourTurnStarter}</p>
+            <p class="bk2-eyebrow">{t.starter}</p>
+            <p>{view.yourTurnStarter}</p>
           </div>
         </div>
         <div>
           <p class="bk2-lead" style="margin-bottom: var(--bk2-space-5)">
-            Build the response in your head, then say it out loud. Three rounds:
+            {t.roundsLead}
           </p>
           <ol class="bk2-rounds">
-            <li><b>Slow</b></li>
-            <li><b>Natural</b></li>
-            <li><b>Decisive</b></li>
+            {
+              t.rounds.map((round) => (
+                <li>
+                  <b>{round}</b>
+                </li>
+              ))
+            }
           </ol>
         </div>
       </div>
     </section>
   </details>
 
-  <section class="bk2-band bk2-band--tight" aria-label="Where to go next">
+  <section class="bk2-band bk2-band--tight" aria-label={t.nextLabel}>
     <div class="bk2-wrap bk2-next-up">
-      <Pager prev={prevLink} next={nextLink} navLabel="Previous and next scenario" />
+      <Pager prev={prevLink} next={nextLink} navLabel={t.pagerNav} />
       <div class="bk2-next-up__aside">
         <p>
-          After all {total} scenarios, install the reflex.
+          {t.afterAll(total)}
           <a class="bk2-go" href={drillHref} style="margin-left: 0.5rem">
-            Open the 12-item drill<ArrowRight aria-hidden="true" />
+            {t.openDrill}<ArrowRight aria-hidden="true" />
           </a>
         </p>
-        <a href={`${base}/`}>Back to course overview</a>
+        <a href={`${base}/`}>{t.backToOverview}</a>
       </div>
     </div>
   </section>

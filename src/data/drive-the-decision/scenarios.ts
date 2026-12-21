@@ -42,14 +42,17 @@ export interface ScenarioContent extends ScenarioMeta {
    * Brand Kit 2.0 pilot (optional). The model response split into its moves,
    * each with a short label. The texts joined with a single space must equal
    * `modelResponse` exactly — the page fails the build if they drift, because
-   * the audio reads `modelResponse`. English only until the pilot is adopted.
+   * the audio reads `modelResponse`. The text is the English reply in both
+   * languages; `labelEs` is the name of the move shown on the Spanish page.
    */
-  modelMoves?: { label: string; text: string }[];
+  modelMoves?: { label: string; labelEs?: string; text: string }[];
   /**
    * Brand Kit 2.0 pilot (optional). The figures the room is looking at, lifted
    * from `setup` and `challenge`. Never a number that is not in the scenario.
+   * `valueEs` and `labelEs` are the same figures as `setupEs` and
+   * `challengeEs` word them; a value with no `valueEs` reads the same in both.
    */
-  stakes?: { value: string; label: string }[];
+  stakes?: { value: string; valueEs?: string; label: string; labelEs?: string }[];
   /** A variation the learner builds — your-turn prompt */
   yourTurnPrompt: string;
   yourTurnPromptEs: string;
@@ -189,17 +192,27 @@ export const scenarios: ScenarioContent[] = [
     modelResponseEs:
       "Nine months is the floor, not the plan. We have three levers active right now. First, we're closing two enterprise deals in November that extend runway by four months. Second, we've identified $80,000 monthly in non-critical spend we can cut without touching growth. Third, we have a bridge conversation already initiated with two existing investors. The plan is 18 months of runway by end of Q4.",
     modelMoves: [
-      { label: "Reframe", text: "Nine months is the floor, not the plan." },
-      { label: "Structure", text: "We have three levers active right now." },
+      { label: "Reframe", labelEs: "Reencuadre", text: "Nine months is the floor, not the plan." },
+      { label: "Structure", labelEs: "Estructura", text: "We have three levers active right now." },
       {
         label: "Levers",
+        labelEs: "Palancas",
         text: "First, we're closing two enterprise deals in November that extend runway by four months. Second, we've identified $80,000 monthly in non-critical spend we can cut without touching growth. Third, we have a bridge conversation already initiated with two existing investors.",
       },
-      { label: "Target", text: "The plan is 18 months of runway by end of Q4." },
+      { label: "Target", labelEs: "Meta", text: "The plan is 18 months of runway by end of Q4." },
     ],
     stakes: [
-      { value: "12%", label: "operating expenses over plan" },
-      { value: "9 months", label: "of runway at current burn" },
+      {
+        value: "12%",
+        label: "operating expenses over plan",
+        labelEs: "gastos operativos sobre el plan",
+      },
+      {
+        value: "9 months",
+        valueEs: "9 meses",
+        label: "of runway at current burn",
+        labelEs: "de runway al ritmo actual de burn",
+      },
     ],
     whyItWorks: [
       {
@@ -220,9 +233,9 @@ export const scenarios: ScenarioContent[] = [
       },
     ],
     yourTurnPrompt:
-      "A board member challenges a number that looks bad on the surface. Build a 5-sentence model response: reframe the number, lay out three concrete levers already in motion, and close with a specific target.",
+      "A board member challenges a number that looks bad on the surface. Build a short model response: reframe the number, lay out three concrete levers already in motion, and close with a specific target.",
     yourTurnPromptEs:
-      "Un miembro de la junta cuestiona un número que se ve mal en la superficie. Construye una respuesta modelo de 5 oraciones: reencuadra el número, expón tres palancas concretas ya en movimiento y cierra con una meta específica.",
+      "Un miembro de la junta cuestiona un número que se ve mal en la superficie. Construye una respuesta modelo breve: reencuadra el número, expón tres palancas concretas ya en movimiento y cierra con una meta específica.",
     yourTurnStarter:
       'Open with the reframe before the levers: "That\'s the floor, not the plan. We have three levers active…"',
     yourTurnStarterEs:

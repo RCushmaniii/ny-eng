@@ -2384,3 +2384,222 @@
     transform: none;
   }
 }
+
+/* ── 11. Brand Kit 2.1 additions ─────────────────────────────────────────── */
+
+/* A product status label. Says what is true today: "In development". */
+.bk2-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--bk2-line-strong);
+  border-radius: var(--bk2-radius-pill);
+  background: var(--bk2-white);
+  font-size: var(--bk2-size-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bk2-navy-900);
+}
+
+.bk2-status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--bk2-gold-500);
+}
+
+/* The recurring colleagues of Executive English. */
+.bk2-cast__head {
+  display: grid;
+  gap: var(--bk2-space-4);
+  justify-items: start;
+  max-width: 44rem;
+  margin-bottom: var(--bk2-space-7);
+}
+
+.bk2-cast__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bk2-space-6) var(--bk2-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .bk2-cast__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--bk2-space-5);
+  }
+}
+
+/* Each card shares its four rows with its neighbours, so names, roles and
+   lines sit on the same lines across a row. */
+.bk2-cast__person {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  gap: 0.2rem;
+}
+
+/* The portraits are tall, narrow crops. The frame shows head and shoulders. */
+.bk2-cast__portrait {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--bk2-space-3);
+  border-radius: var(--bk2-radius-l);
+  background: var(--bk2-blue-100);
+}
+
+.bk2-cast__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 4%;
+}
+
+.bk2-cast__name {
+  font-size: var(--bk2-size-h4);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--bk2-text-heading);
+}
+
+.bk2-cast__role {
+  font-size: var(--bk2-size-small);
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-cast__line {
+  margin-top: var(--bk2-space-2);
+  padding-top: var(--bk2-space-2);
+  border-top: 1px solid var(--bk2-line-strong);
+  font-size: var(--bk2-size-body);
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--bk2-blue-700);
+}
+
+.bk2-cast__note {
+  margin-top: var(--bk2-space-6);
+  font-size: var(--bk2-size-small);
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-cast__now {
+  display: grid;
+  gap: var(--bk2-space-3);
+  margin-top: var(--bk2-space-6);
+  padding-top: var(--bk2-space-5);
+  border-top: 1px solid var(--bk2-line-strong);
+}
+
+.bk2-cast__now ul {
+  display: grid;
+  gap: var(--bk2-space-3) var(--bk2-space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .bk2-cast__now ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bk2-cast__now li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.bk2-cast__now a {
+  justify-self: start;
+  font-weight: 700;
+  color: var(--bk2-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.bk2-cast__now span {
+  font-size: var(--bk2-size-small);
+  color: var(--bk2-text-secondary);
+}
+
+/* A question card with no photograph behind it: the words are the picture.
+   A navy block sits behind the card, offset, so it reads as staged. */
+.bk2-stage--plain {
+  padding: 0 0 1.25rem 1.25rem;
+}
+
+.bk2-stage--plain::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem 1.25rem 0 0;
+  border-radius: var(--bk2-radius-l);
+  background: var(--bk2-navy-900);
+}
+
+.bk2-stage--plain .bk2-stage__card {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  width: auto;
+  margin: 0;
+  padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+}
+
+.bk2-stage--plain .bk2-said__quote {
+  font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+@media (max-width: 999.98px) {
+  .bk2-stage--plain {
+    padding: 0 0 0.75rem 0.75rem;
+  }
+
+  .bk2-stage--plain::before {
+    inset: 0.75rem 0.75rem 0 0;
+  }
+
+  /* Library opener on a small screen: the level ladder is the action, so it
+     comes straight after the buttons and the figures follow it. */
+  .bk2-intro--levels .bk2-intro__grid {
+    gap: var(--bk2-space-5);
+  }
+
+  .bk2-intro--levels .bk2-intro__body {
+    display: contents;
+  }
+
+  .bk2-intro--levels .bk2-levels {
+    order: 1;
+  }
+
+  .bk2-intro--levels .bk2-facts {
+    order: 2;
+  }
+}
+
+/* Part of a long introduction that a phone does not need on its first screen.
+   The words stay in the page; they are only not shown under 720px. */
+@media (max-width: 719.98px) {
+  .bk2-more {
+    display: none;
+  }
+}
+
+/* Client voices side by side. */
+@media (min-width: 900px) {
+  .bk2-voices--row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--bk2-space-6);
+    align-items: start;
+  }
+}

@@ -1,5 +1,11 @@
 # NY English Teacher — Brand Kit 2.0
 
+> **Superseded on 2026-12-20. Kept as the record of the first three-page pilot.**
+> The current documents are [BRAND-FOUNDATIONS.md](BRAND-FOUNDATIONS.md) (colours, type, voice,
+> characters), [MARKETING-BRAND-KIT.md](MARKETING-BRAND-KIT.md) (the website) and
+> [LEARNING-BRAND-KIT.md](LEARNING-BRAND-KIT.md) (the learning app, a placeholder). Where this
+> file and those disagree, those are right. This file is no longer updated.
+
 **Status: PROPOSED — THREE-PAGE DESIGN PILOT.** Not adopted. The current brand stays the
 production default everywhere except the three pilot pages on the branch
 `feat/brand-v2-three-page-pilot`. Robert decides on adoption after reviewing the pilot.

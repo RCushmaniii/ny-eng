@@ -30,7 +30,11 @@
    Spanish phrase), and the browser slants the upright face for them. That saves
    30 kB on every page that would otherwise fetch a second font. */
 
-.bk2 {
+/* Also set on the body of an opted-in page, so the shared header, footer and
+   chat launcher (styled in chrome.css) can read the same values. A custom
+   property changes nothing until a rule uses it. */
+.bk2,
+body:has(.bk2) {
   /* ── Palette ─────────────────────────────────────────────────────────── */
   --bk2-blue-700: #1239ad; /* pressed / hover on primary */
   --bk2-blue-600: #1749d3; /* Primary New York Blue — the brand anchor */

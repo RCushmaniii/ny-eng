@@ -4,14 +4,14 @@
 // See docs/branding/BRAND-KIT-V2.md. The Spanish page keeps the current design.
 export const prerender = true;
 
-import { Image } from "astro:assets";
 import Base from "@layouts/Base.astro";
 import BrandScope from "@components/brand-v2/BrandScope.astro";
 import Facts from "@components/brand-v2/Facts.astro";
 import Faq from "@components/brand-v2/Faq.astro";
 import Persona from "@components/brand-v2/Persona.astro";
 import ScenarioList from "@components/brand-v2/ScenarioList.astro";
-import presenter from "../../../../assets/images/services/executive-english-services.jpg";
+import Voices from "@components/brand-v2/Voices.astro";
+import { testimonials } from "@data/testimonials/en";
 import {
   driveInfo,
   scenarioMeta,
@@ -23,6 +23,11 @@ import { ArrowRight, Check, X } from "lucide-astro";
 const lang = "en";
 const tkey = "course/drive-the-decision" as const;
 const base = driveInfo.basePath.en;
+
+// Real client proof, from the coaching testimonials. Same three as the course library.
+const featuredTestimonials = ["Julio Aldana", "Hugo Blum", "Andres Guzman Rubio"]
+  .map((name) => testimonials.find((t) => t.author === name))
+  .filter((t): t is (typeof testimonials)[number] => Boolean(t));
 
 const faqs = [
   {
@@ -115,17 +120,7 @@ const sequence = [
           <Facts items={facts} />
         </div>
 
-        <div class="bk2-stage bk2-stage--deep">
-          <figure class="bk2-photo bk2-photo--toned">
-            <Image
-              src={presenter}
-              alt="An executive stands at the head of a glass boardroom table, mid-point, while three colleagues listen."
-              widths={[480, 720, 960, 1280]}
-              sizes="(min-width: 1000px) 44vw, 100vw"
-              loading="eager"
-              fetchpriority="high"
-            />
-          </figure>
+        <div class="bk2-stage bk2-stage--plain">
           <div class="bk2-stage__card bk2-said">
             <Persona
               name={preview.challenger}
@@ -216,7 +211,8 @@ const sequence = [
               <li><X aria-hidden="true" /><span>Hedge: "I think… maybe… potentially…"</span></li>
               <li>
                 <X aria-hidden="true" /><span
-                  >Conclusion arrives at sentence 6 — after the room moved on</span>
+                  >Conclusion arrives at sentence 6 — after the room moved on</span
+                >
               </li>
             </ul>
           </div>
@@ -328,7 +324,7 @@ const sequence = [
               One frames an opinion the room votes on; the other frames a judgment the room engages
               with. The swap plus the rewrite drill.
             </p>
-            <span class="bk2-go">Open the split<ArrowRight aria-hidden="true" /></span>
+            <span class="bk2-go">Open the comparison<ArrowRight aria-hidden="true" /></span>
           </a>
           <a class="bk2-resource" href="/en/course/drive-the-decision/does-that-make-sense/">
             <h3 class="bk2-h3">"Does That Make Sense?" — Say This Instead</h3>
@@ -336,7 +332,7 @@ const sequence = [
               The closing that hands your authority to the listener, the three reasons it slips out,
               and the anchored closings that let a point land.
             </p>
-            <span class="bk2-go">Open the split<ArrowRight aria-hidden="true" /></span>
+            <span class="bk2-go">Open the comparison<ArrowRight aria-hidden="true" /></span>
           </a>
         </div>
       </div>
@@ -368,6 +364,21 @@ const sequence = [
             installs it.
           </p>
         </div>
+      </div>
+    </section>
+
+    <!-- Proof: real coaching clients. Individuals, not company endorsements. -->
+    <section class="bk2-band bk2-band--lavender" aria-labelledby="proof">
+      <div class="bk2-wrap">
+        <div class="bk2-opener">
+          <p class="bk2-eyebrow">Where this class comes from</p>
+          <h2 class="bk2-h2" id="proof">Built from coaching real leaders, one at a time.</h2>
+          <p class="bk2-lead">
+            These scenarios come out of my private sessions with executives and founders. Here is
+            what three of them say about the coaching.
+          </p>
+        </div>
+        <Voices items={featuredTestimonials} layout="row" />
       </div>
     </section>
 
