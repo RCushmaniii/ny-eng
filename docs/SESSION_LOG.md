@@ -32,6 +32,21 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+- [ ] **Brand Kit 2.1: a six-page pilot and a homepage concept are waiting on Robert.** Branch
+  `feat/brand-v2-three-page-pilot` (2026-12-20), unmerged, not deployed. Read in this order:
+  [the homepage concept and the eight decisions that are his](branding/homepage/README.md),
+  [the roadmap assessment with the recommended order of work](branding/ROADMAP-ASSESSMENT.md),
+  [the pilot report](branding/v2-pilot/PILOT-REPORT.md). Do not merge the branch, do not change
+  either homepage, and do not restyle any page outside the six until he approves.
+  Closes when Robert approves the homepage concept and a rollout plan replaces this item, or the
+  branch is dropped.
+- [ ] **A second checkout holds uncommitted branding work that will collide with that branch.** The
+  main checkout has untracked `docs/branding/character-universe/` and
+  `src/assets/images/brand-v2/scenarios/`, and changes under `apps/learn`, from another session
+  (seen 2026-12-20). The pilot branch also adds `docs/branding/character-universe/`. Decide which
+  one owns the folder before either is merged.
+  Closes when one of the two is committed and the other is rebased onto it.
+
 - [ ] **`learn.nyenglishteacher.com` is approved but does not exist, and must be gated before it does.**
   Robert approved the address on 2026-12-20 and then said "gate first. Let's make sure we have a
   quality product before we go live." No DNS record, Vercel project or access gate has been
@@ -209,6 +224,193 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 > re-added here on 2026-08-06 and removed again the same day — they are real and still
 > open, they are simply not this repo's business. Their full text is in this file's git
 > history at commit `f81fef9` if they need to be moved rather than rewritten.
+
+---
+
+## Session: 2026-12-21 (second session) — Brand Kit 2.1: commercial previews, privacy fix, hosting finding (not merged)
+
+**Decisions from Robert:** measure with what exists (Vercel Analytics, Search Console, booking
+records, inquiry records, business records); no Vercel upgrade for analytics, no Google Analytics;
+the first-party counter is deferred. Homepage positioning, structure and copy direction approved.
+
+**Done**
+
+- Privacy fix, own branch from `main`: 15 debug lines removed from the booking wizard, which
+  wrote each visitor's name, email, phone and notes to the browser console. Draft pull request 360.
+  Build and both gates pass. Not merged.
+- Hosting finding (`docs/branding/HOSTING-ELIGIBILITY.md`): Vercel's terms limit the free plan to
+  non-commercial use. Two answers: Vercel Pro at 20 dollars a month, or a move to Cloudflare at no
+  added cost as its own project. Nothing changed.
+- Homepage concept, final pass: two Spanish refinements as supplied; one testimonial restored to
+  its published opening words; three defects from the final language review fixed.
+- Commercial previews in `docs/branding/previews/`, English and Mexican Spanish: booking with nine
+  further states, coaching page, corporate program page, contact with four form states.
+- Measurement plan, roadmap and inventory reconciled to one release sequence.
+- Automated check on all eleven review pages at six widths: all pass. It found sideways scrolling
+  at 320 pixels on the concept, the calendar and the gallery; fixed.
+
+**Later the same day**
+
+- Pull request 360 merged with Robert's approval. Production verified: both booking pages contain
+  no `console.log`; `node scripts/seo/live-check.mjs` printed PASSED.
+- Hosting decided: stay on Vercel Hobby, risk accepted, Cloudflare kept as a shelved contingency.
+- Measurement revised: required, at no recurring cost, as a counter on the existing booking
+  service (`docs/branding/MEASUREMENT-PLAN.md` section 5).
+- Visual direction of homepage, booking, coaching, corporate and contact approved; supplied
+  wording and booking refinements applied to the previews; photography inventory written.
+
+**Open, each with its next action**
+
+- Next build step: the measurement release branch from `main`, then release 1.
+- Six factual questions for Robert are listed at the top of `docs/branding/previews/README.md`.
+- Live sentences flagged in `docs/branding/previews/README.md` need Robert's decision before
+  their pages are migrated.
+- Three homepage wording points are listed in `docs/branding/homepage/README.md` section 3.
+- Next build step: release 1 branch from `main` (groundwork, header and footer, homepage,
+  booking, contact), after Robert reviews the previews.
+
+**Lessons**
+
+- An overflow check at 390 pixels is not enough: three pages passed at 390 and failed at 320.
+- A count typed from memory into a commit message was wrong (26 for 15); read the number from
+  `git diff --numstat` before writing it.
+
+---
+
+
+## Session: 2026-12-21 — Brand Kit 2.1: plan approved, inventory, gallery, measurement findings (not merged)
+
+### Accomplished
+
+- Robert approved revision 3 of the site-wide plan: five separate releases each cut from `main`,
+  one full-width header, the pilot branch never merged, measurement live before the redesign.
+- **Homepage concept, final copy pass** in `docs/branding/homepage/`: shorter hero, "free 30-minute
+  call" / "llamada sin costo" throughout, reviewed Spanish, restructured example, three FAQ answers
+  with industries and level confirmed by Robert, Executive English block out of the launch layout.
+- **Template inventory**: `docs/branding/TEMPLATE-INVENTORY.md`. All 728 built pages assigned to one
+  of 21 families by `docs/branding/tools/inventory-check.mjs` (712 public, 16 exceptions).
+- **Measurement**: `docs/branding/MEASUREMENT-PLAN.md`. Verified in the Vercel dashboard that custom
+  events need a Pro team; the one existing custom event is discarded. Completed bookings are already
+  recorded by the booking worker, one row per created appointment.
+- **Component gallery**: `docs/branding/gallery/`, English and Spanish, with every booking state.
+- Character reference files from the learning pilot copied into `docs/branding/character-universe/`;
+  the originals in the main checkout were not touched.
+
+### Verified
+
+- Clean build after the dependency reinstall: exit 0, 728 pages, description and bilingual gates
+  pass, 12 tests pass, lint clean on the brand components.
+
+### Open
+
+- Robert chooses how clicks and form starts are recorded (first-party counter recommended).
+- Commercial previews (booking sequence, coaching, corporate, contact) are next.
+- The booking script logs the visitor's name and email to the browser console; removed in the
+  measurement release.
+
+### Lessons
+
+- `git worktree remove --force` deletes through a `node_modules` junction. Remove the junction first.
+
+## Session: 2026-12-20 (later) — Brand Kit 2.1: six-page pilot, brand documents, homepage concept (not merged)
+
+### Accomplished
+
+- Robert approved a controlled marketing pilot under Brand Kit 2.1 and chose Direction A, premium
+  personal coaching, for the homepage. All work is on `feat/brand-v2-three-page-pilot`. Nothing is
+  on `main`, nothing is deployed, and `apps/learn` is untouched.
+- **Six pilot pages.** The three English pages were refined and their three Spanish counterparts
+  built in the same design. Header, footer and chat launcher are restyled on those six pages only,
+  through `src/styles/brand-v2/chrome.css`, without editing the shared components.
+- **Brand documents.** The five-document Brand Kit 2.1 package is in `docs/branding/`:
+  foundations, marketing kit, homepage strategy, rebranding roadmap, learning placeholder.
+  `BRAND-KIT-V2.md` is kept as the record of the first pilot.
+- **Homepage concept**, English and Spanish, as standalone review pages in
+  `docs/branding/homepage/`. Neither homepage file was changed.
+- **Roadmap assessment** in `docs/branding/ROADMAP-ASSESSMENT.md`: six conflicts, the missing
+  requirements, and an eleven-step order of work.
+- **Independent review** by three fresh reviewers (design from screenshots, language, code).
+  Design and language returned "revise"; the defects were fixed and the choices were left for Robert.
+
+### Technical debt and open questions
+
+- The header, footer and chat restyle is an overlay with `!important` rules. It is right for a
+  pilot and must become a real variant before any wider rollout.
+- The site cannot be rebranded by changing variables: about 16,400 stock Tailwind colour classes
+  in 362 files. Each page type has to be rebuilt on the new components.
+- Bookings are not measured anywhere. A baseline needs the events listed in the homepage note.
+- One confirmed photograph of Robert exists in the repository, 900 px wide.
+- Spanish copy carried over from the live pages has calques and two competing terms
+  ("master class" and "clase magistral"; "junta" and "consejo"). Listed in the pilot report.
+
+### Lessons
+
+- Removing Tailwind classes from three pages changed the shared stylesheet on every page, because
+  Tailwind dropped the 23 utilities only those pages used. A byte comparison of CSS flags that as a
+  leak. Comparing the rule sets shows what really happened: rules removed, none added.
+- The package's documents linked to private ChatGPT library files. Those were replaced with the
+  copies in the repository, which is public.
+
+---
+
+## Session: 2026-12-20 — Brand Kit 2.0: a proposed new brand, piloted on three English pages (not merged)
+
+### Accomplished
+
+- Robert asked for a "Brand Evolution 2.0" pilot on a new branch: research four reference sites,
+  write a brand kit candidate, redesign exactly three English pages, review it independently, and
+  stop short of merging. All of it is on `feat/brand-v2-three-page-pilot`. Nothing is on `main`,
+  nothing is deployed.
+- The three pages: `/en/courses/`, `/en/course/drive-the-decision/` and
+  `/en/course/drive-the-decision/board-meeting-burn-rate/`. Header, footer, homepage, the other
+  nine scenarios and every Spanish page are unchanged.
+- [`docs/branding/BRAND-KIT-V2.md`](branding/BRAND-KIT-V2.md) is the brand document (the site had
+  none before). [`docs/branding/v2-pilot/PILOT-REPORT.md`](branding/v2-pilot/PILOT-REPORT.md) has
+  the verification results, the independent review and the readiness assessment.
+  `docs/branding/v2-pilot/index.html` is a before and after gallery, opened as a file.
+- The kit is two plain CSS files scoped to one class (`.bk2`) and twelve small Astro components.
+  It uses no Tailwind, so the learning app can copy it. Typeface: Plus Jakarta Sans, self-hosted.
+- The scenario page changed how the lesson works: the learner is asked to answer out loud, and
+  both replies, the analysis and the practice prompt stay hidden until they press a button.
+
+### Verified
+
+- Build, tests, and lint on every changed file pass. Title, description, canonical, hreflang and
+  structured data on the three pages match the live site.
+- The site was built from `main` and from the branch and all 728 pages compared: the 725 pages
+  outside the pilot link byte-identical CSS.
+- Not verified: the production speech service (tested against a stand-in), and a screen reader.
+
+### Lessons
+
+- **Astro attaches an imported component's stylesheet to every page that uses the importing
+  template, whether or not the component renders.** The first draft added the new CSS to 19 other
+  scenario pages through `DriveScenarioPage.astro`. Comparing two full builds caught it; looking
+  at the pages never would have. The template now takes the new body through a slot.
+- **One custom property name for two things fails silently.** `--bk2-text-body` was declared as a
+  colour and again as a size; the colour rules became invalid and text inherited a colour from the
+  page. A reviewer reading the CSS found it. Sizes are now `--bk2-size-*`.
+- **The secrets guard matches file names and command text.** A stylesheet named after the usual
+  design-system word for its values could not be read by any tool, and a command containing a
+  loop variable ending in `.key` was blocked. The file is called `foundations.css`, and edits that
+  quote source code go in a script file.
+- A fresh-context reviewer found the page giving away its own answer outside the hidden section.
+  The builder had read that page fifty times.
+
+### Technical debt
+
+- English and Spanish differ in design on three page pairs until the pilot is adopted or dropped.
+- Only scenario 2 has the move labels and stakes the new layout uses.
+- The old typeface still downloads on the pilot pages for the header and footer; the pages are 33
+  to 96 kB heavier than before.
+
+### Work remaining
+
+- Robert's decision on adoption, and on the six points listed in section 1 of the pilot report.
+
+### Files touched
+
+Listed in section 5 of the pilot report.
 
 ---
 

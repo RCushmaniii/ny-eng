@@ -1,0 +1,397 @@
+/*
+ * Layout for the page previews under docs/branding/previews/.
+ * Scaffolding only (prefix pv-): it arranges existing and proposed bk2 parts on a page.
+ * Page layouts that survive review are rebuilt as Astro components; this file never ships.
+ */
+body {
+  margin: 0;
+  background: #fff;
+}
+.pv *,
+.pv *::before,
+.pv *::after {
+  box-sizing: border-box;
+}
+.pv-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+}
+.pv-ribbon {
+  margin: 0;
+  background: var(--bk2-gold-100);
+  color: #5a3b00;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  padding: 0.6rem 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid #f0d9a3;
+}
+.pv-ribbon a {
+  color: #5a3b00;
+  font-weight: 700;
+}
+.pv-narrow {
+  display: none;
+}
+@media (max-width: 900px) {
+  .pv-head nav,
+  .pv-wide {
+    display: none;
+  }
+  .pv-narrow {
+    display: inline-grid;
+  }
+  .pv-head .bk2-site-head__in {
+    min-height: 4rem;
+  }
+  .pv-head img {
+    height: 2rem;
+  }
+}
+
+/* ── Booking page ─────────────────────────────────────────────────────────── */
+.pv-book {
+  background: linear-gradient(180deg, #fff 0, var(--bk2-ice) 100%);
+  padding: clamp(1.5rem, 4vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
+}
+.pv-book__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+@media (min-width: 1000px) {
+  .pv-book__grid {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: 2rem 3rem;
+    align-items: start;
+  }
+  .pv-intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .pv-sched {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .pv-side {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+.pv-intro {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+.pv-intro > * {
+  margin: 0;
+}
+.pv-who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.pv-who img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--bk2-line);
+}
+.pv-who p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--bk2-slate);
+  line-height: 1.35;
+}
+.pv-who b {
+  display: block;
+  color: var(--bk2-navy-900);
+  font-size: 1rem;
+}
+.pv-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--bk2-navy-900);
+  font-size: 0.9375rem;
+}
+.pv-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+.pv-facts svg {
+  color: var(--bk2-blue-600);
+  flex: none;
+}
+.pv-card {
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: 1.25rem;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+.pv-card > p {
+  margin: 0.4rem 0 0;
+  font-size: 0.9375rem;
+}
+.pv-card > h2 {
+  margin: 0;
+}
+.pv-sched {
+  box-shadow: 0 18px 50px rgba(16, 28, 56, 0.08);
+}
+.pv-sched > h2 {
+  margin: 0 0 1rem;
+}
+.pv-sched__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+@media (min-width: 720px) {
+  .pv-sched__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.pv-side {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.pv-wa {
+  border-color: #bfe5d2;
+}
+.pv-wa .bk2-btn {
+  margin-top: 0.9rem;
+}
+.pv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  align-items: center;
+  margin: 1rem 0 0 !important;
+}
+.pv-actions--end {
+  justify-content: flex-end;
+}
+.pv-cancel {
+  margin: 1.1rem 0 0 !important;
+  font-size: 0.8125rem !important;
+  color: var(--bk2-slate);
+  text-align: center;
+}
+.pv-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  margin: 0 0 1rem !important;
+  padding: 0.7rem 0.9rem;
+  background: var(--bk2-ice);
+  border-radius: 0.75rem;
+  font-weight: 700;
+  color: var(--bk2-navy-900);
+  font-size: 0.9375rem;
+}
+.pv-chosen svg {
+  color: var(--bk2-blue-600);
+  flex: none;
+}
+.pv-chosen a {
+  margin-left: auto;
+  font-size: 0.875rem;
+}
+.pv-gap {
+  margin-top: 1.25rem !important;
+}
+.pv-next {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+/* ── State panels ─────────────────────────────────────────────────────────── */
+.pv-states {
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  border-top: 1px solid var(--bk2-line);
+}
+.pv-states .bk2-lead {
+  max-width: 46rem;
+}
+.pv-states__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+@media (min-width: 760px) {
+  .pv-states__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1180px) {
+  .pv-states__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.pv-panel {
+  border: 1px solid var(--bk2-line);
+  border-radius: 1.25rem;
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pv-panel__label {
+  margin: 0 !important;
+  padding: 0.55rem 1.1rem;
+  background: var(--bk2-navy-900);
+  color: #fff !important;
+  font-size: 0.75rem !important;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.pv-panel__body {
+  padding: 1.25rem;
+}
+
+.pv-panel {
+  min-width: 0;
+}
+.pv .bk2-form,
+.pv .bk2-field {
+  min-width: 0;
+}
+
+/* The header's own rules outrank the simple selectors above; repeat them with the scope. */
+@media (max-width: 900px) {
+  .bk2.pv .pv-head nav,
+  .bk2.pv .pv-head .pv-wide {
+    display: none;
+  }
+  .bk2.pv .pv-head .pv-narrow {
+    display: inline-grid;
+  }
+}
+@media (min-width: 901px) {
+  .bk2.pv .pv-head .pv-narrow {
+    display: none;
+  }
+}
+.pv-chosen span {
+  flex: 1;
+  min-width: 0;
+}
+.pv-formh {
+  margin: 0 0 0.9rem !important;
+}
+.bk2 ul.pv-next {
+  list-style: disc;
+}
+.pv-intro .pv-wa {
+  margin-top: 0.5rem;
+}
+@media (max-width: 360px) {
+  .bk2.pv .pv-head .bk2-site-head__in {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+  .bk2.pv .pv-head img {
+    height: 1.75rem;
+  }
+}
+
+/* ── Refinements approved 2026-12-21 ──────────────────────────────────────── */
+.pv-part {
+  margin: 0.75rem 0 0.4rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--bk2-slate);
+}
+.pv .bk2-slots__grid button {
+  white-space: nowrap;
+}
+.pv .bk2-steps {
+  flex-wrap: nowrap;
+  gap: 0.5rem 0.9rem;
+}
+.pv .bk2-steps em {
+  font-style: normal;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  /* One line on a phone: only the current step keeps its label; the others keep their number.
+     The labels stay in the page for screen readers. */
+  .pv .bk2-steps li:not([aria-current="step"]) em {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 999px) {
+  /* Calendar first on a phone: the intro shrinks to who, what and the three facts. */
+  .pv-intro .bk2-lead,
+  .pv-intro .pv-wa p {
+    display: none;
+  }
+  .pv-intro .pv-wa {
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .pv-intro .pv-wa .bk2-btn {
+    margin-top: 0;
+  }
+  .pv-facts {
+    grid-auto-flow: row;
+    font-size: 0.875rem;
+  }
+  .pv-book {
+    padding-top: 1.25rem;
+  }
+}
+.pv-minfoot {
+  border-top: 1px solid var(--bk2-line);
+  padding: 1.25rem 0;
+  font-size: 0.8125rem;
+  color: var(--bk2-slate);
+}
+.pv-minfoot .pv-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  align-items: center;
+}
+.pv-minfoot p {
+  margin: 0;
+}
+.pv-minfoot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+/* Times carry AM / PM (a. m. / p. m.), so a button needs more room than three fixed columns give. */
+.bk2.pv .bk2-slots__grid {
+  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+}
+.bk2.pv .bk2-slots button {
+  padding-inline: 0.4rem;
+}

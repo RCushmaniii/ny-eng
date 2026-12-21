@@ -1,0 +1,2610 @@
+/*
+ * Brand Kit 2.0 — base styles and components.   STATUS: PROPOSED, three-page pilot.
+ *
+ * Everything is namespaced `bk2-` and lives under the `.bk2` scope, so loading
+ * this file changes nothing outside a <BrandScope>. Plain CSS on purpose: no
+ * Tailwind utilities, so the same file works in the learning app.
+ *
+ * Order: 1 base · 2 type · 3 layout · 4 actions · 5 shared components ·
+ *        6 course library · 7 course overview · 8 scenario
+ */
+
+@import "./foundations.css";
+
+/* ── 1. Base ─────────────────────────────────────────────────────────────── */
+
+.bk2 {
+  font-family: var(--bk2-font);
+  font-size: var(--bk2-size-body);
+  line-height: var(--bk2-leading-body);
+  color: var(--bk2-text-body);
+  background: var(--bk2-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+.bk2 *,
+.bk2 *::before,
+.bk2 *::after {
+  box-sizing: border-box;
+}
+
+/* The site's global sheet sets a font on headings and (with !important) on
+   buttons. Inside the scope the brand font wins. */
+.bk2 :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--bk2-font);
+  color: var(--bk2-text-heading);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.bk2 :is(button, summary) {
+  font-family: var(--bk2-font) !important;
+}
+
+.bk2 :where(p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+
+/* The global sheet gives blockquotes a rule and a tint. */
+.bk2 blockquote {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-style: normal;
+  quotes: none;
+}
+
+.bk2 :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.bk2 :where(p, li, dd, dt, span) {
+  color: inherit;
+}
+
+.bk2 :where(p) {
+  text-wrap: pretty;
+}
+
+.bk2 a {
+  color: var(--bk2-link);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+.bk2 :where(a):hover {
+  color: var(--bk2-link-hover);
+}
+
+.bk2 strong {
+  font-weight: 700;
+  color: var(--bk2-text-heading);
+}
+
+.bk2 img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.bk2 :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--bk2-focus);
+  outline-offset: 3px;
+  border-radius: var(--bk2-radius-s);
+}
+
+.bk2 .bk2-band--inverse :is(a, button, summary):focus-visible {
+  outline-color: var(--bk2-gold-500);
+}
+
+.bk2-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 2. Type ─────────────────────────────────────────────────────────────── */
+
+.bk2 .bk2-display {
+  font-size: var(--bk2-size-display);
+  line-height: var(--bk2-leading-display);
+  letter-spacing: var(--bk2-tracking-display);
+  font-weight: 800;
+}
+
+.bk2 .bk2-h1 {
+  font-size: var(--bk2-size-h1);
+  line-height: 1.07;
+  letter-spacing: var(--bk2-tracking-display);
+  font-weight: 800;
+}
+
+.bk2 .bk2-h2 {
+  font-size: var(--bk2-size-h2);
+  line-height: var(--bk2-leading-heading);
+  letter-spacing: var(--bk2-tracking-heading);
+  font-weight: 800;
+}
+
+.bk2 .bk2-h3 {
+  font-size: var(--bk2-size-h3);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.bk2 .bk2-h4 {
+  font-size: var(--bk2-size-h4);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.bk2-mark {
+  color: var(--bk2-blue-600);
+}
+
+.bk2-eyebrow {
+  font-size: var(--bk2-size-caption);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: var(--bk2-tracking-label);
+  text-transform: uppercase;
+  color: var(--bk2-blue-600);
+}
+
+.bk2-lead {
+  font-size: var(--bk2-size-lead);
+  line-height: 1.5;
+  color: var(--bk2-text-body);
+}
+
+.bk2-small {
+  font-size: var(--bk2-size-small);
+  line-height: 1.5;
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-caption {
+  font-size: var(--bk2-size-caption);
+  line-height: 1.4;
+  color: var(--bk2-text-secondary);
+}
+
+/* Long-form reading: larger type, longer leading, capped measure. */
+.bk2-prose {
+  max-width: var(--bk2-width-reading);
+  font-size: var(--bk2-size-reading);
+  line-height: var(--bk2-leading-reading);
+}
+
+.bk2-prose > * + * {
+  margin-top: 1.15em;
+}
+
+.bk2-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 3. Layout ───────────────────────────────────────────────────────────── */
+
+.bk2-wrap {
+  width: 100%;
+  max-width: var(--bk2-width-page);
+  margin-inline: auto;
+  padding-inline: var(--bk2-gutter);
+}
+
+.bk2-band {
+  padding-block: var(--bk2-section);
+}
+
+.bk2-band--tight {
+  padding-block: var(--bk2-section-tight);
+}
+
+.bk2-band--tint {
+  background: var(--bk2-bg-tint);
+}
+
+.bk2-band--lavender {
+  background: var(--bk2-bg-tint-alt);
+}
+
+.bk2-band--ruled {
+  border-top: 1px solid var(--bk2-divider);
+}
+
+.bk2-band--inverse {
+  background: var(--bk2-bg-inverse);
+  color: var(--bk2-text-on-inverse-secondary);
+}
+
+.bk2 .bk2-band--inverse :is(h1, h2, h3, h4, strong) {
+  color: var(--bk2-text-on-inverse);
+}
+
+.bk2 .bk2-band--inverse .bk2-eyebrow {
+  color: var(--bk2-gold-500);
+}
+
+/* Section opener: heading with an optional supporting line beside or below it. */
+.bk2-opener {
+  display: grid;
+  gap: var(--bk2-space-4);
+  margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  max-width: 46rem;
+}
+
+.bk2-opener--split {
+  max-width: none;
+}
+
+@media (min-width: 900px) {
+  .bk2-opener--split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--bk2-space-8);
+    align-items: end;
+  }
+}
+
+/* Editorial two-column: a heading that stays put beside longer reading text. */
+.bk2-editorial {
+  display: grid;
+  gap: var(--bk2-space-6);
+}
+
+@media (min-width: 900px) {
+  .bk2-editorial {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--bk2-space-8);
+    align-items: start;
+  }
+
+  .bk2-editorial > :first-child {
+    position: sticky;
+    top: 8rem;
+  }
+}
+
+/* ── 4. Actions ──────────────────────────────────────────────────────────── */
+
+.bk2 .bk2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.6rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--bk2-radius-pill);
+  font-family: var(--bk2-font);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--bk2-duration) var(--bk2-ease),
+    border-color var(--bk2-duration) var(--bk2-ease),
+    color var(--bk2-duration) var(--bk2-ease),
+    transform var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2 .bk2-btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  transition: transform var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2 .bk2-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.bk2 .bk2-btn:active {
+  transform: translateY(1px);
+}
+
+.bk2 .bk2-btn--primary {
+  background: var(--bk2-action-primary);
+  color: var(--bk2-action-primary-text);
+}
+
+.bk2 .bk2-btn--primary:hover {
+  background: var(--bk2-action-primary-hover);
+  color: var(--bk2-action-primary-text);
+}
+
+.bk2 .bk2-btn--secondary {
+  background: var(--bk2-white);
+  border-color: var(--bk2-action-secondary-border);
+  color: var(--bk2-action-secondary-text);
+}
+
+.bk2 .bk2-btn--secondary:hover {
+  background: var(--bk2-action-secondary-hover);
+  border-color: var(--bk2-blue-600);
+  color: var(--bk2-blue-700);
+}
+
+.bk2 .bk2-btn--gold {
+  background: var(--bk2-gold-500);
+  color: var(--bk2-navy-900);
+}
+
+.bk2 .bk2-btn--gold:hover {
+  background: #ffb93d;
+  color: var(--bk2-navy-900);
+}
+
+.bk2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bk2-space-3);
+}
+
+@media (max-width: 479px) {
+  .bk2-actions > .bk2-btn {
+    width: 100%;
+  }
+}
+
+/* Text link with a travelling arrow. */
+.bk2 .bk2-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: var(--bk2-size-small);
+  color: var(--bk2-link);
+  text-decoration: none;
+}
+
+.bk2 .bk2-go svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  transition: transform var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2 a:hover .bk2-go svg,
+.bk2 a.bk2-go:hover svg {
+  transform: translateX(4px);
+}
+
+/* ── 5. Shared components ────────────────────────────────────────────────── */
+
+/* Page introduction — text beside a visual, on the tinted canvas. */
+.bk2-intro {
+  background: var(--bk2-bg-tint);
+  padding-top: var(--bk2-header-clearance);
+  padding-bottom: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+}
+
+.bk2-intro__grid {
+  display: grid;
+  gap: clamp(2rem, 1.2rem + 3vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .bk2-intro__grid {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+  }
+
+  .bk2-intro__grid--visual-wide {
+    grid-template-columns: minmax(0, 10fr) minmax(0, 11fr);
+  }
+}
+
+.bk2-intro__body {
+  display: grid;
+  gap: var(--bk2-space-5);
+  justify-items: start;
+}
+
+.bk2-intro__body .bk2-lead {
+  max-width: 36rem;
+}
+
+/* Course metadata — short verified facts in a ruled row. */
+.bk2-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bk2-space-4) var(--bk2-space-6);
+  padding-top: var(--bk2-space-5);
+  border-top: 1px solid var(--bk2-line-strong);
+  width: 100%;
+}
+
+.bk2-facts > div {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 6.5rem;
+}
+
+.bk2-facts dt {
+  order: 2;
+  font-size: var(--bk2-size-caption);
+  line-height: 1.35;
+  color: var(--bk2-text-secondary);
+  font-weight: 500;
+}
+
+.bk2-facts dd {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bk2-text-heading);
+}
+
+/* Photograph in the brand frame. */
+.bk2-photo {
+  position: relative;
+  border-radius: var(--bk2-radius-l);
+  overflow: hidden;
+  background: var(--bk2-blue-100);
+}
+
+.bk2-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Toned: the photograph is set in the brand's own blue. It sits behind a card
+   as atmosphere, it is never the subject, and one colour keeps unlike pictures
+   in one family. */
+.bk2-photo--toned img {
+  filter: grayscale(1) contrast(1.06) brightness(1.04);
+}
+
+.bk2-photo--toned::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #2b55c9 0%, #16306f 100%);
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+
+/* Persona — who is speaking. An illustrated mark, never a stock face. */
+.bk2-persona {
+  display: flex;
+  align-items: center;
+  gap: var(--bk2-space-3);
+}
+
+.bk2-persona__avatar {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--bk2-navy-900);
+  color: var(--bk2-blue-300);
+  overflow: hidden;
+}
+
+.bk2-persona__avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bk2-persona__name {
+  font-size: var(--bk2-size-small);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--bk2-text-heading);
+}
+
+.bk2-persona__role {
+  font-size: var(--bk2-size-caption);
+  line-height: 1.3;
+  color: var(--bk2-text-secondary);
+}
+
+/* The spoken challenge — a quote card that can sit over a photograph. */
+.bk2-said {
+  display: grid;
+  gap: var(--bk2-space-4);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  background: var(--bk2-surface);
+  border-radius: var(--bk2-radius-m);
+  box-shadow: var(--bk2-shadow-2);
+}
+
+.bk2 .bk2-said__quote {
+  font-size: clamp(1.25rem, 1.05rem + 0.85vw, 1.625rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--bk2-text-heading);
+  text-wrap: balance;
+}
+
+/* Numbered sequence — how something works, in order. */
+.bk2-steps {
+  display: grid;
+  gap: var(--bk2-space-5);
+  counter-reset: bk2-step;
+}
+
+.bk2-steps > li {
+  counter-increment: bk2-step;
+  position: relative;
+  padding-top: var(--bk2-space-5);
+  border-top: 2px solid var(--bk2-line-strong);
+}
+
+.bk2-steps > li::before {
+  content: counter(bk2-step, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--bk2-space-2);
+  font-size: var(--bk2-size-caption);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--bk2-blue-600);
+}
+
+@media (min-width: 720px) {
+  .bk2-steps {
+    grid-template-columns: repeat(var(--bk2-steps, 5), minmax(0, 1fr));
+    gap: var(--bk2-space-5);
+  }
+}
+
+@media (max-width: 719px) {
+  .bk2-steps > li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    column-gap: var(--bk2-space-3);
+    padding-top: var(--bk2-space-4);
+  }
+
+  .bk2-steps > li::before {
+    grid-row: span 2;
+    margin: 0.2rem 0 0;
+  }
+}
+
+/* Callout — instruction or feedback. One tone per message. */
+.bk2-callout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--bk2-space-3);
+  padding: var(--bk2-space-4) var(--bk2-space-5);
+  border-radius: var(--bk2-radius-m);
+  background: var(--bk2-info-bg);
+  color: var(--bk2-text-body);
+  font-size: var(--bk2-size-small);
+  line-height: 1.5;
+}
+
+.bk2-callout svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  color: var(--bk2-info-text);
+}
+
+.bk2-callout[data-tone="success"] {
+  background: var(--bk2-success-bg);
+}
+
+.bk2-callout[data-tone="success"] svg {
+  color: var(--bk2-success-text);
+}
+
+.bk2-callout[data-tone="warning"] {
+  background: var(--bk2-warning-bg);
+}
+
+.bk2-callout[data-tone="warning"] svg {
+  color: var(--bk2-warning-text);
+}
+
+.bk2-callout[data-tone="error"] {
+  background: var(--bk2-error-bg);
+}
+
+.bk2-callout[data-tone="error"] svg {
+  color: var(--bk2-error-text);
+}
+
+/* Questions and answers — native disclosure, no script. */
+.bk2-faq {
+  border-top: 1px solid var(--bk2-line-strong);
+}
+
+.bk2-faq details {
+  border-bottom: 1px solid var(--bk2-line-strong);
+}
+
+.bk2-faq summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bk2-space-5);
+  padding: var(--bk2-space-5) 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--bk2-size-h4);
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--bk2-text-heading);
+}
+
+.bk2-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.bk2-faq summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.3rem;
+  border-right: 2px solid var(--bk2-blue-600);
+  border-bottom: 2px solid var(--bk2-blue-600);
+  transform: rotate(45deg);
+  transition: transform var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2-faq details[open] summary::after {
+  transform: translateY(0.3rem) rotate(225deg);
+}
+
+.bk2-faq summary:hover {
+  color: var(--bk2-blue-700);
+}
+
+.bk2-faq details > p {
+  max-width: var(--bk2-width-reading);
+  padding-bottom: var(--bk2-space-5);
+  color: var(--bk2-text-body);
+}
+
+/* Contextual navigation — previous and next. */
+.bk2-pager {
+  display: grid;
+  gap: var(--bk2-space-4);
+}
+
+@media (min-width: 720px) {
+  .bk2-pager {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bk2 .bk2-pager__link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--bk2-space-4);
+  min-height: 5.5rem;
+  padding: var(--bk2-space-5);
+  border: 1.5px solid var(--bk2-line-strong);
+  border-radius: var(--bk2-radius-m);
+  background: var(--bk2-surface);
+  color: var(--bk2-text-heading);
+  text-decoration: none;
+  transition:
+    border-color var(--bk2-duration) var(--bk2-ease),
+    background-color var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2 .bk2-pager__link:hover {
+  border-color: var(--bk2-blue-600);
+  background: var(--bk2-ice);
+}
+
+.bk2 .bk2-pager__link--next {
+  grid-template-columns: 1fr auto;
+  background: var(--bk2-blue-600);
+  border-color: var(--bk2-blue-600);
+  color: var(--bk2-white);
+}
+
+.bk2 .bk2-pager__link--next:hover {
+  background: var(--bk2-blue-700);
+  border-color: var(--bk2-blue-700);
+  color: var(--bk2-white);
+}
+
+.bk2-pager__link svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.bk2-pager__label {
+  display: block;
+  font-size: var(--bk2-size-caption);
+  font-weight: 700;
+  letter-spacing: var(--bk2-tracking-label);
+  text-transform: uppercase;
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-pager__link--next .bk2-pager__label {
+  color: var(--bk2-blue-100);
+}
+
+.bk2-pager__title {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--bk2-size-h4);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Audio — a labelled control with a visible playing state. */
+.bk2 .bk2-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.4rem 0.5rem 0.5rem;
+  border: 1.5px solid var(--bk2-blue-600);
+  border-radius: var(--bk2-radius-pill);
+  background: var(--bk2-white);
+  color: var(--bk2-blue-700);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--bk2-duration) var(--bk2-ease),
+    color var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2 .bk2-listen:hover {
+  background: var(--bk2-ice);
+}
+
+.bk2-listen__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--bk2-blue-600);
+  color: var(--bk2-white);
+}
+
+.bk2 .bk2-listen[data-state="playing"] {
+  background: var(--bk2-blue-600);
+  color: var(--bk2-white);
+}
+
+.bk2-listen[data-state="playing"] .bk2-listen__icon {
+  background: var(--bk2-white);
+  color: var(--bk2-blue-600);
+}
+
+.bk2-listen__bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 1rem;
+}
+
+.bk2-listen__bars i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  animation: bk2-bars 0.9s ease-in-out infinite;
+}
+
+.bk2-listen__bars i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.bk2-listen__bars i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes bk2-bars {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.bk2-listen__spin {
+  animation: bk2-spin 0.8s linear infinite;
+}
+
+@keyframes bk2-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk2-listen__bars i {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+
+  .bk2-listen__bars i:nth-child(2) {
+    transform: scaleY(1);
+  }
+
+  .bk2 .bk2-btn:hover svg,
+  .bk2 a:hover .bk2-go svg {
+    transform: none;
+  }
+}
+
+/* ── 6. Course library ───────────────────────────────────────────────────── */
+
+/* Level path — five steps up, one hue getting deeper. */
+.bk2-levels {
+  display: grid;
+  gap: var(--bk2-space-3);
+}
+
+.bk2-levels__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bk2-space-4);
+  margin-bottom: var(--bk2-space-2);
+}
+
+.bk2-levels__list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.bk2 .bk2-level {
+  display: grid;
+  grid-template-columns: 4.75rem 1fr auto;
+  align-items: center;
+  gap: var(--bk2-space-4);
+  min-height: 4.25rem;
+  padding: 0.5rem var(--bk2-space-4) 0.5rem 0.5rem;
+  border-radius: var(--bk2-radius-m);
+  background: var(--bk2-surface);
+  box-shadow: var(--bk2-shadow-1);
+  color: var(--bk2-text-heading);
+  text-decoration: none;
+  transition:
+    transform var(--bk2-duration) var(--bk2-ease),
+    box-shadow var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2 .bk2-level:hover {
+  transform: translateX(4px);
+  box-shadow: var(--bk2-shadow-2);
+  color: var(--bk2-text-heading);
+}
+
+@media (min-width: 1000px) {
+  /* The staircase: each level starts a little further in. */
+  .bk2-level:nth-child(1) {
+    margin-right: 4.5rem;
+  }
+  .bk2-level:nth-child(2) {
+    margin-left: 1.125rem;
+    margin-right: 3.375rem;
+  }
+  .bk2-level:nth-child(3) {
+    margin-left: 2.25rem;
+    margin-right: 2.25rem;
+  }
+  .bk2-level:nth-child(4) {
+    margin-left: 3.375rem;
+    margin-right: 1.125rem;
+  }
+  .bk2-level:nth-child(5) {
+    margin-left: 4.5rem;
+  }
+}
+
+.bk2-level__code,
+.bk2-course__code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  border-radius: 0.625rem;
+  background: var(--bk2-level-bg, var(--bk2-blue-100));
+  color: var(--bk2-level-fg, var(--bk2-navy-900));
+}
+
+.bk2-level__code {
+  align-self: stretch;
+  min-height: 3.25rem;
+  font-size: 1.125rem;
+}
+
+/* One hue, five depths. The level number sets the depth. */
+.bk2 [data-level="1"] {
+  --bk2-level-bg: var(--bk2-blue-100);
+  --bk2-level-fg: var(--bk2-blue-700);
+}
+.bk2 [data-level="2"] {
+  --bk2-level-bg: var(--bk2-blue-200);
+  --bk2-level-fg: var(--bk2-navy-900);
+}
+.bk2 [data-level="3"] {
+  --bk2-level-bg: var(--bk2-blue-500);
+  --bk2-level-fg: var(--bk2-white);
+}
+.bk2 [data-level="4"] {
+  --bk2-level-bg: var(--bk2-blue-600);
+  --bk2-level-fg: var(--bk2-white);
+}
+.bk2 [data-level="5"] {
+  --bk2-level-bg: var(--bk2-navy-900);
+  --bk2-level-fg: var(--bk2-gold-500);
+}
+
+/* Interactive Blue carries white text only at large bold sizes. */
+.bk2 [data-level="3"] .bk2-level__code,
+.bk2 [data-level="3"] .bk2-course__code {
+  background: #2f62f0;
+}
+
+.bk2-level__name {
+  display: block;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bk2-level__sub {
+  display: block;
+  font-size: var(--bk2-size-small);
+  line-height: 1.35;
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-level svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--bk2-blue-600);
+}
+
+/* Leveled course — one wide row per level. */
+.bk2-courses {
+  border-top: 1px solid var(--bk2-line-strong);
+}
+
+.bk2-course {
+  display: grid;
+  gap: var(--bk2-space-5);
+  padding-block: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  border-bottom: 1px solid var(--bk2-line-strong);
+}
+
+@media (min-width: 900px) {
+  .bk2-course {
+    grid-template-columns: 7.5rem minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 0.5rem + 2.6vw, 3.5rem);
+    align-items: start;
+  }
+}
+
+.bk2-course__level {
+  display: flex;
+  align-items: center;
+  gap: var(--bk2-space-4);
+}
+
+@media (min-width: 900px) {
+  .bk2-course__level {
+    display: grid;
+    gap: var(--bk2-space-3);
+  }
+}
+
+.bk2-course__code {
+  width: 7.5rem;
+  height: 5.5rem;
+  font-size: 2rem;
+  flex: none;
+}
+
+@media (max-width: 899px) {
+  .bk2-course__code {
+    width: 5.5rem;
+    height: 3.75rem;
+    font-size: 1.375rem;
+  }
+}
+
+.bk2-course__main {
+  display: grid;
+  gap: var(--bk2-space-3);
+  justify-items: start;
+}
+
+.bk2 .bk2-course__title a {
+  color: var(--bk2-text-heading);
+  text-decoration: none;
+}
+
+.bk2 .bk2-course__title a:hover {
+  color: var(--bk2-blue-600);
+}
+
+.bk2-course__tagline {
+  font-size: var(--bk2-size-lead);
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--bk2-blue-700);
+}
+
+.bk2-course__side {
+  display: grid;
+  gap: var(--bk2-space-5);
+  justify-items: start;
+}
+
+/* Learning outcomes — a plain checked list. */
+.bk2-outcomes {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.bk2-outcomes li {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.6rem;
+  font-size: var(--bk2-size-small);
+  line-height: 1.45;
+  color: var(--bk2-text-body);
+}
+
+.bk2-outcomes svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15rem;
+  color: var(--bk2-green-500);
+}
+
+.bk2-band--inverse .bk2-outcomes li {
+  color: var(--bk2-text-on-inverse-secondary);
+}
+
+.bk2-band--inverse .bk2-outcomes svg {
+  color: var(--bk2-gold-500);
+}
+
+/* Inline metadata: "10 units + final exam · About 10 hours · Free". */
+.bk2-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  /* The separator sits in each item's left padding, and the list is pulled
+     left by the same amount and clipped: a separator that would begin a
+     wrapped line falls outside the box. */
+  margin-left: -1.4rem;
+  clip-path: inset(0 0 0 1.4rem);
+  font-size: var(--bk2-size-caption);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-meta > li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.bk2-meta > li::before {
+  content: "·";
+  position: absolute;
+  left: 0.55rem;
+  color: var(--bk2-line-strong);
+}
+
+/* Featured master class — photograph and pitch side by side. */
+.bk2-feature {
+  display: grid;
+  border-radius: var(--bk2-radius-l);
+  overflow: hidden;
+  background: var(--bk2-navy-900);
+  color: var(--bk2-text-on-inverse-secondary);
+}
+
+@media (min-width: 900px) {
+  .bk2-feature {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+/* The left half shows a real exchange from the class, not a photograph. */
+.bk2-feature__scene {
+  display: grid;
+  align-content: center;
+  padding: clamp(1.25rem, 0.9rem + 2vw, 2.75rem);
+  background: var(--bk2-navy-800);
+}
+
+.bk2-feature__scene .bk2-said {
+  box-shadow: 0 18px 44px rgb(4 10 28 / 0.4);
+}
+
+.bk2-feature__body {
+  display: grid;
+  gap: var(--bk2-space-4);
+  justify-items: start;
+  align-content: center;
+  padding: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
+}
+
+.bk2 .bk2-feature :is(h3, strong) {
+  color: var(--bk2-white);
+}
+
+.bk2 .bk2-feature .bk2-eyebrow {
+  color: var(--bk2-gold-500);
+}
+
+.bk2 .bk2-feature .bk2-outcomes li {
+  color: var(--bk2-text-on-inverse-secondary);
+}
+
+.bk2 .bk2-feature .bk2-outcomes svg {
+  color: var(--bk2-gold-500);
+}
+
+.bk2 .bk2-feature .bk2-meta {
+  color: var(--bk2-text-on-inverse-secondary);
+}
+
+.bk2-feature__tagline {
+  font-size: var(--bk2-size-lead);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--bk2-blue-300);
+}
+
+/* Master class card — the language is the picture. */
+.bk2-classes {
+  display: grid;
+  gap: var(--bk2-space-5);
+  margin-top: var(--bk2-space-5);
+}
+
+@media (min-width: 720px) {
+  .bk2-classes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .bk2-classes {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .bk2-classes > * {
+    grid-column: span 2;
+  }
+
+  /* Seven cards: a row of three, then a row of four narrower ones would crowd.
+     Rows of 3 · 2 · 2 keep every card wide enough to read. */
+  .bk2-classes > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+.bk2 .bk2-class {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border: 1px solid var(--bk2-line);
+  border-radius: var(--bk2-radius-m);
+  background: var(--bk2-surface);
+  color: var(--bk2-text-body);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    border-color var(--bk2-duration) var(--bk2-ease),
+    box-shadow var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2 .bk2-class:hover {
+  border-color: var(--bk2-blue-600);
+  box-shadow: var(--bk2-shadow-2);
+  color: var(--bk2-text-body);
+}
+
+/* The specimen: one real piece of language from the course. */
+.bk2-class__specimen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 0.35rem 0.7rem;
+  min-height: 7.5rem;
+  padding: var(--bk2-space-5);
+  background: var(--bk2-ice);
+  border-bottom: 1px solid var(--bk2-line);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--bk2-navy-900);
+}
+
+.bk2-class__specimen s {
+  color: var(--bk2-slate);
+  font-weight: 600;
+  text-decoration-color: var(--bk2-red-600);
+  text-decoration-thickness: 2px;
+}
+
+.bk2-class__specimen b {
+  font-weight: 800;
+  color: var(--bk2-blue-600);
+}
+
+.bk2-class__specimen i {
+  font-style: normal;
+  color: var(--bk2-line-strong);
+}
+
+.bk2-class__body {
+  display: grid;
+  gap: var(--bk2-space-3);
+  align-content: start;
+  padding: var(--bk2-space-5);
+}
+
+.bk2-class__tagline {
+  font-weight: 600;
+  color: var(--bk2-blue-700);
+  line-height: 1.35;
+}
+
+.bk2-class__desc {
+  font-size: var(--bk2-size-small);
+  line-height: 1.55;
+}
+
+.bk2-class__foot {
+  display: grid;
+  gap: var(--bk2-space-2);
+  margin-top: auto;
+  padding: var(--bk2-space-4) var(--bk2-space-5);
+  border-top: 1px solid var(--bk2-line);
+}
+
+/* Chooser — "if this is you, take this". */
+.bk2-chooser {
+  display: grid;
+  border-top: 1px solid var(--bk2-line-strong);
+}
+
+@media (min-width: 900px) {
+  .bk2-chooser {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--bk2-space-8);
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--bk2-rows, 7), auto);
+  }
+}
+
+.bk2 .bk2-chooser__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--bk2-space-4);
+  min-height: 4.5rem;
+  height: 100%;
+  padding: var(--bk2-space-4) 0;
+  border-bottom: 1px solid var(--bk2-line-strong);
+  color: var(--bk2-text-body);
+  text-decoration: none;
+}
+
+.bk2-chooser__if {
+  display: block;
+  line-height: 1.4;
+}
+
+.bk2-chooser__then {
+  display: block;
+  margin-top: 0.15rem;
+  font-weight: 700;
+  color: var(--bk2-blue-600);
+}
+
+.bk2-chooser__row svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--bk2-blue-600);
+  transition: transform var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2 .bk2-chooser__row:hover {
+  color: var(--bk2-text-heading);
+}
+
+.bk2 .bk2-chooser__row:hover svg {
+  transform: translateX(4px);
+}
+
+/* Teacher and client voices. */
+.bk2-teacher {
+  display: grid;
+  gap: var(--bk2-space-6);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .bk2-teacher {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--bk2-space-8);
+  }
+}
+
+.bk2-teacher__photo {
+  aspect-ratio: 4 / 5;
+  max-width: 22rem;
+}
+
+.bk2-teacher__photo img {
+  object-position: 50% 20%;
+}
+
+.bk2-voices {
+  display: grid;
+  gap: var(--bk2-space-6);
+  margin-top: var(--bk2-space-6);
+}
+
+.bk2-voice {
+  display: grid;
+  gap: var(--bk2-space-3);
+  padding-left: var(--bk2-space-5);
+  border-left: 3px solid var(--bk2-gold-500);
+}
+
+.bk2-voice blockquote {
+  font-size: var(--bk2-size-reading);
+  line-height: 1.55;
+  color: var(--bk2-text-heading);
+}
+
+.bk2-voice figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--bk2-space-3);
+  font-size: var(--bk2-size-small);
+  line-height: 1.3;
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-voice figcaption img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ── 7. Course overview ──────────────────────────────────────────────────── */
+
+/* Photograph with a real excerpt from the course laid over it. */
+.bk2-stage {
+  position: relative;
+  display: grid;
+}
+
+.bk2-stage .bk2-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.bk2-stage__card {
+  position: relative;
+  z-index: 1;
+  margin: -3.5rem var(--bk2-space-4) 0;
+}
+
+@media (min-width: 1000px) {
+  .bk2-stage {
+    padding-bottom: 3.5rem;
+    padding-left: 2.5rem;
+  }
+
+  .bk2-stage__card {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(27rem, 84%);
+    margin: 0;
+  }
+
+  /* A taller card hangs further below the photograph, so it covers less of it. */
+  .bk2-stage--deep {
+    padding-bottom: 11.5rem;
+  }
+}
+
+.bk2-excerpt {
+  display: grid;
+  gap: var(--bk2-space-3);
+  padding-top: var(--bk2-space-4);
+  border-top: 1px solid var(--bk2-line);
+}
+
+.bk2-excerpt__label {
+  font-size: var(--bk2-size-caption);
+  font-weight: 700;
+  letter-spacing: var(--bk2-tracking-label);
+  text-transform: uppercase;
+  color: var(--bk2-green-700);
+}
+
+.bk2-excerpt__line {
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--bk2-text-heading);
+}
+
+/* Thesis — three words, in order. */
+.bk2-thesis {
+  display: grid;
+  gap: clamp(2rem, 1.2rem + 3vw, 4rem);
+}
+
+@media (min-width: 900px) {
+  .bk2-thesis {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+  }
+}
+
+.bk2-thesis__flow {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.bk2-thesis__flow li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--bk2-space-4);
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: var(--bk2-tracking-display);
+  color: var(--bk2-white);
+}
+
+.bk2-thesis__flow li span {
+  flex: none;
+  width: 2.5rem;
+  font-size: var(--bk2-size-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bk2-gold-500);
+}
+
+.bk2-thesis__flow li:nth-child(2) {
+  color: var(--bk2-blue-300);
+}
+
+.bk2-thesis__flow li:nth-child(3) {
+  color: #6f8fe6;
+}
+
+/* Contrast — two ways of answering, as a table without the furniture. */
+.bk2-contrast {
+  display: grid;
+  gap: var(--bk2-space-6);
+}
+
+@media (min-width: 800px) {
+  .bk2-contrast {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .bk2-contrast > * {
+    padding-inline: clamp(1.5rem, 0.5rem + 3vw, 3.5rem);
+  }
+
+  .bk2-contrast > :first-child {
+    padding-left: 0;
+    border-right: 1px solid var(--bk2-line-strong);
+  }
+
+  .bk2-contrast > :last-child {
+    padding-right: 0;
+  }
+}
+
+.bk2-contrast__col {
+  display: grid;
+  gap: var(--bk2-space-4);
+  align-content: start;
+}
+
+.bk2-contrast__col ul {
+  display: grid;
+  gap: var(--bk2-space-3);
+}
+
+.bk2-contrast__col li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: var(--bk2-space-3);
+  font-size: var(--bk2-size-reading);
+  line-height: 1.45;
+}
+
+.bk2-contrast__col svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+}
+
+.bk2-contrast__col--weak {
+  color: var(--bk2-text-secondary);
+}
+
+.bk2 .bk2-contrast__col--weak h3 {
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-contrast__col--weak svg {
+  color: var(--bk2-red-600);
+}
+
+.bk2-contrast__col--strong li {
+  color: var(--bk2-text-heading);
+  font-weight: 600;
+}
+
+.bk2-contrast__col--strong svg {
+  color: var(--bk2-green-500);
+}
+
+/* Who it is for — four lines, the second verb is the point. */
+.bk2-symptoms {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.bk2-symptoms li {
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--bk2-slate);
+}
+
+.bk2-symptoms li b {
+  font-weight: 800;
+  color: var(--bk2-navy-900);
+}
+
+/* Curriculum — numbered professional situations. */
+.bk2-scenarios {
+  display: grid;
+  border-top: 1px solid var(--bk2-line-strong);
+}
+
+@media (min-width: 900px) {
+  .bk2-scenarios {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--bk2-space-8);
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--bk2-rows, 5), auto);
+  }
+}
+
+.bk2 .bk2-scenario {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: start;
+  gap: var(--bk2-space-4);
+  padding: var(--bk2-space-5) 0;
+  border-bottom: 1px solid var(--bk2-line-strong);
+  color: var(--bk2-text-body);
+  text-decoration: none;
+}
+
+.bk2-scenario__n {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--bk2-blue-600);
+}
+
+.bk2-scenario__setting {
+  display: block;
+  font-size: var(--bk2-size-caption);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-scenario__title {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--bk2-size-h4);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--bk2-text-heading);
+}
+
+.bk2-scenario__challenge {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--bk2-size-small);
+  line-height: 1.45;
+}
+
+.bk2-scenario svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.4rem;
+  color: var(--bk2-blue-600);
+  transition: transform var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2 a.bk2-scenario:hover .bk2-scenario__title {
+  color: var(--bk2-blue-600);
+}
+
+.bk2 a.bk2-scenario:hover svg {
+  transform: translateX(4px);
+}
+
+.bk2-scenario[aria-disabled="true"] {
+  opacity: 0.6;
+}
+
+/* Reflex drill — the numbers are the pitch. */
+.bk2-drill {
+  display: grid;
+  gap: var(--bk2-space-6);
+  padding: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem);
+  border-radius: var(--bk2-radius-l);
+  background: var(--bk2-navy-900);
+  color: var(--bk2-text-on-inverse-secondary);
+}
+
+@media (min-width: 900px) {
+  .bk2-drill {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: var(--bk2-space-8);
+    align-items: center;
+  }
+}
+
+.bk2 .bk2-drill :is(h2, h3) {
+  color: var(--bk2-white);
+}
+
+.bk2 .bk2-drill .bk2-eyebrow {
+  color: var(--bk2-gold-500);
+}
+
+.bk2-drill__body {
+  display: grid;
+  gap: var(--bk2-space-4);
+  justify-items: start;
+}
+
+.bk2-drill__figures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--bk2-space-4);
+}
+
+.bk2-drill__figures > div {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: var(--bk2-space-4);
+  border-top: 2px solid var(--bk2-navy-700);
+}
+
+.bk2-drill__figures dd {
+  font-size: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--bk2-white);
+}
+
+.bk2-drill__figures dt {
+  order: 2;
+  font-size: var(--bk2-size-small);
+  line-height: 1.3;
+  color: var(--bk2-text-on-inverse-secondary);
+}
+
+/* Companion resources — quiet linked rows. */
+.bk2-resources {
+  display: grid;
+  gap: var(--bk2-space-5);
+  margin-top: var(--bk2-space-6);
+}
+
+@media (min-width: 800px) {
+  .bk2-resources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.bk2 .bk2-resource {
+  display: grid;
+  gap: var(--bk2-space-3);
+  align-content: start;
+  justify-items: start;
+  padding-top: var(--bk2-space-5);
+  border-top: 2px solid var(--bk2-navy-900);
+  color: var(--bk2-text-body);
+  text-decoration: none;
+}
+
+.bk2 .bk2-resource:hover h3 {
+  color: var(--bk2-blue-600);
+}
+
+.bk2 .bk2-resource p {
+  font-size: var(--bk2-size-small);
+  line-height: 1.55;
+}
+
+/* ── 8. Scenario ─────────────────────────────────────────────────────────── */
+
+.bk2-scn-hero {
+  background: var(--bk2-bg-tint);
+  padding-top: var(--bk2-header-clearance);
+  padding-bottom: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+}
+
+.bk2-scn-hero__grid {
+  display: grid;
+  gap: clamp(2rem, 1.2rem + 3vw, 4rem);
+}
+
+@media (min-width: 1000px) {
+  .bk2-scn-hero__grid {
+    grid-template-columns: minmax(0, 10fr) minmax(0, 11fr);
+    align-items: center;
+  }
+}
+
+.bk2-scn-hero__body {
+  display: grid;
+  gap: var(--bk2-space-5);
+  justify-items: start;
+}
+
+/* Position and progress: where this scenario sits among the ten. */
+.bk2-rail {
+  display: grid;
+  gap: var(--bk2-space-3);
+  width: 100%;
+  max-width: 30rem;
+}
+
+.bk2-rail__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+  font-size: var(--bk2-size-small);
+  font-weight: 600;
+  color: var(--bk2-text-secondary);
+}
+
+.bk2 .bk2-rail__label a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bk2 .bk2-rail__label a:hover {
+  text-decoration: underline;
+}
+
+.bk2-rail__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+}
+
+/* Each segment is a 24px-tall target with a 6px visible bar. */
+.bk2 .bk2-rail__track a {
+  position: relative;
+  display: block;
+  height: 1.5rem;
+}
+
+.bk2-rail__track a::before {
+  content: "";
+  position: absolute;
+  inset: 9px 0;
+  border-radius: 3px;
+  /* 3:1 against the tinted canvas, so an unvisited segment is still visible. */
+  background: #6f87cc;
+  transition: background-color var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2-rail__track a:hover::before {
+  background: var(--bk2-blue-700);
+}
+
+.bk2-rail__track a[aria-current="page"]::before {
+  inset: 6px 0;
+  background: var(--bk2-navy-900);
+}
+
+.bk2-scn-hero__sub {
+  font-size: var(--bk2-size-lead);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--bk2-blue-700);
+}
+
+.bk2-scn-hero__setup {
+  max-width: 34rem;
+  font-size: var(--bk2-size-reading);
+  line-height: 1.6;
+}
+
+/* The stakes — the two numbers the room is looking at. */
+.bk2-stakes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bk2-space-5) var(--bk2-space-7);
+  padding-top: var(--bk2-space-5);
+  border-top: 1px solid var(--bk2-line-strong);
+  width: 100%;
+  max-width: 34rem;
+}
+
+.bk2-stakes > div {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  max-width: 15rem;
+}
+
+.bk2-stakes dd {
+  white-space: nowrap;
+  font-size: clamp(2rem, 1.55rem + 1.9vw, 3rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--bk2-navy-900);
+}
+
+.bk2-stakes dt {
+  order: 2;
+  font-size: var(--bk2-size-small);
+  line-height: 1.35;
+  color: var(--bk2-text-secondary);
+}
+
+/* Below the two-column layout the question comes before the figures, so a phone
+   shows the challenge on its first screen. The photograph becomes a short strip. */
+@media (max-width: 999.98px) {
+  .bk2-scn-hero__grid {
+    gap: var(--bk2-space-5);
+  }
+
+  .bk2-scn-hero__body {
+    display: contents;
+  }
+
+  .bk2-scn-hero__grid > .bk2-stage {
+    order: 1;
+  }
+
+  .bk2-scn-hero__grid .bk2-stakes {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bk2-space-5);
+    max-width: none;
+  }
+
+  .bk2-scn-hero__grid .bk2-photo {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+/* The pause — the learner answers before reading on. */
+.bk2-pause {
+  display: grid;
+  gap: var(--bk2-space-5);
+  justify-items: center;
+  text-align: center;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+/* Reveal — native disclosure, styled as the primary action. Everything that
+   gives the answer away (both replies, the analysis, the practice prompt) is
+   inside it, so a learner who has not answered yet cannot read ahead. */
+.bk2-pause-band {
+  padding-bottom: var(--bk2-space-6);
+}
+
+.bk2-reveal > summary {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--bk2-gutter) var(--bk2-section);
+  list-style: none;
+  cursor: pointer;
+}
+
+.bk2-reveal[open] > summary {
+  padding-bottom: var(--bk2-space-7);
+}
+
+.bk2-reveal > summary:focus-visible {
+  outline: none;
+}
+
+.bk2-reveal > summary:focus-visible .bk2-btn {
+  outline: 3px solid var(--bk2-focus);
+  outline-offset: 3px;
+}
+
+.bk2 .bk2-reveal__first {
+  padding-top: 0;
+}
+
+.bk2-reveal > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bk2-reveal > summary .bk2-btn svg {
+  transition: transform var(--bk2-duration) var(--bk2-ease);
+}
+
+.bk2-reveal[open] > summary .bk2-btn svg {
+  transform: rotate(180deg);
+}
+
+.bk2-reveal > summary .bk2-btn:hover svg {
+  transform: translateY(2px);
+}
+
+.bk2-reveal[open] > summary .bk2-btn:hover svg {
+  transform: rotate(180deg);
+}
+
+.bk2-reveal__when-open,
+.bk2-reveal[open] .bk2-reveal__when-closed {
+  display: none;
+}
+
+.bk2-reveal[open] .bk2-reveal__when-open {
+  display: inline;
+}
+
+/* Weak answer beside model answer. */
+.bk2-compare {
+  display: grid;
+  gap: var(--bk2-space-6);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .bk2-compare {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--bk2-space-7);
+  }
+}
+
+.bk2-answer {
+  display: grid;
+  gap: var(--bk2-space-4);
+}
+
+.bk2-answer__head {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.bk2-answer__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--bk2-size-caption);
+  font-weight: 700;
+  letter-spacing: var(--bk2-tracking-label);
+  text-transform: uppercase;
+}
+
+.bk2-answer__tag svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.bk2-answer--weak .bk2-answer__tag {
+  color: var(--bk2-red-600);
+}
+
+.bk2-answer--model .bk2-answer__tag {
+  color: var(--bk2-green-700);
+}
+
+/* The weak answer is deliberately quiet: grey, lighter, and silent. */
+.bk2-answer--weak .bk2-answer__text {
+  padding: var(--bk2-space-5);
+  border-radius: var(--bk2-radius-m);
+  background: var(--bk2-surface-muted);
+  border: 1px dashed var(--bk2-line-strong);
+  font-size: var(--bk2-size-reading);
+  line-height: 1.6;
+  color: var(--bk2-slate);
+}
+
+.bk2-answer--model .bk2-answer__panel {
+  display: grid;
+  gap: var(--bk2-space-5);
+  padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  border-radius: var(--bk2-radius-l);
+  background: var(--bk2-surface);
+  border: 1px solid var(--bk2-line);
+  border-top: 4px solid var(--bk2-blue-600);
+  box-shadow: var(--bk2-shadow-2);
+}
+
+/* The model reply, broken into its moves. */
+.bk2-moves {
+  display: grid;
+  gap: var(--bk2-space-5);
+}
+
+.bk2-moves li {
+  display: grid;
+  gap: 0.3rem;
+}
+
+@media (min-width: 640px) {
+  .bk2-moves li {
+    grid-template-columns: 7.5rem 1fr;
+    gap: var(--bk2-space-4);
+    align-items: baseline;
+  }
+}
+
+.bk2-moves__label {
+  font-size: var(--bk2-size-caption);
+  font-weight: 700;
+  letter-spacing: var(--bk2-tracking-label);
+  text-transform: uppercase;
+  color: var(--bk2-blue-600);
+}
+
+.bk2-moves__text {
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--bk2-text-heading);
+}
+
+.bk2-moves__text > span:not(:only-child) {
+  display: block;
+}
+
+.bk2-moves__text > span:not(:only-child) + span {
+  margin-top: 0.5rem;
+}
+
+.bk2-moves li:first-child .bk2-moves__text {
+  font-weight: 800;
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.bk2-answer__plain {
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--bk2-text-heading);
+}
+
+.bk2-answer__audio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bk2-space-3) var(--bk2-space-4);
+  padding-top: var(--bk2-space-5);
+  border-top: 1px solid var(--bk2-line);
+}
+
+/* Communication strategy — numbered, no boxes. */
+.bk2-strategy {
+  display: grid;
+  gap: var(--bk2-space-6) var(--bk2-space-8);
+  counter-reset: bk2-point;
+}
+
+@media (min-width: 800px) {
+  .bk2-strategy {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bk2-strategy li {
+  counter-increment: bk2-point;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: var(--bk2-space-4);
+  padding-top: var(--bk2-space-5);
+  border-top: 1px solid var(--bk2-line-strong);
+  font-size: var(--bk2-size-reading);
+  line-height: 1.55;
+}
+
+.bk2-strategy li::before {
+  content: counter(bk2-point);
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--bk2-blue-600);
+}
+
+/* Your turn — the one dark moment on the page. */
+.bk2-turn {
+  display: grid;
+  gap: clamp(2rem, 1.2rem + 3vw, 4rem);
+}
+
+@media (min-width: 900px) {
+  .bk2-turn {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+
+.bk2-turn__body {
+  display: grid;
+  gap: var(--bk2-space-5);
+}
+
+.bk2 .bk2-turn__prompt {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--bk2-white);
+}
+
+.bk2-turn__starter {
+  display: grid;
+  gap: var(--bk2-space-2);
+  padding-left: var(--bk2-space-5);
+  border-left: 3px solid var(--bk2-gold-500);
+}
+
+.bk2-turn__starter p:last-child {
+  font-size: var(--bk2-size-reading);
+  line-height: 1.5;
+  color: var(--bk2-white);
+}
+
+.bk2-rounds {
+  display: grid;
+  gap: 0;
+  counter-reset: bk2-round;
+}
+
+.bk2-rounds li {
+  counter-increment: bk2-round;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  align-items: baseline;
+  gap: var(--bk2-space-4);
+  padding: var(--bk2-space-4) 0;
+  border-top: 1px solid var(--bk2-navy-700);
+}
+
+.bk2-rounds li:last-child {
+  border-bottom: 1px solid var(--bk2-navy-700);
+}
+
+.bk2-rounds li::before {
+  content: counter(bk2-round);
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--bk2-blue-300);
+}
+
+.bk2-rounds b {
+  display: block;
+  font-size: var(--bk2-size-h3);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--bk2-white);
+}
+
+.bk2-rounds span {
+  font-size: var(--bk2-size-small);
+}
+
+/* Closing navigation. */
+.bk2-next-up {
+  display: grid;
+  gap: var(--bk2-space-6);
+}
+
+.bk2-next-up__aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bk2-space-4);
+  padding-top: var(--bk2-space-5);
+  border-top: 1px solid var(--bk2-line-strong);
+}
+
+/* ── 9. Small screens: keep the scroll short ─────────────────────────────── */
+
+@media (max-width: 719px) {
+  /* The outcome lists repeat what the course page itself opens with. On a
+     phone the row keeps its promise, its length and its button. */
+  .bk2-course__side .bk2-outcomes,
+  .bk2-class__desc {
+    display: none;
+  }
+
+  .bk2-course {
+    gap: var(--bk2-space-4);
+  }
+
+  .bk2-course__side {
+    gap: var(--bk2-space-4);
+  }
+
+  .bk2-levels__title {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .bk2-class__specimen {
+    min-height: 4.75rem;
+    padding-block: var(--bk2-space-4);
+  }
+}
+
+/* A quiet next step under a section heading, so a left column is never empty. */
+.bk2-aside-next {
+  display: grid;
+  gap: var(--bk2-space-3);
+  justify-items: start;
+  margin-top: var(--bk2-space-5);
+  font-size: var(--bk2-size-small);
+  color: var(--bk2-text-secondary);
+}
+
+/* Essay — one reading column, for a section that is an argument and not a list. */
+.bk2-essay {
+  max-width: var(--bk2-width-reading);
+  margin-inline: auto;
+}
+
+.bk2-essay > h2 {
+  margin-bottom: var(--bk2-space-5);
+}
+
+@media (max-width: 719px) {
+  .bk2-actions--stack .bk2-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ── 10. Roles on dark surfaces, links, anchors, motion ──────────────────── */
+
+/* A dark surface re-maps the text roles once, so every component placed on it
+   is legible without its own override. */
+.bk2 :is(.bk2-band--inverse, .bk2-feature, .bk2-drill) {
+  --bk2-text-heading: var(--bk2-white);
+  --bk2-text-body: var(--bk2-text-on-inverse-secondary);
+  --bk2-text-secondary: var(--bk2-text-on-inverse-secondary);
+  --bk2-link: var(--bk2-blue-300);
+  --bk2-link-hover: var(--bk2-white);
+  --bk2-divider: var(--bk2-navy-700);
+  color: var(--bk2-text-body);
+}
+
+/* A white card on a dark surface maps them back. */
+.bk2 .bk2-said {
+  --bk2-text-heading: var(--bk2-navy-900);
+  --bk2-text-body: var(--bk2-ink);
+  --bk2-text-secondary: var(--bk2-slate);
+  --bk2-link: var(--bk2-blue-600);
+  --bk2-link-hover: var(--bk2-blue-700);
+  --bk2-divider: var(--bk2-line);
+  color: var(--bk2-text-body);
+}
+
+/* A link in running text is underlined: colour alone does not mark it. */
+.bk2 :where(p) a:not([class]),
+.bk2 .bk2-prose a:not([class]),
+.bk2 .bk2-next-up__aside > a {
+  text-decoration: underline;
+}
+
+/* The site header is fixed, so an in-page jump must stop below it. */
+.bk2 [id] {
+  scroll-margin-top: var(--bk2-header-clearance);
+}
+
+/* The kit switches its own motion off. It does not rely on the host page. */
+@media (prefers-reduced-motion: reduce) {
+  .bk2 *,
+  .bk2 *::before,
+  .bk2 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bk2 :is(a, button, summary):hover svg,
+  .bk2 :is(a, button, summary):hover {
+    transform: none;
+  }
+}
+
+/* ── 11. Brand Kit 2.1 additions ─────────────────────────────────────────── */
+
+/* A product status label. Says what is true today: "In development". */
+.bk2-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--bk2-line-strong);
+  border-radius: var(--bk2-radius-pill);
+  background: var(--bk2-white);
+  font-size: var(--bk2-size-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bk2-navy-900);
+}
+
+.bk2-status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--bk2-gold-500);
+}
+
+/* The recurring colleagues of Executive English. */
+.bk2-cast__head {
+  display: grid;
+  gap: var(--bk2-space-4);
+  justify-items: start;
+  max-width: 44rem;
+  margin-bottom: var(--bk2-space-7);
+}
+
+.bk2-cast__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bk2-space-6) var(--bk2-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .bk2-cast__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--bk2-space-5);
+  }
+}
+
+/* Each card shares its four rows with its neighbours, so names, roles and
+   lines sit on the same lines across a row. */
+.bk2-cast__person {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  gap: 0.2rem;
+}
+
+/* The portraits are tall, narrow crops. The frame shows head and shoulders. */
+.bk2-cast__portrait {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--bk2-space-3);
+  border-radius: var(--bk2-radius-l);
+  background: var(--bk2-blue-100);
+}
+
+.bk2-cast__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 4%;
+}
+
+.bk2-cast__name {
+  font-size: var(--bk2-size-h4);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--bk2-text-heading);
+}
+
+.bk2-cast__role {
+  font-size: var(--bk2-size-small);
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-cast__line {
+  margin-top: var(--bk2-space-2);
+  padding-top: var(--bk2-space-2);
+  border-top: 1px solid var(--bk2-line-strong);
+  font-size: var(--bk2-size-body);
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--bk2-blue-700);
+}
+
+.bk2-cast__note {
+  margin-top: var(--bk2-space-6);
+  font-size: var(--bk2-size-small);
+  color: var(--bk2-text-secondary);
+}
+
+.bk2-cast__now {
+  display: grid;
+  gap: var(--bk2-space-3);
+  margin-top: var(--bk2-space-6);
+  padding-top: var(--bk2-space-5);
+  border-top: 1px solid var(--bk2-line-strong);
+}
+
+.bk2-cast__now ul {
+  display: grid;
+  gap: var(--bk2-space-3) var(--bk2-space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .bk2-cast__now ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bk2-cast__now li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.bk2-cast__now a {
+  justify-self: start;
+  font-weight: 700;
+  color: var(--bk2-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.bk2-cast__now span {
+  font-size: var(--bk2-size-small);
+  color: var(--bk2-text-secondary);
+}
+
+/* A question card with no photograph behind it: the words are the picture.
+   A navy block sits behind the card, offset, so it reads as staged. */
+.bk2-stage--plain {
+  padding: 0 0 1.25rem 1.25rem;
+}
+
+.bk2-stage--plain::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem 1.25rem 0 0;
+  border-radius: var(--bk2-radius-l);
+  background: var(--bk2-navy-900);
+}
+
+.bk2-stage--plain .bk2-stage__card {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  width: auto;
+  margin: 0;
+  padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+}
+
+.bk2-stage--plain .bk2-said__quote {
+  font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+@media (max-width: 999.98px) {
+  .bk2-stage--plain {
+    padding: 0 0 0.75rem 0.75rem;
+  }
+
+  .bk2-stage--plain::before {
+    inset: 0.75rem 0.75rem 0 0;
+  }
+
+  /* Library opener on a small screen: the level ladder is the action, so it
+     comes straight after the buttons and the figures follow it. */
+  .bk2-intro--levels .bk2-intro__grid {
+    gap: var(--bk2-space-5);
+  }
+
+  .bk2-intro--levels .bk2-intro__body {
+    display: contents;
+  }
+
+  .bk2-intro--levels .bk2-levels {
+    order: 1;
+  }
+
+  .bk2-intro--levels .bk2-facts {
+    order: 2;
+  }
+}
+
+/* Part of a long introduction that a phone does not need on its first screen.
+   The words stay in the page; they are only not shown under 720px. */
+@media (max-width: 719.98px) {
+  .bk2-more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Client voices side by side. */
+@media (min-width: 900px) {
+  .bk2-voices--row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--bk2-space-6);
+    align-items: start;
+  }
+}

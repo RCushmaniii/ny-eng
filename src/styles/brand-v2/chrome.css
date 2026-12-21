@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Brand Kit 2.1 — shared chrome on opted-in pages (PROPOSED, pilot only)
+
+   Restyles the site header, the footer and the chat launcher on a page that
+   contains a `.bk2` scope, and on no other page.
+
+   How the opt-in works: every rule starts with `body:has(.bk2)`. The header,
+   footer and chat launcher are rendered by the shared layout and their markup
+   is not touched, so a page without a `.bk2` element is byte-for-byte what it
+   was. This file is imported only by BrandScope.astro, so it is linked only
+   from opted-in pages.
+
+   `:has()` is supported by every current browser (Chrome 105, Safari 15.4,
+   Firefox 121). An older browser shows the current header and footer.
+
+   These rules override Tailwind utilities on markup this file does not own,
+   which is why they carry `!important` where a utility sets the same property.
+   When the brand is adopted site-wide, move these values into Header.astro and
+   Footer.astro and delete this file.
+   ========================================================================== */
+
+/* ── Type ─────────────────────────────────────────────────────────────────── */
+
+body:has(.bk2) #site-header,
+body:has(.bk2) #page-wrapper > footer,
+body:has(.bk2) #site-header :is(a, button, span, li, p, div),
+body:has(.bk2) #page-wrapper > footer :is(h2, h3, a, span, li, p, div) {
+  font-family: var(--bk2-font) !important;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+body:has(.bk2) #header-inner {
+  padding-block: 0.75rem;
+  border-radius: var(--bk2-radius-m);
+  border-color: var(--bk2-line) !important;
+  box-shadow: var(--bk2-shadow-1) !important;
+}
+
+body:has(.bk2) #site-header .nav-link {
+  border-radius: var(--bk2-radius-s);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--bk2-navy-900) !important;
+}
+
+body:has(.bk2) #site-header .nav-link:hover,
+body:has(.bk2) #site-header .nav-link[aria-current="page"] {
+  color: var(--bk2-blue-600) !important;
+}
+
+body:has(.bk2) #site-header .nav-link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+body:has(.bk2) #site-header :is(a, button):focus-visible {
+  outline: 3px solid var(--bk2-focus) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+/* Language switch: a quiet outlined control. */
+body:has(.bk2) #site-header .lang-flag {
+  border-color: var(--bk2-line-strong) !important;
+  border-radius: var(--bk2-radius-pill) !important;
+  background: var(--bk2-white) !important;
+  color: var(--bk2-navy-900) !important;
+}
+
+body:has(.bk2) #site-header .lang-flag:hover {
+  border-color: var(--bk2-blue-600) !important;
+  color: var(--bk2-blue-600) !important;
+}
+
+body:has(.bk2) #site-header .lang-flag span:last-child {
+  color: var(--bk2-slate) !important;
+}
+
+/* The header action: New York Blue on a light surface, not amber. */
+body:has(.bk2) #site-header a[class*="bg-amber-500"] {
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--bk2-radius-pill) !important;
+  background: var(--bk2-blue-600) !important;
+  box-shadow: none !important;
+  font-weight: 700;
+  transition: background-color 160ms ease;
+}
+
+body:has(.bk2) #site-header a[class*="bg-amber-500"]:hover {
+  background: var(--bk2-blue-700) !important;
+}
+
+/* The shared button draws a moving highlight on hover. Not in this kit. */
+body:has(.bk2) #site-header a[class*="bg-amber-500"] > span.absolute,
+body:has(.bk2) #page-wrapper > footer a[class*="ring-white"] > span.absolute {
+  display: none;
+}
+
+body:has(.bk2) #mobile-menu-button {
+  color: var(--bk2-navy-900) !important;
+}
+
+body:has(.bk2) #mobile-menu-panel a:not([class*="bg-amber-500"]):not(.lang-flag) {
+  color: var(--bk2-navy-900);
+  font-weight: 600;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+body:has(.bk2) #page-wrapper > footer {
+  background: var(--bk2-navy-900) !important;
+  color: var(--bk2-text-on-inverse-secondary);
+}
+
+body:has(.bk2) #page-wrapper > footer :is(.border-b, .border-neutral-700) {
+  border-color: rgb(255 255 255 / 0.14) !important;
+}
+
+body:has(.bk2) #page-wrapper > footer h2 {
+  max-width: 22ch;
+  margin-inline: auto;
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+body:has(.bk2) #page-wrapper > footer h3 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bk2-blue-300) !important;
+}
+
+body:has(.bk2) #page-wrapper > footer :is(p, span, .text-neutral-400, .text-neutral-300) {
+  color: var(--bk2-text-on-inverse-secondary) !important;
+}
+
+body:has(.bk2) #page-wrapper > footer nav a,
+body:has(.bk2) #page-wrapper > footer ul a {
+  color: var(--bk2-text-on-inverse-secondary) !important;
+  text-decoration: none;
+}
+
+body:has(.bk2) #page-wrapper > footer nav a:hover,
+body:has(.bk2) #page-wrapper > footer ul a:hover {
+  color: var(--bk2-white) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+body:has(.bk2) #page-wrapper > footer a:focus-visible {
+  outline: 3px solid var(--bk2-blue-300);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The footer action sits on navy, where Executive Gold is the action colour. */
+body:has(.bk2) #page-wrapper > footer a[class*="ring-white"] {
+  height: 3.25rem;
+  padding-inline: 1.75rem;
+  border-radius: var(--bk2-radius-pill) !important;
+  background: var(--bk2-gold-500) !important;
+  color: var(--bk2-navy-900) !important;
+  box-shadow: none !important;
+  font-weight: 700;
+  transition: background-color 160ms ease;
+}
+
+body:has(.bk2) #page-wrapper > footer a[class*="ring-white"] span {
+  color: var(--bk2-navy-900) !important;
+}
+
+body:has(.bk2) #page-wrapper > footer a[class*="ring-white"]:hover {
+  background: #ffbb45 !important;
+}
+
+/* ── Chat launcher ────────────────────────────────────────────────────────── */
+
+/* The widget is injected by a script from the chatbot service and sets its
+   styles inline, so every value here needs `!important`. */
+body:has(.bk2) #nyenglish-chat-button {
+  width: 3.25rem !important;
+  height: 3.25rem !important;
+  border: 2px solid var(--bk2-white) !important;
+  background: var(--bk2-navy-900) !important;
+  box-shadow:
+    0 0 0 1px var(--bk2-line-strong),
+    0 6px 18px rgb(16 28 56 / 0.22) !important;
+}
+
+body:has(.bk2) #nyenglish-chat-button:focus-visible {
+  outline: 3px solid var(--bk2-focus) !important;
+  outline-offset: 3px !important;
+}
+
+/* The pop-out greeting covers page content. On these pages the launcher alone
+   is shown; the greeting is the first message once the chat is open. */
+body:has(.bk2) #nyenglish-chat-welcome {
+  display: none !important;
+}
+
+/* On a phone the launcher is smaller and tucked into the corner, so it covers
+   less of a full-width button or a line of text. */
+@media (max-width: 719.98px) {
+  body:has(.bk2) #nyenglish-chat-button {
+    right: 0.75rem !important;
+    bottom: 0.75rem !important;
+    width: 2.75rem !important;
+    height: 2.75rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.bk2) #site-header *,
+  body:has(.bk2) #page-wrapper > footer *,
+  body:has(.bk2) #nyenglish-chat-button {
+    transition: none !important;
+    animation: none !important;
+  }
+}
