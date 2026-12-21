@@ -4,10 +4,19 @@ import { fileURLToPath } from "node:url";
 import { extname, resolve, sep } from "node:path";
 import { createService, identity } from "./assessment.mjs";
 
-const root = fileURLToPath(new URL("../dist/", import.meta.url));
-const service = createService();
+const pilotMode = process.argv.includes("--ben-demo")
+  ? "demo"
+  : process.argv.includes("--ben-live")
+    ? "live"
+    : null;
+const pilot =
+  pilotMode && (await import("./ben.mjs")).createPilot({ ...process.env, EE_BEN_MODE: pilotMode });
+const root = fileURLToPath(new URL(pilot ? "../dist-ben/" : "../dist/", import.meta.url));
+const service = createService(pilot ? {} : process.env);
 const port = Number(process.env.EE_PORT || 5182);
-const origin = process.env.EE_ORIGIN || "http://localhost:" + port;
+const origin = pilot
+  ? "http://127.0.0.1:" + port
+  : process.env.EE_ORIGIN || "http://localhost:" + port;
 const types = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -47,7 +56,7 @@ createServer(async (req, res) => {
         });
       if (
         req.method !== "POST" ||
-        path !== "/api/assess" ||
+        (path !== "/api/assess" && !(pilot && path === "/api/ben")) ||
         req.headers.origin !== origin ||
         req.headers["content-type"] !== "application/json"
       )
@@ -57,6 +66,16 @@ createServer(async (req, res) => {
       for await (const chunk of req) {
         body += chunk;
         if (body.length > 4500) return json({}, 413);
+      }
+      if (pilot && path === "/api/ben") {
+        try {
+          return json(await pilot(actor, JSON.parse(body)));
+        } catch (error) {
+          return json(
+            {},
+            [400, 403, 409, 410, 422, 429].includes(error.status) ? error.status : 502,
+          );
+        }
       }
       const { exerciseId, answer, consent } = JSON.parse(body);
       if (consent !== true) return json({}, 403);

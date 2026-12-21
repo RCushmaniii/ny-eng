@@ -12,6 +12,9 @@ import { matchRoute, ROUTES, useLocation } from "./router";
 
 import { Landing, Membership } from "./features/home/Landing";
 import { stopAudio } from "./features/studio/Sound";
+import { lazy, Suspense } from "react";
+const BenPilot =
+  import.meta.env.MODE === "ben-pilot" ? lazy(() => import("./features/ben/BenPilot")) : null;
 // Short, unsaved review of the changed tasks. The regular challenge keeps its workday order.
 const quickPreview = ["l1-depends-on", "l1-follow-up", "l1-actually", "l1-get-back"].map(
   (id) => LESSON_1.exercises.find((item) => item.id === id)!,
@@ -48,19 +51,24 @@ export function App() {
         <main id="main" className={route === "voiceLab" ? "page" : "sim-main"} tabIndex={-1}>
           {route === "home" && <Landing />}
           {route === "membership" && <Membership />}
-          {route === "sample" && (
-            <LessonScreen
-              key={location.search}
-              mode="sample"
-              exercises={
-                location.search === "?shipment"
-                  ? shipmentPreview
-                  : location.search === "?patterns"
-                    ? quickPreview
-                    : undefined
-              }
-            />
-          )}
+          {route === "sample" &&
+            (BenPilot && location.search === "?ben" ? (
+              <Suspense fallback={<p role="status">Opening practice…</p>}>
+                <BenPilot />
+              </Suspense>
+            ) : (
+              <LessonScreen
+                key={location.search}
+                mode="sample"
+                exercises={
+                  location.search === "?shipment"
+                    ? shipmentPreview
+                    : location.search === "?patterns"
+                      ? quickPreview
+                      : undefined
+                }
+              />
+            ))}
           {(route === "dashboard" ||
             route === "practice" ||
             route === "learn" ||

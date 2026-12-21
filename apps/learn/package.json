@@ -8,6 +8,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "ben:build": "npm run build -- --mode ben-pilot --outDir dist-ben --configLoader native",
+    "ben:demo": "node --experimental-strip-types server/index.mjs --ben-demo",
+    "ben:test": "node --experimental-strip-types --test server/ben.test.mjs",
     "dev": "vite",
     "dev:phone": "vite --mode phone --host",
     "build": "tsc --noEmit && vite build",
