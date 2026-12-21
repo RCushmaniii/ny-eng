@@ -39,8 +39,8 @@ export function SiteHeader({ route }: { route?: RouteId | null }) {
   return (
     <header className={show ? "mast with-tabs" : "mast"}>
       <Link className="signature" to="/">
-        <svg width="34" height="40" viewBox="0 0 38 42" fill="currentColor" aria-hidden="true">
-          <path d="M2 38V19l5-3v22zm8 0V12l5-3v29zm8 0V5l2-2V0h1v3l2 2v33zm8 0V11l5 3v24zm8 0V21l3 2v15zM1 40h36v2H1z" />
+        <svg width="36" height="40" viewBox="0 0 746 817" fill="currentColor" aria-hidden="true">
+          <path d="M31 761L31 469.5L143 404.5L143 761ZM172 761L172 351.2L269 283.8L269 761ZM476 761L476 290.2L574 352.8L574 761ZM603 761L603 441.3L715 509.7L715 761ZM294 761L294 234L312 234L312 185L332 185L332 154L350 154L350 115L361 115L361 2L386 2L386 115L397 115L397 154L416 154L416 185L435 185L435 234L453 234L453 761ZM1 777L745 777L745 816L1 816Z" />
         </svg>
         <span>
           New York English<small>Executive Learning Course</small>
