@@ -204,6 +204,55 @@ const c = {
   },
 };
 
+
+// Third copy pass (2026-12-21): decisions from the second-pass review.
+Object.assign(c.en, {
+  ribbon: "Concept for approval, final copy pass. Not the live homepage. Prices, names and quotations are taken from the current site. Nothing here is built into the website.",
+  sub: [
+    "Express your expertise in English with the same clarity and confidence you have in Spanish.",
+    "I’ll help you prepare for the meetings, presentations and conversations that matter most to your career.",
+  ],
+  cta: "Book your free 30-minute call",
+  micro: ["One-on-one", "No obligation", "Online"],
+  weakTag: "A less structured response",
+  strongTag: "A clearer, more confident response",
+  weak: "Well, I’ll follow up today, and there’s an issue with the project. We’re still waiting for final approval, so it’s on hold, and I’ll send you an update on Friday.",
+  strong: "The project is on hold pending final approval. I’ll follow up today and send you an update on Friday.",
+  demoNote: "Illustrative example, not a client’s words. Same facts, same commitments. What changes is the structure, and with it the clarity and confidence of the message.",
+});
+c.en.faqs[1] = ["What level of English do I need?", "My coaching is designed for professionals who already have a foundation in English and want to communicate more naturally, clearly and confidently. You don’t need perfect English to get started. If you’re just beginning your English journey, my free courses are a great place to start."];
+c.en.faqs[2] = ["Can we work on my upcoming presentations and meetings?", "Absolutely. That’s one of the advantages of personalized coaching. We can work directly on your upcoming meetings, presentations, interviews, negotiations and other professional responsibilities."];
+c.en.faqs[3] = ["Do you offer coaching for my specific industry?", "I’ve worked with professionals in logistics, manufacturing, technology, agriculture, finance, medicine and other industries. Because our sessions are built around your actual professional responsibilities, the coaching adapts to your field, your goals and the situations you face."];
+Object.assign(c.es, {
+  ribbon: "Concepto para aprobación, revisión final de textos. No es la página de inicio en producción. Los precios, nombres y testimonios vienen del sitio actual. Nada de esto está integrado al sitio.",
+  navCta: "Agenda tu llamada sin costo",
+  sub: [
+    "Comunica tu experiencia en inglés con la misma claridad y confianza con la que te expresas en español.",
+    "Te ayudo a prepararte para las juntas, presentaciones y conversaciones más importantes de tu carrera.",
+  ],
+  cta: "Agenda tu llamada sin costo",
+  micro: ["30 minutos", "Sin compromiso", "En línea"],
+  proofLead: "Entre mis clientes hay líderes de empresas como",
+  weakTag: "Una respuesta menos estructurada",
+  strongTag: "Una respuesta más clara y segura",
+  weak: c.en.weak,
+  strong: c.en.strong,
+  demoNote: "Ejemplo ilustrativo, no son palabras de un cliente. Los mismos hechos y los mismos compromisos. Lo que cambia es la estructura y, con ella, la claridad y la seguridad del mensaje.",
+  who: [
+    "Antes de dedicarme al coaching de inglés, trabajé en tecnologías de la información en Praxair/Linde, donde pasé del desarrollo de software a puestos directivos de TI.",
+    "Conozco las exigencias del mundo empresarial internacional, la importancia de comunicarte con claridad y los retos de trabajar con personas de diferentes culturas.",
+    "Hoy combino esa experiencia con el coaching personalizado de inglés para ayudarte a comunicar tus conocimientos e ideas con mayor claridad, confianza y autoridad.",
+  ],
+  offerLead: "Empezamos con una llamada de 30 minutos sin costo. Platicamos sobre tus metas y las situaciones en las que el inglés pesa más en tu trabajo. Al final, sabrás si el coaching es para ti.",
+  corpH3: "¿Buscas coaching para tu equipo directivo?",
+  corp: "El programa corporativo está diseñado específicamente para equipos: 12 semanas de preparación individual, una presentación en inglés ante el equipo directivo, evaluación inicial y final, evaluaciones mensuales por escrito y un reporte consolidado para RH. 600 MXN por sesión por participante, con factura (CFDI).",
+});
+c.es.steps[2] = ["Llega con confianza.", "Con la preparación para comunicar tus ideas con claridad cuando más importa."];
+c.es.faqs[0] = ["¿Qué pasa en la llamada de 30 minutos sin costo?", "Platicamos sobre tu puesto, tus metas y las situaciones donde hoy más necesitas el inglés. Al final, sabrás si el coaching es para ti. Sin costo y sin compromiso."];
+c.es.faqs[1] = ["¿Qué nivel de inglés necesito?", "Mi coaching está diseñado para profesionales que ya tienen una base de inglés y quieren comunicarse con mayor naturalidad, claridad y confianza. No necesitas hablar inglés perfecto para empezar. Si apenas estás comenzando a aprender inglés, mis cursos gratuitos son una excelente opción para dar tus primeros pasos."];
+c.es.faqs[2] = ["¿Podemos trabajar en mis próximas presentaciones y juntas?", "¡Claro! Esa es una de las ventajas del coaching personalizado. Podemos trabajar directamente en tus próximas juntas, presentaciones, entrevistas, negociaciones y otras situaciones profesionales."];
+c.es.faqs[3] = ["¿Ofreces coaching para mi industria?", "He trabajado con profesionales de logística, manufactura, tecnología, agroindustria, finanzas, medicina y otros sectores. Como nuestras sesiones se enfocan en tus responsabilidades profesionales reales, el coaching se adapta a tu área, tus metas y las situaciones que enfrentas."];
+
 const arrow =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -342,7 +391,7 @@ html{scroll-behavior:smooth}body{margin:0}
 .hp-cast b{display:block;font-size:.8125rem;color:var(--bk2-navy-900);margin-top:.5rem;line-height:1.2}
 .hp-cast span{font-size:.75rem;color:var(--bk2-slate);line-height:1.25;display:block}
 .hp-castnote{font-size:.8125rem;color:var(--bk2-slate);margin-top:.9rem!important}
-.hp-free{margin-top:3.5rem;padding-top:2.25rem;border-top:1px solid var(--bk2-line-strong)}
+.hp-free{margin-top:0}
 .hp-free h3{font-size:1.25rem;color:var(--bk2-navy-900)}
 .hp-free ul{display:grid;gap:0;margin-top:1rem}
 .hp-free a{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:center;padding:1rem 0;border-top:1px solid var(--bk2-line-strong);text-decoration:none;color:var(--bk2-navy-900)}
@@ -463,10 +512,6 @@ const page = (t) => `<!doctype html>
 </div></section>
 
 <section class="hp-band hp-band--lav"><div class="hp-wrap">
-  <div class="hp-ee">
-    <div class="hp-stack"><p><span class="hp-status">Executive English · ${t.eeStatus}</span></p><h2 class="hp-h2">${t.eeH2}</h2><p class="hp-lead">${t.eeLead}</p><p class="hp-design">${t.eeDesign}</p></div>
-    <div><div class="hp-cast">${["dana", "marco", "priya", "ben"].map((id, i) => `<figure><div class="hp-cast__p"><img src="${IMG}/brand-v2/characters/${id}.webp" alt="" /></div><figcaption><b>${t.cast[i][0]}</b><span>${t.cast[i][1]}</span></figcaption></figure>`).join("")}</div><p class="hp-castnote">${t.castNote}</p></div>
-  </div>
   <div class="hp-free"><h3>${t.freeH3}</h3><ul>${t.free.map(([h, p, u]) => `<li><a href="${u}"><b>${h}</b><span>${p}</span>${arrow}</a></li>`).join("")}</ul></div>
 </div></section>
 

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Meet the cast · New York English · Brand Kit 2.1</title>
+<style>
+@font-face{font-family:Jakarta;src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:#101c38;background:white;font:16px/1.6 Jakarta,Arial,sans-serif}
+a{color:#1749d3;text-underline-offset:4px}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #356bff;outline-offset:4px}
+img{display:block;width:100%;height:auto}figure,h1,h2,p{margin:0}
+header,section,footer{width:min(1280px,91%);margin:auto}
+header,nav,.controls,.row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header{justify-content:space-between;padding:21px 0;font-weight:800}
+nav{font-size:.88rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+section{padding:clamp(36px,5vw,78px) 0}
+.ice{background:#eff4ff}
+.split{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:5%}
+.split img,.pair img{border-radius:18px}
+.kicker{color:#1239ad;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";height:3px;background:#f5a623;width:34px}
+h1,h2{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2.8rem,5.2vw,5.4rem);margin:20px 0}
+h1 span{color:#1749d3}
+h2{font-size:clamp(1.9rem,3.5vw,3.25rem);margin:14px 0}
+p{color:#33405a;max-width:65ch}p+p{margin-top:12px}
+.jump,button,select{border:1px solid #b9c6e3;background:white;border-radius:32px;padding:12px 18px;font:700 .92rem/1.3 Jakarta,Arial,sans-serif;color:#1239ad;cursor:pointer;min-height:46px}
+.jump{display:inline-block;margin-top:24px;text-decoration:none}
+.jump,#play,button[aria-pressed=true]{color:white;background:#1749d3;border-color:#1749d3}
+button:hover,.jump:hover{background:#1239ad;color:white}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:28px}
+.cast a{font-size:1.1rem;font-weight:800;color:#101c38;text-decoration:none}
+.cast img{aspect-ratio:4/5;object-fit:cover;object-position:50% 10%;border-radius:14px;margin-bottom:12px}
+small{display:block;font-size:.88rem;font-weight:500;color:#526078}
+.controls{justify-content:space-between;margin:28px 0 12px}.row{gap:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:20px auto 0}
+.pair.phone{max-width:808px}
+.pair img{border:1px solid #dbe3f4;background:white}
+figcaption{font-weight:800;margin-bottom:10px}
+#note{font-size:.94rem}
+#stage{width:min(100%,340px);aspect-ratio:1;background:url(dana-poses.webp) 0 0 / 300% 200%;border-radius:50%;margin:auto}
+#motion{grid-template-columns:2fr 3fr}#motion .row{margin:20px 0 12px}
+footer{padding:28px 0;border-top:1px solid #dbe3f4}
+@media(max-width:800px){.split,#motion{grid-template-columns:1fr;gap:26px}.cast{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.pair.phone{max-width:390px}.controls{gap:10px}select{max-width:100%}header{gap:6px}.cast a{font-size:1rem}nav{gap:14px}#stage{width:217px}}
+</style>
+</head>
+<body>
+<header>New York English <nav><a href="#compare">Compare screens</a><a href="#cast">Portraits</a><a href="#motion">Motion test</a></nav></header>
+<main>
+<div class="ice">
+<section class="split">
+<div>
+<div class="kicker">Brand Kit 2.1 · Design review</div>
+<h1>Meet the <span>colleagues.</span></h1>
+<p>In the boardroom, Dana interrupts a quarterly review. In Executive English, she leaves you a voice message. Can you recognize her before you read her name?</p>
+<a class="jump" href="#compare">Compare the designs ↓</a>
+</div>
+<a href="../../../src/assets/images/brand-v2/scenarios/board-meeting.webp"><img src="../../../src/assets/images/brand-v2/scenarios/board-meeting.webp" alt="Dana raises a hand to ask a question as Marco listens across the boardroom table." width="1448" height="1086"></a>
+</section></div>
+<section id="compare">
+<div class="kicker">01 · Website and app</div>
+<h2>Side by side</h2>
+<p>Choose a screen and device. Open either capture at full size to inspect the details.</p>
+<div class="controls">
+<select aria-label="Screen" id="screen">
+<option value="board">Website · Burn Rate Concern</option>
+<option value="course">Website · Drive the Decision</option>
+<option value="library">Website · Course library</option>
+<option value="team">App · Meet your colleagues</option>
+<option value="message">App · Dana’s voice message</option>
+</select>
+<div class="row"><button id="desktop" aria-pressed="true">Desktop</button><button id="phone" aria-pressed="false">Phone</button></div>
+</div>
+<p id="note" aria-live="polite"></p>
+<div class="pair">
+<figure><figcaption id="before">Brand Kit 2.0</figcaption><a href="screens/board-desktop-existing.webp"><img src="screens/board-desktop-existing.webp" alt="Existing blue-toned boardroom with generic icon"></a></figure>
+<figure><figcaption>Character pilot</figcaption><a href="screens/board-desktop-illustrated.webp"><img src="screens/board-desktop-illustrated.webp" alt="Illustrated boardroom with Dana’s portrait"></a></figure>
+</div>
+</section>
+<div class="ice"><section id="cast">
+<div class="kicker">02 · Portraits</div>
+<h2>Four voices in Guadalajara</h2>
+<p>Each portrait comes directly from the <a href="character-cast.png">supplied cast sheet</a>. Open a portrait for its full 376 × 1016 crop.</p>
+<div class="cast">
+<a href="../../../apps/learn/src/features/studio/portraits/dana.webp"><img loading="lazy" src="../../../apps/learn/src/features/studio/portraits/dana.webp" alt="">Dana Mitchell<small>Director of Operations</small></a>
+<a href="../../../apps/learn/src/features/studio/portraits/marco.webp"><img loading="lazy" src="../../../apps/learn/src/features/studio/portraits/marco.webp" alt="">Marco Ruiz<small>Purchasing</small></a>
+<a href="../../../apps/learn/src/features/studio/portraits/priya.webp"><img loading="lazy" src="../../../apps/learn/src/features/studio/portraits/priya.webp" alt="">Priya Nair<small>Communications</small></a>
+<a href="../../../apps/learn/src/features/studio/portraits/ben.webp"><img loading="lazy" src="../../../apps/learn/src/features/studio/portraits/ben.webp" alt="">Ben Carter<small>Sales</small></a>
+</div>
+</section></div>
+<section class="split">
+<div><div class="kicker">03 · Workplace reference</div><h2>The delayed launch</h2>
+<p>The original Guadalajara scene keeps the cast’s wardrobe and setting. Its more photographic finish still needs review against the portrait sheet.</p>
+<p>The <a href="learning-interface-concept.png">supplied interface concept</a> shows the visual direction. The app comparison above uses the working lesson and its existing recording.</p></div>
+<a href="../../../src/assets/images/brand-v2/scenarios/delayed-launch.webp"><img loading="lazy" src="../../../src/assets/images/brand-v2/scenarios/delayed-launch.webp" alt="Dana, Marco, Priya and Ben confer beside the production line in Guadalajara."></a>
+</section>
+<div class="ice"><section id="motion" class="split">
+<div id="stage" role="img" aria-label="Dana listening"></div>
+<div><div class="kicker">04 · Motion feasibility</div>
+<h2>How does Dana ask a question?</h2>
+<p>Watch a silent, six-pose study or step through the drawings. Look for the blink, the change in her brow and the shift from an open to a rounded vowel.</p>
+<div class="row"><button id="play">Play once</button><button id="step">Next pose</button><a href="dana-poses.webp">All poses</a></div>
+<p id="pose">1 / 6 · Listening</p>
+<p>The expression reads clearly, though the volume of her hair shifts slightly. Continuous dialogue still needs a rig and a timed voice test.</p>
+</div>
+</section></div>
+</main><footer><small>Internal design review · Website captures use the three-page pilot. The live site and default lesson remain unchanged.</small></footer>
+<script>
+const find=id=>document.getElementById(id);
+const notes={
+ board:"Dana plays the board member for this scenario. Marco listens. The question stays in live text on the page.",
+ course:"The overview previews the same quarterly meeting and speaker.",
+ library:"The featured course card uses the portrait alone to identify the speaker.",
+ team:"All four colleagues retain their names, roles and voice recordings.",
+ message:"The recording and answer choices stay in place. Dana’s portrait measures 80 pixels on desktop and 48 on a phone."
+};
+const pair=document.querySelector(".pair");
+function compare(device){
+ const screen=find("screen"), key=screen.value;
+ for(const id of ["phone","desktop"]) find(id).setAttribute("aria-pressed",String(device===id));
+ pair.classList.toggle("phone",device==="phone");
+ find("before").textContent=["team","message"].includes(key)?"Existing app":"Brand Kit 2.0";
+ find("note").textContent=notes[key];
+ pair.querySelectorAll("a").forEach((a,i)=>{
+  const variant=i?"illustrated":"existing";
+  a.href=["screens/"+key,device,variant].join("-")+".webp";
+  a.firstElementChild.src=a.href;
+  a.firstElementChild.alt=screen.selectedOptions[0].textContent+", "+device+", "+variant+" version";
+ });
+}
+find("screen").onchange=()=>compare(pair.classList.contains("phone")?"phone":"desktop");
+for(const id of ["phone","desktop"])find(id).onclick=()=>compare(id);
+compare(matchMedia("(max-width:800px)").matches?"phone":"desktop");
+const names=["Listening","Blink","Questioning","Open vowel","Rounded vowel","Waiting"];
+let frame=0,timer;
+function show(i){
+ frame=i;
+ find("stage").style.backgroundPosition=(i%3)*50+"% "+Math.floor(i/3)*100+"%";
+ find("stage").setAttribute("aria-label","Dana · "+names[i]);
+ find("pose").textContent=(i+1)+" / 6 · "+names[i];
+}
+function stop(){clearTimeout(timer);timer=null;find("play").textContent="Play once"}
+find("step").onclick=()=>{stop();show((frame+1)%6)};
+find("play").onclick=()=>{
+ if(timer){stop();return}
+ find("play").textContent="Pause";
+ const hold=[570,125,310,210,230,830];
+ function tick(i){show(i);timer=setTimeout(()=>i===5?stop():tick(i+1),hold[i])}
+ tick(0);
+};
+</script>
+</body></html>

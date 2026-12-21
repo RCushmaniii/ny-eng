@@ -50,3 +50,20 @@ Both files are still in the repository and still used by other pages. Nothing wa
 - A decision on the rendering style: Robert's note on approval is that the final direction should
   be more distinctive than this.
 - If the board-meeting scenario gets its own illustration: a guest character, not one of the four.
+
+## Reference copies from the learning pilot (added 2026-12-21)
+
+Copied from another working session's checkout so the two sets stop diverging. The originals
+were not moved, changed or deleted. Nothing here is used by the website.
+
+| Path                              | What it is                                                                 | Status                                                                                             |
+| --------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `learning-pilot/index.html`       | Comparison page: existing screens beside illustrated versions              | Reference only                                                                                     |
+| `learning-pilot/screens/` (24)    | Existing and illustrated captures of six screens, desktop and phone        | Reference only. The `board-*` pair shows an illustrated board member, which the approval excluded |
+| `learning-pilot/dana-poses.webp`  | Pose sheet for Dana                                                        | Reference only                                                                                     |
+| `learning-pilot/capture.mjs`      | Script that made the captures                                              | Reference only                                                                                     |
+| `scenes/board-meeting.webp`       | Scene image                                                                | **Not approved for the website**                                                                   |
+| `scenes/delayed-launch.webp`      | Scene image                                                                | **Not approved for the website**                                                                   |
+
+Owner of `docs/branding/` and `src/assets/images/brand-v2/`: the marketing branch. Everything
+under `apps/learn` stays with the session that made it.
