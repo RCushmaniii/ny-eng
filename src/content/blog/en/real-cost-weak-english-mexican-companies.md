@@ -774,7 +774,7 @@ Here's the training methodology that produces measurable business results. This 
 
 > **"I am pleased to recommend Robert as an exceptional language teacher and executive-communication coach. Under his guidance, I moved from feeling hesitant in senior-level discussions to speaking with assurance in top-management meetings and presenting complex updates with clarity and persuasion."**
 >
-> — _Hugo Lopez, Testing & EPM Manager at Continental_
+> — _Hugo López, Senior Program Manager at Continental_
 
 </div>
 

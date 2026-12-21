@@ -76,7 +76,7 @@ export const testimonials: Testimonial[] = [
   {
     content:
       "Coaching with Robert helped me become much more confident and natural when speaking English—especially with U.S. clients. I now feel more at ease in conversations and better prepared for networking opportunities and cross-border meetings.",
-    author: "Andres Guzman Rubio",
+    author: "Andrés Guzmán Rubio",
     position: "COO – Mexico",
     company: "Driscoll's",
     avatar: andresTestimonial,
@@ -195,7 +195,7 @@ Robert's coaching has not only enabled me to overcome these challenges but has a
   {
     content:
       "Working with Robert gave me a much stronger command of business English. I lead meetings more confidently, communicate more clearly with international partners, and get better results across the board. Internally, our communication is smoother—and our suppliers notice the difference.",
-    author: "Alberto Escobar USA",
+    author: "Alberto Escobar",
     position: "COO",
     company: "Terramar Brands",
     avatar: albertoTestimonial,
@@ -216,8 +216,8 @@ Robert’s deep corporate experience meant that every session went far beyond gr
 Robert will be an outstanding asset to anyone seeking to elevate their professional communication.`,
     shortContent:
       "I am pleased to recommend Robert as an exceptional language teacher and executive-communication coach. Under his guidance, I moved from feeling hesitant in senior-level discussions to speaking with assurance in top-management meetings and presenting complex updates with clarity and persuasion...",
-    author: "Hugo Lopez",
-    position: "Testing & EPM Manager",
+    author: "Hugo López",
+    position: "Senior Program Manager",
     company: "Continental",
     avatar: hugolTestimonial,
     stars: 5,

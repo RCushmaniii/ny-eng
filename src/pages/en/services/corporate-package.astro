@@ -7,6 +7,7 @@ import Challenge from "@components/sections/Challenge.astro";
 import CtaSection from "@components/sections/CtaSection.astro";
 import LeadMagnetCallout from "@components/sections/LeadMagnetCallout.astro";
 import LeadMagnetForm from "@components/sections/LeadMagnetForm.astro";
+import { CORPORATE_ACCOUNTS } from "@data/corporateAccounts";
 import ServiceFAQ from "@components/sections/ServiceFAQ.astro";
 import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
 import TestimonialCard from "@components/ui/TestimonialCard.astro";
@@ -33,7 +34,6 @@ const FEATURED_CLIENTS = [
   "Continental",
   "Sanmina Corporation",
   "CEVA Logistics",
-  "Terramar Brands",
   "Grupo Kopar",
   "Smarttie",
   "100 Ladrillos",
@@ -99,7 +99,7 @@ const challengeContent = {
   imageAlt:
     "Boardroom meeting: one manager listens under visible strain while a colleague presents and the team debates",
   quizCta: {
-    text: "Take the Executive Communication Assessment — 60 seconds.",
+    text: "Take the Executive Communication Assessment.",
     link: "/en/quiz/executives/question/1/",
     linkLabel: "Start the Quiz →",
     style: "link",
@@ -110,7 +110,7 @@ const ctaContent = {
   eyebrow: "Corporate Programs",
   title: "Ready to build a management team that leads in English?",
   description:
-    "This program requires a discovery call to scope for your group size, schedule, and goals. Robert is a native New Yorker who has coached senior executives and leadership teams across Mexico for over a decade. He responds within 24 hours.",
+    "This program requires a discovery call to scope for your group size, schedule, and goals. Robert is a native New Yorker who has coached senior executives and leadership teams across Mexico for over a decade. He replies personally, as soon as he can.",
   buttonSubtext: "Most discovery calls take 30 minutes.",
   buttonText: "Schedule a Discovery Call",
   buttonLink: "/en/book/",
@@ -141,10 +141,13 @@ const faqs = serviceFaqs["corporate-package"]?.en || [];
   {corporateClients.length > 0 && (
     <section class="bg-white pt-12 pb-12 px-8">
       <div class="site-container--small mx-auto">
-        <p class="text-center text-sm text-gray-500 mb-6">
-          This program was delivered to the management team at Terramar Brands. Leaders at these
-          companies have worked with me one to one.
-        </p>
+        <p class="text-center text-sm text-gray-500 mb-6">Companies that hired me to train their people</p>
+        <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-10">
+          {CORPORATE_ACCOUNTS.map((name) => (
+            <li class="text-center text-gray-700 font-bold uppercase tracking-[0.18em] text-sm">{name}</li>
+          ))}
+        </ul>
+        <p class="text-center text-sm text-gray-500 mb-6">Leaders at these companies have worked with me one to one</p>
         <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3">
           {corporateClients.map((name) => (
             <li class="text-gray-500 font-bold uppercase tracking-[0.18em] text-sm">{name}</li>

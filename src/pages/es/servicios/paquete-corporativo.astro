@@ -7,6 +7,7 @@ import Challenge from "@components/sections/Challenge.astro";
 import CtaSection from "@components/sections/CtaSection.astro";
 import LeadMagnetCallout from "@components/sections/LeadMagnetCallout.astro";
 import LeadMagnetForm from "@components/sections/LeadMagnetForm.astro";
+import { CORPORATE_ACCOUNTS } from "@data/corporateAccounts";
 import ServiceFAQ from "@components/sections/ServiceFAQ.astro";
 import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
 import TestimonialCard from "@components/ui/TestimonialCard.astro";
@@ -32,7 +33,6 @@ const FEATURED_CLIENTS = [
   "Continental",
   "Sanmina Corporation",
   "CEVA Logistics",
-  "Terramar Brands",
   "Grupo Kopar",
   "Smarttie",
   "100 Ladrillos",
@@ -98,7 +98,7 @@ const challengeContent = {
   imageAlt:
     "Junta de trabajo en una sala de consejo: un gerente escucha en tensión mientras una colega expone y el equipo debate",
   quizCta: {
-    text: "Realiza la Evaluación de Comunicación Ejecutiva — 60 segundos.",
+    text: "Realiza la Evaluación de Comunicación Ejecutiva.",
     link: "/es/quiz/executives/question/1/",
     linkLabel: "Iniciar la Evaluación →",
     style: "link",
@@ -109,7 +109,7 @@ const ctaContent = {
   eyebrow: "Programas Corporativos",
   title: "¿Listo para construir un equipo directivo que lidere en inglés?",
   description:
-    "Este programa requiere una llamada de descubrimiento para definir el alcance según el tamaño de tu grupo, agenda y objetivos. Robert es neoyorquino de nacimiento y lleva más de una década entrenando ejecutivos y equipos directivos en todo México. Responde en 24 horas.",
+    "Este programa requiere una llamada de descubrimiento para definir el alcance según el tamaño de tu grupo, agenda y objetivos. Robert es neoyorquino de nacimiento y lleva más de una década entrenando ejecutivos y equipos directivos en todo México. Te responde personalmente lo antes posible.",
   buttonSubtext: "La mayoría de las llamadas de descubrimiento duran 30 minutos.",
   buttonText: "Agendar Llamada de Descubrimiento",
   buttonLink: "/es/reservar/",
@@ -140,10 +140,13 @@ const faqs = serviceFaqs["corporate-package"]?.es || [];
   {corporateClients.length > 0 && (
     <section class="bg-white pt-12 pb-12 px-8">
       <div class="site-container--small mx-auto">
-        <p class="text-center text-sm text-gray-500 mb-6">
-          Este programa se entregó al equipo de gerentes de Terramar Brands. Líderes de estas
-          empresas han trabajado conmigo uno a uno.
-        </p>
+        <p class="text-center text-sm text-gray-500 mb-6">Empresas que me contrataron para capacitar a su gente</p>
+        <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-10">
+          {CORPORATE_ACCOUNTS.map((name) => (
+            <li class="text-center text-gray-700 font-bold uppercase tracking-[0.18em] text-sm">{name}</li>
+          ))}
+        </ul>
+        <p class="text-center text-sm text-gray-500 mb-6">Líderes de estas empresas han trabajado conmigo uno a uno</p>
         <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3">
           {corporateClients.map((name) => (
             <li class="text-gray-500 font-bold uppercase tracking-[0.18em] text-sm">{name}</li>

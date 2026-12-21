@@ -70,7 +70,7 @@ const description = config.subtitle;
             href={`/en/quiz/${quizType}/question/1`}
             class="eyebrow eyebrow-link"
           >
-            Free 90-Second Assessment
+            Free Assessment
           </a>
 
           <h1>{config.title}</h1>
@@ -101,12 +101,12 @@ const description = config.subtitle;
               size="lg"
               class="cta-start-quiz"
             >
-              Start Free 90-Second Assessment →
+              Start Free Assessment →
             </Button>
             <div class="trust-signals">
               <div class="trust-signal">
                 <Clock size={16} />
-                <span>90 seconds</span>
+                <span>6 questions</span>
               </div>
               <div class="trust-signal">
                 <Mail size={16} />

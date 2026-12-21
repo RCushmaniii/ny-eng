@@ -75,7 +75,7 @@ export const testimonials: Testimonial[] = [
   {
     content:
       "El coaching con Robert me ayudó a sentirme mucho más seguro y natural al hablar inglés, especialmente con clientes estadounidenses. Ahora me siento más cómodo en las conversaciones y mejor preparado para las oportunidades de networking y reuniones transfronterizas.",
-    author: "Andres Guzman Rubio",
+    author: "Andrés Guzmán Rubio",
     position: "COO – México",
     company: "Driscoll's",
     avatar: andresTestimonial,
@@ -195,7 +195,7 @@ export const testimonials: Testimonial[] = [
   {
     content:
       "Trabajar con Robert me dio un dominio mucho más fuerte del inglés de negocios. Dirijo reuniones con más confianza, me comunico más claramente con socios internacionales y obtengo mejores resultados en general. Internamente, nuestra comunicación es más fluida, y nuestros proveedores notan la diferencia.",
-    author: "Alberto Escobar USA",
+    author: "Alberto Escobar",
     position: "COO",
     company: "Terramar Brands",
     avatar: albertoTestimonial,
@@ -215,7 +215,7 @@ export const testimonials: Testimonial[] = [
     shortContent:
       "Me complace recomendar a Robert como un profesor de idiomas y coach en comunicación ejecutiva excepcional. Bajo su guía, pasé de sentirme inseguro en conversaciones de alto nivel a hablar con seguridad en reuniones de alta dirección y presentar actualizaciones complejas con claridad y persuasión...",
 
-    author: "Hugo Lopez",
+    author: "Hugo López",
     position: "Gerente Senior de Programas",
     company: "Continental",
     avatar: hugolTestimonial,

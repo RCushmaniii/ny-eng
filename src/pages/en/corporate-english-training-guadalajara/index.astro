@@ -19,6 +19,7 @@ import CtaSection from "@components/sections/CtaSection.astro";
 import LeadMagnetForm from "@components/sections/LeadMagnetForm.astro";
 import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
 import ClientRoster from "@components/corporate/ClientRoster.astro";
+import { CORPORATE_ACCOUNTS } from "@data/corporateAccounts";
 import { testimonials as enTestimonials } from "@data/testimonials/en";
 
 const title = "Corporate English Training in Guadalajara | For Teams";
@@ -31,7 +32,6 @@ const FEATURED_CLIENTS = [
   "Continental",
   "Sanmina Corporation",
   "CEVA Logistics",
-  "Terramar Brands",
   "Grupo Kopar",
   "Smarttie",
   "100 Ladrillos",
@@ -43,7 +43,7 @@ const ctaContent = {
   eyebrow: "Corporate Programs",
   title: "Want your team working comfortably in English?",
   description:
-    "We start with a short call to understand group size, schedules, and what each person actually needs in their role. I reply within 24 hours.",
+    "We start with a short call to understand group size, schedules, and what each person actually needs in their role. I'll reply personally as soon as I can.",
   buttonSubtext: "The call takes about 30 minutes.",
   buttonText: "Schedule a call",
   buttonLink: "/en/book/",
@@ -93,6 +93,7 @@ const ctaContent = {
   </section>
 
   <!-- Roster -->
+  <ClientRoster clients={CORPORATE_ACCOUNTS} caption="Companies that hired me to train their people" />
   <ClientRoster clients={corporateClients} caption="Leaders at these companies have worked with me one to one" />
 
   <!-- Who it is for -->

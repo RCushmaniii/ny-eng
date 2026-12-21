@@ -20,7 +20,7 @@ export const testimonials: Testimonial[] = [
   {
     content:
       "Coaching with Robert helped me become much more confident and natural when speaking English — especially with U.S. clients. I now feel <strong>more at ease in conversations and better prepared for cross-border meetings.</strong>",
-    author: "Andres Guzman Rubio",
+    author: "Andrés Guzmán Rubio",
     position: "COO – Mexico",
     company: "Driscoll's",
     avatar: andresTestimonial,
@@ -28,8 +28,8 @@ export const testimonials: Testimonial[] = [
   {
     content:
       "I moved from feeling hesitant in senior-level discussions to <strong>speaking with assurance in top-management meetings</strong> and presenting complex updates with clarity and persuasion. Thanks to his coaching, my fluency, pronunciation and overall presence have improved markedly, and I now approach <strong>high-stakes conversations with genuine confidence.</strong>",
-    author: "Hugo Lopez",
-    position: "Testing & EPM Manager",
+    author: "Hugo López",
+    position: "Senior Program Manager",
     company: "Continental",
     avatar: hugolTestimonial,
   },

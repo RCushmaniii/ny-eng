@@ -34,7 +34,7 @@ export const testimonialsAboutEs: Testimonial[] = [
   {
     content:
       "El coaching con Robert me ayudó a sentirme mucho más seguro y natural al hablar inglés, especialmente con clientes de EE. UU. Ahora me siento <strong>más cómodo en las conversaciones y mejor preparado para reuniones internacionales.</strong>",
-    author: "Andres Guzman Rubio",
+    author: "Andrés Guzmán Rubio",
     position: "Director de Operaciones – México",
     company: "Driscoll's",
     avatar: andresTestimonial,

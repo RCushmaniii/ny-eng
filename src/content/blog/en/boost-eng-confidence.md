@@ -59,7 +59,7 @@ It’s a common misconception that using complex, "impressive" vocabulary signal
 
 Communicating your ideas clearly and concisely demonstrates confidence and ensures your message is understood accurately the first time. For advanced techniques on executive-level communication, see [Executive Presence on Video Calls: 7 Habits that Build Trust in English](/en/blog/executive-video-call/).
 
-> **Client Spotlight:** Andres Guzman, COO of Driscoll’s Mexico, observed a significant boost in his logistics team's operational efficiency and reduced errors after coaching focused on adopting simpler, more direct English communication protocols.
+> **Client Spotlight:** Andrés Guzmán, COO of Driscoll’s Mexico, observed a significant boost in his logistics team's operational efficiency and reduced errors after coaching focused on adopting simpler, more direct English communication protocols.
 
 ## 4. Prepare Strategically for Executive-Level Moments
 
