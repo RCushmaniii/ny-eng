@@ -37,8 +37,9 @@ figures. Use a name containing "test" or "prueba" for a trial booking, for the s
 
 ## Turning it off
 
-In `wrangler.toml` set `CONVERSION_TRACKING = "off"` and deploy the Worker. Booking, contact and reminders
-do not read that setting. Limits: 120 events an hour per address, 3,000 a day in total.
+In `wrangler.toml` set `CONVERSION_TRACKING = "off"`, then run
+`npm run deploy:worker -- --change CONVERSION_TRACKING --apply`. Booking, contact and reminders do not
+read that setting. Limits: 120 events an hour per address, 3,000 a day in total.
 
 ## Release dates, for reading the figures
 

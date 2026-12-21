@@ -323,6 +323,11 @@ export default {
           const fresh = await getAvailableSlots(payload.date, env, tz);
           if (!fresh.slots.includes(payload?.time)) {
             slotsCache.delete(payload.date);
+            // The time may be busy because this same visitor's earlier attempt went
+            // through and the reply never reached them. That is their booking, not
+            // someone else's: say so instead of sending them to book a second one.
+            const mine = await findBookingByRef(payload?.ref, env);
+            if (mine) return existingBooking(mine, payload, env, lang, request);
             return json(
               { ok: false, code: "slot_taken", error: t(lang, "slot_taken") },
               409,
@@ -332,12 +337,18 @@ export default {
           }
         }
 
-        const { startsAt, ...result } = await createBooking(
-          { ...payload, viaWhatsApp: internal },
-          env,
-          tz,
-          lang,
-        );
+        let created;
+        try {
+          created = await createBooking({ ...payload, viaWhatsApp: internal }, env, tz, lang);
+        } catch (err) {
+          // 409 = Google already has an event with this reference as its id.
+          if (err?.status !== 409 || !eventIdFor(payload?.ref)) throw err;
+          const mine = await findBookingByRef(payload.ref, env);
+          if (mine) return existingBooking(mine, payload, env, lang, request);
+          // The earlier event was cancelled; its id cannot be reused, so book without it.
+          created = await createBooking({ ...payload, ref: null, viaWhatsApp: internal }, env, tz, lang);
+        }
+        const { startsAt, ...result } = created;
         slotsCache.delete(payload.date);
         await recordBooking(env, {
           eventId: result.eventId,
@@ -530,6 +541,73 @@ function sanitizeInput(str) {
     .replace(/[\x00-\x1F\x7F]/g, ""); // Remove control characters
 }
 
+/**
+ * A visitor's one-time booking reference as a Google Calendar event id, or null.
+ * Google refuses a second event with the same id, which is what makes a retry safe
+ * even when two requests arrive together. Ids allow only a-v and 0-9.
+ */
+function eventIdFor(ref) {
+  return typeof ref === "string" && /^[0-9a-f]{32}$/.test(ref) ? `book${ref}` : null;
+}
+
+/** The live calendar event an earlier attempt with this reference created, or null. */
+async function findBookingByRef(ref, env) {
+  const id = eventIdFor(ref);
+  if (!id) return null;
+  const calendarId = env.GOOGLE_CALENDAR_ID || env.CALENDAR_ID;
+  try {
+    const event = await fetchJSON(
+      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${id}`,
+      { headers: { Authorization: `Bearer ${await getAccessToken(env)}` } },
+    );
+    return event?.status === "cancelled" ? null : event;
+  } catch (err) {
+    if (err?.status === 404 || err?.status === 410) return null;
+    throw err;
+  }
+}
+
+/** Answer a repeated attempt with the appointment that already exists. */
+async function existingBooking(event, payload, env, lang, request) {
+  const startsAt = event.start?.dateTime;
+  const meetLink = event.hangoutLink || null;
+  // The first attempt normally wrote the reminder record. If it died before that,
+  // write it now; the age check leaves a first attempt still in flight to do its own.
+  try {
+    const row = await env.DB?.prepare("SELECT 1 AS found FROM bookings WHERE event_id = ?").bind(event.id).first();
+    if (!row && Date.now() - Date.parse(event.created) > 60000) {
+      await recordBooking(env, {
+        eventId: event.id,
+        startsAt,
+        name: sanitizeInput(payload.name),
+        email: sanitizeInput(payload.email).toLowerCase(),
+        lang,
+        meetLink,
+        phone: sanitizeInput(payload.phone || ""),
+        whatsappOptIn: payload.whatsappOptIn === true,
+      });
+    }
+  } catch (err) {
+    console.error(`booking record check failed: ${err?.message || err}`);
+  }
+  // Mexico City is UTC-6 all year; the page wants its wall-clock date and time.
+  const local = new Date(Date.parse(startsAt) - 6 * 3600000).toISOString();
+  return json(
+    {
+      ok: true,
+      existing: true,
+      eventId: event.id,
+      meetLink,
+      date: local.slice(0, 10),
+      time: local.slice(11, 16),
+      message: t(lang, "book_success"),
+    },
+    200,
+    request,
+    env,
+  );
+}
+
 async function createBooking(data, env, timeZone, lang) {
   const { name: rawName, email: rawEmail, date, time, notes: rawNotes, viaWhatsApp } = data || {};
   // Email is optional only for WhatsApp bookings: the person is already reachable
@@ -598,6 +676,7 @@ async function createBooking(data, env, timeZone, lang) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
+        ...(eventIdFor(data?.ref) ? { id: eventIdFor(data.ref) } : {}),
         summary,
         description,
         start: { dateTime: startDateTime, timeZone },
@@ -748,7 +827,8 @@ function overlaps(aStart, aEnd, bStart, bEnd) {
 
 async function fetchJSON(url, init) {
   const res = await fetch(url, init);
-  if (!res.ok) throw new Error(`${url} → ${res.status} ${await res.text()}`);
+  if (!res.ok)
+    throw Object.assign(new Error(`${url} → ${res.status} ${await res.text()}`), { status: res.status });
   return await res.json();
 }
 
