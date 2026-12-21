@@ -1,0 +1,40 @@
+---
+// Scenario position: one segment per scenario, each a link. It shows where this
+// scenario sits in the course. It does not claim to know which scenarios the
+// learner has finished — nothing records that.
+interface Props {
+  courseTitle: string;
+  courseHref: string;
+  /** e.g. "Scenario 2 of 10" */
+  positionLabel: string;
+  /** Accessible name for the row of segment links */
+  navLabel: string;
+  current: number;
+  items: { id: number; title: string; href: string }[];
+}
+
+const { courseTitle, courseHref, positionLabel, navLabel, current, items } = Astro.props;
+---
+
+<div class="bk2-rail">
+  <p class="bk2-rail__label">
+    <a href={courseHref}>{courseTitle}</a>
+    <span aria-hidden="true">/</span>
+    <span>{positionLabel}</span>
+  </p>
+  <nav aria-label={navLabel}>
+    <ol class="bk2-rail__track">
+      {
+        items.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.id === current ? "page" : undefined}>
+              <span class="bk2-visually-hidden">
+                {item.id}. {item.title}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+</div>

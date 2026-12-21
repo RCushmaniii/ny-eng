@@ -1,6 +1,30 @@
 ---
+// Brand Kit 2.0 design pilot (one of three pages). This scenario keeps the shared
+// template for its layout, title, description and structured data, and replaces
+// only the body. Every other scenario, in both languages, uses the classic body.
+// See docs/branding/BRAND-KIT-V2.md.
 export const prerender = true;
 import DriveScenarioPage from "@components/course/DriveScenarioPage.astro";
+import ScenarioV2 from "@components/brand-v2/ScenarioV2.astro";
+import { scenarios } from "@data/drive-the-decision/scenarios";
+
+const scenarioId = 2;
+const scenario = scenarios.find((s) => s.id === scenarioId);
+if (!scenario) throw new Error(`Scenario ${scenarioId} not found`);
 ---
 
-<DriveScenarioPage scenarioId={2} lang="en" tkey="course/drive-the-decision/board-meeting-burn-rate" />
+<DriveScenarioPage
+  scenarioId={scenarioId}
+  lang="en"
+  tkey="course/drive-the-decision/board-meeting-burn-rate"
+>
+  <link
+    slot="head"
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    crossorigin
+    href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
+  />
+  <ScenarioV2 slot="body" scenario={scenario} />
+</DriveScenarioPage>

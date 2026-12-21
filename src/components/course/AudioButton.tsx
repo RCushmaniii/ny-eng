@@ -6,9 +6,17 @@
 //
 // Used in: SentenceTransformer, ErrorSpotter, WordPairLab, and any
 // component that needs text-to-speech.
+//
+// Two looks, one behaviour for fetching and playing:
+//   variant="icon" (default) — the round speaker button every course uses.
+//     Unchanged: a click always (re)starts playback.
+//   variant="labelled" — Brand Kit 2.0 (three-page pilot). A pill with a visible
+//     label that says what state it is in, and a second click stops playback.
+//     It is styled by `.bk2-listen` in src/styles/brand-v2/brand-v2.css, so it
+//     must be rendered inside a <BrandScope>.
 
-import { useState, useCallback, useRef } from "react";
-import { Volume2, Loader2 } from "lucide-react";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { Volume2, Loader2, Square } from "lucide-react";
 
 interface AudioButtonProps {
   text: string;
@@ -17,7 +25,16 @@ interface AudioButtonProps {
   size?: "sm" | "md" | "lg";
   className?: string;
   label?: string;
+  variant?: "icon" | "labelled";
+  /** Visible text for variant="labelled" when nothing is playing. */
+  idleLabel?: string;
+  /** Visible text for variant="labelled" while the audio is being fetched. */
+  loadingLabel?: string;
+  /** Visible text for variant="labelled" while the audio plays. */
+  playingLabel?: string;
 }
+
+type Status = "idle" | "loading" | "playing";
 
 // Module-level audio cache shared across all AudioButton instances
 const audioCache = new Map<string, string>();
@@ -29,24 +46,66 @@ export default function AudioButton({
   size = "md",
   className = "",
   label,
+  variant = "icon",
+  idleLabel = "Listen",
+  loadingLabel = "Loading audio…",
+  playingLabel = "Stop playback",
 }: AudioButtonProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  // Bumped on every start and stop, so a slow fetch that resolves after the
+  // listener pressed stop does not begin playing.
+  const runRef = useRef(0);
+  const isPlaying = status !== "idle";
 
-  const speakBrowserFallback = useCallback(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      setIsPlaying(false);
-      return;
+  const stop = useCallback(() => {
+    runRef.current += 1;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
     }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang;
-    u.rate = rate;
-    u.pitch = 1;
-    u.onend = () => setIsPlaying(false);
-    u.onerror = () => setIsPlaying(false);
-    speechSynthesis.speak(u);
-  }, [text, lang, rate]);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      speechSynthesis.cancel();
+    }
+    setStatus("idle");
+  }, []);
+
+  const speakBrowserFallback = useCallback(
+    (run: number) => {
+      if (run !== runRef.current) return;
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+        setStatus("idle");
+        return;
+      }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = rate;
+      u.pitch = 1;
+      const done = () => {
+        if (run === runRef.current) setStatus("idle");
+      };
+      u.onend = done;
+      u.onerror = done;
+      setStatus("playing");
+      speechSynthesis.speak(u);
+    },
+    [text, lang, rate],
+  );
+
+  // The labelled button can sit inside a <details>. Closing it stops the audio,
+  // so nothing keeps playing from a part of the page that is no longer shown.
+  useEffect(() => {
+    if (variant !== "labelled") return;
+    const details = buttonRef.current?.closest("details");
+    if (!details) return;
+    const onToggle = () => {
+      if (!details.open) stop();
+    };
+    details.addEventListener("toggle", onToggle);
+    return () => details.removeEventListener("toggle", onToggle);
+  }, [variant, stop]);
 
   const speak = useCallback(async () => {
     // Stop any current playback
@@ -55,7 +114,17 @@ export default function AudioButton({
       audioRef.current.currentTime = 0;
     }
 
-    setIsPlaying(true);
+    const run = ++runRef.current;
+    setStatus("loading");
+
+    // A failed audio element can report twice (its error event, and the rejected
+    // play()). The browser voice must start once.
+    let fellBack = false;
+    const fallBack = () => {
+      if (fellBack) return;
+      fellBack = true;
+      speakBrowserFallback(run);
+    };
 
     try {
       // Check cache first
@@ -78,19 +147,64 @@ export default function AudioButton({
         audioCache.set(text, audioUrl);
       }
 
+      if (run !== runRef.current) return;
+
       const audio = new Audio(audioUrl);
       audioRef.current = audio;
-      audio.addEventListener("ended", () => setIsPlaying(false));
+      audio.addEventListener("ended", () => {
+        if (run === runRef.current) setStatus("idle");
+      });
       audio.addEventListener("error", () => {
-        setIsPlaying(false);
-        speakBrowserFallback();
+        if (run !== runRef.current) return;
+        fallBack();
       });
       await audio.play();
+      if (run === runRef.current) setStatus("playing");
     } catch {
       // Azure TTS unavailable — fall back to browser SpeechSynthesis
-      speakBrowserFallback();
+      fallBack();
     }
   }, [text, lang, speakBrowserFallback]);
+
+  if (variant === "labelled") {
+    const visible =
+      status === "playing" ? playingLabel : status === "loading" ? loadingLabel : idleLabel;
+    // The button's name is its visible text, which changes with the state. The
+    // change is announced from a status region beside the button, not inside it.
+    return (
+      <>
+        <button
+          ref={buttonRef}
+          type="button"
+          onClick={isPlaying ? stop : speak}
+          className={`bk2-listen ${className}`}
+          data-state={status}
+          aria-label={label ? `${visible}: ${label}` : undefined}
+        >
+          <span className="bk2-listen__icon" aria-hidden="true">
+            {status === "loading" ? (
+              <Loader2 size={18} className="bk2-listen__spin" />
+            ) : status === "playing" ? (
+              <Square size={14} fill="currentColor" />
+            ) : (
+              <Volume2 size={18} />
+            )}
+          </span>
+          <span>{visible}</span>
+          {status === "playing" && (
+            <span className="bk2-listen__bars" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
+        </button>
+        <span role="status" className="bk2-visually-hidden">
+          {status === "loading" ? loadingLabel : status === "playing" ? "Playing" : ""}
+        </span>
+      </>
+    );
+  }
 
   const sizeClasses = {
     sm: "w-7 h-7",

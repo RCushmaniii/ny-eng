@@ -1,0 +1,35 @@
+---
+// Who is speaking in a scenario. The avatar is an illustrated mark on purpose:
+// a stock photograph would present an invented person as a real one.
+interface Props {
+  name: string;
+  role?: string;
+}
+
+const { name, role } = Astro.props;
+---
+
+<div class="bk2-persona">
+  <span class="bk2-persona__avatar" aria-hidden="true">
+    <svg viewBox="0 0 44 44" fill="none">
+      <circle cx="22" cy="17" r="7.5" fill="currentColor"></circle>
+      <path d="M6 44c0-9.4 7.2-16 16-16s16 6.6 16 16H6Z" fill="currentColor"></path>
+      <path
+        d="M19 28.4 22 33l3-4.6"
+        stroke="#101c38"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </span>
+  <span>
+    <span class="bk2-persona__name" style="display:block">{name}</span>
+    {
+      role && (
+        <span class="bk2-persona__role" style="display:block">
+          {role}
+        </span>
+      )
+    }
+  </span>
+</div>

@@ -1,0 +1,17 @@
+---
+// Instructional or feedback callout. One tone per message:
+// info (how to use this), success, warning, error.
+import { Info, CheckCircle2, AlertTriangle, XCircle } from "lucide-astro";
+
+interface Props {
+  tone?: "info" | "success" | "warning" | "error";
+}
+
+const { tone = "info" } = Astro.props;
+const Icon = { info: Info, success: CheckCircle2, warning: AlertTriangle, error: XCircle }[tone];
+---
+
+<div class="bk2-callout" data-tone={tone}>
+  <Icon aria-hidden="true" />
+  <div><slot /></div>
+</div>

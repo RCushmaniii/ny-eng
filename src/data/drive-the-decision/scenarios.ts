@@ -38,6 +38,18 @@ export interface ScenarioContent extends ScenarioMeta {
   modelResponseEs: string;
   /** 3-4 bullet points: why the model response works */
   whyItWorks: { en: string; es: string }[];
+  /**
+   * Brand Kit 2.0 pilot (optional). The model response split into its moves,
+   * each with a short label. The texts joined with a single space must equal
+   * `modelResponse` exactly — the page fails the build if they drift, because
+   * the audio reads `modelResponse`. English only until the pilot is adopted.
+   */
+  modelMoves?: { label: string; text: string }[];
+  /**
+   * Brand Kit 2.0 pilot (optional). The figures the room is looking at, lifted
+   * from `setup` and `challenge`. Never a number that is not in the scenario.
+   */
+  stakes?: { value: string; label: string }[];
   /** A variation the learner builds — your-turn prompt */
   yourTurnPrompt: string;
   yourTurnPromptEs: string;
@@ -176,6 +188,19 @@ export const scenarios: ScenarioContent[] = [
       "Nine months is the floor, not the plan. We have three levers active right now. First, we're closing two enterprise deals in November that extend runway by four months. Second, we've identified $80,000 monthly in non-critical spend we can cut without touching growth. Third, we have a bridge conversation already initiated with two existing investors. The plan is 18 months of runway by end of Q4.",
     modelResponseEs:
       "Nine months is the floor, not the plan. We have three levers active right now. First, we're closing two enterprise deals in November that extend runway by four months. Second, we've identified $80,000 monthly in non-critical spend we can cut without touching growth. Third, we have a bridge conversation already initiated with two existing investors. The plan is 18 months of runway by end of Q4.",
+    modelMoves: [
+      { label: "Reframe", text: "Nine months is the floor, not the plan." },
+      { label: "Structure", text: "We have three levers active right now." },
+      {
+        label: "Levers",
+        text: "First, we're closing two enterprise deals in November that extend runway by four months. Second, we've identified $80,000 monthly in non-critical spend we can cut without touching growth. Third, we have a bridge conversation already initiated with two existing investors.",
+      },
+      { label: "Target", text: "The plan is 18 months of runway by end of Q4." },
+    ],
+    stakes: [
+      { value: "12%", label: "operating expenses over plan" },
+      { value: "9 months", label: "of runway at current burn" },
+    ],
     whyItWorks: [
       {
         en: 'Reframes the question immediately — "floor, not the plan" — refuses the premise.',

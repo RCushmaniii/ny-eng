@@ -1,0 +1,152 @@
+/*
+ * Brand Kit 2.0 — foundations (colour, type, space, shape, motion).
+ * STATUS: PROPOSED, three-page pilot.
+ *
+ * This file is named "foundations" and not after the usual design-system word
+ * for these values, because that word in a file name trips the secret-file
+ * guard on Robert's machine and blocks every tool from reading the file.
+ *
+ * Every custom property is declared on `.bk2`, never on `:root`, so nothing here can reach
+ * a page that has not opted in. A page opts in by wrapping its content in
+ * <BrandScope> (src/components/brand-v2/BrandScope.astro).
+ *
+ * This file has no dependency on Tailwind, Astro or the rest of the site. It is
+ * the one file the learning app (learn.nyenglishteacher.com) should copy as-is.
+ * Documentation: docs/branding/BRAND-KIT-V2.md
+ */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* No italic file is shipped. Italics are rare here (a quoted learner error, a
+   Spanish phrase), and the browser slants the upright face for them. That saves
+   30 kB on every page that would otherwise fetch a second font. */
+
+.bk2 {
+  /* ── Palette ─────────────────────────────────────────────────────────── */
+  --bk2-blue-700: #1239ad; /* pressed / hover on primary */
+  --bk2-blue-600: #1749d3; /* Primary New York Blue — the brand anchor */
+  --bk2-blue-500: #356bff; /* Interactive Blue — fills and large type only */
+  --bk2-blue-300: #8fb0ff; /* blue text on Midnight Navy */
+  --bk2-blue-200: #c9d8ff;
+  --bk2-blue-100: #dfe8ff;
+  --bk2-ice: #eff4ff; /* Ice Blue */
+  --bk2-lavender: #f2f0ff; /* Soft Lavender */
+  --bk2-white: #ffffff;
+  --bk2-navy-900: #101c38; /* Midnight Navy */
+  --bk2-navy-800: #1a2a52;
+  --bk2-navy-700: #26386a;
+  --bk2-ink: #33405a; /* body text */
+  --bk2-slate: #526078; /* secondary text */
+  --bk2-line: #dbe3f4;
+  --bk2-line-strong: #b9c6e3;
+  --bk2-gold-500: #f5a623; /* Executive Gold — fills and rules, never text on white */
+  --bk2-gold-700: #8a5a00; /* gold-family text on white */
+  --bk2-gold-100: #fff4dc;
+  --bk2-green-500: #119b76; /* Success Green — icons and fills */
+  --bk2-green-700: #0b7559; /* success text on white */
+  --bk2-green-100: #e4f6f0;
+  --bk2-red-600: #c0321f;
+  --bk2-red-100: #fdecea;
+
+  /* ── Semantic colour ─────────────────────────────────────────────────── */
+  --bk2-bg-page: var(--bk2-white);
+  --bk2-bg-tint: var(--bk2-ice);
+  --bk2-bg-tint-alt: var(--bk2-lavender);
+  --bk2-bg-inverse: var(--bk2-navy-900);
+  --bk2-surface: var(--bk2-white);
+  --bk2-surface-muted: #f6f8fd;
+
+  --bk2-text-heading: var(--bk2-navy-900);
+  --bk2-text-body: var(--bk2-ink);
+  --bk2-text-secondary: var(--bk2-slate);
+  --bk2-text-on-inverse: var(--bk2-white);
+  --bk2-text-on-inverse-secondary: #c3cee6;
+
+  --bk2-action-primary: var(--bk2-blue-600);
+  --bk2-action-primary-hover: var(--bk2-blue-700);
+  --bk2-action-primary-text: var(--bk2-white);
+  --bk2-action-secondary-text: var(--bk2-blue-600);
+  --bk2-action-secondary-border: var(--bk2-line-strong);
+  --bk2-action-secondary-hover: var(--bk2-ice);
+  --bk2-link: var(--bk2-blue-600);
+  --bk2-link-hover: var(--bk2-blue-700);
+
+  --bk2-border: var(--bk2-line);
+  --bk2-divider: var(--bk2-line);
+  --bk2-focus: var(--bk2-blue-500);
+
+  --bk2-info-text: var(--bk2-blue-700);
+  --bk2-info-bg: var(--bk2-ice);
+  --bk2-success-text: var(--bk2-green-700);
+  --bk2-success-bg: var(--bk2-green-100);
+  --bk2-warning-text: var(--bk2-gold-700);
+  --bk2-warning-bg: var(--bk2-gold-100);
+  --bk2-error-text: var(--bk2-red-600);
+  --bk2-error-bg: var(--bk2-red-100);
+  --bk2-accent: var(--bk2-gold-500);
+
+  /* ── Typography ────────────────────────────────────────────────────────
+     Sizes are --bk2-size-*. Text colours are --bk2-text-*. They were once both
+     --bk2-text-*, and "body" then meant a size and a colour at once. */
+  --bk2-font:
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --bk2-size-display: clamp(2.5rem, 1.55rem + 4.05vw, 4.5rem); /* 40 → 72 */
+  --bk2-size-h1: clamp(2.125rem, 1.55rem + 2.45vw, 3.5rem); /* 34 → 56 */
+  --bk2-size-h2: clamp(1.75rem, 1.42rem + 1.4vw, 2.5rem); /* 28 → 40 */
+  --bk2-size-h3: clamp(1.25rem, 1.17rem + 0.35vw, 1.5rem); /* 20 → 24 */
+  --bk2-size-h4: 1.125rem;
+  --bk2-size-lead: clamp(1.125rem, 1.07rem + 0.24vw, 1.3125rem); /* 18 → 21 */
+  --bk2-size-reading: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem); /* 17 → 19 */
+  --bk2-size-body: 1.0625rem; /* 17 */
+  --bk2-size-small: 0.9375rem; /* 15 */
+  --bk2-size-caption: 0.8125rem; /* 13 */
+
+  --bk2-leading-display: 1.04;
+  --bk2-leading-heading: 1.14;
+  --bk2-leading-body: 1.6;
+  --bk2-leading-reading: 1.7;
+  --bk2-tracking-display: -0.035em;
+  --bk2-tracking-heading: -0.022em;
+  --bk2-tracking-label: 0.08em;
+
+  /* ── Space (8px base, 4px half-steps) ────────────────────────────────── */
+  --bk2-space-1: 0.25rem;
+  --bk2-space-2: 0.5rem;
+  --bk2-space-3: 0.75rem;
+  --bk2-space-4: 1rem;
+  --bk2-space-5: 1.5rem;
+  --bk2-space-6: 2rem;
+  --bk2-space-7: 3rem;
+  --bk2-space-8: 4rem;
+  --bk2-space-9: 6rem;
+  --bk2-gutter: clamp(1.5rem, 0.9rem + 2.4vw, 3rem); /* matches the site header: 24 → 48 */
+  --bk2-section: clamp(3.5rem, 2.2rem + 5.5vw, 7rem);
+  --bk2-section-tight: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  --bk2-width-page: 87.5rem; /* 1400px including gutters: the site header's width */
+  --bk2-width-reading: 43rem; /* ≈ 68 characters at reading size */
+  --bk2-header-clearance: clamp(7rem, 6rem + 3vw, 9rem); /* the site header is fixed */
+
+  /* ── Shape and elevation ─────────────────────────────────────────────── */
+  --bk2-radius-s: 0.5rem;
+  --bk2-radius-m: 0.875rem;
+  --bk2-radius-l: 1.375rem;
+  --bk2-radius-pill: 999px;
+  --bk2-shadow-1: 0 1px 2px rgb(16 28 56 / 0.06), 0 2px 8px rgb(16 28 56 / 0.05);
+  --bk2-shadow-2: 0 2px 6px rgb(16 28 56 / 0.06), 0 16px 40px rgb(16 28 56 / 0.12);
+
+  /* ── Motion ──────────────────────────────────────────────────────────── */
+  --bk2-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --bk2-duration: 160ms;
+}

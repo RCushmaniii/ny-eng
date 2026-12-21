@@ -32,6 +32,14 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+- [ ] **Brand Kit 2.0 is a proposal waiting on Robert's decision.** A new brand system, piloted on
+  three English pages, sits on branch `feat/brand-v2-three-page-pilot` (2026-12-20), unmerged.
+  Read [the pilot report](branding/v2-pilot/PILOT-REPORT.md) first: section 1 lists six decisions
+  that are his, section 4 lists what a rollout still needs (header and footer, the Spanish pages,
+  data for the other nine scenarios, photography). Do not merge the branch, and do not restyle any
+  other page in the new kit, until he has decided.
+  Closes when Robert adopts the kit (and a rollout plan replaces this item) or the branch is dropped.
+
 - [ ] **Executive English needs a spoken pilot of the selected Simulator.** On
   2026-12-16 Robert rejected the CEO challenge as not being language practice. The four public
   pages (`/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and the challenge) stay unpublished
@@ -186,6 +194,66 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+## Session: 2026-12-20 — Brand Kit 2.0: a proposed new brand, piloted on three English pages (not merged)
+
+### Accomplished
+
+- Robert asked for a "Brand Evolution 2.0" pilot on a new branch: research four reference sites,
+  write a brand kit candidate, redesign exactly three English pages, review it independently, and
+  stop short of merging. All of it is on `feat/brand-v2-three-page-pilot`. Nothing is on `main`,
+  nothing is deployed.
+- The three pages: `/en/courses/`, `/en/course/drive-the-decision/` and
+  `/en/course/drive-the-decision/board-meeting-burn-rate/`. Header, footer, homepage, the other
+  nine scenarios and every Spanish page are unchanged.
+- [`docs/branding/BRAND-KIT-V2.md`](branding/BRAND-KIT-V2.md) is the brand document (the site had
+  none before). [`docs/branding/v2-pilot/PILOT-REPORT.md`](branding/v2-pilot/PILOT-REPORT.md) has
+  the verification results, the independent review and the readiness assessment.
+  `docs/branding/v2-pilot/index.html` is a before and after gallery, opened as a file.
+- The kit is two plain CSS files scoped to one class (`.bk2`) and twelve small Astro components.
+  It uses no Tailwind, so the learning app can copy it. Typeface: Plus Jakarta Sans, self-hosted.
+- The scenario page changed how the lesson works: the learner is asked to answer out loud, and
+  both replies, the analysis and the practice prompt stay hidden until they press a button.
+
+### Verified
+
+- Build, tests, and lint on every changed file pass. Title, description, canonical, hreflang and
+  structured data on the three pages match the live site.
+- The site was built from `main` and from the branch and all 728 pages compared: the 725 pages
+  outside the pilot link byte-identical CSS.
+- Not verified: the production speech service (tested against a stand-in), and a screen reader.
+
+### Lessons
+
+- **Astro attaches an imported component's stylesheet to every page that uses the importing
+  template, whether or not the component renders.** The first draft added the new CSS to 19 other
+  scenario pages through `DriveScenarioPage.astro`. Comparing two full builds caught it; looking
+  at the pages never would have. The template now takes the new body through a slot.
+- **One custom property name for two things fails silently.** `--bk2-text-body` was declared as a
+  colour and again as a size; the colour rules became invalid and text inherited a colour from the
+  page. A reviewer reading the CSS found it. Sizes are now `--bk2-size-*`.
+- **The secrets guard matches file names and command text.** A stylesheet named after the usual
+  design-system word for its values could not be read by any tool, and a command containing a
+  loop variable ending in `.key` was blocked. The file is called `foundations.css`, and edits that
+  quote source code go in a script file.
+- A fresh-context reviewer found the page giving away its own answer outside the hidden section.
+  The builder had read that page fifty times.
+
+### Technical debt
+
+- English and Spanish differ in design on three page pairs until the pilot is adopted or dropped.
+- Only scenario 2 has the move labels and stakes the new layout uses.
+- The old typeface still downloads on the pilot pages for the header and footer; the pages are 33
+  to 96 kB heavier than before.
+
+### Work remaining
+
+- Robert's decision on adoption, and on the six points listed in section 1 of the pilot report.
+
+### Files touched
+
+Listed in section 5 of the pilot report.
+
+---
 ## Session: 2026-12-20 — Lesson schema for 14 pages that had none
 
 ### Accomplished

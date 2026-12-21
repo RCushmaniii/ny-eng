@@ -1,0 +1,41 @@
+---
+// A leveled course as one wide row: the CEFR code is the visual, then what the
+// course is, then what you will be able to do and how long it takes.
+import { ArrowRight } from "lucide-astro";
+import Outcomes from "./Outcomes.astro";
+
+interface Props {
+  /** 1–5. Sets the depth of blue; the hue never changes between courses. */
+  level: 1 | 2 | 3 | 4 | 5;
+  code: string;
+  levelName: string;
+  title: string;
+  tagline: string;
+  href: string;
+  outcomes: string[];
+  meta: string[];
+  cta: string;
+}
+
+const { level, code, levelName, title, tagline, href, outcomes, meta, cta } = Astro.props;
+---
+
+<li class="bk2-course" data-level={level}>
+  <div class="bk2-course__level">
+    <span class="bk2-course__code" aria-hidden="true">{code}</span>
+    <span class="bk2-eyebrow"><span class="bk2-visually-hidden">{code} · </span>{levelName}</span>
+  </div>
+  <div class="bk2-course__main">
+    <h3 class="bk2-h3 bk2-course__title"><a href={href}>{title}</a></h3>
+    <p class="bk2-course__tagline">{tagline}</p>
+    <p><slot /></p>
+  </div>
+  <div class="bk2-course__side">
+    <Outcomes items={outcomes} />
+    <ul class="bk2-meta">{meta.map((m) => <li>{m}</li>)}</ul>
+    <a class="bk2-btn bk2-btn--secondary" href={href}>
+      {cta}<span class="bk2-visually-hidden">: {title}</span>
+      <ArrowRight aria-hidden="true" />
+    </a>
+  </div>
+</li>

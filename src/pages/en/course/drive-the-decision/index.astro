@@ -1,74 +1,78 @@
 ---
+// Brand Kit 2.0 design pilot (one of three pages). The content, links, FAQ and
+// structured data are the same as before; the presentation is new.
+// See docs/branding/BRAND-KIT-V2.md. The Spanish page keeps the current design.
 export const prerender = true;
 
+import { Image } from "astro:assets";
 import Base from "@layouts/Base.astro";
-import Button from "@components/ui/Button.astro";
+import BrandScope from "@components/brand-v2/BrandScope.astro";
+import Facts from "@components/brand-v2/Facts.astro";
+import Faq from "@components/brand-v2/Faq.astro";
+import Persona from "@components/brand-v2/Persona.astro";
+import ScenarioList from "@components/brand-v2/ScenarioList.astro";
+import presenter from "../../../../assets/images/services/executive-english-services.jpg";
 import {
   driveInfo,
   scenarioMeta,
+  scenarios,
   driveBonuses,
 } from "@data/drive-the-decision/scenarios";
-import {
-  ArrowRight,
-  Sparkles,
-  Mic,
-  TrendingUp,
-  Clock,
-  Compass,
-  Wrench,
-  AlertOctagon,
-  Split,
-  Shield,
-  Users,
-  BarChart3,
-  XCircle,
-  Zap,
-  Crown,
-  CheckCircle2,
-  Brain,
-  Target,
-  FileText,
-} from "lucide-astro";
+import { ArrowRight, Check, X } from "lucide-astro";
 
 const lang = "en";
 const tkey = "course/drive-the-decision" as const;
+const base = driveInfo.basePath.en;
 
 const faqs = [
   {
-    "q": "What is executive communication training in English?",
-    "a": "It's practice in the precise, deliberate language leaders use to move a room to a decision, not more vocabulary, but better positioning, anchoring, and framing. This master class delivers it through ten worked boardroom scenarios with model replies and the decision psychology behind each."
+    q: "What is executive communication training in English?",
+    a: "It's practice in the precise, deliberate language leaders use to move a room to a decision, not more vocabulary, but better positioning, anchoring, and framing. This master class delivers it through ten worked boardroom scenarios with model replies and the decision psychology behind each.",
   },
   {
-    "q": "How do I respond to investor pushback in English?",
-    "a": "The course walks real scenarios, a missed quarter, a skeptical board, a demand for cuts, and gives you model replies that acknowledge the pressure without conceding control. You practice the exact phrasing that keeps you credible under scrutiny."
+    q: "How do I respond to investor pushback in English?",
+    a: "The course walks real scenarios, a missed quarter, a skeptical board, a demand for cuts, and gives you model replies that acknowledge the pressure without conceding control. You practice the exact phrasing that keeps you credible under scrutiny.",
   },
   {
-    "q": "How do I say no to a deal or request diplomatically in English?",
-    "a": "One of the ten scenarios is declining a two-million-dollar deal you have to turn down. You get language that closes the door on the ask while keeping the relationship open, a diplomatic no that senior leaders respect."
+    q: "How do I say no to a deal or request diplomatically in English?",
+    a: "One of the ten scenarios is declining a two-million-dollar deal you have to turn down. You get language that closes the door on the ask while keeping the relationship open, a diplomatic no that senior leaders respect.",
   },
   {
-    "q": "Who is Drive the Decision for?",
-    "a": "Senior leaders, founders, and executives who already speak fluent English but need to command high-stakes moments, board meetings, investor calls, negotiations, where the words have to carry weight."
+    q: "Who is Drive the Decision for?",
+    a: "Senior leaders, founders, and executives who already speak fluent English but need to command high-stakes moments, board meetings, investor calls, negotiations, where the words have to carry weight.",
   },
   {
-    "q": "Is Drive the Decision free?",
-    "a": "Yes. All ten boardroom scenarios, the model replies with audio, and the twelve-item reflex drill are free, with no sign-up. It's the applied capstone of Robert's executive coaching."
-  }
+    q: "Is Drive the Decision free?",
+    a: "Yes. All ten boardroom scenarios, the model replies with audio, and the twelve-item reflex drill are free, with no sign-up. It's the applied capstone of Robert's executive coaching.",
+  },
 ];
 
-const iconMap: Record<string, any> = {
-  TrendingUp,
-  Clock,
-  Compass,
-  Wrench,
-  AlertOctagon,
-  Split,
-  Shield,
-  Users,
-  BarChart3,
-  XCircle,
-  Zap,
-};
+const available = scenarioMeta.filter((s) => s.available).length;
+const drill = driveBonuses[0];
+
+// The preview in the introduction is the real question from scenario 2, word for
+// word. It does not show the model reply: the scenario page asks the learner to
+// answer first, and printing the answer here would spoil that.
+const preview = scenarios.find((s) => s.slug === "board-meeting-burn-rate")!;
+const previewMoves = preview.modelMoves?.length ?? 4;
+
+const facts = [
+  { value: String(available), label: "boardroom scenarios" },
+  { value: "12", label: "reflex-drill prompts" },
+  { value: "C1–C2", label: "executive level" },
+  { value: "Free", label: "no sign-up" },
+];
+
+const sequence = [
+  { title: "The setup", text: "The room, the stakes and the moment it turns to you." },
+  { title: "The pushback", text: "Exactly what is asked, word for word." },
+  { title: "The weak default", text: "What most leaders say when caught off guard." },
+  { title: "The model reply", text: "The words that work, with audio so you hear the cadence." },
+  {
+    title: "Why it works, then your turn",
+    text: "The decision psychology behind the reply. Then you build your own version.",
+  },
+];
 ---
 
 <Base
@@ -77,390 +81,382 @@ const iconMap: Record<string, any> = {
   title="Drive the Decision — Boardroom Simulation"
   description="Free master class: 10 boardroom scenarios with model replies that move the room. Built for senior leaders who already speak fluent English."
 >
-  <!-- Hero -->
-  <section class="relative w-full overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 pt-32 pb-20 md:pt-40 md:pb-28">
-    <div class="absolute inset-0 opacity-10">
-      <div class="absolute top-20 left-10 w-72 h-72 bg-amber-500 rounded-full blur-3xl"></div>
-      <div class="absolute bottom-10 right-10 w-96 h-96 bg-slate-400 rounded-full blur-3xl"></div>
-    </div>
-    <div class="site-container mx-auto px-4 relative z-10 text-white">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/20 text-amber-300 text-sm font-semibold mb-6">
-          <Crown class="w-4 h-4" />
-          Master Class · C1 → C2 · Free
-        </div>
-        <h1
-          class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
-          style="font-family: 'Noto Sans KR', sans-serif;"
-        >
-          Drive the Decision.<br />
-          <span class="text-amber-400">Move the Room.</span>
-        </h1>
-        <p class="text-xl text-slate-200 mb-4 max-w-2xl leading-relaxed">
-          <strong class="text-white">Stop explaining. Start deciding.</strong>
-        </p>
-        <p class="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
-          Ten boardroom scenarios with worked model replies — investor pushback, missed quarters, layoffs, $2M deals you have to decline. Each scenario shows the weak default, the model response, and the decision psychology that makes it land. Built for senior leaders who already speak fluent English but freeze when the room turns to them.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <Button href={`${driveInfo.basePath.en}/${scenarioMeta[0].slug}/`} variant="primary" size="lg">
-            Start with Scenario 1
-            <ArrowRight class="w-5 h-5 ml-1" />
-          </Button>
-          <a
-            href="#scenarios"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition-colors text-sm font-medium"
-          >
-            See all 10 scenarios
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <link
+    slot="head"
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    crossorigin
+    href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
+  />
 
-  <!-- Thesis band -->
-  <section class="py-16 md:py-20 bg-white border-b border-slate-100">
-    <div class="site-container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-[11px] font-mono uppercase tracking-[0.3em] text-amber-600 mb-4">The Thesis</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6 leading-tight" style="font-family: 'Noto Sans KR', sans-serif;">
-          Executives don't process information linearly.<br />
-          They process: <em>Conclusion → Logic → Implication.</em>
-        </h2>
-        <p class="text-lg text-slate-600 leading-relaxed">
-          When you delay your conclusion, you create three problems at once — cognitive friction, lost attention, and the unintended signal of hesitation. The fluent speaker who buries the decision under five sentences of context loses the room before they reach their point. This master class drills the fix: lead with the outcome, support with structure, close with what you need.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Explain vs Decide contrast -->
-  <section class="py-16 md:py-20 bg-slate-50">
-    <div class="site-container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">The Shift That Changes Every Conversation</h2>
-          <p class="text-lg text-slate-600 max-w-2xl mx-auto">
-            Fluent English isn't the bar at this level. The bar is whether your language compresses cleanly into the moment the room needs a decision.
+  <BrandScope>
+    <!-- Introduction -->
+    <header class="bk2-intro">
+      <div class="bk2-wrap bk2-intro__grid">
+        <div class="bk2-intro__body">
+          <p class="bk2-eyebrow">Free master class · C1 to C2</p>
+          <h1 class="bk2-display">
+            Drive the Decision.<br />
+            <span class="bk2-mark">Move the Room.</span>
+          </h1>
+          <p class="bk2-lead">
+            <strong>Stop explaining. Start deciding.</strong> Ten boardroom scenarios with worked model
+            replies — investor pushback, missed quarters, layoffs, $2M deals you have to decline. Built
+            for senior leaders who already speak fluent English but freeze when the room turns to them.
           </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="rounded-2xl border-2 border-red-200 bg-red-50/50 p-8">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-red-100 text-red-600 mb-4">
-              <Brain class="w-6 h-6" />
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">The Explainer Pattern</h3>
-            <ul class="space-y-2 text-slate-700">
-              <li class="flex gap-2"><span class="text-red-500 shrink-0">✗</span> Buildup: "Well, what we're seeing is…"</li>
-              <li class="flex gap-2"><span class="text-red-500 shrink-0">✗</span> Hedge: "I think… maybe… potentially…"</li>
-              <li class="flex gap-2"><span class="text-red-500 shrink-0">✗</span> Conclusion arrives at sentence 6 — after the room moved on</li>
-            </ul>
-          </div>
-
-          <div class="rounded-2xl border-2 border-amber-300 bg-amber-50 p-8">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-amber-100 text-amber-700 mb-4">
-              <Target class="w-6 h-6" />
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-3">The Decider Pattern</h3>
-            <ul class="space-y-2 text-slate-700">
-              <li class="flex gap-2"><span class="text-amber-600 shrink-0">✓</span> Outcome first: "The decision is…"</li>
-              <li class="flex gap-2"><span class="text-amber-600 shrink-0">✓</span> Numbered support: "Two reasons. First…"</li>
-              <li class="flex gap-2"><span class="text-amber-600 shrink-0">✓</span> Close with what you need: "Today we need alignment on X."</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Who this is for -->
-  <section class="py-16 md:py-20 bg-white">
-    <div class="site-container mx-auto px-4">
-      <div class="max-w-3xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6">Who This Is For</h2>
-        <p class="text-lg text-slate-600 leading-relaxed mb-6">
-          You already speak English at a high level. You've made it into rooms where decisions get made. But under pressure, you notice the pattern:
-        </p>
-        <ul class="space-y-3 text-lg text-slate-700 leading-relaxed mb-8">
-          <li class="flex gap-3"><span class="text-amber-600 shrink-0">→</span> You explain when you should decide.</li>
-          <li class="flex gap-3"><span class="text-amber-600 shrink-0">→</span> You build slides when you should build conclusions.</li>
-          <li class="flex gap-3"><span class="text-amber-600 shrink-0">→</span> You hedge when you should commit.</li>
-          <li class="flex gap-3"><span class="text-amber-600 shrink-0">→</span> You ramble when you should land.</li>
-        </ul>
-        <p class="text-slate-600 leading-relaxed">
-          This isn't a language problem. It's a <strong>delivery architecture</strong> problem — and it shows up most in the rooms where it costs you the most. The fix is reflex, not vocabulary. That's what this master class installs.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Scenarios grid -->
-  <section class="py-16 md:py-20 bg-slate-50" id="scenarios">
-    <div class="site-container mx-auto px-4">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4" style="font-family: 'Noto Sans KR', sans-serif;">
-          Ten Scenarios. Ten Decisions.
-        </h2>
-        <p class="text-slate-600 leading-relaxed">
-          Each scenario gives you the setup, the pushback, the weak default response, the model reply, and the decision psychology behind why it works. Then you build your own version.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-        {scenarioMeta.map((scenario) => {
-          const Icon = iconMap[scenario.icon];
-          const isAvailable = scenario.available;
-          return (
-            <a
-              href={isAvailable ? `${driveInfo.basePath.en}/${scenario.slug}/` : undefined}
-              class:list={[
-                "group flex items-start gap-4 p-5 rounded-xl border transition-all duration-200",
-                isAvailable
-                  ? "bg-amber-50 border-amber-300 hover:shadow-md hover:border-amber-400 cursor-pointer"
-                  : "bg-white border-slate-200 opacity-75",
-              ]}
-            >
-              <div
-                class:list={[
-                  "flex items-center justify-center w-12 h-12 rounded-xl shrink-0",
-                  isAvailable ? "bg-amber-500 text-white" : "bg-slate-100 text-slate-400",
-                ]}
-              >
-                {Icon && <Icon class="w-6 h-6" />}
-              </div>
-              <div class="flex-1">
-                <div class="flex items-center gap-2">
-                  <span
-                    class:list={[
-                      "text-xs font-bold uppercase tracking-wider",
-                      isAvailable ? "text-amber-700" : "text-slate-400",
-                    ]}
-                  >
-                    Scenario {scenario.id}
-                  </span>
-                </div>
-                <h3
-                  class:list={[
-                    "text-lg font-bold mt-0.5",
-                    isAvailable ? "text-slate-900" : "text-slate-600",
-                  ]}
-                >
-                  {scenario.title}
-                </h3>
-                <p class="text-sm text-slate-600 mt-1">{scenario.subtitle}</p>
-                <p class="text-xs text-amber-700 mt-1.5 italic">{scenario.setting}</p>
-              </div>
+          <div class="bk2-actions">
+            <a class="bk2-btn bk2-btn--primary" href={`${base}/${scenarioMeta[0].slug}/`}>
+              Start with Scenario 1
+              <ArrowRight aria-hidden="true" />
             </a>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <!-- Reflex Drill bonus -->
-  <section class="py-16 md:py-20 bg-white">
-    <div class="site-container mx-auto px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 text-sm font-semibold mb-4">
-            <Sparkles class="w-4 h-4" />
-            Bonus Resource
+            <a class="bk2-btn bk2-btn--secondary" href="#scenarios">See all 10 scenarios</a>
           </div>
-          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">The 30-Day Reflex Drill</h2>
-          <p class="text-lg text-slate-600 max-w-2xl mx-auto">
-            Twelve high-pressure prompts. Three rounds of execution. Thirty days. After this, the patterns are no longer conscious — they become your default.
-          </p>
+          <Facts items={facts} />
         </div>
 
-        {driveBonuses.map((bonus) => {
-          const Icon = iconMap[bonus.icon] ?? Zap;
-          return (
-            <a
-              href={`${driveInfo.basePath.en}/${bonus.slug}/`}
-              class="block bg-gradient-to-br from-slate-900 via-slate-800 to-amber-900 rounded-2xl p-8 text-white hover:shadow-xl transition-shadow duration-200"
-            >
-              <div class="flex items-start gap-5">
-                <div class="flex items-center justify-center w-14 h-14 rounded-xl bg-amber-500 text-white shrink-0">
-                  <Icon class="w-7 h-7" />
-                </div>
-                <div class="flex-1">
-                  <h3 class="text-2xl font-bold mb-2">{bonus.title}</h3>
-                  <p class="text-slate-300 leading-relaxed mb-4">{bonus.description}</p>
-                  <span class="inline-flex items-center gap-1 text-amber-300 font-semibold text-sm group-hover:gap-2 transition-all">
-                    Open the drill
-                    <ArrowRight class="w-4 h-4" />
-                  </span>
-                </div>
-              </div>
-            </a>
-          );
-        })}
-
-        <a
-          href="/en/course/drive-the-decision/cheat-sheet/"
-          class="mt-5 block rounded-2xl border-2 border-amber-200 bg-amber-50 p-6 hover:border-amber-400 hover:shadow-lg transition-all duration-200"
-        >
-          <div class="flex items-start gap-5">
-            <div class="flex items-center justify-center w-14 h-14 rounded-xl bg-white text-amber-600 shrink-0 border border-amber-200">
-              <FileText class="w-7 h-7" />
-            </div>
-            <div class="flex-1">
-              <h3 class="text-2xl font-bold text-slate-900 mb-2">The One-Page Cheat Sheet</h3>
-              <p class="text-slate-700 leading-relaxed mb-4">
-                The four moves of a decisive reply, the six hedges that undercut
-                you, and all twelve weak-to-strong rewrites — on one printable
-                page to scan before you walk into the room.
+        <div class="bk2-stage bk2-stage--deep">
+          <figure class="bk2-photo bk2-photo--toned">
+            <Image
+              src={presenter}
+              alt="An executive stands at the head of a glass boardroom table, mid-point, while three colleagues listen."
+              widths={[480, 720, 960, 1280]}
+              sizes="(min-width: 1000px) 44vw, 100vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </figure>
+          <div class="bk2-stage__card bk2-said">
+            <Persona
+              name={preview.challenger}
+              role={`Scenario ${preview.id} · ${preview.setting}`}
+            />
+            <blockquote class="bk2-said__quote">“{preview.challenge}”</blockquote>
+            <div class="bk2-excerpt">
+              <p class="bk2-excerpt__label">What would you say?</p>
+              <p class="bk2-excerpt__line">
+                Most leaders start explaining. The model reply makes its point in {previewMoves} moves.
               </p>
-              <span class="inline-flex items-center gap-1 text-amber-700 font-semibold text-sm">
-                Open the cheat sheet
-                <ArrowRight class="w-4 h-4" />
-              </span>
+              <a class="bk2-go" href={`${base}/${preview.slug}/`}>
+                See how the reply is built
+                <ArrowRight aria-hidden="true" />
+              </a>
             </div>
           </div>
-        </a>
+        </div>
+      </div>
+    </header>
 
-        <div class="mt-5 grid md:grid-cols-2 gap-5">
-          <a
-            href="/en/course/drive-the-decision/i-think-vs-my-read-is/"
-            class="block rounded-2xl border-2 border-slate-200 bg-white p-6 hover:border-cyan-400 hover:shadow-lg transition-all duration-200"
-          >
-            <h3 class="text-xl font-bold text-slate-900 mb-2">"I Think" vs "My Read Is"</h3>
-            <p class="text-slate-700 leading-relaxed mb-4">
-              One frames an opinion the room votes on; the other frames a judgment
-              the room engages with. The swap plus the rewrite drill.
+    <!-- How a scenario works -->
+    <section class="bk2-band" aria-labelledby="how">
+      <div class="bk2-wrap">
+        <div class="bk2-opener bk2-opener--split">
+          <div>
+            <p class="bk2-eyebrow" style="margin-bottom: var(--bk2-space-3)">How it works</p>
+            <h2 class="bk2-h2" id="how">Every scenario runs the same five beats.</h2>
+          </div>
+          <p class="bk2-lead">
+            Each scenario gives you the setup, the pushback, the weak default response, the model
+            reply, and the decision psychology behind why it works. Then you build your own version.
+          </p>
+        </div>
+        <ol class="bk2-steps" style={`--bk2-steps:${sequence.length}`}>
+          {
+            sequence.map((step) => (
+              <li>
+                <h3 class="bk2-h4">{step.title}</h3>
+                <p class="bk2-small">{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Thesis -->
+    <section class="bk2-band bk2-band--inverse" aria-labelledby="thesis">
+      <div class="bk2-wrap bk2-thesis">
+        <div>
+          <p class="bk2-eyebrow" style="margin-bottom: var(--bk2-space-4)">The thesis</p>
+          <h2 class="bk2-h3" id="thesis" style="margin-bottom: var(--bk2-space-5)">
+            Executives don't process information linearly. They process:
+          </h2>
+          <ol class="bk2-thesis__flow">
+            <li><span aria-hidden="true">01</span>Conclusion</li>
+            <li><span aria-hidden="true">02</span>Logic</li>
+            <li><span aria-hidden="true">03</span>Implication</li>
+          </ol>
+        </div>
+        <p class="bk2-lead" style="color: var(--bk2-text-on-inverse-secondary)">
+          When you delay your conclusion, you create three problems at once — cognitive friction,
+          lost attention, and the unintended signal of hesitation. The fluent speaker who buries the
+          decision under five sentences of context loses the room before they reach their point.
+          This master class drills the fix: lead with the outcome, support with structure, close
+          with what you need.
+        </p>
+      </div>
+    </section>
+
+    <!-- Explain vs decide -->
+    <section class="bk2-band" aria-labelledby="shift">
+      <div class="bk2-wrap">
+        <div class="bk2-opener bk2-opener--split">
+          <h2 class="bk2-h2" id="shift">The Shift That Changes Every Conversation</h2>
+          <p class="bk2-lead">
+            Fluent English isn't the bar at this level. The bar is whether your language compresses
+            cleanly into the moment the room needs a decision.
+          </p>
+        </div>
+
+        <div class="bk2-contrast">
+          <div class="bk2-contrast__col bk2-contrast__col--weak">
+            <h3 class="bk2-h3">The Explainer Pattern</h3>
+            <ul>
+              <li><X aria-hidden="true" /><span>Buildup: "Well, what we're seeing is…"</span></li>
+              <li><X aria-hidden="true" /><span>Hedge: "I think… maybe… potentially…"</span></li>
+              <li>
+                <X aria-hidden="true" /><span
+                  >Conclusion arrives at sentence 6 — after the room moved on</span>
+              </li>
+            </ul>
+          </div>
+          <div class="bk2-contrast__col bk2-contrast__col--strong">
+            <h3 class="bk2-h3">The Decider Pattern</h3>
+            <ul>
+              <li><Check aria-hidden="true" /><span>Outcome first: "The decision is…"</span></li>
+              <li>
+                <Check aria-hidden="true" /><span>Numbered support: "Two reasons. First…"</span>
+              </li>
+              <li>
+                <Check aria-hidden="true" /><span
+                  >Close with what you need: "Today we need alignment on X."</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who this is for -->
+    <section class="bk2-band bk2-band--lavender" aria-labelledby="who">
+      <div class="bk2-wrap bk2-editorial">
+        <div>
+          <h2 class="bk2-h2" id="who">Who This Is For</h2>
+        </div>
+        <div style="display: grid; gap: var(--bk2-space-6)">
+          <p class="bk2-lead">
+            You already speak English at a high level. You've made it into rooms where decisions get
+            made. But under pressure, you notice the pattern:
+          </p>
+          <ul class="bk2-symptoms">
+            <li>You explain when you should <b>decide.</b></li>
+            <li>You build slides when you should <b>build conclusions.</b></li>
+            <li>You hedge when you should <b>commit.</b></li>
+            <li>You ramble when you should <b>land.</b></li>
+          </ul>
+          <p class="bk2-prose">
+            This isn't a language problem. It's a <strong>delivery architecture</strong> problem — and
+            it shows up most in the rooms where it costs you the most. The fix is reflex, not vocabulary.
+            That's what this master class installs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section class="bk2-band" id="scenarios" aria-labelledby="scenarios-title">
+      <div class="bk2-wrap">
+        <div class="bk2-opener bk2-opener--split">
+          <div>
+            <p class="bk2-eyebrow" style="margin-bottom: var(--bk2-space-3)">The curriculum</p>
+            <h2 class="bk2-h2" id="scenarios-title">Ten Scenarios. Ten Decisions.</h2>
+          </div>
+          <p class="bk2-lead">
+            Ten rooms where the conversation turns to you. Take them in order, or start with the one
+            you have on your calendar.
+          </p>
+        </div>
+
+        <ScenarioList
+          items={scenarioMeta.map((s) => ({
+            id: s.id,
+            href: s.available ? `${base}/${s.slug}/` : undefined,
+            setting: s.setting,
+            title: s.title,
+            challenge: s.subtitle,
+          }))}
+        />
+      </div>
+    </section>
+
+    <!-- Reflex drill and companion resources -->
+    <section class="bk2-band bk2-band--tint" aria-labelledby="drill">
+      <div class="bk2-wrap">
+        <div class="bk2-drill">
+          <div class="bk2-drill__body">
+            <p class="bk2-eyebrow">Bonus resource</p>
+            <h2 class="bk2-h2" id="drill">The 30-Day Reflex Drill</h2>
+            <p class="bk2-lead" style="color: var(--bk2-text-on-inverse-secondary)">
+              Twelve high-pressure prompts. Three rounds of execution. Thirty days. After this, the
+              patterns are no longer conscious — they become your default.
             </p>
-            <span class="inline-flex items-center gap-1 text-cyan-700 font-semibold text-sm">
-              Open the split
-              <ArrowRight class="w-4 h-4" />
-            </span>
+            <a class="bk2-btn bk2-btn--gold" href={`${base}/${drill.slug}/`}>
+              Open the drill<span class="bk2-visually-hidden">: {drill.title}</span>
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </div>
+          <dl class="bk2-drill__figures">
+            <div><dt>prompts</dt><dd>12</dd></div>
+            <div><dt>rounds</dt><dd>3</dd></div>
+            <div><dt>days</dt><dd>30</dd></div>
+          </dl>
+        </div>
+
+        <div class="bk2-resources">
+          <a class="bk2-resource" href="/en/course/drive-the-decision/cheat-sheet/">
+            <h3 class="bk2-h3">The One-Page Cheat Sheet</h3>
+            <p>
+              The four moves of a decisive reply, the six hedges that undercut you, and all twelve
+              weak-to-strong rewrites — on one printable page to scan before you walk into the room.
+            </p>
+            <span class="bk2-go">Open the cheat sheet<ArrowRight aria-hidden="true" /></span>
           </a>
-          <a
-            href="/en/course/drive-the-decision/does-that-make-sense/"
-            class="block rounded-2xl border-2 border-slate-200 bg-white p-6 hover:border-cyan-400 hover:shadow-lg transition-all duration-200"
-          >
-            <h3 class="text-xl font-bold text-slate-900 mb-2">"Does That Make Sense?" — Say This Instead</h3>
-            <p class="text-slate-700 leading-relaxed mb-4">
-              The closing that hands your authority to the listener, the three
-              reasons it slips out, and the anchored closings that let a point land.
+          <a class="bk2-resource" href="/en/course/drive-the-decision/i-think-vs-my-read-is/">
+            <h3 class="bk2-h3">"I Think" vs "My Read Is"</h3>
+            <p>
+              One frames an opinion the room votes on; the other frames a judgment the room engages
+              with. The swap plus the rewrite drill.
             </p>
-            <span class="inline-flex items-center gap-1 text-cyan-700 font-semibold text-sm">
-              Open the split
-              <ArrowRight class="w-4 h-4" />
-            </span>
+            <span class="bk2-go">Open the split<ArrowRight aria-hidden="true" /></span>
+          </a>
+          <a class="bk2-resource" href="/en/course/drive-the-decision/does-that-make-sense/">
+            <h3 class="bk2-h3">"Does That Make Sense?" — Say This Instead</h3>
+            <p>
+              The closing that hands your authority to the listener, the three reasons it slips out,
+              and the anchored closings that let a point land.
+            </p>
+            <span class="bk2-go">Open the split<ArrowRight aria-hidden="true" /></span>
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Why this works -->
-  <section class="py-16 md:py-20 bg-slate-50">
-    <div class="site-container mx-auto px-4">
-      <div class="max-w-3xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6 text-center">Why Worked Scenarios Beat Theory</h2>
-        <div class="space-y-6 text-lg text-slate-700 leading-relaxed">
+    <!-- Why this works -->
+    <section class="bk2-band" aria-labelledby="why">
+      <div class="bk2-wrap">
+        <div class="bk2-essay bk2-prose">
+          <h2 class="bk2-h2" id="why">Why Worked Scenarios Beat Theory</h2>
           <p>
-            Reading frameworks doesn't install them. Speaking model replies under pressure does. This master class skips the framework-explanation layer and goes straight to the artifacts — the exact words that work in the exact rooms where everything is on the line.
+            Reading frameworks doesn't install them. Speaking model replies under pressure does.
+            This master class skips the framework-explanation layer and goes straight to the
+            artifacts — the exact words that work in the exact rooms where everything is on the
+            line.
           </p>
           <p>
-            Each scenario uses the structural mechanics from the <a href="/en/course/executive/" class="text-amber-700 hover:text-amber-800 underline underline-offset-2 font-medium">Executive course</a> — outcome-first delivery, numbered support, reframes, decisive closes. Here you see them applied to investor pushback, board questions, customer escalations, and the moments where leaders quietly lose the room.
+            Each scenario uses the structural mechanics from the
+            <a href="/en/course/executive/">Executive course</a> — outcome-first delivery, numbered support,
+            reframes, decisive closes. Here you see them applied to investor pushback, board questions,
+            customer escalations, and the moments where leaders quietly lose the room.
           </p>
           <p>
-            For Mexican executives specifically, this master class addresses a hidden translation tax. Spanish-to-English instinct produces hedges (<em>"Considero que…"</em> → <em>"I consider that…"</em>) and softeners (<em>"Podríamos…"</em> → <em>"We could…"</em>) that read as uncertainty in English boardrooms. The model replies show the cleaner pattern — and the reflex drill installs it.
-        </p>
+            For Mexican executives specifically, this master class addresses a hidden translation
+            tax. Spanish-to-English instinct produces hedges (<em>"Considero que…"</em> → <em
+              >"I consider that…"</em
+            >) and softeners (<em>"Podríamos…"</em> → <em>"We could…"</em>) that read as uncertainty
+            in English boardrooms. The model replies show the cleaner pattern — and the reflex drill
+            installs it.
+          </p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Cross-link -->
-  <section class="py-16 md:py-20 bg-white border-t border-slate-100">
-    <div class="site-container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-2xl font-bold text-slate-900 mb-4">Where Does This Fit?</h2>
-        <p class="text-lg text-slate-600 leading-relaxed mb-6">
-          This is a <strong>focused master class</strong> — applied scenarios for senior leaders who already have the frameworks. For the full executive system (word choice, hedging elimination, three-tier reframes, named frameworks), see <strong>Communicate Like a Leader</strong>. For 1-on-1 coaching, the booking link is below.
-        </p>
-        <div class="flex flex-wrap gap-3 justify-center">
-          <a
-            href="/en/course/executive/"
-            class="text-amber-700 hover:text-amber-800 font-medium underline underline-offset-2"
-          >
-            Executive course (Communicate Like a Leader)
-          </a>
-          <span class="text-slate-300">|</span>
-          <a
-            href="/en/courses/"
-            class="text-amber-700 hover:text-amber-800 font-medium underline underline-offset-2"
-          >
-            See all courses
-          </a>
-          <span class="text-slate-300">|</span>
-          <a
-            href="/en/book/"
-            class="text-amber-700 hover:text-amber-800 font-medium underline underline-offset-2"
-          >
-            Work 1-on-1 with Robert
-          </a>
+    <!-- Where it fits -->
+    <section class="bk2-band bk2-band--tint bk2-band--tight" aria-labelledby="fit">
+      <div class="bk2-wrap bk2-editorial">
+        <div>
+          <h2 class="bk2-h2" id="fit">Where Does This Fit?</h2>
+        </div>
+        <div style="display: grid; gap: var(--bk2-space-5); justify-items: start">
+          <p class="bk2-prose">
+            This is a <strong>focused master class</strong> — applied scenarios for senior leaders who
+            already have the frameworks. For the full executive system (word choice, hedging elimination,
+            three-tier reframes, named frameworks), see <strong>Communicate Like a Leader</strong>.
+            For 1-on-1 coaching, the booking link is below.
+          </p>
+          <div class="bk2-actions bk2-actions--stack">
+            <a class="bk2-btn bk2-btn--secondary" href="/en/course/executive/">
+              Executive course (Communicate Like a Leader)
+            </a>
+            <a class="bk2-btn bk2-btn--secondary" href="/en/courses/">See all courses</a>
+            <a class="bk2-btn bk2-btn--secondary" href="/en/book/">Work 1-on-1 with Robert</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  {/* FAQ — targets high-intent professional queries */}
-  <section class="py-16 bg-slate-50 border-t border-slate-100">
-    <div class="site-container mx-auto px-4 max-w-3xl">
-      <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-8 text-center">
-        Frequently asked questions
-      </h2>
-      <div class="space-y-3">
-        {faqs.map((f) => (
-          <details class="group bg-white rounded-xl border border-slate-200 p-5">
-            <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-slate-900 list-none">
-              <span>{f.q}</span>
-              <span class="shrink-0 w-2.5 h-2.5 border-r-2 border-b-2 border-amber-500 rotate-45 transition-transform group-open:rotate-[225deg]"></span>
-            </summary>
-            <p class="mt-3 text-slate-600 leading-relaxed">{f.a}</p>
-          </details>
-        ))}
+    <!-- FAQ — targets high-intent professional queries -->
+    <section class="bk2-band" aria-labelledby="faq">
+      <div class="bk2-wrap bk2-editorial">
+        <div>
+          <h2 class="bk2-h2" id="faq">Frequently asked questions</h2>
+          <p class="bk2-aside-next">
+            Ready when you are.
+            <a class="bk2-btn bk2-btn--primary" href={`${base}/${scenarioMeta[0].slug}/`}>
+              Start with Scenario 1
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+        <Faq items={faqs} />
       </div>
-    </div>
-  </section>
+    </section>
+  </BrandScope>
 
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  })} />
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    })}
+  />
 
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "@id": "https://www.nyenglishteacher.com/en/course/drive-the-decision/#course",
-    "name": "Drive the Decision — Executive Boardroom Simulation",
-    "description": "Free master class with 10 worked boardroom scenarios and a 12-item reflex drill. Built for C1-C2 senior leaders who already speak fluent English but need to lead under pressure.",
-    "provider": { "@type": "Organization", "name": "New York English Teacher", "url": "https://www.nyenglishteacher.com/" },
-    "educationalLevel": "Executive (C1-C2)",
-    "inLanguage": "en",
-    "url": "https://www.nyenglishteacher.com/en/course/drive-the-decision/",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "category": "Free",
-      "price": "0",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "online",
-      "courseWorkload": "PT5H",
-      "inLanguage": "en"
-    }
-  })} />
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "@id": "https://www.nyenglishteacher.com/en/course/drive-the-decision/#course",
+      name: "Drive the Decision — Executive Boardroom Simulation",
+      description:
+        "Free master class with 10 worked boardroom scenarios and a 12-item reflex drill. Built for C1-C2 senior leaders who already speak fluent English but need to lead under pressure.",
+      provider: {
+        "@type": "Organization",
+        name: "New York English Teacher",
+        url: "https://www.nyenglishteacher.com/",
+      },
+      educationalLevel: "Executive (C1-C2)",
+      inLanguage: "en",
+      url: "https://www.nyenglishteacher.com/en/course/drive-the-decision/",
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        category: "Free",
+        price: "0",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+      },
+      hasCourseInstance: {
+        "@type": "CourseInstance",
+        courseMode: "online",
+        courseWorkload: "PT5H",
+        inLanguage: "en",
+      },
+    })}
+  />
 </Base>
