@@ -113,3 +113,19 @@ Each step ends with Robert's approval. Nothing deploys without it.
 
 Steps 3 and 4 are the difference from the roadmap. Both are small, and both make every later
 step cheaper and measurable.
+
+## Agreed on 2026-12-21
+
+The review of this assessment accepted the sequence above, with these additions:
+
+- Measurement goes in before the redesign, but the homepage does not wait for a large sample. The
+  site's traffic is too small for that.
+- Confirmed bookings are tracked separately from button clicks and booking-page visits. No name,
+  contact detail or coaching content is ever sent in an event.
+- The homepage and the booking journey are redesigned together, in both languages.
+- Pilot-only CSS overrides are replaced by proper component variants before the homepage ships.
+- Commercial pages come before course and resource templates.
+- Search health is a release requirement: see section 6 of
+  [`homepage/README.md`](homepage/README.md).
+- Repository visibility stays as it is until private-repository deploys have been tested.
+- One writer per shared folder: see section 7 of the same file.

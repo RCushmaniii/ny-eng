@@ -12,316 +12,194 @@ const c = {
     lang: "en",
     other: ["Español", "concept-es.html"],
     ribbon:
-      "Concept for approval — not the live homepage. Every figure, name and quotation is taken from the current site. Nothing here is built into the website.",
+      "Concept for approval, second copy pass. Not the live homepage. Prices, names and quotations are taken from the current site. Nothing here is built into the website.",
     nav: ["Coaching", "For companies", "About Robert", "Free courses", "Blog"],
     book: "/en/book/",
-    navCta: "Book a diagnostic",
-    eyebrow: "Private English coaching for senior professionals",
+    navCta: "Book a free call",
+    eyebrow: "Personalized business English coaching",
     h1: ["You’re a leader in Spanish.", "Sound like one in English."],
-    sub: "Board meeting on Thursday? We work on it Wednesday. I build every session from your own meetings, presentations and negotiations, so you rehearse the real thing before it counts.",
-    cta: "Book your free 30-minute diagnostic",
-    micro: ["Free, with no obligation", "One-on-one, with me", "Online, by Google Meet"],
+    sub: [
+      "You already know your business. I help you communicate your ideas, experience and expertise in English with the same clarity and confidence you have in Spanish.",
+      "Together, we prepare for the meetings, presentations and conversations that matter most to your career.",
+    ],
+    cta: "Book your free 30-minute consultation",
+    micro: ["Personalized coaching", "No obligation", "Online via Google Meet"],
     photoAlt: "Robert Cushman, English coach",
     photoCap: ["Robert Cushman", "Your coach · Guadalajara"],
-    cardLabel: "What we rehearse",
-    cardWho: "Board member",
-    cardQ:
-      "“At current burn, you have nine months of runway. How do you respond?”",
-    cardFoot: "From the free master class Drive the Decision",
+    cardLabel: "Real English. Real situations.",
+    cardTitle: "Your next conversation matters.",
+    cardBody: "A presentation. An important meeting. A difficult conversation.",
+    cardClose: "Let’s make sure you’re ready for it.",
     proofLead: "Leaders I’ve coached work at",
     proofCos: "Driscoll’s, Continental, Sanmina and CEVA Logistics",
     proofLink: ["Read their stories", "/en/testimonials/"],
     demoEyebrow: "The difference",
-    demoH2: "Your English is correct. Under pressure, correct isn’t enough.",
+    demoH2: "It’s not just what you say. It’s how you say it.",
     demoLead:
-      "You know the answer. In Spanish it comes out in order, with the conclusion first. In English, with a board member waiting, it comes out like this.",
-    weakTag: "What comes out",
-    strongTag: "What we build",
-    weak: "Yeah, the burn has been higher than we expected and we’re looking at different ways to extend runway, we have some ideas around cost reduction and there are a few customer conversations that might help…",
-    strong: [
-      ["Reframe", "Nine months is the floor, not the plan."],
-      ["Structure", "We have three levers active right now."],
-      ["Target", "The plan is 18 months of runway by end of Q4."],
-    ],
+      "You know your subject. Sometimes the hard part is finding the words for it in English.",
+    weakTag: "Before coaching",
+    strongTag: "A more confident response",
+    weak: "Well, we have a problem with the project. It’s stopped because we’re still waiting for the final approval. I think I can follow up today, and maybe I can give you an update on Friday.",
+    strong: "The project is on hold pending final approval. I’ll follow up today and give you an update on Friday.",
     demoNote:
-      "An illustrative example from my course material, not a client’s words. Same facts, same vocabulary. What changes is the order, and who is leading the conversation.",
-    demoLink: [
-      "Try this scenario yourself, free",
-      "/en/course/drive-the-decision/board-meeting-burn-rate/",
-    ],
+      "Illustrative coaching example. The situation and proposed actions are the same. What changes is the clarity, structure and confidence of the message.",
     howEyebrow: "How we work",
     howH2: "Every session starts from your calendar, not from a textbook.",
     steps: [
-      [
-        "Bring what’s coming",
-        "A board update, a client negotiation, an interview, a difficult email. Whatever is next for you is the material.",
-      ],
-      [
-        "Rehearse it with me",
-        "You say it out loud. I stop you where the message loses force and we rebuild it: structure, word choice, pronunciation, tone.",
-      ],
-      [
-        "Walk in prepared",
-        "You leave with the phrases and the structure you’ll actually use, already practiced under pressure.",
-      ],
+      ["Bring a real situation.", "An upcoming meeting, presentation, interview or professional challenge."],
+      ["Practice it with me.", "Together, we refine your message, vocabulary, pronunciation and delivery."],
+      ["Walk in with confidence.", "You’re prepared to communicate clearly when it matters most."],
     ],
-    whoH3: "Who you’ll work with",
-    who: "I’m not a career English teacher. I led IT at Praxair/Linde: more than 100 global projects in a company of 26,000 people across 42 countries. I’ve sat in the meetings you’re preparing for. Today I live in Guadalajara and coach one professional at a time.",
+    whoH3: "Business experience meets English coaching.",
+    who: [
+      "Before becoming an English coach, I worked in corporate IT at Praxair/Linde, progressing from software development to senior IT management.",
+      "I understand the demands of international business, the importance of communicating clearly and the challenges professionals face when working across cultures.",
+      "Today, I bring that experience into personalized English coaching, helping professionals communicate their expertise with greater clarity, confidence and authority.",
+    ],
     whoLink: ["More about me", "/en/about/"],
     voicesEyebrow: "In their words",
     voicesH2: "What changes for the people I coach.",
     voices: [
-      [
-        "I moved from feeling hesitant in senior-level discussions to speaking with assurance in top-management meetings and presenting complex updates with clarity and persuasion.",
-        "Hugo Lopez",
-        "Testing & EPM Manager, Continental",
-        "hugo-l",
-      ],
-      [
-        "Coaching with Robert helped me become much more confident and natural when speaking English — especially with U.S. clients.",
-        "Andres Guzman Rubio",
-        "COO – Mexico, Driscoll’s",
-        "andres",
-      ],
-      [
-        "I’m more strategic and persuasive in interviews, presentations, and cross-border meetings — especially in high-stakes situations.",
-        "Andrea Oliveira",
-        "Director of Business Development, CEVA Logistics",
-        "andrea",
-      ],
+      ["I moved from feeling hesitant in senior-level discussions to speaking with assurance in top-management meetings and presenting complex updates with clarity and persuasion.", "Hugo Lopez", "Testing & EPM Manager, Continental", "hugo-l"],
+      ["Coaching with Robert helped me become much more confident and natural when speaking English — especially with U.S. clients.", "Andres Guzman Rubio", "COO – Mexico, Driscoll’s", "andres"],
+      ["Robert’s coaching helped me elevate how I communicate with senior executives across North America.", "Andrea Oliveira", "Director of Business Development, CEVA Logistics", "andrea"],
     ],
     voicesLink: ["All client stories", "/en/testimonials/"],
     offerEyebrow: "Private coaching",
-    offerH2: "A clear price. A first conversation that costs nothing.",
+    offerH2: "Personalized coaching. Clear pricing.",
     offerLead:
-      "In 30 minutes we look at the professional situation that matters most to you and where your English gets in the way. You’ll know whether coaching is the right fit. If it isn’t, I’ll tell you.",
+      "We start with a free 30-minute call. We talk about your goals and the situations where English matters most in your work, and you’ll know whether coaching is the right fit for you.",
     price: ["500 MXN", "per 60-minute private session"],
-    plan: [
-      "Executive plan: 6,000 MXN",
-      "12 sessions built around your role, your industry and what’s ahead of you.",
-    ],
-    offerList: [
-      "One-on-one, with me",
-      "Online, by Google Meet",
-      "The diagnostic is free, with no obligation",
-    ],
+    plan: ["Executive plan: 6,000 MXN", "12 sessions that give you continuity and a structured plan built around your role and your goals."],
+    offerList: ["One-on-one, with me", "Online via Google Meet", "The first call is free, with no obligation"],
     corpEyebrow: "For companies",
     corpH3: "Evaluating this for your management team?",
-    corp: "The 12-week corporate program is a different thing: individual preparation, a presentation delivered in English to your leadership group, an initial and a final assessment, written monthly assessments and a consolidated report for HR. 600 MXN per session per participant, invoiced with a Mexican factura.",
+    corp: "The corporate program is designed specifically for teams: 12 weeks of individual preparation, a presentation delivered in English to your leadership group, an initial and a final assessment, written monthly assessments and a consolidated report for HR. 600 MXN per session per participant, invoiced with a Mexican factura.",
     corpLink: ["See the corporate program", "/en/services/corporate-package/"],
-    eeStatus: "In development",
+    eeStatus: "Preview · In development",
     eeH2: "Practice the conversations that shape your career.",
     eeLead:
-      "Executive English is a separate practice product I’m building: short, realistic workplace conversations with four colleagues who don’t make it easy. It isn’t available yet.",
-    cast: [
-      ["Dana Mitchell", "Director of Operations"],
-      ["Marco Ruiz", "Purchasing"],
-      ["Priya Nair", "Communications"],
-      ["Ben Carter", "Sales"],
-    ],
-    castNote:
-      "Dana, Marco, Priya and Ben are fictional, illustrated colleagues.",
-    freeH3: "Not ready to talk yet?",
+      "Executive English is a separate practice product I’m developing: short, realistic workplace conversations with four colleagues you’ll practice professional situations and challenges with.",
+    eeDesign: "Design note: shown in the concept only. Whether this block appears at launch, and where its button leads, is a separate decision.",
+    cast: [["Dana Mitchell", "Director of Operations"], ["Marco Ruiz", "Purchasing"], ["Priya Nair", "Communications"], ["Ben Carter", "Sales"]],
+    castNote: "Dana, Marco, Priya and Ben are fictional, illustrated colleagues.",
+    freeH3: "Prefer to explore first?",
     free: [
-      [
-        "Benchmark your English",
-        "A short self-assessment with a score.",
-        "/en/assessments/",
-      ],
-      [
-        "13 free courses",
-        "From first steps to executive master classes.",
-        "/en/courses/",
-      ],
-      [
-        "Practical articles",
-        "English for the moments that matter.",
-        "/en/blog/",
-      ],
+      ["Benchmark your English", "A short self-assessment with a score.", "/en/assessments/"],
+      ["13 free courses", "From first steps to executive master classes.", "/en/courses/"],
+      ["Practical articles", "English for the moments that matter.", "/en/blog/"],
     ],
     faqH2: "Before we talk",
     faqs: [
-      [
-        "What does coaching cost?",
-        "500 MXN per 60-minute private session, or 6,000 MXN for the 12-session executive plan. The first 30-minute diagnostic is free.",
-      ],
-      [
-        "What happens in the 30-minute diagnostic?",
-        "We talk about your role and the situation that matters most to you right now, and where your English gets in the way. You’ll know whether private coaching is the right fit. No cost and no obligation.",
-      ],
-      [
-        "How is this different from English classes?",
-        "There is no textbook. Your own emails, slides and meeting agendas are the material, and we rehearse the situations you actually face.",
-      ],
-      [
-        "Do you work with teams?",
-        "Yes. Private coaching is one-on-one. For management teams there is a structured 12-week corporate program with assessments and a report for HR.",
-      ],
+      ["What happens on the free 30-minute call?", "We talk about your role, your goals and the situations where English matters most to you right now. You’ll know whether private coaching is the right fit. No cost and no obligation."],
+      ["What level of English do I need?", "Most of the people I coach already use English at work and want to use it with more clarity and confidence. If you’re just starting out, the free courses are a better first step, and I’ll tell you so on the call."],
+      ["Can we work on my upcoming presentations and meetings?", "Yes. That is how every session works. Your own presentations, meetings, emails and interviews are the material."],
+      ["Do you offer coaching for my specific industry?", "I’ve coached professionals in logistics, manufacturing, technology, agriculture and medicine. Because we work from your own material, the coaching adapts to your field."],
+      ["How is this different from English classes?", "There is no textbook. We practice the situations you actually face, and you get feedback on your message, pronunciation and delivery."],
+      ["What does coaching cost?", "500 MXN per 60-minute private session, or 6,000 MXN for the 12-session executive plan. The first 30-minute call is free."],
+      ["Do you work with teams?", "Yes. Private coaching is one-on-one. For management teams there is a structured 12-week corporate program with assessments and a report for HR."],
       ["Where do the sessions happen?", "Online, by Google Meet."],
     ],
     faqLink: ["More questions", "/en/faqs/"],
-    finalH2: "You already lead. Now sound like it — in English.",
-    finalSub:
-      "Thirty minutes, free. We find the situation that matters most and decide whether I’m the right coach for it.",
+    finalH2: "Your experience deserves to be heard.",
+    finalSub: "Let’s talk about your professional goals and how I can help you communicate more confidently in English.",
     foot: "Footer unchanged in content; restyled as on the pilot pages.",
   },
   es: {
     lang: "es-MX",
     other: ["English", "concept-en.html"],
     ribbon:
-      "Concepto para aprobación: no es la página de inicio en producción. Cada cifra, nombre y testimonio viene del sitio actual. Nada de esto está integrado al sitio.",
+      "Concepto para aprobación, segunda revisión de textos. No es la página de inicio en producción. Los precios, nombres y testimonios vienen del sitio actual. Nada de esto está integrado al sitio.",
     nav: ["Coaching", "Para empresas", "Sobre Robert", "Cursos gratis", "Blog"],
     book: "/es/reservar/",
-    navCta: "Reserva tu diagnóstico",
-    eyebrow: "Coaching privado de inglés para líderes y profesionales",
+    navCta: "Agenda tu llamada",
+    eyebrow: "Coaching personalizado de inglés para profesionales",
     h1: ["Lideras en español.", "Que se note también en inglés."],
-    sub: "¿Tienes junta de consejo el jueves? La trabajamos el miércoles. Construyo cada sesión con tus propias juntas, presentaciones y negociaciones, para que ensayes lo real antes de que cuente.",
-    cta: "Reserva tu diagnóstico gratuito de 30 minutos",
-    micro: ["Sin costo y sin compromiso", "Uno a uno, conmigo", "En línea, por Google Meet"],
+    sub: [
+      "Ya conoces tu negocio. Te ayudo a comunicar tus ideas, experiencia y conocimientos en inglés con la misma claridad y confianza con la que te expresas en español.",
+      "Juntos nos preparamos para las juntas, presentaciones y conversaciones más importantes de tu carrera.",
+    ],
+    cta: "Agenda tu primera llamada de 30 minutos sin costo",
+    micro: ["Coaching personalizado", "Sin compromiso", "En línea por Google Meet"],
     photoAlt: "Robert Cushman, coach de inglés",
     photoCap: ["Robert Cushman", "Tu coach · Guadalajara"],
-    cardLabel: "Lo que ensayamos",
-    cardWho: "Integrante del consejo",
-    cardQ:
-      "“At current burn, you have nine months of runway. How do you respond?”",
-    cardFoot: "De la clase magistral gratuita Dirige la Decisión",
+    cardLabel: "Inglés para situaciones reales",
+    cardTitle: "Tu próxima conversación importa.",
+    cardBody: "Una presentación. Una junta importante. Una conversación difícil.",
+    cardClose: "Vamos a prepararte para ese momento.",
     proofLead: "He trabajado con líderes de",
     proofCos: "Driscoll’s, Continental, Sanmina y CEVA Logistics",
     proofLink: ["Lee sus historias", "/es/testimonios/"],
     demoEyebrow: "La diferencia",
-    demoH2: "Tu inglés es correcto. Bajo presión, eso no alcanza.",
+    demoH2: "No se trata solo de lo que dices, sino de cómo lo comunicas.",
     demoLead:
-      "Sabes la respuesta. En español te sale en orden, con la conclusión primero. En inglés, con un miembro del consejo esperando, te sale así.",
-    weakTag: "Lo que sale",
-    strongTag: "Lo que construimos",
-    weak: "Yeah, the burn has been higher than we expected and we’re looking at different ways to extend runway, we have some ideas around cost reduction and there are a few customer conversations that might help…",
-    strong: [
-      ["Reencuadre", "Nine months is the floor, not the plan."],
-      ["Estructura", "We have three levers active right now."],
-      ["Meta", "The plan is 18 months of runway by end of Q4."],
-    ],
+      "Conoces tu tema. A veces lo difícil es encontrar las palabras en inglés para decirlo.",
+    weakTag: "Antes del coaching",
+    strongTag: "Una respuesta más segura",
+    weak: "Well, we have a problem with the project. It’s stopped because we’re still waiting for the final approval. I think I can follow up today, and maybe I can give you an update on Friday.",
+    strong: "The project is on hold pending final approval. I’ll follow up today and give you an update on Friday.",
     demoNote:
-      "Es un ejemplo ilustrativo de mi material de curso, no las palabras de un cliente. Los mismos datos y el mismo vocabulario. Lo que cambia es el orden, y quién dirige la conversación.",
-    demoLink: [
-      "Practica este escenario, gratis",
-      "/es/curso/dirige-la-decision/junta-directiva-burn-rate/",
-    ],
+      "Ejemplo ilustrativo de coaching. La situación y las acciones propuestas son las mismas. Lo que cambia es la claridad, la estructura y la seguridad del mensaje.",
     howEyebrow: "Cómo trabajamos",
     howH2: "Cada sesión parte de tu agenda, no de un libro de texto.",
     steps: [
-      [
-        "Trae lo que viene",
-        "Un reporte al consejo, una negociación con un cliente, una entrevista, un correo difícil. Lo que sigue en tu agenda es el material.",
-      ],
-      [
-        "Ensáyalo conmigo",
-        "Lo dices en voz alta. Te detengo donde el mensaje pierde fuerza y lo reconstruimos: estructura, palabras, pronunciación y tono.",
-      ],
-      [
-        "Llega con todo ensayado",
-        "Sales con las frases y la estructura que de verdad vas a usar, ya practicadas bajo presión.",
-      ],
+      ["Trae una situación real.", "Una junta, presentación, entrevista o reto profesional que tengas próximamente."],
+      ["Practica conmigo.", "Juntos mejoramos tu mensaje, vocabulario, pronunciación y forma de expresarte."],
+      ["Llega con confianza.", "Prepárate para comunicar tus ideas con claridad cuando más lo necesites."],
     ],
-    whoH3: "Con quién vas a trabajar",
-    who: "No soy maestro de inglés de carrera. Dirigí TI en Praxair/Linde: más de 100 proyectos globales en una empresa de 26,000 personas en 42 países. He estado en las juntas para las que te estás preparando. Hoy vivo en Guadalajara y trabajo con un profesional a la vez.",
+    whoH3: "Experiencia empresarial y coaching de inglés.",
+    who: [
+      "Antes de dedicarme al coaching de inglés, trabajé en tecnologías de la información en Praxair/Linde, donde pasé del desarrollo de software a ocupar puestos de alta responsabilidad en TI.",
+      "Conozco las exigencias del mundo empresarial internacional, la importancia de comunicarte con claridad y los retos de trabajar con personas de diferentes culturas.",
+      "Hoy combino esa experiencia con el coaching personalizado de inglés para ayudarte a comunicar tus conocimientos e ideas con mayor claridad, confianza y seguridad.",
+    ],
     whoLink: ["Más sobre mí", "/es/about/"],
     voicesEyebrow: "En sus palabras",
     voicesH2: "Lo que cambia para quienes trabajan conmigo.",
     voices: [
-      [
-        "Pasé de sentirme inseguro en conversaciones de alto nivel a hablar con seguridad en reuniones de alta dirección y presentar actualizaciones complejas con claridad y persuasión.",
-        "Hugo Lopez",
-        "Gerente de Testing y EPM, Continental",
-        "hugo-l",
-      ],
-      [
-        "El coaching con Robert me ayudó a sentirme mucho más seguro y natural al hablar inglés, especialmente con clientes estadounidenses.",
-        "Andres Guzman Rubio",
-        "COO – México, Driscoll’s",
-        "andres",
-      ],
-      [
-        "Soy más estratégica y persuasiva en entrevistas, presentaciones y reuniones transfronterizas, especialmente en situaciones de alto riesgo.",
-        "Andrea Oliveira",
-        "Directora de Desarrollo de Negocios, CEVA Logistics",
-        "andrea",
-      ],
+      ["Pasé de sentirme inseguro en conversaciones de alto nivel a hablar con seguridad en reuniones de alta dirección y presentar actualizaciones complejas con claridad y persuasión.", "Hugo Lopez", "Gerente de Testing y EPM, Continental", "hugo-l"],
+      ["El coaching con Robert me ayudó a sentirme mucho más seguro y natural al hablar inglés, especialmente con clientes estadounidenses.", "Andres Guzman Rubio", "COO – México, Driscoll’s", "andres"],
+      ["El coaching de Robert me ayudó a elevar cómo me comunico con ejecutivos senior en Norteamérica.", "Andrea Oliveira", "Directora de Desarrollo de Negocios, CEVA Logistics", "andrea"],
     ],
     voicesLink: ["Todas las historias", "/es/testimonios/"],
     offerEyebrow: "Coaching privado",
-    offerH2: "Un precio claro. Una primera conversación que no cuesta nada.",
+    offerH2: "Coaching personalizado, con precios claros.",
     offerLead:
-      "En 30 minutos revisamos la situación profesional que más te importa y en qué parte tu inglés te está frenando. Sabrás si el coaching es adecuado para ti. Si no lo es, te lo digo.",
+      "Empezamos con una llamada de 30 minutos sin costo. Platicamos sobre tus metas y las situaciones en las que el inglés pesa más en tu trabajo, y sabrás si el coaching es adecuado para ti.",
     price: ["500 MXN", "por sesión privada de 60 minutos"],
-    plan: [
-      "Plan ejecutivo: 6,000 MXN",
-      "12 sesiones construidas alrededor de tu puesto, tu industria y lo que viene.",
-    ],
-    offerList: [
-      "Uno a uno, conmigo",
-      "En línea, por Google Meet",
-      "El diagnóstico es gratuito y sin compromiso",
-    ],
+    plan: ["Plan ejecutivo: 6,000 MXN", "12 sesiones que te dan continuidad y un plan estructurado alrededor de tu puesto y tus metas."],
+    offerList: ["Uno a uno, conmigo", "En línea por Google Meet", "La primera llamada es sin costo y sin compromiso"],
     corpEyebrow: "Para empresas",
     corpH3: "¿Lo estás evaluando para tu equipo directivo?",
-    corp: "El programa corporativo de 12 semanas es otra cosa: preparación individual, una presentación en inglés frente al grupo de liderazgo, evaluación inicial y final, evaluaciones mensuales por escrito y un reporte consolidado para RH. 600 MXN por sesión por participante, con factura mexicana.",
-    corpLink: [
-      "Ver el programa corporativo",
-      "/es/servicios/paquete-corporativo/",
-    ],
-    eeStatus: "En desarrollo",
+    corp: "El programa corporativo está diseñado específicamente para equipos: 12 semanas de preparación individual, una presentación en inglés frente al grupo de liderazgo, evaluación inicial y final, evaluaciones mensuales por escrito y un reporte consolidado para RH. 600 MXN por sesión por participante, con factura mexicana.",
+    corpLink: ["Ver el programa corporativo", "/es/servicios/paquete-corporativo/"],
+    eeStatus: "Vista previa · En desarrollo",
     eeH2: "Practica las conversaciones que definen tu carrera.",
     eeLead:
-      "Executive English es un producto de práctica aparte que estoy construyendo: conversaciones de trabajo cortas y realistas con cuatro colegas que no te la ponen fácil. Todavía no está disponible.",
-    cast: [
-      ["Dana Mitchell", "Directora de Operaciones"],
-      ["Marco Ruiz", "Compras"],
-      ["Priya Nair", "Comunicación"],
-      ["Ben Carter", "Ventas"],
-    ],
+      "Executive English es un producto de práctica aparte que estoy desarrollando: conversaciones de trabajo cortas y realistas con cuatro colegas con quienes practicarás situaciones y retos profesionales.",
+    eeDesign: "Nota de diseño: solo aparece en el concepto. Si este bloque sale en el lanzamiento, y a dónde lleva su botón, es una decisión aparte.",
+    cast: [["Dana Mitchell", "Directora de Operaciones"], ["Marco Ruiz", "Compras"], ["Priya Nair", "Comunicación"], ["Ben Carter", "Ventas"]],
     castNote: "Dana, Marco, Priya y Ben son colegas ficticios e ilustrados.",
-    freeH3: "¿Todavía no es momento de platicar?",
+    freeH3: "¿Prefieres explorar a tu ritmo?",
     free: [
-      [
-        "Mide tu inglés",
-        "Una autoevaluación breve, con puntaje.",
-        "/es/assessments/",
-      ],
-      [
-        "13 cursos gratuitos",
-        "De los primeros pasos a clases magistrales ejecutivas.",
-        "/es/cursos/",
-      ],
-      [
-        "Artículos prácticos",
-        "Inglés para los momentos que importan.",
-        "/es/blog/",
-      ],
+      ["Mide tu inglés", "Una autoevaluación breve, con puntaje.", "/es/assessments/"],
+      ["13 cursos gratuitos", "De los primeros pasos a clases magistrales ejecutivas.", "/es/cursos/"],
+      ["Artículos prácticos", "Inglés para los momentos que importan.", "/es/blog/"],
     ],
     faqH2: "Antes de platicar",
     faqs: [
-      [
-        "¿Cuánto cuesta el coaching?",
-        "500 MXN por sesión privada de 60 minutos, o 6,000 MXN por el plan ejecutivo de 12 sesiones. El primer diagnóstico de 30 minutos es gratuito.",
-      ],
-      [
-        "¿Qué pasa en el diagnóstico de 30 minutos?",
-        "Platicamos de tu puesto y de la situación que más te importa ahora, y de en qué parte tu inglés te está frenando. Sabrás si el coaching privado es adecuado para ti. Sin costo y sin compromiso.",
-      ],
-      [
-        "¿En qué se diferencia de unas clases de inglés?",
-        "No hay libro de texto. Tus propios correos, presentaciones y agendas son el material, y ensayamos las situaciones que de verdad enfrentas.",
-      ],
-      [
-        "¿Trabajas con equipos?",
-        "Sí. El coaching privado es uno a uno. Para equipos directivos hay un programa corporativo estructurado de 12 semanas, con evaluaciones y un reporte para RH.",
-      ],
+      ["¿Qué pasa en la llamada de 30 minutos sin costo?", "Platicamos sobre tu puesto, tus metas y las situaciones en las que el inglés más te importa ahora. Sabrás si el coaching privado es adecuado para ti. Sin costo y sin compromiso."],
+      ["¿Qué nivel de inglés necesito?", "La mayoría de las personas con las que trabajo ya usan el inglés en su trabajo y quieren usarlo con más claridad y confianza. Si apenas vas empezando, los cursos gratuitos son un mejor primer paso, y te lo digo en la llamada."],
+      ["¿Podemos trabajar en mis próximas presentaciones y juntas?", "Sí. Así funciona cada sesión. Tus propias presentaciones, juntas, correos y entrevistas son el material."],
+      ["¿Ofreces coaching para mi industria?", "He trabajado con profesionales de logística, manufactura, tecnología, agroindustria y medicina. Como partimos de tu propio material, el coaching se adapta a tu área."],
+      ["¿En qué se diferencia de unas clases de inglés?", "No hay libro de texto. Practicamos las situaciones que de verdad enfrentas, y recibes retroalimentación sobre tu mensaje, tu pronunciación y tu forma de expresarte."],
+      ["¿Cuánto cuesta el coaching?", "500 MXN por sesión privada de 60 minutos, o 6,000 MXN por el plan ejecutivo de 12 sesiones. La primera llamada de 30 minutos es sin costo."],
+      ["¿Trabajas con equipos?", "Sí. El coaching privado es uno a uno. Para equipos directivos hay un programa corporativo estructurado de 12 semanas, con evaluaciones y un reporte para RH."],
       ["¿Dónde son las sesiones?", "En línea, por Google Meet."],
     ],
     faqLink: ["Más preguntas", "/es/faqs/"],
-    finalH2: "Ya lideras. Ahora que se note en inglés.",
-    finalSub:
-      "Treinta minutos, sin costo. Encontramos la situación que más importa y decidimos si soy el coach indicado.",
+    finalH2: "Tu experiencia merece ser escuchada.",
+    finalSub: "Platiquemos sobre tus metas profesionales y cómo puedo ayudarte a comunicarte con mayor confianza en inglés.",
     foot: "El pie de página conserva su contenido; cambia de estilo como en las páginas piloto.",
   },
 };
@@ -412,7 +290,7 @@ html{scroll-behavior:smooth}body{margin:0}
 .hp-say--strong li:first-child{border-top:0;margin-top:.3rem}
 .hp-say--strong li span{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bk2-blue-300)}
 .hp-say--strong li b{font-size:1.1875rem;line-height:1.35;font-weight:700}
-.hp-demo__note{font-size:.9375rem;color:var(--bk2-slate);max-width:44rem;margin-top:1.25rem!important}
+.hp-say--strong p.hp-say__text{font-size:1.25rem;line-height:1.45;font-weight:700;margin-top:.7rem}.hp-card__body{color:var(--bk2-ink);margin-top:.45rem!important;font-size:.9375rem;line-height:1.5}.hp-card__close{color:var(--bk2-blue-700);font-weight:700;margin-top:.45rem!important;font-size:.9375rem}.hp-design{font-size:.8125rem;color:var(--bk2-gold-700);border-left:3px solid var(--bk2-gold-500);padding-left:.75rem;max-width:34rem}.hp-hero .hp-lead+.hp-lead{margin-top:.9rem}.hp-who h3{font-size:1.25rem!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--bk2-navy-900)!important;line-height:1.25}.hp-demo__note{font-size:.9375rem;color:var(--bk2-slate);max-width:44rem;margin-top:1.25rem!important}
 
 /* 4. How */
 .hp-how{display:grid;gap:2.5rem;margin-top:2.5rem}
@@ -535,14 +413,14 @@ const page = (t) => `<!doctype html>
   <div>
     <p class="hp-eyebrow">${t.eyebrow}</p>
     <h1 class="hp-h1"><span>${t.h1[0]}</span><span>${t.h1[1]}</span></h1>
-    <p class="hp-lead">${t.sub}</p>
+    ${t.sub.map((p) => `<p class="hp-lead">${p}</p>`).join("")}
     <p class="hp-hero__cta"><a class="hp-btn hp-btn--primary" href="${t.book}">${t.cta} ${arrow}</a></p>
     <ul class="hp-micro">${t.micro.map((m) => `<li>${m}</li>`).join("")}</ul>
     <div class="hp-proof"><div class="hp-faces">${["andres", "hugo-l", "karla", "andrea"].map((a) => `<img src="${IMG}/testimonials/${a}-testimonial.jpg" alt="" />`).join("")}</div><p>${t.proofLead} <b>${t.proofCos}</b>. <a href="${t.proofLink[1]}">${t.proofLink[0]}</a></p></div>
   </div>
   <div class="hp-visual">
     <figure class="hp-photo"><img src="${IMG}/about/me-blue-shirt.jpg" alt="${t.photoAlt}" /><figcaption><b>${t.photoCap[0]}</b>${t.photoCap[1]}</figcaption></figure>
-    <div class="hp-card"><p class="hp-card__label">${t.cardLabel}</p><p class="hp-card__who">${t.cardWho}</p><p class="hp-card__q" lang="en">${t.cardQ}</p><p class="hp-card__foot">${t.cardFoot}</p></div>
+    <div class="hp-card"><p class="hp-card__label">${t.cardLabel}</p><p class="hp-card__q">${t.cardTitle}</p><p class="hp-card__body">${t.cardBody}</p><p class="hp-card__close">${t.cardClose}</p></div>
   </div>
 </div></section>
 
@@ -552,17 +430,16 @@ const page = (t) => `<!doctype html>
   <div class="hp-stack"><p class="hp-eyebrow">${t.demoEyebrow}</p><h2 class="hp-h2">${t.demoH2}</h2><p class="hp-lead">${t.demoLead}</p></div>
   <div class="hp-demo">
     <div class="hp-say hp-say--weak"><p class="hp-say__tag">${t.weakTag}</p><p class="hp-say__text" lang="en">“${t.weak}”</p></div>
-    <div class="hp-say hp-say--strong"><p class="hp-say__tag">${t.strongTag}</p><ul lang="en">${t.strong.map(([l, s]) => `<li><span lang="${t.lang}">${l}</span><b>${s}</b></li>`).join("")}</ul></div>
+    <div class="hp-say hp-say--strong"><p class="hp-say__tag">${t.strongTag}</p><p class="hp-say__text" lang="en">“${t.strong}”</p></div>
   </div>
   <p class="hp-demo__note">${t.demoNote}</p>
-  <p class="hp-row"><a class="hp-more" href="${t.demoLink[1]}">${t.demoLink[0]} ${arrow}</a></p>
 </div></section>
 
 <section class="hp-band hp-band--tint"><div class="hp-wrap">
   <div class="hp-stack"><p class="hp-eyebrow">${t.howEyebrow}</p><h2 class="hp-h2">${t.howH2}</h2></div>
   <div class="hp-how">
     <ol class="hp-steps">${t.steps.map(([h, p]) => `<li><div><h3>${h}</h3><p>${p}</p></div></li>`).join("")}</ol>
-    <aside class="hp-who"><h3>${t.whoH3}</h3><p>${t.who}</p><a class="hp-more" href="${t.whoLink[1]}">${t.whoLink[0]} ${arrow}</a></aside>
+    <aside class="hp-who"><h3>${t.whoH3}</h3>${t.who.map((p) => `<p>${p}</p>`).join("")}<a class="hp-more" href="${t.whoLink[1]}">${t.whoLink[0]} ${arrow}</a></aside>
   </div>
 </div></section>
 
@@ -587,7 +464,7 @@ const page = (t) => `<!doctype html>
 
 <section class="hp-band hp-band--lav"><div class="hp-wrap">
   <div class="hp-ee">
-    <div class="hp-stack"><p><span class="hp-status">Executive English · ${t.eeStatus}</span></p><h2 class="hp-h2">${t.eeH2}</h2><p class="hp-lead">${t.eeLead}</p></div>
+    <div class="hp-stack"><p><span class="hp-status">Executive English · ${t.eeStatus}</span></p><h2 class="hp-h2">${t.eeH2}</h2><p class="hp-lead">${t.eeLead}</p><p class="hp-design">${t.eeDesign}</p></div>
     <div><div class="hp-cast">${["dana", "marco", "priya", "ben"].map((id, i) => `<figure><div class="hp-cast__p"><img src="${IMG}/brand-v2/characters/${id}.webp" alt="" /></div><figcaption><b>${t.cast[i][0]}</b><span>${t.cast[i][1]}</span></figcaption></figure>`).join("")}</div><p class="hp-castnote">${t.castNote}</p></div>
   </div>
   <div class="hp-free"><h3>${t.freeH3}</h3><ul>${t.free.map(([h, p, u]) => `<li><a href="${u}"><b>${h}</b><span>${p}</span>${arrow}</a></li>`).join("")}</ul></div>
