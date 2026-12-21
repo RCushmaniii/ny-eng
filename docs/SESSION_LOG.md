@@ -227,7 +227,7 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
-## Session: 2026-12-21 (evening) — Brand Kit 2.1: commercial previews, privacy fix, hosting finding (not merged)
+## Session: 2026-12-21 (second session) — Brand Kit 2.1: commercial previews, privacy fix, hosting finding (not merged)
 
 **Decisions from Robert:** measure with what exists (Vercel Analytics, Search Console, booking
 records, inquiry records, business records); no Vercel upgrade for analytics, no Google Analytics;
