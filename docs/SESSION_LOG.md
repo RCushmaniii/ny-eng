@@ -47,6 +47,184 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
   one owns the folder before either is merged.
   Closes when one of the two is committed and the other is rebased onto it.
 
+- [ ] **`learn.nyenglishteacher.com` is approved but does not exist, and must be gated before it does.**
+  Robert approved the address on 2026-12-20 and then said "gate first. Let's make sure we have a
+  quality product before we go live." No DNS record, Vercel project or access gate has been
+  created. Still his to decide: which gate (EE-068; recommendation Cloudflare Access, whose free
+  tier and the bypass through the `*.vercel.app` address need confirming on Cloudflare's own
+  pages) and the hosting terms (EE-069: Vercel Hobby is for non-commercial use). Unverified
+  before any deploy: the app calls `/api/mode` and `/api/assess`, which exist only on the local
+  Node pilot server, so on a static host those paths return `index.html`; nobody has checked
+  that the app falls back cleanly to self-review. Blocks: any learner outside this machine
+  using the app. **Next:** Robert picks the gate; then load the `pre-mortem` skill, check the
+  static fallback locally with `vite preview`, and only then create the project and the record.
+- [ ] **Three PNG favicons on the live site are corrupt.** `public/favicon-16x16.png`,
+  `favicon-32x32.png` and `apple-touch-icon.png` begin with the bytes `EF BF BD` where a PNG
+  begins with `89`: a text-encoding pass damaged them, so browsers cannot read them and fall
+  back to `favicon.ico`, which is intact. iPhones get no home-screen icon. Found 2026-12-20;
+  Robert chose to keep the original Statue of Liberty image, so the fix is to regenerate the
+  three files from it, not to change the design. **Next:** on his word ("repair the main site
+  favicon files"), rebuild them from `favicon.ico` and
+  `public/images/logos/new-york-english-sq-og-transparent.png`, and add a live-check rule that
+  every icon a page names is a readable image.
+- [ ] **The live site check can cry wolf and can stay silent.** The feature team's trial run on
+  2026-12-19 (code-auditor, verdict accept) found two faults in `scripts/seo/live-check.mjs` and
+  `.github/workflows/live-check.yml`: a crash of the checker opens the same alarm as a site
+  fault, and fetches have no timeout, so a job that times out opens no issue at all. Nothing
+  was changed, by instruction. **Next:** on Robert's word ("fix the live check"), add a fetch
+  timeout and separate "checker failed" from "site failed".
+- [ ] **Executive English needs a spoken pilot of the selected Simulator.** On
+  2026-12-16 Robert rejected the CEO challenge as not being language practice. The four public
+  pages (`/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and the challenge) stay unpublished
+  on branch `feat/executive-english-foundation`. What replaced the approach is Lesson 1 in
+  `apps/learn` (listening, speaking with browser speech recognition, comprehension). Read the
+  "Direction change" section of `docs/executive-english/STATUS.md` before touching any of it.
+  2026-12-17: Robert's first try failed (he reached the old recording rig, and the microphone
+  invited speech before it was open). Speaking was rebuilt as a given sentence, single words and
+  impromptu answers, each showing what was heard. He then did that rebuild aloud: the microphone
+  and recognition worked, and a review of his screenshots found the feedback wrong on his own
+  answers (a clear statement of uncertainty graded "not heard"; a word-order error explained as
+  "depends on"). Third rebuild the same day: open answers checked for ideas with his words
+  quoted, sentence diagnosis, "recognized" in place of "Correct", one situation with four
+  colleagues, results that lead with achievement, and a training screen with practice days,
+  points and a personal mistakes log kept in the browser. The next review led to three functional
+  desktop concepts of Ben's final question at `/concepts/b`. See the screenshots and audit in
+  [STATUS.md](executive-english/STATUS.md). Robert selected B. [Simulator pilot](executive-english/SIMULATOR.md) covers the updated flow, Home and Practice, offline voice assets, dashboard and open checks.
+  Closes when Robert has done Challenge 1 aloud and either approved the format (EE-050) or the
+  branch is dropped. A paid OpenAI trial (EE-060) and pronunciation scoring (EE-054) remain open. EE-052 has 29 Google recordings for review. The new page also shares a name with `/en/services/executive-english/`, which Google
+  has never crawled (EE-019).
+
+- [ ] **Google indexes 335 of the 586 sitemap pages, and skips several sales pages.**
+  Baseline from the URL Inspection API, 2026-12-15. Never crawled:
+  `/en/corporate-english-training-guadalajara/`, `/en/services/executive-english/`,
+  `/es/servicios/ingles-para-tecnologia/`, `/es/servicios/ingles-para-fundadores-de-startups/`,
+  `/es/servicios/ingles-para-presentaciones/`. Footer links to the corporate page and the six
+  main services shipped 2026-12-15.
+  *Closes when:* URL Inspection reports those five pages as indexed, or as crawled and
+  rejected (then it is a content problem, not a linking one). First re-check 2027-01-12.
+
+- [ ] **`/en/courses/` fell from about position 5 to about 40 in Google.**
+  It brought in 80 of the 147 clicks on the top 25 pages over the 90 days to 2026-12-15, and 3 in
+  the last 28 days. The slide began in late September; the steep part coincides with Google's
+  November 2026 core update (Nov 10 to 24). That is timing, not proof of cause.
+  *Closes when:* the page is back in the top 10 for "free english classes for spanish speakers",
+  or Robert decides to stop pursuing that query. Re-check 2027-01-12.
+
+- [ ] **Human review of the 2026-11-23 course content — none has happened.**
+  92 new pages went live in one day (PRs #319, #320, #321): the collocations reference and
+  seven job-role versions, five Conversation Briefings, and three ten-lesson master classes.
+  All of it was drafted by AI against written briefs and checked by scripts and by reading
+  samples, not read end to end by a person. Highest risk first: the two religion briefings
+  (`/en/course/conversation/catholicism/`, `/en/course/conversation/protestantism/`), then
+  every Spanish half, then the medical role banks (doctors, surgeons).
+  *Added 2026-11-24/25, same status:* three more briefings (workplace conflict, impromptu
+  speaking, winning people over, PR #323) and the construction superintendents role bank
+  (PR #329), whose first real reader is Robert's superintendent student.
+  *Added 2026-12-09:* the two new versions of every final-exam question (eight exams, files
+  `src/data/**/exam*-variants.ts`, PR #332) and the new Executive final exam. Checked by
+  `validate:exam-pools` and browser runs, not read by a person.
+  *Known deliberate oddity:* the last Writing Better lesson leaves small errors in its
+  intermediate "after" texts on purpose (proofreading is the final pass) — a reader who skips
+  the explanation could take them as correct.
+  *Closes when:* Robert or a native es-MX reviewer has read the religion briefings and at
+  least one full course in Spanish, and corrections (if any) are merged.
+
+- [ ] **Connected-English rollout — only the social posts remain.**
+  *Guide shipped 2026-10-12 (PR #302):* "From Correct to Connected" (EN 8 pages, ES 9)
+  sits behind the form at the end of both posts; delivery verified end to end in
+  production (both emails arrived, `delivered_at` set, test rows deleted).
+  *Next:* Robert posts the Facebook + GBP drafts from
+  `content-marketing/why-correct-english-sounds-disconnected-social.md` (LinkedIn stays
+  on HOLD: no LinkedIn Page).
+  *Closes when:* those posts are live.
+
+- [ ] **First real inbound corporate lead: "Tony", UST, 2026-10-10.**
+  *Found 2026-10-12.* Downloaded the corporate audit from
+  `/en/services/corporate-package/` (EN); the guide was delivered. The 2026-09-07 row is
+  Robert's own test ("cush labs"). This overturns the "zero real leads, ever" baseline in
+  the on-site-numbers item below. Contact details are in the Neon console, table
+  `corporate_guide_leads` (not printed here).
+  *Next:* Robert decides whether to send a personal follow-up.
+  *Closes when:* followed up or consciously skipped.
+
+- [x] **`/en/courses/` slip re-checked 2026-11-10, no rewrite.** Average position 16.0 over 28 days, but
+  clicks recovered to ~8/week and the exact target query ranks 1.9; the loss is on non-"free" variants the
+  current title is not aimed at. Detail in the 2026-11-03 / 2026-11-10 entry.
+
+- [x] **Invented quiz testimonials removed 2026-10-12 (PRs #301, #303).** The hub and all
+  four quiz landings (EN+ES, 26 invented quotes plus a "Google, Meta, Amazon" trust line)
+  now show verbatim excerpts from published client testimonials via
+  `src/data/quiz/real-testimonials.ts`, which fails the build if an excerpt drifts.
+  *Still unbacked on those landings:* statistics with no source ("67% of executives",
+  "over-explain by 40%", "10-20% of your package", "80%"). Next: find a source for each or
+  cut it; ask Robert before rewriting.
+
+- [ ] **On-site numbers exist but are dominated by non-human traffic.**
+  **Vercel Web Analytics works** (confirmed 2026-08-31 from the dashboard): 829 visitors,
+  1,057 page views, 91% bounce over 30 days. The API 404 is a plan limitation, not a
+  disabled toggle - it still 404s with the correct project AND team IDs while the dashboard
+  renders. Pull these by hand; do not script them.
+  *The traffic is mostly not people.* Singapore 68%, desktop 94%, GNU/Linux 15%, and only
+  ~66 of 829 visitors carry a search referrer. Mexico is 4%, about 33 visitors, consistent
+  with GSC's 18 clicks/28 days. **The headline visitor count and its +/-% are not a
+  readership signal and must not be read as one.**
+  *Corporate conversions are now measured separately and are bot-proof*, added 2026-09-01.
+  A corporate lead requires a form submission, which a crawler does not do, so
+  `corporate_guide_leads.source_page` is a clean signal where pageviews are not. Read it
+  with `node --env-file=.env.local scripts/seo/corporate-leads.mjs`.
+  **Baseline at the time of writing: ZERO real inbound corporate leads, ever.** The five rows
+  in the table are dated 2026-04-28, the day after the lead magnet shipped, with companies
+  like "III the third" and "IIII" - Robert's launch-day tests. The 2026-09-01 entry first
+  read this as "dormant, not dead"; corrected the same day on checking the company column.
+  The corporate funnel has never produced an inbound lead, and that is the honest baseline.
+  *Closes when:* readership is judged by GSC clicks and corporate by this report, with the
+  Vercel headline number explicitly ignored - or a bot-filtered view exists.
+
+- [ ] **The corporate page still has no real photo of Robert coaching.**
+  *Logos shipped 2026-10-12 (PR #297)* — Driscoll's, Continental, Sanmina, CEVA and
+  Terramar now render as logos on both corporate pages. What remains is the cartoon
+  illustration in the problem section.
+  *Blocks:* perceived seniority on the page that carries the larger revenue line.
+  *Next:* Robert supplies one real photo of himself coaching (a session on screen or in an
+  office), and it replaces the illustration.
+
+- [ ] **Bing "identical meta descriptions" (421 pages) — fixed, awaiting Bing's re-crawl.**
+  *Opened 2026-10-31.* Cause: Bing credited the chat widget iframe's description to host pages.
+  Fixed in PR #309 (widget loads on first interaction) and in ny-ai-chatbot (chat host now
+  `X-Robots-Tag: noindex, nofollow`, no default description). Blog pages 2–8 got unique text.
+  *Next:* on 2026-11-14 Robert re-downloads the failing-URLs CSV from Bing Webmaster → SEO.
+  *Closes when:* the report shows near zero, or the remaining rows are traced.
+
+- [x] **`GMB-LOG.md` refreshed 2026-10-12.** 4.8 / 20 reviews / 263 interactions. The only
+  1-star review (Desarrollo Sustentable, reported 2026-09-05) is escalated with Google;
+  the decision comes by email to Robert.
+
+- [x] **Ahrefs audit of 2026-10-12 fixed in PR #305, verified by a production re-crawl.**
+  The two errors were the footer's `/en/quiz/` and `/es/quiz/` links (vercel.json 308s
+  both to the IT-services landing, so every page linked a redirect and the sitemap listed
+  two 3XX URLs). Also fixed: Course rich-result fields (31), `Service.inLanguage` (3),
+  role-quiz near-orphans, 22 long titles. The sitemap now drops any literal vercel.json
+  redirect source automatically. Left on purpose: the apex/http redirect chain (Vercel
+  domain layer) and the hreflang-crawl notice (Ahrefs crawl budget).
+  *Next:* Robert's next Ahrefs crawl should show 0 errors. Re-open only if it does not.
+
+- [x] **Personal name on NY English: parked 2026-10-12.** Robert: no LinkedIn Page exists
+  and none is ready. HARO as NY English founder is **not** approved. Off-site work stays
+  business-entity only. Re-open only if Robert raises it.
+
+- [x] **Cold outreach to Guadalajara HR/L&D: "not now," 2026-10-12.** Calendar is full; the
+  target remains one account if it ever reopens. Sending-domain notes stay in git history
+  of this file (commit before `chore/session-log-2026-10-12`).
+
+> **Scope rule, added 2026-08-06.** This register holds **ny-eng items only.** Work
+> belonging to another repo goes in that repo's own log — `cushlabs-ai-voice-agent` and
+> `cushlabs-messenger-bot` both have a `SESSION_LOG.md`, and the latter also has
+> `docs/OPEN-QUESTIONS.md`. Four cross-repo items (Vapi auto-recharge, outbound PSTN
+> calling, `META_GRAPH_API.md`, the `camila-demo-test@example.com` email) were briefly
+> re-added here on 2026-08-06 and removed again the same day — they are real and still
+> open, they are simply not this repo's business. Their full text is in this file's git
+> history at commit `f81fef9` if they need to be moved rather than rewritten.
+
 ---
 
 ## Session: 2026-12-20 (later) — Brand Kit 2.1: six-page pilot, brand documents, homepage concept (not merged)
@@ -150,6 +328,60 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 Listed in section 5 of the pilot report.
 
 ---
+
+## Session: 2026-12-19/20 — The Executive English app reached `main` without its rejected pages, the address was chosen, and the app got its own skyline mark
+
+### Accomplished
+
+- The learning app and its planning documents are on `main` (PR #356). The rejected public
+  pages and the 60-second CEO challenge were deliberately left out and remain only on
+  `feat/executive-english-foundation` (draft PR #353, which must not be merged). The production
+  deploy succeeded and the live check printed PASSED.
+- The scripted journey check failed about one run in three. Cause: in the development build
+  React re-runs mount effects, and the cleanup in `useVoice` (`Sound.tsx`) canceled a
+  recognition session the script had started milliseconds after the screen mounted. The script
+  now lets the screen settle and the cleanup calls `cancel()`. 8 passes out of 8. Learners were
+  never affected: production does not double-mount.
+- Feature team (one skill, ten review-only agents) merged in PR #352 and ran once on the live
+  check; its two findings are in Open Items.
+- The app header and tab icon now show the Empire State skyline Robert supplied, redrawn as one
+  vector path (PR #357). 263 tests, type check, build and the journey check pass.
+
+### Decisions Made
+
+- Address: `learn.nyenglishteacher.com`, approved by Robert 2026-12-20 (EE-024).
+- Gate before going live, and quality before either (Robert, 2026-12-20).
+- The skyline mark belongs to the learning pages only. The main site keeps its Statue of
+  Liberty logo and its favicon; a trial of the skyline in the site header was reverted unshipped.
+- A second opinion's three challenges were checked and recorded as EE-068 and EE-069: `noindex`
+  is not access control, Vercel Hobby is for non-commercial use, and the microphone argument for
+  a separate origin was overstated.
+
+### Immediate Next Steps
+
+Ordered by the operating ladder; the first item is there because it protects what pays (the
+booking site's presentation on phones), the second because it is the nearest step to revenue.
+
+- [ ] Repair the three corrupt favicon files, on Robert's word.
+- [ ] Robert chooses the access gate (EE-068) and the hosting terms (EE-069) for the app.
+- [ ] Check that the app works with no `/api` server before any deploy.
+- [ ] Fix the two live-check faults, on Robert's word.
+
+### Technical Debt
+
+- Recordings in `apps/learn` are WAV and add about 7 MB.
+- The app's report still uses its own vocabulary where the learner review asked for First try,
+  Recovered and Skipped.
+- Not checked by anyone: a real microphone on a real phone, Safari, a screen reader, the
+  recordings by ear, AI feedback against a live model.
+
+### Open Questions / Blockers
+
+- EE-019: "Executive English" names a coaching service, a free course and this product. Robert
+  decides; nothing is renamed until then.
+
+---
+
 ## Session: 2026-12-20 — Lesson schema for 14 pages that had none
 
 ### Accomplished

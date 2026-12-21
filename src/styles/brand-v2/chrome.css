@@ -75,7 +75,7 @@ body:has(.bk2) #site-header .lang-flag:hover {
 }
 
 body:has(.bk2) #site-header .lang-flag span:last-child {
-  color: var(--bk2-slate-600, #526078) !important;
+  color: var(--bk2-slate) !important;
 }
 
 /* The header action: New York Blue on a light surface, not amber. */

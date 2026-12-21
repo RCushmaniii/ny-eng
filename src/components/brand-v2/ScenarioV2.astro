@@ -184,10 +184,10 @@ const nextLink = next
             <div class="bk2-answer__panel">
               {
                 moves ? (
-                  <ol class="bk2-moves">
+                  <ol class="bk2-moves" lang="en">
                     {moves.map((m) => (
                       <li>
-                        <span class="bk2-moves__label">
+                        <span class="bk2-moves__label" lang={es ? "es-MX" : "en"}>
                           {es ? (m.labelEs ?? m.label) : m.label}
                         </span>
                         <span class="bk2-moves__text">

@@ -2591,7 +2591,12 @@
    The words stay in the page; they are only not shown under 720px. */
 @media (max-width: 719.98px) {
   .bk2-more {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
