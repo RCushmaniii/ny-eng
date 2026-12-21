@@ -32,6 +32,32 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+- [ ] **`learn.nyenglishteacher.com` is approved but does not exist, and must be gated before it does.**
+  Robert approved the address on 2026-12-20 and then said "gate first. Let's make sure we have a
+  quality product before we go live." No DNS record, Vercel project or access gate has been
+  created. Still his to decide: which gate (EE-068; recommendation Cloudflare Access, whose free
+  tier and the bypass through the `*.vercel.app` address need confirming on Cloudflare's own
+  pages) and the hosting terms (EE-069: Vercel Hobby is for non-commercial use). Unverified
+  before any deploy: the app calls `/api/mode` and `/api/assess`, which exist only on the local
+  Node pilot server, so on a static host those paths return `index.html`; nobody has checked
+  that the app falls back cleanly to self-review. Blocks: any learner outside this machine
+  using the app. **Next:** Robert picks the gate; then load the `pre-mortem` skill, check the
+  static fallback locally with `vite preview`, and only then create the project and the record.
+- [ ] **Three PNG favicons on the live site are corrupt.** `public/favicon-16x16.png`,
+  `favicon-32x32.png` and `apple-touch-icon.png` begin with the bytes `EF BF BD` where a PNG
+  begins with `89`: a text-encoding pass damaged them, so browsers cannot read them and fall
+  back to `favicon.ico`, which is intact. iPhones get no home-screen icon. Found 2026-12-20;
+  Robert chose to keep the original Statue of Liberty image, so the fix is to regenerate the
+  three files from it, not to change the design. **Next:** on his word ("repair the main site
+  favicon files"), rebuild them from `favicon.ico` and
+  `public/images/logos/new-york-english-sq-og-transparent.png`, and add a live-check rule that
+  every icon a page names is a readable image.
+- [ ] **The live site check can cry wolf and can stay silent.** The feature team's trial run on
+  2026-12-19 (code-auditor, verdict accept) found two faults in `scripts/seo/live-check.mjs` and
+  `.github/workflows/live-check.yml`: a crash of the checker opens the same alarm as a site
+  fault, and fetches have no timeout, so a job that times out opens no issue at all. Nothing
+  was changed, by instruction. **Next:** on Robert's word ("fix the live check"), add a fetch
+  timeout and separate "checker failed" from "site failed".
 - [ ] **Executive English needs a spoken pilot of the selected Simulator.** On
   2026-12-16 Robert rejected the CEO challenge as not being language practice. The four public
   pages (`/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and the challenge) stay unpublished
@@ -183,6 +209,59 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 > re-added here on 2026-08-06 and removed again the same day — they are real and still
 > open, they are simply not this repo's business. Their full text is in this file's git
 > history at commit `f81fef9` if they need to be moved rather than rewritten.
+
+---
+
+## Session: 2026-12-19/20 — The Executive English app reached `main` without its rejected pages, the address was chosen, and the app got its own skyline mark
+
+### Accomplished
+
+- The learning app and its planning documents are on `main` (PR #356). The rejected public
+  pages and the 60-second CEO challenge were deliberately left out and remain only on
+  `feat/executive-english-foundation` (draft PR #353, which must not be merged). The production
+  deploy succeeded and the live check printed PASSED.
+- The scripted journey check failed about one run in three. Cause: in the development build
+  React re-runs mount effects, and the cleanup in `useVoice` (`Sound.tsx`) canceled a
+  recognition session the script had started milliseconds after the screen mounted. The script
+  now lets the screen settle and the cleanup calls `cancel()`. 8 passes out of 8. Learners were
+  never affected: production does not double-mount.
+- Feature team (one skill, ten review-only agents) merged in PR #352 and ran once on the live
+  check; its two findings are in Open Items.
+- The app header and tab icon now show the Empire State skyline Robert supplied, redrawn as one
+  vector path (PR #357). 263 tests, type check, build and the journey check pass.
+
+### Decisions Made
+
+- Address: `learn.nyenglishteacher.com`, approved by Robert 2026-12-20 (EE-024).
+- Gate before going live, and quality before either (Robert, 2026-12-20).
+- The skyline mark belongs to the learning pages only. The main site keeps its Statue of
+  Liberty logo and its favicon; a trial of the skyline in the site header was reverted unshipped.
+- A second opinion's three challenges were checked and recorded as EE-068 and EE-069: `noindex`
+  is not access control, Vercel Hobby is for non-commercial use, and the microphone argument for
+  a separate origin was overstated.
+
+### Immediate Next Steps
+
+Ordered by the operating ladder; the first item is there because it protects what pays (the
+booking site's presentation on phones), the second because it is the nearest step to revenue.
+
+- [ ] Repair the three corrupt favicon files, on Robert's word.
+- [ ] Robert chooses the access gate (EE-068) and the hosting terms (EE-069) for the app.
+- [ ] Check that the app works with no `/api` server before any deploy.
+- [ ] Fix the two live-check faults, on Robert's word.
+
+### Technical Debt
+
+- Recordings in `apps/learn` are WAV and add about 7 MB.
+- The app's report still uses its own vocabulary where the learner review asked for First try,
+  Recovered and Skipped.
+- Not checked by anyone: a real microphone on a real phone, Safari, a screen reader, the
+  recordings by ear, AI feedback against a live model.
+
+### Open Questions / Blockers
+
+- EE-019: "Executive English" names a coaching service, a free course and this product. Robert
+  decides; nothing is renamed until then.
 
 ---
 
