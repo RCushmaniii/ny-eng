@@ -653,16 +653,10 @@ const t = translations[lang];
       try {
         const dateStr = calendarDate(date);
         const url = `${API_BASE}/slots/${dateStr}?lang=${lang}`;
-        console.log("🔍 API_BASE:", API_BASE);
-        console.log("🔍 Full URL:", url);
-        console.log("🔍 Fetching slots for:", dateStr);
 
         const response = await fetch(url);
-        console.log("✅ Response status:", response.status);
-        console.log("✅ Response OK:", response.ok);
 
         const data = await response.json();
-        console.log("📦 API Response:", data);
 
         if (data.ok && data.slots && data.slots.length > 0) {
           renderTimeSlots(data.slots);
@@ -832,7 +826,6 @@ const t = translations[lang];
 
       // Prevent double-booking
       if (isBooking) {
-        console.log("⚠️ Booking already in progress, ignoring duplicate click");
         return;
       }
 
@@ -845,7 +838,6 @@ const t = translations[lang];
       newBtn.style.opacity = "0.6";
       newBtn.style.cursor = "not-allowed";
       newBtn.textContent = lang === "es" ? "Procesando..." : "Processing...";
-      console.log("📅 Starting booking process...");
 
       // Capture form data
       formData = {
@@ -886,7 +878,6 @@ const t = translations[lang];
           ].join("\n"),
         };
 
-        console.log("📤 Sending booking request:", bookingPayload);
 
         const response = await fetch(`${API_BASE}/book`, {
           method: "POST",
@@ -894,13 +885,9 @@ const t = translations[lang];
           body: JSON.stringify(bookingPayload),
         });
 
-        console.log("📥 Response status:", response.status);
         const data = await response.json();
-        console.log("📥 Response data:", data);
 
         if (data.ok) {
-          console.log("✅ Booking successful! Showing success page...");
-          console.log("📍 Current step before:", currentStep);
 
           // Update summary in Step 3
           const dateOptions = {
@@ -935,12 +922,10 @@ const t = translations[lang];
             formData.phone || (lang === "es" ? "No proporcionado" : "Not provided");
 
           // Show Step 3 (Success)
-          console.log("🎯 About to show step 3...");
 
           // Small delay to ensure DOM updates
           setTimeout(() => {
             showStep(3);
-            console.log("📍 Current step after:", currentStep);
 
             // Scroll to top of booking container
             document.querySelector(".booking-steps-container")?.scrollIntoView({
