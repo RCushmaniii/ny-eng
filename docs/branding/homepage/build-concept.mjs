@@ -40,14 +40,21 @@ const c = {
     weakTag: "Before coaching",
     strongTag: "A more confident response",
     weak: "Well, we have a problem with the project. It’s stopped because we’re still waiting for the final approval. I think I can follow up today, and maybe I can give you an update on Friday.",
-    strong: "The project is on hold pending final approval. I’ll follow up today and give you an update on Friday.",
+    strong:
+      "The project is on hold pending final approval. I’ll follow up today and give you an update on Friday.",
     demoNote:
       "Illustrative coaching example. The situation and proposed actions are the same. What changes is the clarity, structure and confidence of the message.",
     howEyebrow: "How we work",
     howH2: "Every session starts from your calendar, not from a textbook.",
     steps: [
-      ["Bring a real situation.", "An upcoming meeting, presentation, interview or professional challenge."],
-      ["Practice it with me.", "Together, we refine your message, vocabulary, pronunciation and delivery."],
+      [
+        "Bring a real situation.",
+        "An upcoming meeting, presentation, interview or professional challenge.",
+      ],
+      [
+        "Practice it with me.",
+        "Together, we refine your message, vocabulary, pronunciation and delivery.",
+      ],
       ["Walk in with confidence.", "You’re prepared to communicate clearly when it matters most."],
     ],
     whoH3: "Business experience meets English coaching.",
@@ -60,9 +67,24 @@ const c = {
     voicesEyebrow: "In their words",
     voicesH2: "What changes for the people I coach.",
     voices: [
-      ["I moved from feeling hesitant in senior-level discussions to speaking with assurance in top-management meetings and presenting complex updates with clarity and persuasion.", "Hugo Lopez", "Testing & EPM Manager, Continental", "hugo-l"],
-      ["Coaching with Robert helped me become much more confident and natural when speaking English — especially with U.S. clients.", "Andres Guzman Rubio", "COO – Mexico, Driscoll’s", "andres"],
-      ["Robert’s coaching helped me elevate how I communicate with senior executives across North America.", "Andrea Oliveira", "Director of Business Development, CEVA Logistics", "andrea"],
+      [
+        "I moved from feeling hesitant in senior-level discussions to speaking with assurance in top-management meetings and presenting complex updates with clarity and persuasion.",
+        "Hugo Lopez",
+        "Testing & EPM Manager, Continental",
+        "hugo-l",
+      ],
+      [
+        "Coaching with Robert helped me become much more confident and natural when speaking English — especially with U.S. clients.",
+        "Andres Guzman Rubio",
+        "COO – Mexico, Driscoll’s",
+        "andres",
+      ],
+      [
+        "Robert’s coaching helped me elevate how I communicate with senior executives across North America.",
+        "Andrea Oliveira",
+        "Director of Business Development, CEVA Logistics",
+        "andrea",
+      ],
     ],
     voicesLink: ["All client stories", "/en/testimonials/"],
     offerEyebrow: "Private coaching",
@@ -70,8 +92,15 @@ const c = {
     offerLead:
       "We start with a free 30-minute call. We talk about your goals and the situations where English matters most in your work, and you’ll know whether coaching is the right fit for you.",
     price: ["500 MXN", "per 60-minute private session"],
-    plan: ["Executive plan: 6,000 MXN", "12 sessions that give you continuity and a structured plan built around your role and your goals."],
-    offerList: ["One-on-one, with me", "Online via Google Meet", "The first call is free, with no obligation"],
+    plan: [
+      "Executive plan: 6,000 MXN",
+      "12 sessions that give you continuity and a structured plan built around your role and your goals.",
+    ],
+    offerList: [
+      "One-on-one, with me",
+      "Online via Google Meet",
+      "The first call is free, with no obligation",
+    ],
     corpEyebrow: "For companies",
     corpH3: "Evaluating this for your management team?",
     corp: "The corporate program is designed specifically for teams: 12 weeks of individual preparation, a presentation delivered in English to your leadership group, an initial and a final assessment, written monthly assessments and a consolidated report for HR. 600 MXN per session per participant, invoiced with a Mexican factura.",
@@ -80,8 +109,14 @@ const c = {
     eeH2: "Practice the conversations that shape your career.",
     eeLead:
       "Executive English is a separate practice product I’m developing: short, realistic workplace conversations with four colleagues you’ll practice professional situations and challenges with.",
-    eeDesign: "Design note: shown in the concept only. Whether this block appears at launch, and where its button leads, is a separate decision.",
-    cast: [["Dana Mitchell", "Director of Operations"], ["Marco Ruiz", "Purchasing"], ["Priya Nair", "Communications"], ["Ben Carter", "Sales"]],
+    eeDesign:
+      "Design note: shown in the concept only. Whether this block appears at launch, and where its button leads, is a separate decision.",
+    cast: [
+      ["Dana Mitchell", "Director of Operations"],
+      ["Marco Ruiz", "Purchasing"],
+      ["Priya Nair", "Communications"],
+      ["Ben Carter", "Sales"],
+    ],
     castNote: "Dana, Marco, Priya and Ben are fictional, illustrated colleagues.",
     freeH3: "Prefer to explore first?",
     free: [
@@ -91,18 +126,40 @@ const c = {
     ],
     faqH2: "Before we talk",
     faqs: [
-      ["What happens on the free 30-minute call?", "We talk about your role, your goals and the situations where English matters most to you right now. You’ll know whether private coaching is the right fit. No cost and no obligation."],
-      ["What level of English do I need?", "Most of the people I coach already use English at work and want to use it with more clarity and confidence. If you’re just starting out, the free courses are a better first step, and I’ll tell you so on the call."],
-      ["Can we work on my upcoming presentations and meetings?", "Yes. That is how every session works. Your own presentations, meetings, emails and interviews are the material."],
-      ["Do you offer coaching for my specific industry?", "I’ve coached professionals in logistics, manufacturing, technology, agriculture and medicine. Because we work from your own material, the coaching adapts to your field."],
-      ["How is this different from English classes?", "There is no textbook. We practice the situations you actually face, and you get feedback on your message, pronunciation and delivery."],
-      ["What does coaching cost?", "500 MXN per 60-minute private session, or 6,000 MXN for the 12-session executive plan. The first 30-minute call is free."],
-      ["Do you work with teams?", "Yes. Private coaching is one-on-one. For management teams there is a structured 12-week corporate program with assessments and a report for HR."],
+      [
+        "What happens on the free 30-minute call?",
+        "We talk about your role, your goals and the situations where English matters most to you right now. You’ll know whether private coaching is the right fit. No cost and no obligation.",
+      ],
+      [
+        "What level of English do I need?",
+        "Most of the people I coach already use English at work and want to use it with more clarity and confidence. If you’re just starting out, the free courses are a better first step, and I’ll tell you so on the call.",
+      ],
+      [
+        "Can we work on my upcoming presentations and meetings?",
+        "Yes. That is how every session works. Your own presentations, meetings, emails and interviews are the material.",
+      ],
+      [
+        "Do you offer coaching for my specific industry?",
+        "I’ve coached professionals in logistics, manufacturing, technology, agriculture and medicine. Because we work from your own material, the coaching adapts to your field.",
+      ],
+      [
+        "How is this different from English classes?",
+        "There is no textbook. We practice the situations you actually face, and you get feedback on your message, pronunciation and delivery.",
+      ],
+      [
+        "What does coaching cost?",
+        "500 MXN per 60-minute private session, or 6,000 MXN for the 12-session executive plan. The first 30-minute call is free.",
+      ],
+      [
+        "Do you work with teams?",
+        "Yes. Private coaching is one-on-one. For management teams there is a structured 12-week corporate program with assessments and a report for HR.",
+      ],
       ["Where do the sessions happen?", "Online, by Google Meet."],
     ],
     faqLink: ["More questions", "/en/faqs/"],
     finalH2: "Your experience deserves to be heard.",
-    finalSub: "Let’s talk about your professional goals and how I can help you communicate more confidently in English.",
+    finalSub:
+      "Let’s talk about your professional goals and how I can help you communicate more confidently in English.",
     foot: "Footer unchanged in content; restyled as on the pilot pages.",
   },
   es: {
@@ -137,15 +194,25 @@ const c = {
     weakTag: "Antes del coaching",
     strongTag: "Una respuesta más segura",
     weak: "Well, we have a problem with the project. It’s stopped because we’re still waiting for the final approval. I think I can follow up today, and maybe I can give you an update on Friday.",
-    strong: "The project is on hold pending final approval. I’ll follow up today and give you an update on Friday.",
+    strong:
+      "The project is on hold pending final approval. I’ll follow up today and give you an update on Friday.",
     demoNote:
       "Ejemplo ilustrativo de coaching. La situación y las acciones propuestas son las mismas. Lo que cambia es la claridad, la estructura y la seguridad del mensaje.",
     howEyebrow: "Cómo trabajamos",
     howH2: "Cada sesión parte de tu agenda, no de un libro de texto.",
     steps: [
-      ["Trae una situación real.", "Una junta, presentación, entrevista o reto profesional que tengas próximamente."],
-      ["Practica conmigo.", "Juntos mejoramos tu mensaje, vocabulario, pronunciación y forma de expresarte."],
-      ["Llega con confianza.", "Prepárate para comunicar tus ideas con claridad cuando más lo necesites."],
+      [
+        "Trae una situación real.",
+        "Una junta, presentación, entrevista o reto profesional que tengas próximamente.",
+      ],
+      [
+        "Practica conmigo.",
+        "Juntos mejoramos tu mensaje, vocabulario, pronunciación y forma de expresarte.",
+      ],
+      [
+        "Llega con confianza.",
+        "Prepárate para comunicar tus ideas con claridad cuando más lo necesites.",
+      ],
     ],
     whoH3: "Experiencia empresarial y coaching de inglés.",
     who: [
@@ -157,9 +224,24 @@ const c = {
     voicesEyebrow: "En sus palabras",
     voicesH2: "Lo que cambia para quienes trabajan conmigo.",
     voices: [
-      ["Pasé de sentirme inseguro en conversaciones de alto nivel a hablar con seguridad en reuniones de alta dirección y presentar actualizaciones complejas con claridad y persuasión.", "Hugo Lopez", "Gerente de Testing y EPM, Continental", "hugo-l"],
-      ["El coaching con Robert me ayudó a sentirme mucho más seguro y natural al hablar inglés, especialmente con clientes estadounidenses.", "Andres Guzman Rubio", "COO – México, Driscoll’s", "andres"],
-      ["El coaching de Robert me ayudó a elevar cómo me comunico con ejecutivos senior en Norteamérica.", "Andrea Oliveira", "Directora de Desarrollo de Negocios, CEVA Logistics", "andrea"],
+      [
+        "Pasé de sentirme inseguro en conversaciones de alto nivel a hablar con seguridad en reuniones de alta dirección y presentar actualizaciones complejas con claridad y persuasión.",
+        "Hugo Lopez",
+        "Gerente de Testing y EPM, Continental",
+        "hugo-l",
+      ],
+      [
+        "El coaching con Robert me ayudó a sentirme mucho más seguro y natural al hablar inglés, especialmente con clientes estadounidenses.",
+        "Andres Guzman Rubio",
+        "COO – México, Driscoll’s",
+        "andres",
+      ],
+      [
+        "El coaching de Robert me ayudó a elevar cómo me comunico con ejecutivos senior en Norteamérica.",
+        "Andrea Oliveira",
+        "Directora de Desarrollo de Negocios, CEVA Logistics",
+        "andrea",
+      ],
     ],
     voicesLink: ["Todas las historias", "/es/testimonios/"],
     offerEyebrow: "Coaching privado",
@@ -167,8 +249,15 @@ const c = {
     offerLead:
       "Empezamos con una llamada de 30 minutos sin costo. Platicamos sobre tus metas y las situaciones en las que el inglés pesa más en tu trabajo, y sabrás si el coaching es adecuado para ti.",
     price: ["500 MXN", "por sesión privada de 60 minutos"],
-    plan: ["Plan ejecutivo: 6,000 MXN", "12 sesiones que te dan continuidad y un plan estructurado alrededor de tu puesto y tus metas."],
-    offerList: ["Uno a uno, conmigo", "En línea por Google Meet", "La primera llamada es sin costo y sin compromiso"],
+    plan: [
+      "Plan ejecutivo: 6,000 MXN",
+      "12 sesiones que te dan continuidad y un plan estructurado alrededor de tu puesto y tus metas.",
+    ],
+    offerList: [
+      "Uno a uno, conmigo",
+      "En línea por Google Meet",
+      "La primera llamada es sin costo y sin compromiso",
+    ],
     corpEyebrow: "Para empresas",
     corpH3: "¿Lo estás evaluando para tu equipo directivo?",
     corp: "El programa corporativo está diseñado específicamente para equipos: 12 semanas de preparación individual, una presentación en inglés frente al grupo de liderazgo, evaluación inicial y final, evaluaciones mensuales por escrito y un reporte consolidado para RH. 600 MXN por sesión por participante, con factura mexicana.",
@@ -177,37 +266,69 @@ const c = {
     eeH2: "Practica las conversaciones que definen tu carrera.",
     eeLead:
       "Executive English es un producto de práctica aparte que estoy desarrollando: conversaciones de trabajo cortas y realistas con cuatro colegas con quienes practicarás situaciones y retos profesionales.",
-    eeDesign: "Nota de diseño: solo aparece en el concepto. Si este bloque sale en el lanzamiento, y a dónde lleva su botón, es una decisión aparte.",
-    cast: [["Dana Mitchell", "Directora de Operaciones"], ["Marco Ruiz", "Compras"], ["Priya Nair", "Comunicación"], ["Ben Carter", "Ventas"]],
+    eeDesign:
+      "Nota de diseño: solo aparece en el concepto. Si este bloque sale en el lanzamiento, y a dónde lleva su botón, es una decisión aparte.",
+    cast: [
+      ["Dana Mitchell", "Directora de Operaciones"],
+      ["Marco Ruiz", "Compras"],
+      ["Priya Nair", "Comunicación"],
+      ["Ben Carter", "Ventas"],
+    ],
     castNote: "Dana, Marco, Priya y Ben son colegas ficticios e ilustrados.",
     freeH3: "¿Prefieres explorar a tu ritmo?",
     free: [
       ["Mide tu inglés", "Una autoevaluación breve, con puntaje.", "/es/assessments/"],
-      ["13 cursos gratuitos", "De los primeros pasos a clases magistrales ejecutivas.", "/es/cursos/"],
+      [
+        "13 cursos gratuitos",
+        "De los primeros pasos a clases magistrales ejecutivas.",
+        "/es/cursos/",
+      ],
       ["Artículos prácticos", "Inglés para los momentos que importan.", "/es/blog/"],
     ],
     faqH2: "Antes de platicar",
     faqs: [
-      ["¿Qué pasa en la llamada de 30 minutos sin costo?", "Platicamos sobre tu puesto, tus metas y las situaciones en las que el inglés más te importa ahora. Sabrás si el coaching privado es adecuado para ti. Sin costo y sin compromiso."],
-      ["¿Qué nivel de inglés necesito?", "La mayoría de las personas con las que trabajo ya usan el inglés en su trabajo y quieren usarlo con más claridad y confianza. Si apenas vas empezando, los cursos gratuitos son un mejor primer paso, y te lo digo en la llamada."],
-      ["¿Podemos trabajar en mis próximas presentaciones y juntas?", "Sí. Así funciona cada sesión. Tus propias presentaciones, juntas, correos y entrevistas son el material."],
-      ["¿Ofreces coaching para mi industria?", "He trabajado con profesionales de logística, manufactura, tecnología, agroindustria y medicina. Como partimos de tu propio material, el coaching se adapta a tu área."],
-      ["¿En qué se diferencia de unas clases de inglés?", "No hay libro de texto. Practicamos las situaciones que de verdad enfrentas, y recibes retroalimentación sobre tu mensaje, tu pronunciación y tu forma de expresarte."],
-      ["¿Cuánto cuesta el coaching?", "500 MXN por sesión privada de 60 minutos, o 6,000 MXN por el plan ejecutivo de 12 sesiones. La primera llamada de 30 minutos es sin costo."],
-      ["¿Trabajas con equipos?", "Sí. El coaching privado es uno a uno. Para equipos directivos hay un programa corporativo estructurado de 12 semanas, con evaluaciones y un reporte para RH."],
+      [
+        "¿Qué pasa en la llamada de 30 minutos sin costo?",
+        "Platicamos sobre tu puesto, tus metas y las situaciones en las que el inglés más te importa ahora. Sabrás si el coaching privado es adecuado para ti. Sin costo y sin compromiso.",
+      ],
+      [
+        "¿Qué nivel de inglés necesito?",
+        "La mayoría de las personas con las que trabajo ya usan el inglés en su trabajo y quieren usarlo con más claridad y confianza. Si apenas vas empezando, los cursos gratuitos son un mejor primer paso, y te lo digo en la llamada.",
+      ],
+      [
+        "¿Podemos trabajar en mis próximas presentaciones y juntas?",
+        "Sí. Así funciona cada sesión. Tus propias presentaciones, juntas, correos y entrevistas son el material.",
+      ],
+      [
+        "¿Ofreces coaching para mi industria?",
+        "He trabajado con profesionales de logística, manufactura, tecnología, agroindustria y medicina. Como partimos de tu propio material, el coaching se adapta a tu área.",
+      ],
+      [
+        "¿En qué se diferencia de unas clases de inglés?",
+        "No hay libro de texto. Practicamos las situaciones que de verdad enfrentas, y recibes retroalimentación sobre tu mensaje, tu pronunciación y tu forma de expresarte.",
+      ],
+      [
+        "¿Cuánto cuesta el coaching?",
+        "500 MXN por sesión privada de 60 minutos, o 6,000 MXN por el plan ejecutivo de 12 sesiones. La primera llamada de 30 minutos es sin costo.",
+      ],
+      [
+        "¿Trabajas con equipos?",
+        "Sí. El coaching privado es uno a uno. Para equipos directivos hay un programa corporativo estructurado de 12 semanas, con evaluaciones y un reporte para RH.",
+      ],
       ["¿Dónde son las sesiones?", "En línea, por Google Meet."],
     ],
     faqLink: ["Más preguntas", "/es/faqs/"],
     finalH2: "Tu experiencia merece ser escuchada.",
-    finalSub: "Platiquemos sobre tus metas profesionales y cómo puedo ayudarte a comunicarte con mayor confianza en inglés.",
+    finalSub:
+      "Platiquemos sobre tus metas profesionales y cómo puedo ayudarte a comunicarte con mayor confianza en inglés.",
     foot: "El pie de página conserva su contenido; cambia de estilo como en las páginas piloto.",
   },
 };
 
-
 // Third copy pass (2026-12-21): decisions from the second-pass review.
 Object.assign(c.en, {
-  ribbon: "Concept for approval, final copy pass. Not the live homepage. Prices, names and quotations are taken from the current site. Nothing here is built into the website.",
+  ribbon:
+    "Concept for approval, final copy pass. Not the live homepage. Prices, names and quotations are taken from the current site. Nothing here is built into the website.",
   sub: [
     "Express your expertise in English with the same clarity and confidence you have in Spanish.",
     "I’ll help you prepare for the meetings, presentations and conversations that matter most to your career.",
@@ -217,14 +338,26 @@ Object.assign(c.en, {
   weakTag: "A less structured response",
   strongTag: "A clearer, more confident response",
   weak: "Well, I’ll follow up today, and there’s an issue with the project. We’re still waiting for final approval, so it’s on hold, and I’ll send you an update on Friday.",
-  strong: "The project is on hold pending final approval. I’ll follow up today and send you an update on Friday.",
-  demoNote: "Illustrative example, not a client’s words. Same facts, same commitments. What changes is the structure, and with it the clarity and confidence of the message.",
+  strong:
+    "The project is on hold pending final approval. I’ll follow up today and send you an update on Friday.",
+  demoNote:
+    "Illustrative example, not a client’s words. Same facts, same commitments. What changes is the structure, and with it the clarity and confidence of the message.",
 });
-c.en.faqs[1] = ["What level of English do I need?", "My coaching is designed for professionals who already have a foundation in English and want to communicate more naturally, clearly and confidently. You don’t need perfect English to get started. If you’re just beginning your English journey, my free courses are a great place to start."];
-c.en.faqs[2] = ["Can we work on my upcoming presentations and meetings?", "Absolutely. That’s one of the advantages of personalized coaching. We can work directly on your upcoming meetings, presentations, interviews, negotiations and other professional responsibilities."];
-c.en.faqs[3] = ["Do you offer coaching for my specific industry?", "I’ve worked with professionals in logistics, manufacturing, technology, agriculture, finance, medicine and other industries. Because our sessions are built around your actual professional responsibilities, the coaching adapts to your field, your goals and the situations you face."];
+c.en.faqs[1] = [
+  "What level of English do I need?",
+  "My coaching is designed for professionals who already have a foundation in English and want to communicate more naturally, clearly and confidently. You don’t need perfect English to get started. If you’re just beginning your English journey, my free courses are a great place to start.",
+];
+c.en.faqs[2] = [
+  "Can we work on my upcoming presentations and meetings?",
+  "Absolutely. That’s one of the advantages of personalized coaching. We can work directly on your upcoming meetings, presentations, interviews, negotiations and other professional responsibilities.",
+];
+c.en.faqs[3] = [
+  "Do you offer coaching for my specific industry?",
+  "I’ve worked with professionals in logistics, manufacturing, technology, agriculture, finance, medicine and other industries. Because our sessions are built around your actual professional responsibilities, the coaching adapts to your field, your goals and the situations you face.",
+];
 Object.assign(c.es, {
-  ribbon: "Concepto para aprobación, revisión final de textos. No es la página de inicio en producción. Los precios, nombres y testimonios vienen del sitio actual. Nada de esto está integrado al sitio.",
+  ribbon:
+    "Concepto para aprobación, revisión final de textos. No es la página de inicio en producción. Los precios, nombres y testimonios vienen del sitio actual. Nada de esto está integrado al sitio.",
   navCta: "Agenda tu llamada sin costo",
   sub: [
     "Comunica tu experiencia en inglés con la misma claridad y confianza con la que te expresas en español.",
@@ -237,34 +370,62 @@ Object.assign(c.es, {
   strongTag: "Una respuesta más clara y segura",
   weak: c.en.weak,
   strong: c.en.strong,
-  demoNote: "Ejemplo ilustrativo, no son palabras de un cliente. Los mismos hechos y los mismos compromisos. Lo que cambia es la estructura y, con ella, la claridad y la seguridad del mensaje.",
+  demoNote:
+    "Ejemplo ilustrativo, no son palabras de un cliente. Los mismos hechos y los mismos compromisos. Lo que cambia es la estructura y, con ella, la claridad y la seguridad del mensaje.",
   who: [
     "Antes de dedicarme al coaching de inglés, trabajé en tecnologías de la información en Praxair/Linde, donde pasé del desarrollo de software a puestos directivos de TI.",
     "Conozco las exigencias del mundo empresarial internacional, la importancia de comunicarte con claridad y los retos de trabajar con personas de diferentes culturas.",
     "Hoy combino esa experiencia con el coaching personalizado de inglés para ayudarte a comunicar tus conocimientos e ideas con mayor claridad, confianza y autoridad.",
   ],
-  offerLead: "Empezamos con una llamada de 30 minutos sin costo. Platicamos sobre tus metas y las situaciones en las que el inglés pesa más en tu trabajo. Al final, sabrás si el coaching es para ti.",
+  offerLead:
+    "Empezamos con una llamada de 30 minutos sin costo. Platicamos sobre tus metas y las situaciones en las que el inglés pesa más en tu trabajo. Al final, sabrás si el coaching es para ti.",
   corpH3: "¿Buscas coaching para tu equipo directivo?",
   corp: "El programa corporativo está diseñado específicamente para equipos: 12 semanas de preparación individual, una presentación en inglés ante el equipo directivo, evaluación inicial y final, evaluaciones mensuales por escrito y un reporte consolidado para RH. 600 MXN por sesión por participante, con factura (CFDI).",
 });
-c.es.steps[2] = ["Llega con confianza.", "Con la preparación para comunicar tus ideas con claridad cuando más importa."];
-c.es.faqs[0] = ["¿Qué pasa en la llamada de 30 minutos sin costo?", "Platicamos sobre tu puesto, tus metas y las situaciones donde hoy más necesitas el inglés. Al final, sabrás si el coaching es para ti. Sin costo y sin compromiso."];
-c.es.faqs[1] = ["¿Qué nivel de inglés necesito?", "Mi coaching está diseñado para profesionales que ya tienen una base de inglés y quieren comunicarse con mayor naturalidad, claridad y confianza. No necesitas hablar inglés perfecto para empezar. Si apenas estás comenzando a aprender inglés, mis cursos gratuitos son una excelente opción para dar tus primeros pasos."];
-c.es.faqs[2] = ["¿Podemos trabajar en mis próximas presentaciones y juntas?", "¡Claro! Esa es una de las ventajas del coaching personalizado. Podemos trabajar directamente en tus próximas juntas, presentaciones, entrevistas, negociaciones y otras situaciones profesionales."];
-c.es.faqs[3] = ["¿Ofreces coaching para mi industria?", "He trabajado con profesionales de logística, manufactura, tecnología, agroindustria, finanzas, medicina y otros sectores. Como nuestras sesiones se enfocan en tus responsabilidades profesionales reales, el coaching se adapta a tu área, tus metas y las situaciones que enfrentas."];
-
+c.es.steps[2] = [
+  "Llega con confianza.",
+  "Con la preparación para comunicar tus ideas con claridad cuando más importa.",
+];
+c.es.faqs[0] = [
+  "¿Qué pasa en la llamada de 30 minutos sin costo?",
+  "Platicamos sobre tu puesto, tus metas y las situaciones donde hoy más necesitas el inglés. Al final, sabrás si el coaching es para ti. Sin costo y sin compromiso.",
+];
+c.es.faqs[1] = [
+  "¿Qué nivel de inglés necesito?",
+  "Mi coaching está diseñado para profesionales que ya tienen una base de inglés y quieren comunicarse con mayor naturalidad, claridad y confianza. No necesitas hablar inglés perfecto para empezar. Si apenas estás comenzando a aprender inglés, mis cursos gratuitos son una excelente opción para dar tus primeros pasos.",
+];
+c.es.faqs[2] = [
+  "¿Podemos trabajar en mis próximas presentaciones y juntas?",
+  "¡Claro! Esa es una de las ventajas del coaching personalizado. Podemos trabajar directamente en tus próximas juntas, presentaciones, entrevistas, negociaciones y otras situaciones profesionales.",
+];
+c.es.faqs[3] = [
+  "¿Ofreces coaching para mi industria?",
+  "He trabajado con profesionales de logística, manufactura, tecnología, agroindustria, finanzas, medicina y otros sectores. Como nuestras sesiones se enfocan en tus responsabilidades profesionales reales, el coaching se adapta a tu área, tus metas y las situaciones que enfrentas.",
+];
 
 // Fourth pass (2026-12-21): two Spanish refinements; testimonial openings restored to the published wording.
 c.es.steps[2] = ["Llega con confianza.", "Comunica tus ideas con claridad cuando más importa."];
-c.es.offerLead = "Empezamos con una llamada de 30 minutos sin costo. Platicamos sobre tus metas y las situaciones en las que más necesitas comunicarte en inglés. Al final, sabrás si el coaching es para ti.";
+c.es.offerLead =
+  "Empezamos con una llamada de 30 minutos sin costo. Platicamos sobre tus metas y las situaciones en las que más necesitas comunicarte en inglés. Al final, sabrás si el coaching es para ti.";
 c.en.voices[0][0] = "Under his guidance, " + c.en.voices[0][0];
 c.es.voices[0][0] = "Bajo su guía, pasé" + c.es.voices[0][0].slice(4);
 
-
 // Fifth pass (2026-12-21): defects from the final language review.
-c.en.faqs = c.en.faqs.map(([q, a]) => [q, a.replace("Online, by Google Meet.", "Online, via Google Meet.")]);
-c.es.faqs[0][1] = c.es.faqs[0][1].replace("las situaciones donde hoy más necesitas el inglés", "las situaciones en las que hoy más necesitas el inglés");
+c.en.faqs = c.en.faqs.map(([q, a]) => [
+  q,
+  a.replace("Online, by Google Meet.", "Online, via Google Meet."),
+]);
+c.es.faqs[0][1] = c.es.faqs[0][1].replace(
+  "las situaciones donde hoy más necesitas el inglés",
+  "las situaciones en las que hoy más necesitas el inglés",
+);
 c.es.corp = c.es.corp.replace("ante el equipo directivo", "ante la alta dirección de tu empresa");
+
+// Sixth pass (2026-12-21): wording approved in the implementation authorization.
+c.en.micro = ["30 minutes", "One-on-one", "Online", "No obligation"];
+c.es.micro = ["30 minutos", "Atención personalizada", "En línea", "Sin compromiso"];
+c.en.proofLead = "Professionals I’ve coached include leaders from companies such as";
+c.es.proofLead = "Entre mis clientes hay líderes que trabajan en empresas como";
 
 const arrow =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -544,6 +705,5 @@ const page = (t) => `<!doctype html>
 </html>
 `;
 
-for (const k of ["en", "es"])
-  fs.writeFileSync(path.join(out, `concept-${k}.html`), page(c[k]));
+for (const k of ["en", "es"]) fs.writeFileSync(path.join(out, `concept-${k}.html`), page(c[k]));
 console.log("written");

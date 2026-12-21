@@ -3805,6 +3805,12 @@ body {
 .g-row > * {
   max-width: 100%;
 }
+.g-state {
+  grid-template-columns: minmax(0, 1fr);
+}
+.g-row--top > .g-state {
+  flex: 0 1 auto;
+}
 /*
  * Layout for the page previews under docs/branding/previews/.
  * Scaffolding only (prefix pv-): it arranges existing and proposed bk2 parts on a page.
@@ -4115,6 +4121,92 @@ body {
   .bk2.pv .pv-head img {
     height: 1.75rem;
   }
+}
+
+/* ── Refinements approved 2026-12-21 ──────────────────────────────────────── */
+.pv-part {
+  margin: 0.75rem 0 0.4rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--bk2-slate);
+}
+.pv .bk2-slots__grid button {
+  white-space: nowrap;
+}
+.pv .bk2-steps {
+  flex-wrap: nowrap;
+  gap: 0.5rem 0.9rem;
+}
+.pv .bk2-steps em {
+  font-style: normal;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  /* One line on a phone: only the current step keeps its label; the others keep their number.
+     The labels stay in the page for screen readers. */
+  .pv .bk2-steps li:not([aria-current="step"]) em {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 999px) {
+  /* Calendar first on a phone: the intro shrinks to who, what and the three facts. */
+  .pv-intro .bk2-lead,
+  .pv-intro .pv-wa p {
+    display: none;
+  }
+  .pv-intro .pv-wa {
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .pv-intro .pv-wa .bk2-btn {
+    margin-top: 0;
+  }
+  .pv-facts {
+    grid-auto-flow: row;
+    font-size: 0.875rem;
+  }
+  .pv-book {
+    padding-top: 1.25rem;
+  }
+}
+.pv-minfoot {
+  border-top: 1px solid var(--bk2-line);
+  padding: 1.25rem 0;
+  font-size: 0.8125rem;
+  color: var(--bk2-slate);
+}
+.pv-minfoot .pv-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  align-items: center;
+}
+.pv-minfoot p {
+  margin: 0;
+}
+.pv-minfoot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+/* Times carry AM / PM (a. m. / p. m.), so a button needs more room than three fixed columns give. */
+.bk2.pv .bk2-slots__grid {
+  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+}
+.bk2.pv .bk2-slots button {
+  padding-inline: 0.4rem;
 }
 /*
  * Layout for the coaching service page preview (coaching-en.html, coaching-es.html).
@@ -4451,6 +4543,12 @@ body {
     flex-basis: 100%;
   }
 }
+/* The approved headline is one long sentence: a calmer size so it breaks in two or three lines. */
+.bk2 .pvc-h1 {
+  font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);
+  line-height: 1.1;
+  text-wrap: pretty;
+}
 </style></head>
 <body><div class="bk2 pv">
 <p class="pv-ribbon">Vista previa para aprobación. No es la página en producción. El texto es el de la página actual; solo cambia el diseño. <a href="coaching-en.html">English</a></p>
@@ -4464,8 +4562,8 @@ body {
 <section class="pvc-hero"><div class="pv-wrap pvc-hero__grid">
   <div>
     <p class="bk2-eyebrow">Inglés para ejecutivos</p>
-    <h1 class="pvc-h1"><span>Tu estrategia es sólida.</span><span>Tu inglés no está a la altura.</span></h1>
-    <p class="bk2-lead">Coaching ejecutivo para líderes que necesitan que su inglés esté a la altura de su autoridad.</p>
+    <h1 class="pvc-h1"><span>Comunícate en inglés</span><span>con la confianza de quien tiene experiencia y sabe liderar.</span></h1>
+    <p class="bk2-lead">Coaching personalizado para profesionales que quieren expresar sus ideas con claridad, participar con confianza en conversaciones importantes y desenvolverse mejor en entornos internacionales.</p>
     <p class="pvc-hero__cta"><a class="bk2-btn bk2-btn--primary" href="#">Agenda tu llamada sin costo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
   <figure class="pvc-photo"><img src="../../../src/assets/images/about/me-blue-shirt.jpg" alt="Robert Cushman, coach de inglés" width="900" height="1200" /><figcaption><b>Robert Cushman</b>Tu coach · Guadalajara</figcaption></figure>
@@ -4474,7 +4572,7 @@ body {
 <section class="bk2-band"><div class="pv-wrap pvc-split">
   <h2 class="bk2-h2 pvc-h2">¿Enfrentas estos desafíos?</h2>
   <div>
-    <ul class="pvc-pains"><li><p>Dudas en presentaciones de alto impacto—no porque no sepas la respuesta, sino porque no encuentras las palabras correctas lo suficientemente rápido.</p></li><li><p>Tus ideas aterrizan diferente en inglés que en tu cabeza.</p></li><li><p>Tu equipo escucha tu estrategia. Tus stakeholders globales escuchan tu acento.</p></li></ul>
+    <ul class="pvc-pains"><li><p>Dudas en presentaciones de alto impacto—no porque no sepas la respuesta, sino porque no encuentras las palabras correctas lo suficientemente rápido.</p></li><li><p>Tus ideas aterrizan diferente en inglés que en tu cabeza.</p></li></ul>
     <div class="bk2-callout pvc-quiz" data-tone="info"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><p>¿Quieres saber exactamente dónde están tus brechas de comunicación ejecutiva?</p><a class="bk2-go" href="#">Toma la evaluación gratuita de 90 segundos <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
   </div>
 </div></section>
@@ -4508,7 +4606,7 @@ body {
 
 <section class="bk2-band pvc-faq"><div class="pv-wrap pvc-split pvc-split--faq">
   <h2 class="bk2-h2 pvc-h2">Preguntas frecuentes</h2>
-  <div class="bk2-faq"><details open><summary>¿En qué se diferencia el coaching de inglés ejecutivo de las clases regulares?</summary><p>El coaching ejecutivo se enfoca en comunicación de alto impacto — presentaciones en sala de juntas, pitches a inversionistas y negociaciones interculturales. No enseñamos reglas gramaticales. Te entrenamos para actuar bajo presión en las situaciones que realmente determinan tu trayectoria profesional.</p></details><details><summary>¿Qué nivel de inglés necesito para iniciar el coaching ejecutivo?</summary><p>Necesitas al menos inglés intermedio (B1+). Nuestros clientes ejecutivos ya pueden sostener conversaciones pero les cuesta proyectar autoridad, persuadir a stakeholders o comunicar su visión estratégica con la precisión que su puesto exige.</p></details><details><summary>¿Qué tan rápido veré mejoras en mi comunicación ejecutiva?</summary><p>La mayoría de los ejecutivos notan una mejora medible en 3-5 sesiones. Nos enfocamos primero en tus escenarios de mayor impacto — las reuniones, presentaciones o negociaciones específicas donde un mejor inglés generará resultados de negocio inmediatos.</p></details><details><summary>¿Pueden ayudarme a prepararme para una presentación o reunión con inversionistas?</summary><p>Por supuesto. Muchos clientes llegan con un evento importante a 2-4 semanas de distancia. Hacemos preparación intensiva — refinamos tu guión, practicamos respuestas a preguntas, y desarrollamos la autoridad vocal que hace que tu mensaje impacte.</p></details><details><summary>¿Ofrecen paquetes corporativos para equipos ejecutivos?</summary><p>Sí. Ofrecemos coaching grupal para equipos de alta dirección y liderazgo. Los paquetes corporativos incluyen evaluaciones de equipo, planes de capacitación personalizados y seguimiento de progreso. También podemos emitir facturas corporativas mexicanas.</p></details></div>
+  <div class="bk2-faq"><details open><summary>¿En qué se diferencia el coaching de inglés ejecutivo de las clases regulares?</summary><p>El coaching ejecutivo se enfoca en comunicación de alto impacto — presentaciones en sala de juntas, pitches a inversionistas y negociaciones interculturales. No enseñamos reglas gramaticales. Te entrenamos para actuar bajo presión en las situaciones que realmente determinan tu trayectoria profesional.</p></details><details><summary>¿Qué nivel de inglés necesito para iniciar el coaching ejecutivo?</summary><p>Necesitas al menos inglés intermedio (B1+). Nuestros clientes ejecutivos ya pueden sostener conversaciones pero les cuesta proyectar autoridad, persuadir a stakeholders o comunicar su visión estratégica con la precisión que su puesto exige.</p></details><details><summary>¿Qué tan rápido veré mejoras en mi comunicación ejecutiva?</summary><p>Nos enfocamos primero en tus escenarios de mayor impacto — las reuniones, presentaciones o negociaciones específicas donde un mejor inglés generará resultados de negocio inmediatos.</p></details><details><summary>¿Pueden ayudarme a prepararme para una presentación o reunión con inversionistas?</summary><p>Por supuesto. Muchos clientes llegan con un evento importante a 2-4 semanas de distancia. Hacemos preparación intensiva — refinamos tu guión, practicamos respuestas a preguntas, y desarrollamos la autoridad vocal que hace que tu mensaje impacte.</p></details><details><summary>¿Ofrecen paquetes corporativos para equipos ejecutivos?</summary><p>Sí. Ofrecemos coaching grupal para equipos de alta dirección y liderazgo. Los paquetes corporativos incluyen evaluaciones de equipo, planes de capacitación personalizados y seguimiento de progreso. También podemos emitir facturas corporativas mexicanas.</p></details></div>
 </div></section>
 </main>
 

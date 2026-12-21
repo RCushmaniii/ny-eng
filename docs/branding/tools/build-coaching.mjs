@@ -39,15 +39,14 @@ const T = {
     call: "Book a free call",
     book: "Book your free 30-minute call", // [call]
     eyebrow: "Executive English",
-    h1: ["Your strategy is strong.", "Your English isn’t keeping up."],
-    lead: "Executive coaching for leaders who need their English to match their authority.",
+    h1: ["Communicate in English", "with the confidence of an experienced leader."],
+    lead: "Personalized English coaching for professionals who want to express their ideas clearly, lead conversations confidently and perform at their best in international business environments.",
     photoAlt: "Robert Cushman, English coach",
     photoCap: "Your coach · Guadalajara", // [added]
     painsH: "Does this sound familiar?", // [case]
     pains: [
       "You hesitate in high-stakes presentations—not because you don’t know the answer, but because you can’t find the right words fast enough.",
       "Your ideas land differently in English than they do in your head.",
-      "Your team hears your strategy. Your global stakeholders hear your accent.",
     ],
     quiz: ["Discover your Executive Communication Score in 60 seconds.", "Start the quiz"], // [case]
     howH: "How it works", // [case]
@@ -105,7 +104,7 @@ const T = {
       ],
       [
         "How quickly will I see improvement in my executive communication?",
-        "Most executives notice measurable improvement within 3-5 sessions. We focus on your highest-impact scenarios first — the specific meetings, presentations, or negotiations where better English will drive immediate business results.",
+        "We focus on your highest-impact scenarios first — the specific meetings, presentations, or negotiations where better English will drive immediate business results.",
       ],
       [
         "Can you help me prepare for a specific board presentation or investor meeting?",
@@ -130,15 +129,14 @@ const T = {
     call: "Agenda tu llamada sin costo",
     book: "Agenda tu llamada sin costo", // [call]
     eyebrow: "Inglés para ejecutivos",
-    h1: ["Tu estrategia es sólida.", "Tu inglés no está a la altura."],
-    lead: "Coaching ejecutivo para líderes que necesitan que su inglés esté a la altura de su autoridad.",
+    h1: ["Comunícate en inglés", "con la confianza de quien tiene experiencia y sabe liderar."],
+    lead: "Coaching personalizado para profesionales que quieren expresar sus ideas con claridad, participar con confianza en conversaciones importantes y desenvolverse mejor en entornos internacionales.",
     photoAlt: "Robert Cushman, coach de inglés",
     photoCap: "Tu coach · Guadalajara", // [added]
     painsH: "¿Enfrentas estos desafíos?", // [case]
     pains: [
       "Dudas en presentaciones de alto impacto—no porque no sepas la respuesta, sino porque no encuentras las palabras correctas lo suficientemente rápido.",
       "Tus ideas aterrizan diferente en inglés que en tu cabeza.",
-      "Tu equipo escucha tu estrategia. Tus stakeholders globales escuchan tu acento.",
     ],
     quiz: [
       "¿Quieres saber exactamente dónde están tus brechas de comunicación ejecutiva?",
@@ -205,7 +203,7 @@ const T = {
       ],
       [
         "¿Qué tan rápido veré mejoras en mi comunicación ejecutiva?",
-        "La mayoría de los ejecutivos notan una mejora medible en 3-5 sesiones. Nos enfocamos primero en tus escenarios de mayor impacto — las reuniones, presentaciones o negociaciones específicas donde un mejor inglés generará resultados de negocio inmediatos.",
+        "Nos enfocamos primero en tus escenarios de mayor impacto — las reuniones, presentaciones o negociaciones específicas donde un mejor inglés generará resultados de negocio inmediatos.",
       ],
       [
         "¿Pueden ayudarme a prepararme para una presentación o reunión con inversionistas?",

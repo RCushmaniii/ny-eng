@@ -249,11 +249,20 @@ the first-party counter is deferred. Homepage positioning, structure and copy di
 - Automated check on all eleven review pages at six widths: all pass. It found sideways scrolling
   at 320 pixels on the concept, the calendar and the gallery; fixed.
 
+**Later the same day**
+
+- Pull request 360 merged with Robert's approval. Production verified: both booking pages contain
+  no `console.log`; `node scripts/seo/live-check.mjs` printed PASSED.
+- Hosting decided: stay on Vercel Hobby, risk accepted, Cloudflare kept as a shelved contingency.
+- Measurement revised: required, at no recurring cost, as a counter on the existing booking
+  service (`docs/branding/MEASUREMENT-PLAN.md` section 5).
+- Visual direction of homepage, booking, coaching, corporate and contact approved; supplied
+  wording and booking refinements applied to the previews; photography inventory written.
+
 **Open, each with its next action**
 
-- Pull request 360 waits for Robert's approval to merge; after merge, run
-  `node scripts/seo/live-check.mjs` until it prints PASSED.
-- Robert chooses between the two hosting answers before release 1 ships.
+- Next build step: the measurement release branch from `main`, then release 1.
+- Six factual questions for Robert are listed at the top of `docs/branding/previews/README.md`.
 - Live sentences flagged in `docs/branding/previews/README.md` need Robert's decision before
   their pages are migrated.
 - Three homepage wording points are listed in `docs/branding/homepage/README.md` section 3.

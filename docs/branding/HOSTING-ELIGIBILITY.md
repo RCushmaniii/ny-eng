@@ -1,6 +1,10 @@
 # Hosting: is this site allowed on Vercel's free plan?
 
-**Status: finding for Robert's decision, 2026-12-21.** Nothing was changed, migrated or upgraded.
+**Status: decided by Robert, 2026-12-21. The site stays on Vercel's Hobby plan for now.** No Vercel
+Pro upgrade, no Cloudflare migration, no added recurring cost. The eligibility risk below is known
+and accepted. Hosting is reconsidered if Vercel formally raises an eligibility issue or operating
+needs change. Cloudflare (option B) is kept as the contingency; no development time goes into it
+unless Robert authorizes it.
 
 ## The finding
 
@@ -82,18 +86,15 @@ redesign, and it should not overlap a redesign release.
   functions.
 - **Render free static sites**: 5 GB of bandwidth a month and no server functions.
 
-## Recommendation
+## Decision and what it means in practice
 
-Decide between A and B before release 1 ships, so the redesign is not built twice.
-
-- If no added cost is the firm rule: plan B as a separate project, scheduled after release 1 is
-  stable or before it starts, never during.
-- If 20 dollars a month is acceptable for this reason: A resolves it the same day with no risk to
-  the booking path.
-
-My recommendation is A — confidence 70%. The remaining 30% is: the real enforcement risk is
-unknown, so the 240 dollars a year may be buying protection against something that would never
-happen; and Robert's expense discipline may rightly outweigh it.
+- Stay on Vercel Hobby. The risk accepted: Vercel's terms allow it to disable a Hobby project used
+  commercially, with or without notice.
+- If Vercel writes about plan eligibility, treat it as urgent: the contingency is option B above,
+  which needs its feasibility stage (measuring the server functions against Cloudflare's free
+  limits) before any switch.
+- Nothing in the redesign should deepen dependence on Vercel-only features, so the contingency
+  stays cheap. Conversion measurement is built on the booking service already on Cloudflare.
 
 ## What was not verified
 

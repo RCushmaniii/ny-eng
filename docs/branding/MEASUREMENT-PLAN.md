@@ -1,8 +1,8 @@
 # Conversion measurement: findings and decision
 
-**Status: decided by Robert on 2026-12-21.** The baseline uses what already exists. No new
-analytics tool, no paid plan and no new counter. Sections 1 and 2 are the verified findings;
-section 3 is the decision; section 4 is how the baseline is taken.
+**Status: revised by Robert on 2026-12-21 (implementation authorization).** Conversion measurement
+is required, at no recurring cost, on existing infrastructure. Section 3 is the decision; section 4
+the baseline; section 5 what is built.
 
 ## 1. What was verified on 2026-12-21
 
@@ -31,20 +31,14 @@ form, and corporate inquiries sent.
 
 ## 3. The decision
 
-Robert, 2026-12-21: no Vercel upgrade for custom events, no Google Analytics, no other paid
-platform. The first-party counter that this document recommended earlier is **deferred**, not
-rejected; it can be reopened if the baseline below proves too thin to judge a release.
-
-Options considered, for the record:
-
-- **Existing sources only. Chosen.** No cost, no new code, no new data about visitors.
-- First-party counter on the booking worker. Deferred.
-- Vercel Pro for custom events. Declined.
-- Google Analytics. Declined.
-
-What this costs: clicks on a particular button and the number of people who start the booking form
-without finishing stay unknown. The redesign is judged on outcomes (bookings and inquiries) and on
-page views, not on button-level behaviour.
+- No Vercel upgrade, no Google Analytics, no paid platform (unchanged).
+- **The first-party counter is no longer deferred.** Robert requires booking button clicks,
+  bookings started, WhatsApp intent and corporate inquiries to be measured, by language and channel
+  where available. Vercel's free plan cannot record those, so they are counted by the booking
+  service that already runs on Cloudflare, in its existing database. No new vendor, no cost.
+- Completed bookings are counted only from the booking table: one row per created appointment.
+  A click, a page load or a refresh of the confirmation screen is never a completed booking.
+- No names, email addresses, phone numbers, messages or coaching content are recorded.
 
 ## 4. The baseline: five sources, one record
 
@@ -68,11 +62,23 @@ read. It holds counts only: no names, no email addresses, no message text.
 Two derived figures are reported, both as counts with the rate beside them: bookings per 100
 booking-page visitors, and booking-page visitors per 100 homepage visitors.
 
-## 5. What ships
+## 5. What is built (the measurement release)
 
-Nothing for measurement. The one related change is a privacy fix, separate from the redesign: the
-booking wizard no longer writes visitor details to the browser console (pull request 360, waiting
-for Robert's approval to merge).
+Its own branch from `main`, its own review, and Robert's approval before the site or the booking
+service is deployed.
 
-The broken analytics call in `LeadMagnetForm.astro` and the unused `data-analytics-event`
-attribute do nothing today and collect nothing. They are removed when their pages are migrated.
+- **One endpoint on the booking service** that accepts an event name from a fixed list, the page
+  language, the page path and a channel label (search, direct, social, referral, campaign), and
+  adds one to a daily count. It stores counts, not visits: no visitor id, no address, no cookie.
+  Rate limited, and it rejects anything not on the list.
+- **Events**: `cta_click` (with the button's place on the page), `booking_view`,
+  `booking_started` (first date chosen), `booking_submitted`, `whatsapp_intent`,
+  `corporate_inquiry`, `contact_sent`.
+- **A few lines on the site** that send those events without delaying navigation, and never block
+  or break a page if the endpoint is unreachable.
+- **A read-out script** that prints the four-week table for `docs/branding/BASELINE.md`, joining
+  the counts with completed bookings from the booking table.
+- Removed in the same change: the analytics call in `LeadMagnetForm.astro` that Vercel discards,
+  and the `data-analytics-event` attribute nothing listens to.
+
+The privacy fix shipped separately on 2026-12-21 (pull request 360).

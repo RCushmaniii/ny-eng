@@ -69,16 +69,14 @@ What changed in this pass, following the review of the first concept:
   equipo directivo" (now "ante la alta dirección de tu empresa", matching the English "your
   leadership group").
 
-**Left for Robert, because they change wording he approved or facts only he knows:**
+**Settled by Robert on 2026-12-21 (implementation authorization):**
 
-- **Hero line under the button.** Spanish says "30 minutos · Sin compromiso · En línea"; English
-  says "One-on-one · No obligation · Online". They promise slightly different things. Suggested
-  Spanish, from the language reviewer: "Uno a uno · 30 minutos · Sin compromiso · En línea".
-- **Client list.** Spanish says "empresas como Driscoll's…"; English says "work at Driscoll's…".
-  Suggested English: "work at companies like Driscoll's, Continental, Sanmina and CEVA Logistics."
-- **Accents in client names.** The published testimonials print "Hugo Lopez" and "Andres Guzman
-  Rubio" without accents; two Spanish blog posts print "Andrés Guzmán". The concept follows the
-  testimonial data. Robert confirms how each client signs.
+- Under the main button, both languages carry the same four points: "30 minutes · One-on-one ·
+  Online · No obligation" and "30 minutos · Atención personalizada · En línea · Sin compromiso".
+- Client companies: "Professionals I've coached include leaders from companies such as…" and
+  "Entre mis clientes hay líderes que trabajan en empresas como…".
+- Client names stay as published until each client's own spelling is confirmed.
+- No Executive English product announcement on the homepage.
 
 ## 4. Facts confirmed by Robert
 

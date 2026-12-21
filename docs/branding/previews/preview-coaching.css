@@ -333,3 +333,9 @@
     flex-basis: 100%;
   }
 }
+/* The approved headline is one long sentence: a calmer size so it breaks in two or three lines. */
+.bk2 .pvc-h1 {
+  font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);
+  line-height: 1.1;
+  text-wrap: pretty;
+}

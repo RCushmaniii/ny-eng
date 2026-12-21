@@ -136,9 +136,11 @@ This section replaces any earlier sequence in this document or in the roadmap. E
 own branch cut from `main`, with its own review and its own approval to deploy. The pilot branch
 is never merged.
 
-- **Before release 1.** The privacy fix to the booking wizard (pull request 360), and the baseline
-  in `MEASUREMENT-PLAN.md` section 4. There is no separate measurement release: Robert decided on
-  2026-12-21 to use existing analytics and business records.
+- **Done.** The privacy fix to the booking wizard (pull request 360), merged and verified on
+  production on 2026-12-21.
+- **Before release 1. The measurement release.** A small event counter on the existing booking
+  service, described in `MEASUREMENT-PLAN.md` section 5, so the baseline starts before the new
+  homepage. Revised by Robert on 2026-12-21: measurement is required, at no recurring cost.
 - **Release 1. The path to a booked call.** Shared groundwork that changes no unmigrated page; the
   full-width header and footer; the homepage; booking, thank-you and contact. Template families 01
   and 04.
@@ -153,4 +155,5 @@ is never merged.
 Preview order, set by Robert on 2026-12-21: booking sequence with its failure states, private
 coaching, corporate training, contact. Previews live in `docs/branding/previews/`.
 
-An open question outside the redesign is recorded in `HOSTING-ELIGIBILITY.md`.
+Hosting: the site stays on Vercel Hobby (Robert, 2026-12-21); the accepted risk and the Cloudflare
+contingency are recorded in `HOSTING-ELIGIBILITY.md`.

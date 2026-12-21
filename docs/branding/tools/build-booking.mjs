@@ -39,6 +39,9 @@ const T = {
     day: "Thursday, January 14",
     tz: "Times shown in your local time (Guadalajara)",
     taken: "Taken",
+    ampm: ["AM", "PM"],
+    parts: ["Morning", "Afternoon"],
+    foot: ["Privacy", "Terms", "Contact", "Cancellation policy"],
     next: "Next",
     back: "Back",
     change: "Change",
@@ -90,8 +93,8 @@ const T = {
       ],
       fail: [
         "Request failed",
-        "That didn’t go through.",
-        "Your details are still here. Nothing was booked. Try again, or book on WhatsApp instead.",
+        "We couldn’t confirm your booking.",
+        "Your details are still here. Check your email first: if a confirmation arrived, you’re booked. If not, try again, or book on WhatsApp.",
         "Try again",
       ],
       limit: [
@@ -132,6 +135,9 @@ const T = {
     day: "Jueves 14 de enero",
     tz: "Horarios en tu hora local (Guadalajara)",
     taken: "Ocupado",
+    ampm: ["a. m.", "p. m."],
+    parts: ["Mañana", "Tarde"],
+    foot: ["Privacidad", "Términos", "Contacto", "Política de cancelación"],
     next: "Siguiente",
     back: "Atrás",
     change: "Cambiar",
@@ -183,8 +189,8 @@ const T = {
       ],
       fail: [
         "Falló la solicitud",
-        "No se pudo completar.",
-        "Tus datos siguen aquí. No se agendó nada. Inténtalo de nuevo o agenda por WhatsApp.",
+        "No pudimos confirmar tu reserva.",
+        "Tus datos siguen aquí. Revisa primero tu correo: si te llegó la confirmación, tu llamada quedó agendada. Si no, inténtalo de nuevo o agenda por WhatsApp.",
         "Intentar de nuevo",
       ],
       limit: [
@@ -219,7 +225,7 @@ const ic = {
 };
 
 const stepper = (t, at) =>
-  `<ol class="bk2-steps">${t.steps.map((s, i) => `<li${i < at ? ' data-state="done"' : i === at ? ' aria-current="step"' : ""}><span>${i < at ? "✓" : i + 1}</span>${s}</li>`).join("")}</ol>`;
+  `<ol class="bk2-steps">${t.steps.map((s, i) => `<li${i < at ? ' data-state="done"' : i === at ? ' aria-current="step"' : ""}><span>${i < at ? "✓" : i + 1}</span><em>${s}</em></li>`).join("")}</ol>`;
 
 const calendar = (t, sel = 14) => {
   const cells = Array.from({ length: 4 }, () => `<span></span>`);
@@ -232,8 +238,20 @@ const calendar = (t, sel = 14) => {
   }
   return `<div class="bk2-cal"><div class="bk2-cal__head"><button type="button" aria-label="${t.back}" disabled>‹</button><p>${t.month}</p><button type="button" aria-label="${t.next}">›</button></div><div class="bk2-cal__grid">${t.dows.map((d) => `<b>${d}</b>`).join("")}${cells.join("")}</div></div>`;
 };
-const slots = (t, sel = 3, gone = [1]) =>
-  `<div class="bk2-slots"><p class="bk2-slots__title">${t.day}</p><div class="bk2-slots__grid">${["9:00", "9:30", "10:00", "10:30", "11:00", "4:00"].map((s, i) => (gone.includes(i) ? `<button type="button" disabled>${s}<small>${t.taken}</small></button>` : `<button type="button"${i === sel ? ' aria-pressed="true"' : ""}>${s}</button>`)).join("")}</div><p class="bk2-slots__tz">${t.tz}</p></div>`;
+const slots = (t, sel = 3, gone = [1]) => {
+  const btn = (s, i) =>
+    gone.includes(i)
+      ? `<button type="button" disabled>${s} ${t.ampm[i < 5 ? 0 : 1]}<small>${t.taken}</small></button>`
+      : `<button type="button"${i === sel ? ' aria-pressed="true"' : ""}>${s} ${t.ampm[i < 5 ? 0 : 1]}</button>`;
+  const times = ["9:00", "9:30", "10:00", "10:30", "11:00", "4:00", "4:30"];
+  return `<div class="bk2-slots"><p class="bk2-slots__title">${t.day}</p><p class="pv-part">${t.parts[0]}</p><div class="bk2-slots__grid">${times
+    .slice(0, 5)
+    .map(btn)
+    .join("")}</div><p class="pv-part">${t.parts[1]}</p><div class="bk2-slots__grid">${times
+    .slice(5)
+    .map((s, i) => btn(s, i + 5))
+    .join("")}</div><p class="bk2-slots__tz">${t.tz}</p></div>`;
+};
 
 const chosen = (t) =>
   `<p class="pv-chosen">${ic.clock}<span>${t.chosen}</span><a href="#">${t.change}</a></p>`;
@@ -306,6 +324,7 @@ const page = (t) => `<!doctype html>
     ${panel(t.s.limit[0], stepper(t, 1) + `<div class="bk2-callout" data-tone="warning" role="alert">${ic.warn}<div><strong>${t.s.limit[1]}</strong> ${t.s.limit[2]}<p class="pv-actions"><a class="bk2-go" href="#">${t.waBtn}</a></p></div></div>`)}
   </div>
 </div></section>
+<footer class="pv-minfoot"><div class="pv-wrap"><p>© 2027 New York English Teacher</p><nav aria-label="${t.foot[3]}">${t.foot.map((x) => `<a href="#">${x}</a>`).join("")}</nav></div></footer>
 </div></body></html>`;
 
 fs.mkdirSync(path.join(root, "docs/branding/previews"), { recursive: true });

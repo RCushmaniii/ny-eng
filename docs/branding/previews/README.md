@@ -3,6 +3,45 @@
 **Status: for review, 2026-12-21.** Nothing here ships. The live site and the live booking system
 are unchanged. Order and scope are in [`../TEMPLATE-PREVIEW-MATRIX.md`](../TEMPLATE-PREVIEW-MATRIX.md).
 
+## Approved on 2026-12-21, and applied here
+
+Robert approved the visual direction of all four templates and the homepage. Applied since the
+first review:
+
+- **Booking**: times carry AM and PM (a. m. and p. m. in Spanish) under Morning and Afternoon; on a
+  phone the calendar comes straight after the name, headline and three facts; the three steps fit
+  one line on a phone (the current step keeps its label, the others keep their number); a minimal
+  footer with privacy, terms, contact and cancellation links; the failed-request message no longer
+  says nothing was booked. It now reads "We couldn't confirm your booking. Your details are still
+  here. Check your email first: if a confirmation arrived, you're booked. If not, try again, or
+  book on WhatsApp."
+- **Private coaching**: the supplied headline and supporting copy in both languages; the line about
+  stakeholders hearing an accent is removed; the "3-5 sessions" claim is removed and not replaced.
+- **Contact**: the closing band uses the supplied invitation in both languages.
+- **Corporate**: star ratings stay out. The reordering of the page and the factual questions below
+  wait for the commercial editorial pass.
+
+**For the real booking wizard in release 1 (not shown by a static preview):**
+
+- After a failed request the wizard asks the booking service whether the appointment exists before
+  it offers a retry, and each submission carries a one-time reference so a retry cannot create a
+  second appointment.
+- The live wizard already converts times for visitors outside Guadalajara and says which time zone
+  it is showing; release 1 keeps that code and tests it from other time zones.
+- End-to-end tests: a successful booking, a taken slot, validation errors, a network failure, a
+  retry, a double submission, the confirmation email and the reminder.
+
+**Questions only Robert can answer, before the corporate and coaching pages are published:**
+
+1. Which companies contracted a corporate program directly, and which are employers of people
+   coached individually? The page lists them together today.
+2. "Alberto Escobar USA" in the testimonial data: what is the correct name?
+3. Hugo Lopez's job title differs between the English and Spanish data. Which is right, and is it
+   current or the title held when he wrote it?
+4. How do Hugo Lopez and Andres Guzman Rubio write their names (accents)?
+5. The contact page promises a reply within 24 hours. Is that a commitment you want published?
+6. The quiz is "60 seconds" in English and "90 segundos" in Spanish. Which is true?
+
 ## What to open
 
 Each preview is one HTML file per language. Screenshots are in `screens/`: `NAME-1440-full.jpg`
@@ -122,6 +161,4 @@ each needs Robert's decision before its page is migrated.
 - **Photographs.** The coaching and corporate heroes use Robert's portrait instead of the live
   pages' background images, which could not be confirmed as real photographs of his work.
 - **Star ratings** on the corporate testimonials are left out.
-- **The booking preview has no footer**, as on a focused booking page; the live page has the full
-  footer. Either is easy.
 - **Footer year** reads 2027 on the assumption the release lands in January.

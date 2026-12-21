@@ -65,9 +65,8 @@ const T = {
     sampleMsg:
       "I present to our leadership team in the United States in March and I would like help preparing for it.",
     shortMsg: "Hello",
-    finalH: "You already lead. Now sound like it — in English.",
-    finalP:
-      "Book a free 30-minute call. I'll identify the specific gaps between your current English and the executive presence your role demands.",
+    finalH: "Let’s find the right next step for you.",
+    finalP: "Tell me what you’d like to achieve, and we’ll explore how I can help.",
     foot: "© 2027 New York English Teacher · Guadalajara",
     statesH: "Every state of the form",
     statesLead:
@@ -117,9 +116,8 @@ const T = {
     sampleMsg:
       "En marzo presento ante el equipo directivo en Estados Unidos y me gustaría preparar esa presentación contigo.",
     shortMsg: "Hola",
-    finalH: "Ya lideras. Ahora suena así — en inglés.",
-    finalP:
-      "Agenda una llamada de 30 minutos sin costo. Identificaré las brechas específicas entre tu inglés actual y la presencia ejecutiva que tu rol exige.",
+    finalH: "Encontremos el siguiente paso para ti.",
+    finalP: "Cuéntame qué quieres lograr y platiquemos sobre cómo puedo ayudarte.",
     foot: "© 2027 New York English Teacher · Guadalajara",
     statesH: "Todos los estados del formulario",
     statesLead:
