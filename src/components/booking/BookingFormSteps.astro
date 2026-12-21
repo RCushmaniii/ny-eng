@@ -830,6 +830,7 @@ const t = translations[lang];
       }
 
       isBooking = true;
+      window.nyetCount?.("booking_submitted");
       const btn = document.getElementById("confirm-booking");
       // Remove all event listeners by cloning the button
       const newBtn = btn.cloneNode(true);

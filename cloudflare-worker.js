@@ -280,7 +280,6 @@ export default {
         return json({ ok: true, slots: result.slots, cached: false }, 200, request, env);
       }
 
-      // Book: POST /book (with rate limiting)
       // Conversion counter: counts only, nothing about a person. See lib/conversion-events.js.
       if (request.method === "POST" && path === "/event") {
         return handleConversionEvent(request, env, {
@@ -289,6 +288,7 @@ export default {
         });
       }
 
+      // Book: POST /book (with rate limiting)
       if (request.method === "POST" && path === "/book") {
         // Rate limiting configuration
         const maxRequests = parseInt(env.RATE_LIMIT_MAX || "5");

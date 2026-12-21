@@ -15,3 +15,10 @@ What is specific to this repo:
   message.
 - The booking form (`src/components/booking/BookingFormSteps.astro`) sends `phone` and `whatsappOptIn`.
   Until 2026-09-29 it collected the phone and never sent it.
+- **Before any deploy, compare the local `wrangler.toml` with the live Worker.** On 2026-12-21 the copy in
+  the main checkout was missing 8 of the 16 live settings, the `WA_GATEWAY` service binding and the cron;
+  deploying it would have stopped the reminders. Read the live settings with
+  `npx wrangler@4 deployments list --name plain-mode-42c4`, then
+  `npx wrangler@4 versions view VERSION_ID --name plain-mode-42c4 --json`, and rebuild the file from them.
+- The Worker also counts booking steps for the website (`POST /event`, `lib/conversion-events.js`): counts
+  only, nothing about a person. Read them with `node scripts/measure/readout.mjs`.

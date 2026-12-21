@@ -21,6 +21,12 @@
     }
   } catch (_) {}
 
+  // Local builds and previews are not visitors.
+  if (!/^(www\.)?nyenglishteacher\.com$/.test(location.hostname)) {
+    window.nyetCount = function () {};
+    return;
+  }
+
   var path = location.pathname;
   var m = /^\/(en|es)\//.exec(path);
   if (!m) {
@@ -40,7 +46,7 @@
       if (/[?&](utm_source|utm_medium|utm_campaign|gclid|fbclid)=/.test(q)) ch = "campaign";
       else if (document.referrer) {
         var host = new URL(document.referrer).hostname.replace(/^www\./, "");
-        if (host === location.hostname.replace(/^www\./, "")) ch = "internal";
+        if (/(^|\.)nyenglishteacher\.com$/.test(host)) ch = "internal";
         else if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|yandex|baidu)\./.test(host) || /(^|\.)(perplexity\.ai|chatgpt\.com|claude\.ai)$/.test(host)) ch = "search";
         else if (/(^|\.)(facebook|instagram|linkedin|twitter|x|t|youtube|tiktok|whatsapp|wa)\.(com|co|me)$/.test(host) || host === "l.facebook.com" || host === "lnkd.in") ch = "social";
         else ch = "referral";
@@ -79,13 +85,7 @@
       started = true;
       count("booking_started");
     });
-    document.addEventListener(
-      "click",
-      function (ev) {
-        if (ev.target && ev.target.closest && ev.target.closest("#confirm-booking")) count("booking_submitted");
-      },
-      true,
-    );
+    // booking_submitted is sent by the wizard itself, once the form is complete.
   }
 
   document.addEventListener(

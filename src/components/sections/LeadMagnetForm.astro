@@ -376,17 +376,8 @@ const successId = `lead-magnet-success-${guide}-${lang}`;
         if (response.ok) {
           container.classList.add("hidden");
           successDiv.classList.remove("hidden");
-          if (typeof window !== "undefined" && window.va) {
-            try {
-              window.va("event", {
-                name:
-                  guide === "connected-english"
-                    ? "connected-english-guide-download"
-                    : "corporate-guide-download",
-                data: { language: String(fd.get("language") || "en") },
-              });
-            } catch {}
-          }
+          // Only the corporate guide is a corporate inquiry; other guides go to learners.
+          if (guide === "corporate-audit") window.nyetCount?.("corporate_inquiry");
         } else {
           statusDiv.textContent = errorServer;
           statusDiv.classList.add("text-red-600");

@@ -43,13 +43,25 @@ function fakeD1() {
 }
 
 const worker = (await import("../cloudflare-worker.js?conv")).default;
-const good = { e: "cta_click", l: "es", c: "search", p: "/es/servicios/ingles-para-ejecutivos/", w: "hero" };
+const good = {
+  e: "cta_click",
+  l: "es",
+  c: "search",
+  p: "/es/servicios/ingles-para-ejecutivos/",
+  w: "hero",
+};
 
 async function send(env, body, headers = {}) {
   return worker.fetch(
     new Request("https://plain-mode-42c4.example.workers.dev/event", {
       method: "POST",
-      headers: { "Content-Type": "text/plain", "CF-Connecting-IP": "203.0.113.20", "User-Agent": "Mozilla/5.0 Chrome/130", ...headers },
+      headers: {
+        "Content-Type": "text/plain",
+        Origin: "https://www.nyenglishteacher.com",
+        "CF-Connecting-IP": "203.0.113.20",
+        "User-Agent": "Mozilla/5.0 Chrome/130",
+        ...headers,
+      },
       body: typeof body === "string" ? body : JSON.stringify(body),
     }),
     env,
@@ -72,8 +84,20 @@ test("a valid event is counted once, and the same event again raises the count i
   assert.equal(r.length, 1);
   assert.equal(r[0].count, 2);
   assert.deepEqual(
-    { event: r[0].event, lang: r[0].lang, channel: r[0].channel, path: r[0].path, place: r[0].place },
-    { event: "cta_click", lang: "es", channel: "search", path: "/es/servicios/ingles-para-ejecutivos/", place: "hero" },
+    {
+      event: r[0].event,
+      lang: r[0].lang,
+      channel: r[0].channel,
+      path: r[0].path,
+      place: r[0].place,
+    },
+    {
+      event: "cta_click",
+      lang: "es",
+      channel: "search",
+      path: "/es/servicios/ingles-para-ejecutivos/",
+      place: "hero",
+    },
   );
   assert.equal(r[0].day, dayIn("America/Mexico_City"));
 });
@@ -81,7 +105,10 @@ test("a valid event is counted once, and the same event again raises the count i
 test("the table has no column that could hold anything about a person", async () => {
   const e = env();
   await send(e, good);
-  const cols = e.DB.raw.prepare("PRAGMA table_info(conversion_events)").all().map((c) => c.name);
+  const cols = e.DB.raw
+    .prepare("PRAGMA table_info(conversion_events)")
+    .all()
+    .map((c) => c.name);
   assert.deepEqual(cols, ["day", "event", "lang", "channel", "path", "place", "count"]);
 });
 
@@ -115,9 +142,13 @@ test("extra fields in the body are ignored, never stored", async () => {
 
 test("automated clients are not counted", async () => {
   const e = env();
-  for (const ua of ["Googlebot/2.1", "AhrefsBot", "HeadlessChrome", "curl/8.4", ""]) await send(e, good, { "User-Agent": ua });
+  for (const ua of ["Googlebot/2.1", "AhrefsBot", "HeadlessChrome", "curl/8.4", ""])
+    await send(e, good, { "User-Agent": ua });
   // An empty user agent is not on the bot list; everything else above is.
-  assert.equal(rows(e).reduce((n, r) => n + r.count, 0), 1);
+  assert.equal(
+    rows(e).reduce((n, r) => n + r.count, 0),
+    1,
+  );
 });
 
 test("one address cannot inflate the numbers: the 121st event in an hour is dropped", async () => {
@@ -131,11 +162,34 @@ test("with no database bound the route still answers 204 and stores nothing", as
 });
 
 test("place defaults to 'page'; every listed event is accepted", () => {
-  assert.equal(parseEvent(JSON.stringify({ e: "booking_view", l: "en", c: "direct", p: "/en/book/" })).place, "page");
-  for (const e of EVENTS) assert.ok(parseEvent(JSON.stringify({ e, l: "en", c: "direct", p: "/en/book/" })), e);
+  assert.equal(
+    parseEvent(JSON.stringify({ e: "booking_view", l: "en", c: "direct", p: "/en/book/" })).place,
+    "page",
+  );
+  for (const e of EVENTS)
+    assert.ok(parseEvent(JSON.stringify({ e, l: "en", c: "direct", p: "/en/book/" })), e);
 });
 
 test("the day is the business's calendar day, not UTC", () => {
   // 03:30 UTC on the 22nd is still the 21st in Mexico City (UTC-6).
   assert.equal(dayIn("America/Mexico_City", new Date("2026-12-22T03:30:00Z")), "2026-12-21");
+});
+
+test("only the live site counts: a local build, another site or no origin adds nothing", async () => {
+  const e = env();
+  for (const Origin of [
+    "http://localhost:4321",
+    "https://example.com",
+    "https://nyenglishteacher.com.example.com",
+    "",
+  ])
+    await send(e, good, { Origin });
+  assert.equal(rows(e).length, 0);
+  await send(e, good, { Origin: "https://nyenglishteacher.com" });
+  assert.equal(rows(e).length, 1);
+});
+
+test("the longest page addresses on the site are accepted", () => {
+  const p = "/es/blog/por-que-fracasa-la-capacitacion-de-ingles-corporativo-en-mexico/";
+  assert.equal(parseEvent(JSON.stringify({ e: "cta_click", l: "es", c: "search", p }))?.path, p);
 });
