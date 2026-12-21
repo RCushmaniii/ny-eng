@@ -227,6 +227,40 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+## Session: 2026-12-21 — Brand Kit 2.1: plan approved, inventory, gallery, measurement findings (not merged)
+
+### Accomplished
+
+- Robert approved revision 3 of the site-wide plan: five separate releases each cut from `main`,
+  one full-width header, the pilot branch never merged, measurement live before the redesign.
+- **Homepage concept, final copy pass** in `docs/branding/homepage/`: shorter hero, "free 30-minute
+  call" / "llamada sin costo" throughout, reviewed Spanish, restructured example, three FAQ answers
+  with industries and level confirmed by Robert, Executive English block out of the launch layout.
+- **Template inventory**: `docs/branding/TEMPLATE-INVENTORY.md`. All 728 built pages assigned to one
+  of 21 families by `docs/branding/tools/inventory-check.mjs` (712 public, 16 exceptions).
+- **Measurement**: `docs/branding/MEASUREMENT-PLAN.md`. Verified in the Vercel dashboard that custom
+  events need a Pro team; the one existing custom event is discarded. Completed bookings are already
+  recorded by the booking worker, one row per created appointment.
+- **Component gallery**: `docs/branding/gallery/`, English and Spanish, with every booking state.
+- Character reference files from the learning pilot copied into `docs/branding/character-universe/`;
+  the originals in the main checkout were not touched.
+
+### Verified
+
+- Clean build after the dependency reinstall: exit 0, 728 pages, description and bilingual gates
+  pass, 12 tests pass, lint clean on the brand components.
+
+### Open
+
+- Robert chooses how clicks and form starts are recorded (first-party counter recommended).
+- Commercial previews (booking sequence, coaching, corporate, contact) are next.
+- The booking script logs the visitor's name and email to the browser console; removed in the
+  measurement release.
+
+### Lessons
+
+- `git worktree remove --force` deletes through a `node_modules` junction. Remove the junction first.
+
 ## Session: 2026-12-20 (later) — Brand Kit 2.1: six-page pilot, brand documents, homepage concept (not merged)
 
 ### Accomplished
