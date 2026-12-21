@@ -4,6 +4,9 @@
  *   node scripts/measure/readout.mjs                 28 days, ending yesterday
  *   node scripts/measure/readout.mjs --days 7
  *   node scripts/measure/readout.mjs --end 2027-01-20
+ *   node scripts/measure/readout.mjs --attended 3 --clients 1    figures only Robert has
+ *
+ * What the figures mean and what they cannot show: docs/MEASUREMENT.md
  *
  * Read-only. Reads the booking Worker's D1 database through wrangler, so it needs a
  * wrangler login on this machine. Prints counts only: it never selects a name, an
@@ -47,52 +50,73 @@ function query(sql) {
   return JSON.parse(out.slice(out.indexOf("[")))[0].results;
 }
 
-const hasCounter =
-  query("SELECT name FROM sqlite_master WHERE type='table' AND name='conversion_events'").length >
-  0;
+const tables = query("SELECT name FROM sqlite_master WHERE type='table'").map((r) => r.name);
+const hasCounter = tables.includes("conversion_events");
 const between = (col) => `${col} BETWEEN '${start}' AND '${end}'`;
-const events = hasCounter
+const everything = hasCounter
   ? query(
       `SELECT event, lang, channel, place, SUM(count) AS n FROM conversion_events WHERE ${between("day")} GROUP BY event, lang, channel, place`,
     )
   : [];
-const first = hasCounter ? query("SELECT MIN(day) AS day FROM conversion_events")[0]?.day : null;
+const events = everything.filter((r) => r.channel !== "test");
+const first = hasCounter
+  ? query("SELECT MIN(day) AS day FROM conversion_events WHERE channel <> 'test'")[0]?.day
+  : null;
+const capped = hasCounter
+  ? query(`SELECT day FROM conversion_totals WHERE count >= 3000 AND ${between("day")}`).map(
+      (r) => r.day,
+    )
+  : [];
+// A booking whose name contains "test" or "prueba" is a check, not a customer.
 const bookings = query(
-  `SELECT lang, COUNT(*) AS n, SUM(cancelled_at IS NOT NULL) AS cancelled FROM bookings WHERE ${between(`date(created_at, '${TIME_ZONE_OFFSET}')`)} GROUP BY lang`,
+  `SELECT lang, (lower(name) LIKE '%test%' OR lower(name) LIKE '%prueba%') AS is_test, COUNT(*) AS n, SUM(cancelled_at IS NOT NULL) AS cancelled, SUM(cancelled_at IS NULL AND datetime(starts_at) < datetime('now')) AS past FROM bookings WHERE ${between(`date(created_at, '${TIME_ZONE_OFFSET}')`)} GROUP BY 1, 2`,
 );
+const real = bookings.filter((r) => !Number(r.is_test));
 
-const sum = (rows, test = () => true) => rows.filter(test).reduce((n, r) => n + Number(r.n), 0);
-const row = (label, rows) =>
-  `| ${label} | ${sum(rows, (r) => r.lang === "en")} | ${sum(rows, (r) => r.lang === "es")} | ${sum(rows)} |`;
+const sum = (rows, test = () => true, col = "n") =>
+  rows.filter(test).reduce((n, r) => n + Number(r[col] || 0), 0);
+const row = (label, rows, col) =>
+  `| ${label} | ${sum(rows, (r) => r.lang === "en", col)} | ${sum(rows, (r) => r.lang === "es", col)} | ${sum(rows, undefined, col)} |`;
 const of = (event) => events.filter((r) => r.event === event);
 // Before the counter existed nothing was counted, and "0" would read as "nobody did it".
 const counted = (label, event) =>
   first && first <= end
     ? row(label, of(event))
     : `| ${label} | not counted | not counted | not counted |`;
+const manual = (label, name) => `| ${label} | | | ${arg(name) ?? "ask Robert"} |`;
 
 console.log(`Window: ${start} to ${end} (${days} days, Guadalajara time)`);
 if (!first)
   console.log(
-    "The counter has recorded nothing yet. Only the completed bookings below are real figures.",
+    "The counter has recorded nothing yet. Only the booking rows below are real figures.",
   );
 else if (first > start)
   console.log(
     `The counter's first day is ${first}: click and form counts do not cover the whole window.`,
   );
+if (capped.length)
+  console.log(
+    `The daily ceiling was reached on ${capped.join(", ")}: counts for those days are too low.`,
+  );
 
+console.log("\nCounts of actions, not of people. One person can add several.");
 console.log("\n| Step | English | Spanish | Total |\n| --- | --- | --- | --- |");
 console.log(counted("Booking link clicked", "cta_click"));
 console.log(counted("Booking page opened", "booking_view"));
 console.log(counted("Date chosen", "booking_started"));
 console.log(counted("Booking form sent", "booking_submitted"));
-console.log(row("**Completed bookings** (booking table)", bookings));
+console.log(row("**Appointments created** (booking table)", real));
+console.log(row("Of those, cancelled", real, "cancelled"));
+console.log(row("Of those, not cancelled and the time has passed", real, "past"));
+console.log(manual("**Consultations attended**", "attended"));
+console.log(manual("**New paying clients**", "clients"));
 console.log(counted("WhatsApp booking link followed", "whatsapp_intent"));
-console.log(counted("Corporate guide requested", "corporate_inquiry"));
+console.log(counted("Corporate guide requested (a download, not an inquiry)", "corporate_guide"));
 console.log(counted("Contact form sent", "contact_sent"));
-console.log(
-  `\nOf the completed bookings, ${bookings.reduce((n, r) => n + Number(r.cancelled || 0), 0)} were later cancelled.`,
-);
+
+const testEvents = sum(everything, (r) => r.channel === "test");
+const testBookings = sum(bookings, (r) => Number(r.is_test));
+console.log(`\nLeft out as tests: ${testEvents} counted actions, ${testBookings} appointments.`);
 
 for (const [title, key, event] of [
   ["Booking page opened, by channel", "channel", "booking_view"],

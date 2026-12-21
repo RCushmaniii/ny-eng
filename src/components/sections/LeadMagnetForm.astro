@@ -376,8 +376,8 @@ const successId = `lead-magnet-success-${guide}-${lang}`;
         if (response.ok) {
           container.classList.add("hidden");
           successDiv.classList.remove("hidden");
-          // Only the corporate guide is a corporate inquiry; other guides go to learners.
-          if (guide === "corporate-audit") window.nyetCount?.("corporate_inquiry");
+          // A guide request, not an inquiry. Other guides go to learners and are not counted.
+          if (guide === "corporate-audit") window.nyetCount?.("corporate_guide");
         } else {
           statusDiv.textContent = errorServer;
           statusDiv.classList.add("text-red-600");

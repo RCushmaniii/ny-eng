@@ -153,7 +153,8 @@ test("automated clients are not counted", async () => {
 
 test("one address cannot inflate the numbers: the 121st event in an hour is dropped", async () => {
   const e = env();
-  for (let i = 0; i < 125; i++) await send(e, good);
+  // Its own address: a refused one is remembered for the rest of the hour.
+  for (let i = 0; i < 125; i++) await send(e, good, { "CF-Connecting-IP": "203.0.113.99" });
   assert.equal(rows(e)[0].count, 120);
 });
 
@@ -192,4 +193,46 @@ test("only the live site counts: a local build, another site or no origin adds n
 test("the longest page addresses on the site are accepted", () => {
   const p = "/es/blog/por-que-fracasa-la-capacitacion-de-ingles-corporativo-en-mexico/";
   assert.equal(parseEvent(JSON.stringify({ e: "cta_click", l: "es", c: "search", p }))?.path, p);
+});
+
+test("the off switch stops counting and leaves the rest of the Worker working", async () => {
+  const e = { ...env(), CONVERSION_TRACKING: "off" };
+  assert.equal((await send(e, good)).status, 204);
+  assert.equal(rows(e).length, 0);
+  const health = await worker.fetch(new Request("https://plain-mode-42c4.example.workers.dev/"), e);
+  assert.equal(health.status, 200);
+});
+
+test("a guide request is its own event; nothing on the site can claim a corporate inquiry", () => {
+  const make = (e) =>
+    parseEvent(JSON.stringify({ e, l: "en", c: "direct", p: "/en/for-hr-managers/" }));
+  assert.ok(make("corporate_guide"));
+  assert.equal(make("corporate_inquiry"), null);
+});
+
+test("a broken database never surfaces: the answer is still 204", async () => {
+  const DB = {
+    prepare() {
+      throw new Error("D1 down");
+    },
+    batch() {
+      throw new Error("D1 down");
+    },
+  };
+  assert.equal((await send({ DB, TIMEZONE: "America/Mexico_City" }, good)).status, 204);
+});
+
+// Last on purpose: reaching the ceiling quiets this module for ten minutes.
+test("everyone together is capped for the day, and past the cap the database is left alone", async () => {
+  const e = env();
+  await send(e, good, { "CF-Connecting-IP": "198.51.100.1" });
+  e.DB.raw.prepare("UPDATE conversion_totals SET count = 2999").run();
+  await send(e, good, { "CF-Connecting-IP": "198.51.100.2" });
+  await send(e, good, { "CF-Connecting-IP": "198.51.100.3" });
+  assert.equal(rows(e)[0].count, 2);
+  let calls = 0;
+  const prepare = e.DB.prepare;
+  e.DB.prepare = (sql) => (calls++, prepare(sql));
+  for (let i = 4; i < 30; i++) await send(e, good, { "CF-Connecting-IP": `198.51.100.${i}` });
+  assert.equal(calls, 0);
 });

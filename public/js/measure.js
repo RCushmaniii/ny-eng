@@ -35,8 +35,11 @@
   }
   var lang = m[1];
 
+  // Open any page with ?measure=test to check the counter in production: the rest of that
+  // tab is labelled "test", which the read-out reports separately and never adds in.
   function channel() {
     try {
+      if (/[?&]measure=test(&|$)/.test(location.search)) sessionStorage.setItem("nyet.ch", "test");
       var saved = sessionStorage.getItem("nyet.ch");
       if (saved) return saved;
     } catch (_) {}

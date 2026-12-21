@@ -20,5 +20,5 @@ What is specific to this repo:
   deploying it would have stopped the reminders. Read the live settings with
   `npx wrangler@4 deployments list --name plain-mode-42c4`, then
   `npx wrangler@4 versions view VERSION_ID --name plain-mode-42c4 --json`, and rebuild the file from them.
-- The Worker also counts booking steps for the website (`POST /event`, `lib/conversion-events.js`): counts
-  only, nothing about a person. Read them with `node scripts/measure/readout.mjs`.
+- The Worker also counts booking steps for the website (`POST /event`, `lib/conversion-events.js`): see
+  `docs/MEASUREMENT.md`.
