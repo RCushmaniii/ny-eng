@@ -1,0 +1,709 @@
+/*
+ * Layout for the corporate-program preview (docs/branding/previews/corporate-*.html).
+ * Scaffolding only (prefix pvk-): it arranges existing and proposed bk2 parts on the page.
+ * Loaded after preview.css by docs/branding/tools/build-corporate.mjs. Never ships.
+ */
+.bk2 .pvk-stack > * + * {
+  margin-top: 1.1rem;
+}
+.bk2 .pvk-stack > .bk2-eyebrow + * {
+  margin-top: 0.75rem;
+}
+.pvk-head {
+  max-width: 46rem;
+}
+.pvk-head .bk2-h2,
+.pvk-split .bk2-h2 {
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.pvk-head .bk2-lead,
+.pvk-split .bk2-lead {
+  max-width: 40rem;
+}
+.pvk-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.pvk-split > * {
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .pvk-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .pvk-split--even {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .pvk-split--wide {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+}
+.pvk-grid3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 900px) {
+  .pvk-grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.pv .bk2-band--tint {
+  background: var(--bk2-ice);
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+.pvk-hero {
+  padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(2.75rem, 6vw, 5rem);
+  background: linear-gradient(180deg, #fff 0, var(--bk2-ice) 100%);
+}
+.pvk-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+}
+@media (min-width: 960px) {
+  .pvk-hero__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 4rem;
+    align-items: center;
+  }
+}
+.bk2 .pvk-h1 {
+  margin: 0;
+  font-size: clamp(2.125rem, 1.45rem + 2.9vw, 3.625rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.bk2 .pvk-h1 span {
+  display: block;
+}
+.bk2 .pvk-h1 span + span {
+  color: var(--bk2-blue-600);
+  margin-top: 0.15em;
+}
+.pvk-hero .bk2-lead {
+  margin-top: 1.4rem;
+  max-width: 38rem;
+}
+.pvk-hero__cta {
+  margin-top: 1.9rem !important;
+}
+.pvk-photo {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 28rem;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.3;
+  background: var(--bk2-blue-100);
+}
+.pvk-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.pvk-photo figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  background: rgba(16, 28, 56, 0.9);
+  color: #fff;
+  border-radius: 12px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.pvk-photo figcaption b {
+  display: block;
+  font-size: 0.9375rem;
+}
+@media (min-width: 960px) {
+  .pvk-photo {
+    margin: 0 0 0 auto;
+  }
+}
+@media (max-width: 719px) {
+  .pvk-hero__cta .bk2-btn,
+  .pvk-cta__actions .bk2-btn {
+    width: 100%;
+  }
+  .pvk-photo {
+    aspect-ratio: 4 / 3.4;
+  }
+}
+
+/* ── Client roster ────────────────────────────────────────────────────────── */
+.pvk-roster__note {
+  max-width: 40rem;
+  color: var(--bk2-slate);
+}
+.bk2 .pvk-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1.5rem;
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--bk2-line-strong);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bk2-navy-700);
+}
+@media (min-width: 900px) {
+  .bk2 .pvk-names {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem 2rem;
+  }
+}
+.pvk-grid3 .bk2-quote {
+  display: flex;
+  flex-direction: column;
+}
+.pvk-grid3 .bk2-quote figcaption {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.bk2 .bk2-quote figcaption img {
+  flex: none;
+}
+
+/* ── The problem ──────────────────────────────────────────────────────────── */
+.bk2 .pvk-points li {
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--bk2-line-strong);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--bk2-ink);
+  max-width: 43rem;
+}
+.bk2 .pvk-points li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.pvk-quiz {
+  margin-top: 1.5rem !important;
+  color: var(--bk2-slate);
+  max-width: 26rem;
+}
+.pvk-quiz .bk2-go {
+  display: flex;
+  margin-top: 0.4rem;
+}
+.pvk-offer {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  background: var(--bk2-ice);
+  border: 1px solid var(--bk2-line);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+}
+.pvk-offer > div {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+.pvk-offer .bk2-h4 {
+  margin: 0.35rem 0 0;
+  max-width: 40rem;
+  font-weight: 600;
+}
+
+/* ── Programme phases and deliverables ────────────────────────────────────── */
+.pvk-phase,
+.pvk-deliv {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: 1.25rem;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  min-width: 0;
+}
+.pvk-phase > *,
+.pvk-deliv > * {
+  margin: 0;
+}
+.pvk-phase > p:not([class]),
+.pvk-deliv > p:not([class]) {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.pvk-phase__foot {
+  margin-top: auto !important;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bk2-line);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.pvk-phase__foot b {
+  display: block;
+  color: var(--bk2-navy-900);
+}
+.pvk-deliv {
+  background: var(--bk2-ice);
+  border-color: transparent;
+}
+.bk2 .pvk-list {
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.bk2 .pvk-list li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.bk2 .pvk-list li::before {
+  content: "→";
+  color: var(--bk2-blue-600);
+  font-weight: 700;
+}
+.bk2 .pvk-list strong {
+  color: var(--bk2-navy-900);
+}
+.pvk-note {
+  font-size: 0.8125rem !important;
+  line-height: 1.45;
+  color: var(--bk2-slate);
+  margin-top: auto !important;
+  padding-top: 0.5rem;
+}
+.pvk-first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .pvk-first {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3.5rem;
+  }
+}
+.pvk-first + .pvk-grid3 {
+  margin-top: 1.25rem;
+}
+.pvk-docfig figcaption {
+  max-width: 22rem;
+  margin: 1.6rem auto 0;
+  text-align: center;
+}
+.pvk-doc {
+  position: relative;
+  max-width: 22rem;
+  margin: 0 auto;
+}
+.pvk-doc::before,
+.pvk-doc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.6rem;
+  background: var(--bk2-blue-100);
+  transform: translate(0.75rem, 0.75rem);
+}
+.pvk-doc::after {
+  background: #f6f8fd;
+  border: 1px solid var(--bk2-line);
+  transform: translate(0.375rem, 0.375rem);
+}
+.pvk-doc__page {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: 0.6rem;
+  box-shadow: 0 18px 40px -18px rgba(16, 28, 56, 0.35);
+  padding: 1.5rem;
+}
+.pvk-doc__top,
+.pvk-doc__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bk2-slate);
+}
+.pvk-doc__top {
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--bk2-line);
+}
+.pvk-doc__top b {
+  color: var(--bk2-blue-600);
+  letter-spacing: 0.16em;
+}
+.pvk-doc__foot {
+  margin-top: 1.1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bk2-line);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.pvk-doc__foot span + span {
+  text-align: right;
+}
+.pvk-doc__kind {
+  font-size: 0.6875rem !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bk2-slate);
+}
+.pvk-doc__item {
+  margin-top: 0.95rem !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--bk2-navy-900);
+}
+.pvk-doc i {
+  display: block;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--bk2-blue-100);
+  margin-top: 0.4rem;
+}
+.pvk-doc i[data-w="title"] {
+  height: 0.75rem;
+  width: 66%;
+  background: var(--bk2-navy-800);
+  margin-top: 0.6rem;
+}
+.pvk-doc i[data-w="sub"] {
+  width: 50%;
+  background: var(--bk2-line-strong);
+}
+.pvk-doc i[data-w="l"] {
+  width: 92%;
+}
+.pvk-doc i[data-w="m"] {
+  width: 83%;
+}
+.pvk-doc i[data-w="s"] {
+  width: 75%;
+}
+
+/* ── Investment ───────────────────────────────────────────────────────────── */
+.pvk-invest .bk2-price {
+  margin-top: 1.75rem;
+  max-width: 24rem;
+}
+.pvk-invest .bk2-price__u {
+  color: #fff;
+  font-weight: 600;
+}
+.bk2 .pvk-table {
+  font-variant-numeric: tabular-nums;
+  min-width: 33rem;
+}
+.bk2 .pvk-table :is(th, td):not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+.bk2 .pvk-table tbody th {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.bk2 .pvk-table tbody td {
+  color: var(--bk2-navy-900);
+  font-weight: 700;
+}
+.pv .bk2-tablewrap {
+  background: #fff;
+}
+.pv .bk2-tablewrap:focus-visible {
+  outline: 3px solid var(--bk2-focus);
+  outline-offset: 2px;
+}
+.pvk-tablenote {
+  margin-top: 0.9rem !important;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--bk2-slate);
+  max-width: 40rem;
+}
+.pvk-terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 900px) {
+  .pvk-terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pvk-term {
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: 1.25rem;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.pvk-term strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--bk2-navy-900);
+}
+.pvk-term--warn {
+  background: var(--bk2-gold-100);
+  border-color: #f0d9a3;
+  border-left: 4px solid var(--bk2-gold-500);
+  color: #4d3300;
+}
+.pvk-term--warn strong {
+  color: #4d3300;
+}
+
+/* ── HR voice, evaluation, outcomes ───────────────────────────────────────── */
+.pvk-voice .bk2-quote {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.pvk-voice .bk2-quote .bk2-h3 {
+  margin: 0 0 0.9rem;
+}
+.bk2 .pvk-voice .bk2-quote blockquote {
+  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
+  line-height: 1.45;
+}
+.bk2 .pvk-evals {
+  counter-reset: pvk-e;
+  display: grid;
+}
+.bk2 .pvk-evals > li {
+  counter-increment: pvk-e;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--bk2-line-strong);
+}
+.bk2 .pvk-evals > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.bk2 .pvk-evals > li::before {
+  content: counter(pvk-e);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--bk2-blue-600);
+}
+.pvk-evals h3 {
+  margin: 0;
+}
+.pvk-evals p {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  max-width: 42rem;
+}
+.pvk-outcomes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 900px) {
+  .pvk-outcomes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+}
+.pvk-outcomes h3 {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--bk2-gold-500);
+}
+.pvk-outcomes .bk2-small {
+  margin-bottom: 1rem;
+  max-width: 34rem;
+}
+.bk2 .pvk-outcomes .bk2-outcomes {
+  gap: 0.8rem;
+}
+.bk2 .pvk-outcomes .bk2-outcomes li {
+  font-size: 1rem;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+}
+.pvk-outcomes .bk2-outcomes svg,
+.pvk-expect svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.12rem;
+  color: var(--bk2-green-500);
+  flex: none;
+}
+
+/* ── Guide download ───────────────────────────────────────────────────────── */
+.pvk-guide .pvk-list {
+  font-size: 1rem;
+  margin-top: 1.4rem;
+}
+.pvk-formcard {
+  box-shadow: 0 18px 50px rgba(16, 28, 56, 0.08);
+}
+.pvk-formcard > h3 {
+  margin: 0;
+}
+.pvk-formcard > p {
+  color: var(--bk2-slate);
+  margin: 0.35rem 0 1.25rem;
+}
+.pvk-form .bk2-btn {
+  width: 100%;
+}
+.pvk-form .bk2-callout {
+  margin: 0;
+}
+
+/* ── Closing band ─────────────────────────────────────────────────────────── */
+.pvk-cta .bk2-h2 {
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.pvk-cta .bk2-lead {
+  max-width: 38rem;
+}
+.pvk-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.9rem !important;
+}
+.bk2 .pvk-cta__actions .bk2-go {
+  color: #fff;
+  font-size: 1rem;
+}
+.pvk-expect {
+  background: var(--bk2-navy-800);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.25rem;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+}
+.pvk-expect h3 {
+  margin: 0 0 1.1rem;
+}
+.bk2 .pvk-expect ul {
+  display: grid;
+  gap: 0.9rem;
+}
+.bk2 .pvk-expect li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.7rem;
+  line-height: 1.5;
+  color: #dbe3f4;
+}
+
+/* ── FAQ and onward links ─────────────────────────────────────────────────── */
+.pvk-faq .bk2-faq details > p {
+  max-width: 44rem;
+}
+.pvk-links {
+  margin-top: 0;
+}
+.pvk-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: 1.25rem;
+  padding: clamp(1.35rem, 2.5vw, 1.75rem);
+  min-width: 0;
+}
+.pvk-link > * {
+  margin: 0;
+}
+.pvk-link > p:not([class]) {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.pvk-link .bk2-go {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* ── Form states ──────────────────────────────────────────────────────────── */
+@media (min-width: 1180px) {
+  .pvk-states .pv-states__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pvk-states .pv-panel__body > h3 {
+  margin: 0;
+}
+.pvk-states .pv-panel__body > h3 + p {
+  color: var(--bk2-slate);
+  margin: 0.35rem 0 1.25rem;
+  font-size: 0.9375rem;
+}
+.pvk-states .bk2-confirm p:last-child {
+  margin-bottom: 0;
+}
+
+/* Header: the long Spanish call label needs the nav a little tighter on small laptops. */
+.bk2.pv .pv-head .bk2-btn {
+  white-space: nowrap;
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .bk2.pv .pv-head nav {
+    gap: 0.9rem;
+  }
+  .bk2.pv .pv-head .bk2-site-head__in {
+    gap: 1rem;
+  }
+  .bk2.pv .pv-head nav a {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 900px) {
+  .bk2.pv .pv-head .bk2-btn {
+    display: none;
+  }
+}
+
+/* Footer and state panels: line the footer up with the page and let each panel keep its own height. */
+.pv .bk2-site-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-inline: max(clamp(1rem, 4vw, 2.5rem), calc((100% - 1240px) / 2 + 2.5rem));
+}
+.pv .pv-states__grid {
+  align-items: start;
+}
+.pv .pv-states .bk2-lead {
+  margin-top: 0.6rem;
+}
+@media (max-width: 719px) {
+  .pv .bk2-site-foot nav {
+    flex-basis: 100%;
+  }
+}
+.pv .bk2-error-summary svg {
+  flex: none;
+}

@@ -3312,7 +3312,7 @@ body:has(.bk2) {
 }
 .bk2 .bk2-cal__grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0.25rem;
   text-align: center;
 }
@@ -3322,7 +3322,7 @@ body:has(.bk2) {
   padding: 0.3rem 0;
 }
 .bk2 .bk2-cal__grid button {
-  aspect-ratio: 1;
+  min-width: 0;
   min-height: 2.5rem;
   border: 1.5px solid transparent;
   border-radius: 0.75rem;
@@ -3791,6 +3791,29 @@ body {
   content: none;
   display: none;
 }
+
+@media (min-width: 400px) {
+  .bk2 .bk2-cal__grid button {
+    aspect-ratio: 1;
+  }
+}
+/* A desktop specimen on a narrow screen scrolls inside its own frame, never the page. */
+.g-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.g-scroll > * {
+  min-width: 60rem;
+}
+.g-row > * {
+  max-width: 100%;
+}
+.g-state {
+  grid-template-columns: minmax(0, 1fr);
+}
+.g-row--top > .g-state {
+  flex: 0 1 auto;
+}
 </style></head>
 <body><div class="bk2 g">
 <header class="g-top"><p class="bk2-eyebrow">Brand Kit 2.1 · internal review</p><h1 class="bk2-h2">Component gallery</h1>
@@ -3840,16 +3863,16 @@ body {
   <div class="g-state"><p class="g-state__l">Text link</p><a class="bk2-go" href="#">Lee sus historias <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></div></div></section>
 <section class="g-block" id="header"><header class="g-block__head"><h2>Header <span class="g-new">New part</span></h2><p>One full-width header for the whole site. The floating bar of the pilot is retired.</p></header><div class="g-stack"><div lang="en"><p class="g-lang">English</p>
-<div class="bk2-site-head"><div class="bk2-site-head__in">
+<div class="g-scroll" tabindex="0" role="group" aria-label="Desktop header"><div class="bk2-site-head"><div class="bk2-site-head__in">
   <img src="../homepage/logo-capture.png" alt="New York English" />
   <nav aria-label="Primary"><a href="#" aria-current="page">Coaching</a><a href="#">For companies</a><a href="#">About Robert</a><a href="#">Free courses</a><a href="#">Blog</a></nav>
   <div class="bk2-site-head__right"><a class="bk2-lang" href="#">Español</a><a class="bk2-btn bk2-btn--primary bk2-btn--small" href="#">Book a free call</a></div>
-</div></div></div><div lang="es-MX"><p class="g-lang">Español (México)</p>
-<div class="bk2-site-head"><div class="bk2-site-head__in">
+</div></div></div></div><div lang="es-MX"><p class="g-lang">Español (México)</p>
+<div class="g-scroll" tabindex="0" role="group" aria-label="Desktop header"><div class="bk2-site-head"><div class="bk2-site-head__in">
   <img src="../homepage/logo-capture.png" alt="New York English" />
   <nav aria-label="Primary"><a href="#" aria-current="page">Coaching</a><a href="#">Para empresas</a><a href="#">Sobre Robert</a><a href="#">Cursos gratis</a><a href="#">Blog</a></nav>
   <div class="bk2-site-head__right"><a class="bk2-lang" href="#">English</a><a class="bk2-btn bk2-btn--primary bk2-btn--small" href="#">Agenda tu llamada sin costo</a></div>
-</div></div></div></div></section>
+</div></div></div></div></div></section>
 <section class="g-block" id="phone"><header class="g-block__head"><h2>Phone header, menu and chat button <span class="g-new">New part</span></h2><p>The chat button sits clear of the primary action and is hidden while the menu is open.</p></header><div class="g-pair"><div class="g-col" lang="en"><p class="g-lang">English</p><div class="g-row g-row--top"><div class="g-state"><p class="g-state__l">Closed</p>
 <div class="g-phone"><div class="bk2-site-head bk2-site-head--phone"><div class="bk2-site-head__in">
   <img src="../homepage/logo-capture.png" alt="New York English" />
@@ -3873,10 +3896,10 @@ body {
 <nav class="bk2-menu" aria-label="Menú"><a href="#">Coaching<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#">Para empresas<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#">Sobre Robert<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#">Cursos gratis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#">Blog<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="bk2-btn bk2-btn--primary" href="#">Agenda tu llamada sin costo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav></div></div></div></div></div></section>
 <section class="g-block" id="cards"><header class="g-block__head"><h2>Cards, testimonial and pricing <span class="g-new">New part</span></h2><p>Real names, real photograph, published prices.</p></header><div class="g-pair"><div class="g-col" lang="en"><p class="g-lang">English</p>
 <article class="bk2-card"><p class="bk2-eyebrow">For professionals</p><h3 class="bk2-h3">Executive English coaching</h3><p>One-on-one preparation for the meetings, presentations and conversations on your calendar.</p><a class="bk2-go" href="#">See the coaching <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-<figure class="bk2-quote"><blockquote>“I moved from feeling hesitant in senior-level discussions to speaking with assurance in top-management meetings.”</blockquote><figcaption><img src="../../../src/assets/images/testimonials/hugo-l-testimonial.jpg" alt="" width="56" height="56" /><span><b>Hugo Lopez</b>Testing & EPM Manager, Continental</span></figcaption></figure>
+<figure class="bk2-quote"><blockquote>“Coaching with Robert helped me become much more confident and natural when speaking English—especially with U.S. clients.”</blockquote><figcaption><img src="../../../src/assets/images/testimonials/andres-testimonial.jpg" alt="" width="56" height="56" /><span><b>Andres Guzman Rubio</b>COO – Mexico, Driscoll’s</span></figcaption></figure>
 <div class="bk2-price"><p class="bk2-eyebrow">Private coaching</p><p class="bk2-price__n">500 MXN</p><p class="bk2-price__u">per 60-minute private session</p><hr /><p class="bk2-price__plan"><b>Executive plan: 6,000 MXN</b>12 sessions with continuity and a structured plan.</p><a class="bk2-btn bk2-btn--gold" href="#">Book your free 30-minute call <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div><div class="g-col" lang="es-MX"><p class="g-lang">Español (México)</p>
 <article class="bk2-card"><p class="bk2-eyebrow">Para profesionales</p><h3 class="bk2-h3">Coaching de inglés ejecutivo</h3><p>Preparación uno a uno para las juntas, presentaciones y conversaciones que tienes en la agenda.</p><a class="bk2-go" href="#">Ver el coaching <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-<figure class="bk2-quote"><blockquote>“Pasé de sentirme inseguro en conversaciones de alto nivel a hablar con seguridad en reuniones de alta dirección.”</blockquote><figcaption><img src="../../../src/assets/images/testimonials/hugo-l-testimonial.jpg" alt="" width="56" height="56" /><span><b>Hugo Lopez</b>Gerente de Testing y EPM, Continental</span></figcaption></figure>
+<figure class="bk2-quote"><blockquote>“El coaching con Robert me ayudó a sentirme mucho más seguro y natural al hablar inglés, especialmente con clientes estadounidenses.”</blockquote><figcaption><img src="../../../src/assets/images/testimonials/andres-testimonial.jpg" alt="" width="56" height="56" /><span><b>Andres Guzman Rubio</b>COO – México, Driscoll’s</span></figcaption></figure>
 <div class="bk2-price"><p class="bk2-eyebrow">Coaching privado</p><p class="bk2-price__n">500 MXN</p><p class="bk2-price__u">por sesión privada de 60 minutos</p><hr /><p class="bk2-price__plan"><b>Plan ejecutivo: 6,000 MXN</b>12 sesiones con continuidad y un plan estructurado.</p><a class="bk2-btn bk2-btn--gold" href="#">Agenda tu llamada sin costo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section>
 <section class="g-block" id="feedback"><header class="g-block__head"><h2>Messages and status</h2><p>Four tones. Colour is never the only signal: each has an icon and plain words.</p></header><div class="g-pair"><div class="g-col" lang="en"><p class="g-lang">English</p><div class="bk2-callout" data-tone="info"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Bring a real situation to the call: a meeting, a presentation or an interview you have coming up.</div></div><div class="bk2-callout" data-tone="success"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><div>Message sent. I’ll reply within one working day.</div></div><div class="bk2-callout" data-tone="warning"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 16.5h.01"/></svg><div>You have unsaved answers on this page.</div></div><div class="bk2-callout" data-tone="error"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><div>We couldn’t load the available times. Check your connection and try again.</div></div><p><span class="bk2-status">In development</span></p></div><div class="g-col" lang="es-MX"><p class="g-lang">Español (México)</p><div class="bk2-callout" data-tone="info"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Trae una situación real a la llamada: una junta, una presentación o una entrevista que tengas en puerta.</div></div><div class="bk2-callout" data-tone="success"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><div>Mensaje enviado. Te respondo en un día hábil.</div></div><div class="bk2-callout" data-tone="warning"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 16.5h.01"/></svg><div>Tienes respuestas sin guardar en esta página.</div></div><div class="bk2-callout" data-tone="error"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><div>No pudimos cargar los horarios disponibles. Revisa tu conexión e inténtalo de nuevo.</div></div><p><span class="bk2-status">En desarrollo</span></p></div></div></section>
 <section class="g-block" id="reading"><header class="g-block__head"><h2>Questions, table, pagination and dialog <span class="g-new">New part</span></h2><p>The accordion is the existing part; table, pagination and dialog are new.</p></header><div class="g-pair"><div class="g-col" lang="en"><p class="g-lang">English</p>

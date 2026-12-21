@@ -129,3 +129,28 @@ The review of this assessment accepted the sequence above, with these additions:
   [`homepage/README.md`](homepage/README.md).
 - Repository visibility stays as it is until private-repository deploys have been tested.
 - One writer per shared folder: see section 7 of the same file.
+
+## Current release sequence (authoritative, 2026-12-21)
+
+This section replaces any earlier sequence in this document or in the roadmap. Each release is its
+own branch cut from `main`, with its own review and its own approval to deploy. The pilot branch
+is never merged.
+
+- **Before release 1.** The privacy fix to the booking wizard (pull request 360), and the baseline
+  in `MEASUREMENT-PLAN.md` section 4. There is no separate measurement release: Robert decided on
+  2026-12-21 to use existing analytics and business records.
+- **Release 1. The path to a booked call.** Shared groundwork that changes no unmigrated page; the
+  full-width header and footer; the homepage; booking, thank-you and contact. Template families 01
+  and 04.
+- **Release 2. Commercial and trust pages.** Coaching service pages, corporate pages, about,
+  testimonials, FAQ. Families 02, 03, 05, 06, 07.
+- **Release 3. Courses.** Libraries, course overviews, lessons, drills and final exams. Families
+  08 to 11. The shared lesson frame is migrated here, not earlier.
+- **Release 4. Quizzes, blog, free resources, legal.** Families 12 to 19.
+- **Release 5. Utility pages and retirement.** Families 20 and 21, then removal of the old font,
+  old colour utilities and the pilot override stylesheet.
+
+Preview order, set by Robert on 2026-12-21: booking sequence with its failure states, private
+coaching, corporate training, contact. Previews live in `docs/branding/previews/`.
+
+An open question outside the redesign is recorded in `HOSTING-ELIGIBILITY.md`.

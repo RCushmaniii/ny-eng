@@ -1,8 +1,8 @@
-# Homepage concept — Direction A, second copy pass
+# Homepage concept — Direction A, approved direction
 
-**Status: FOR ALIGNMENT, 2026-12-21.** The visual direction is approved for refinement. The copy
-below is the second pass and waits for Robert's approval. Nothing is built into the website:
-`src/pages/en/index.astro` and `src/pages/es/index.astro` are untouched.
+**Status: positioning, structure and copy direction approved, 2026-12-21.** Still a concept:
+nothing is built into the website, and `src/pages/en/index.astro` and `src/pages/es/index.astro`
+are untouched. It is built in release 1.
 
 Strategy this answers: [`../HOMEPAGE-STRATEGY.md`](../HOMEPAGE-STRATEGY.md).
 Order of work: [`../ROADMAP-ASSESSMENT.md`](../ROADMAP-ASSESSMENT.md).
@@ -45,69 +45,50 @@ What changed in this pass, following the review of the first concept:
 
 ## 2. Where the concept departs from the wording supplied, and why
 
-Four places. Each is small and each can be reversed.
+1. **No career-year total.** Confirmed by Robert: the "17 years" line stays out, under the claims
+   policy. The concept says "I worked in corporate IT at Praxair/Linde, progressing from software
+   development to senior IT management."
+2. **The two sample replies carry the same facts.** The less structured reply and the clearer reply
+   describe one situation, so the example compares structure, not content.
+3. **Testimonials are quoted as published.** An earlier pass dropped the opening words of one
+   quotation ("Under his guidance," / "Bajo su guía,"). They are restored. Each quotation is the
+   complete first sentence of the client's published testimonial in `src/data/testimonials/`.
 
-1. **"17 years in corporate IT" is not used.** A standing rule in the business's claims policy
-   forbids any career-year total in any asset, because a year count reads as age to this audience.
-   It was removed from every résumé for that reason and has crept back into marketing copy before.
-   The concept says "I worked in corporate IT at Praxair/Linde, progressing from software
-   development to senior IT management." Robert can overrule this.
-2. **The "before" reply gained six words.** The supplied "after" reply says the project is "on
-   hold" pending "final" approval; the supplied "before" reply said neither. The note under the
-   example promises that the situation and actions are the same, so the "before" now reads "It's
-   stopped because we're still waiting for the final approval."
-3. **The sentence under "It's not just what you say" was reworded.** As supplied it said that
-   finding the right words makes communicating harder, which is the opposite of the point. It now
-   reads "Sometimes the hard part is finding the words for it in English." Spanish likewise.
-4. **"communicate them more confidently"** in the closing became "communicate more confidently".
-   "Them" pointed at the goals rather than the ideas.
+## 3. Copy decisions, settled
 
-## 3. Open copy decisions
+- **The free first call has one name.** English: "Book your free 30-minute call" on every main
+  button; "Book a free call" only in the header, where space is short. Spanish: "Agenda tu llamada
+  sin costo" everywhere. No "consultation", "diagnostic" or "strategy session".
+- **The English headline is kept.**
+- **Spanish refinements applied on 2026-12-21**, as supplied: step 3 reads "Comunica tus ideas con
+  claridad cuando más importa."; the offer reads "las situaciones en las que más necesitas
+  comunicarte en inglés."
+- **Three defects found by the final language review, fixed**: the price card button used the short
+  label (now the full one); "Online, by Google Meet" became "Online, via Google Meet"; the Spanish
+  corporate line said the team presents "ante el equipo directivo" straight after asking about "tu
+  equipo directivo" (now "ante la alta dirección de tu empresa", matching the English "your
+  leadership group").
 
-These are choices, not defects. The concept shows the first option in each.
+**Left for Robert, because they change wording he approved or facts only he knows:**
 
-**The name of the free first call.** The page uses the supplied labels: "consultation" on the
-main button, "call" in the header and the offer. The language reviewer counted five English
-variants and recommends one noun throughout.
+- **Hero line under the button.** Spanish says "30 minutos · Sin compromiso · En línea"; English
+  says "One-on-one · No obligation · Online". They promise slightly different things. Suggested
+  Spanish, from the language reviewer: "Uno a uno · 30 minutos · Sin compromiso · En línea".
+- **Client list.** Spanish says "empresas como Driscoll's…"; English says "work at Driscoll's…".
+  Suggested English: "work at companies like Driscoll's, Continental, Sanmina and CEVA Logistics."
+- **Accents in client names.** The published testimonials print "Hugo Lopez" and "Andres Guzman
+  Rubio" without accents; two Spanish blog posts print "Andrés Guzmán". The concept follows the
+  testimonial data. Robert confirms how each client signs.
 
-- Option A, as shown: "Book your free 30-minute consultation", short form "Book a free call".
-- Option B: "Book your free 30-minute call", short form "Book a free call".
-- Spanish is already consistent on "llamada". The short header button "Agenda tu llamada" drops
-  "sin costo"; "Agenda tu llamada sin costo" keeps it.
+## 4. Facts confirmed by Robert
 
-**Spanish refinements proposed by the Mexican-copy reviewer.** None is applied. Each line is the
-supplied wording, then the proposal.
-
-- "Juntos nos preparamos para las juntas…" → "Te preparo para las juntas, presentaciones y
-  conversaciones más importantes de tu carrera." (juntos/juntas echo)
-- "Prepárate para comunicar tus ideas con claridad cuando más lo necesites." → "Llegas con la
-  preparación para comunicar tus ideas con claridad cuando más importa." (step 3 repeats step 2 as
-  an instruction; English states a result)
-- "sabrás si el coaching es adecuado para ti" → "y al final sabrás si el coaching es para ti."
-- "con factura mexicana" → "con factura (CFDI)."
-- "frente al grupo de liderazgo" → "ante el equipo directivo."
-- "¿Lo estás evaluando para tu equipo directivo?" → "¿Buscas coaching para tu equipo directivo?"
-- "He trabajado con líderes de…" → "Entre mis clientes hay líderes de…" (the first can read as
-  working with the companies themselves)
-- "claridad, confianza y seguridad" → "claridad, seguridad y autoridad." (matches the English)
-- "puestos de alta responsabilidad en TI" → "puestos directivos de TI."
-
-**The English headline.** Approved and kept. For the record, the same reviewer notes that "Sound
-like one in English" implies the reader does not yet, and that the Spanish line is kinder.
-
-**A testimonial sentence.** The review asked to soften "situaciones de alto riesgo". That phrase is
-inside a client's published testimonial, so it was not reworded. The concept quotes a different
-whole sentence from the same client instead.
-
-## 4. Facts Robert confirms before anything is published
-
-1. **Career wording.** Whether the year count stays out (recommended), and whether "senior IT
-   management" is the right description of the last role.
-2. **The three new answers.** "Most of the people I coach already use English at work", the list
-   of industries (logistics, manufacturing, technology, agriculture, medicine, taken from the
-   published testimonials), and that beginners are pointed to the free courses.
-3. **Online only, by Google Meet.** Taken from the booking page.
-4. **Titles and employers in the three testimonials** are still current.
+- Coaching is for professionals who already have a base in English; beginners are pointed to the
+  free courses.
+- Industries: logistics, manufacturing, technology (startups and IT teams included), agriculture,
+  finance and medicine.
+- Online only, via Google Meet (from the booking page).
+- Still to confirm before publication: that the titles and employers in the three testimonials are
+  current.
 
 ## 5. Executive English on the homepage
 
@@ -193,15 +174,18 @@ Two checkouts hold branding files. Nothing in the other checkout was touched.
 
 This needs Robert's word before any file moves, because it touches another session's work.
 
-## 8. Independent review of this pass
+## 8. Independent review of the final pass
 
-A language reviewer read both pages as original Mexican marketing copy. Result: nothing Iberian,
-no `usted`, no masculine-only wording addressed to the reader, accents and punctuation correct.
-It returned "revise" for the items in sections 2 and 3. The three defects were fixed; the rest are
-listed above for Robert because they change wording he was given.
+A language reviewer read both final pages on 2026-12-21. Mexican Spanish: nothing Iberian, no
+`usted`, accents and opening punctuation correct, no masculine-only wording addressed to the
+reader. Prices, durations, session counts and corporate terms match between the languages. It
+found one must-fix (two names for the call in English) and six smaller points; three were defects
+and are fixed, three are listed in section 3 for Robert.
 
-Not done for this pass: a design review of the new copy in place, real phones, a screen reader,
-and any customer.
+Testimonials were compared with `src/data/testimonials/en.ts` and `es.ts`: all three now match
+the published first sentence.
+
+Not done: real phones, a screen reader, and any customer.
 
 ## 9. Photography
 

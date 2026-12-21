@@ -95,7 +95,7 @@ page is in scope for the rebrand; it is handled with the utility family.
   Worker; read `docs/BOOKING-CONFIRMATIONS.md` before touching it. Global CSS forces the old
   typeface on form controls.
 - **Found during this inventory:** the booking script writes the visitor's name and email to the
-  browser console on submit. Removed in release 1.
+  browser console on submit. Removed ahead of release 1, as its own change (pull request 360).
 - **Difficulty:** high. A restyle can break booking without failing the build.
 
 ## Trust

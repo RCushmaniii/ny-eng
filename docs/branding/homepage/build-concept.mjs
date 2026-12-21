@@ -253,6 +253,19 @@ c.es.faqs[1] = ["¿Qué nivel de inglés necesito?", "Mi coaching está diseñad
 c.es.faqs[2] = ["¿Podemos trabajar en mis próximas presentaciones y juntas?", "¡Claro! Esa es una de las ventajas del coaching personalizado. Podemos trabajar directamente en tus próximas juntas, presentaciones, entrevistas, negociaciones y otras situaciones profesionales."];
 c.es.faqs[3] = ["¿Ofreces coaching para mi industria?", "He trabajado con profesionales de logística, manufactura, tecnología, agroindustria, finanzas, medicina y otros sectores. Como nuestras sesiones se enfocan en tus responsabilidades profesionales reales, el coaching se adapta a tu área, tus metas y las situaciones que enfrentas."];
 
+
+// Fourth pass (2026-12-21): two Spanish refinements; testimonial openings restored to the published wording.
+c.es.steps[2] = ["Llega con confianza.", "Comunica tus ideas con claridad cuando más importa."];
+c.es.offerLead = "Empezamos con una llamada de 30 minutos sin costo. Platicamos sobre tus metas y las situaciones en las que más necesitas comunicarte en inglés. Al final, sabrás si el coaching es para ti.";
+c.en.voices[0][0] = "Under his guidance, " + c.en.voices[0][0];
+c.es.voices[0][0] = "Bajo su guía, pasé" + c.es.voices[0][0].slice(4);
+
+
+// Fifth pass (2026-12-21): defects from the final language review.
+c.en.faqs = c.en.faqs.map(([q, a]) => [q, a.replace("Online, by Google Meet.", "Online, via Google Meet.")]);
+c.es.faqs[0][1] = c.es.faqs[0][1].replace("las situaciones donde hoy más necesitas el inglés", "las situaciones en las que hoy más necesitas el inglés");
+c.es.corp = c.es.corp.replace("ante el equipo directivo", "ante la alta dirección de tu empresa");
+
 const arrow =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -434,7 +447,7 @@ html{scroll-behavior:smooth}body{margin:0}
   .hp-ee{grid-template-columns:5fr 7fr;gap:4rem}
   .hp-faq{grid-template-columns:4fr 8fr;gap:4rem}
 }
-@media (max-width:719px){.hp-head .hp-btn{display:none}}.hp-menu{display:grid;gap:5px;width:2.75rem;height:2.75rem;place-content:center;border:1px solid var(--bk2-line-strong);border-radius:12px}.hp-menu i{display:block;width:1.15rem;height:2px;background:var(--bk2-navy-900);border-radius:2px}@media (min-width:960px){.hp-menu{display:none}}
+@media (max-width:719px){.hp-head .hp-btn{display:none}}.hp-n{display:none}@media (max-width:400px){.hp-w{display:none}.hp-n{display:inline}.hp-head__in{gap:.5rem}}.hp-menu{display:grid;gap:5px;width:2.75rem;height:2.75rem;place-content:center;border:1px solid var(--bk2-line-strong);border-radius:12px}.hp-menu i{display:block;width:1.15rem;height:2px;background:var(--bk2-navy-900);border-radius:2px}@media (min-width:960px){.hp-menu{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hp-btn{transition:none}}
 `;
 
@@ -454,7 +467,7 @@ const page = (t) => `<!doctype html>
 <header class="hp-head"><div class="hp-wrap hp-head__in">
   <img src="logo-capture.png" alt="New York English Teacher" />
   <nav class="hp-nav" aria-label="Primary">${t.nav.map((n) => `<a href="#">${n}</a>`).join("")}</nav>
-  <div class="hp-head__right"><a class="hp-lang" href="${t.other[1]}">${t.other[0]}</a><a class="hp-btn hp-btn--primary hp-btn--small" href="${t.book}">${t.navCta}</a><span class="hp-menu" role="img" aria-label="Menu"><i></i><i></i><i></i></span></div>
+  <div class="hp-head__right"><a class="hp-lang" href="${t.other[1]}" aria-label="${t.other[0]}"><span class="hp-w">${t.other[0]}</span><span class="hp-n">${t.other[0] === "Español" ? "ES" : "EN"}</span></a><a class="hp-btn hp-btn--primary hp-btn--small" href="${t.book}">${t.navCta}</a><span class="hp-menu" role="img" aria-label="Menu"><i></i><i></i><i></i></span></div>
 </div></header>
 
 <main>
@@ -506,7 +519,7 @@ const page = (t) => `<!doctype html>
 <section class="hp-band hp-band--navy"><div class="hp-wrap">
   <div class="hp-offer">
     <div class="hp-stack"><p class="hp-eyebrow">${t.offerEyebrow}</p><h2 class="hp-h2">${t.offerH2}</h2><p class="hp-lead" style="color:#c3cee6">${t.offerLead}</p></div>
-    <div class="hp-price"><p class="hp-price__n">${t.price[0]}</p><p class="hp-price__u">${t.price[1]}</p><p class="hp-price__plan"><b>${t.plan[0]}</b>${t.plan[1]}</p><ul>${t.offerList.map((o) => `<li>${o}</li>`).join("")}</ul><a class="hp-btn hp-btn--gold" href="${t.book}">${t.navCta}</a></div>
+    <div class="hp-price"><p class="hp-price__n">${t.price[0]}</p><p class="hp-price__u">${t.price[1]}</p><p class="hp-price__plan"><b>${t.plan[0]}</b>${t.plan[1]}</p><ul>${t.offerList.map((o) => `<li>${o}</li>`).join("")}</ul><a class="hp-btn hp-btn--gold" href="${t.book}">${t.cta}</a></div>
   </div>
   <div class="hp-corp"><div><p class="hp-eyebrow">${t.corpEyebrow}</p><h3>${t.corpH3}</h3><p style="margin-top:.75rem">${t.corp}</p></div><a class="hp-more" href="${t.corpLink[1]}">${t.corpLink[0]} ${arrow}</a></div>
 </div></section>

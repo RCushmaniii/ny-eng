@@ -105,8 +105,8 @@ const T = {
     error: "We couldn’t load the available times. Check your connection and try again.",
     status: "In development",
     quote:
-      "I moved from feeling hesitant in senior-level discussions to speaking with assurance in top-management meetings.",
-    who: ["Hugo Lopez", "Testing & EPM Manager, Continental"],
+      "Coaching with Robert helped me become much more confident and natural when speaking English—especially with U.S. clients.",
+    who: ["Andres Guzman Rubio", "COO – Mexico, Driscoll’s"],
     priceEyebrow: "Private coaching",
     price: ["500 MXN", "per 60-minute private session"],
     plan: ["Executive plan: 6,000 MXN", "12 sessions with continuity and a structured plan."],
@@ -201,8 +201,8 @@ const T = {
     error: "No pudimos cargar los horarios disponibles. Revisa tu conexión e inténtalo de nuevo.",
     status: "En desarrollo",
     quote:
-      "Pasé de sentirme inseguro en conversaciones de alto nivel a hablar con seguridad en reuniones de alta dirección.",
-    who: ["Hugo Lopez", "Gerente de Testing y EPM, Continental"],
+      "El coaching con Robert me ayudó a sentirme mucho más seguro y natural al hablar inglés, especialmente con clientes estadounidenses.",
+    who: ["Andres Guzman Rubio", "COO – México, Driscoll’s"],
     priceEyebrow: "Coaching privado",
     price: ["500 MXN", "por sesión privada de 60 minutos"],
     plan: ["Plan ejecutivo: 6,000 MXN", "12 sesiones con continuidad y un plan estructurado."],
@@ -274,11 +274,11 @@ const state = (label, html) =>
 
 // ── Parts ───────────────────────────────────────────────────────────────────
 const header = (t) => `
-<div class="bk2-site-head"><div class="bk2-site-head__in">
+<div class="g-scroll" tabindex="0" role="group" aria-label="Desktop header"><div class="bk2-site-head"><div class="bk2-site-head__in">
   <img src="../homepage/logo-capture.png" alt="New York English" />
   <nav aria-label="Primary">${t.nav.map((n, i) => `<a href="#"${i === 0 ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
   <div class="bk2-site-head__right"><a class="bk2-lang" href="#">${t.other}</a><a class="bk2-btn bk2-btn--primary bk2-btn--small" href="#">${t.call}</a></div>
-</div></div>`;
+</div></div></div>`;
 
 const phone = (t, open) => `
 <div class="g-phone"><div class="bk2-site-head bk2-site-head--phone"><div class="bk2-site-head__in">
@@ -357,7 +357,7 @@ const callouts = (t) =>
 
 const cards = (t) => `
 <article class="bk2-card"><p class="bk2-eyebrow">${t.cardEyebrow}</p><h3 class="bk2-h3">${t.cardTitle}</h3><p>${t.cardBody}</p><a class="bk2-go" href="#">${t.cardLink} ${arrow}</a></article>
-<figure class="bk2-quote"><blockquote>“${t.quote}”</blockquote><figcaption><img src="${IMG}/testimonials/hugo-l-testimonial.jpg" alt="" width="56" height="56" /><span><b>${t.who[0]}</b>${t.who[1]}</span></figcaption></figure>
+<figure class="bk2-quote"><blockquote>“${t.quote}”</blockquote><figcaption><img src="${IMG}/testimonials/andres-testimonial.jpg" alt="" width="56" height="56" /><span><b>${t.who[0]}</b>${t.who[1]}</span></figcaption></figure>
 <div class="bk2-price"><p class="bk2-eyebrow">${t.priceEyebrow}</p><p class="bk2-price__n">${t.price[0]}</p><p class="bk2-price__u">${t.price[1]}</p><hr /><p class="bk2-price__plan"><b>${t.plan[0]}</b>${t.plan[1]}</p><a class="bk2-btn bk2-btn--gold" href="#">${t.callLong} ${arrow}</a></div>`;
 
 const reading = (t) => `

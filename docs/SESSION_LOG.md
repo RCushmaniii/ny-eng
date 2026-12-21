@@ -227,6 +227,48 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+## Session: 2026-12-21 (evening) — Brand Kit 2.1: commercial previews, privacy fix, hosting finding (not merged)
+
+**Decisions from Robert:** measure with what exists (Vercel Analytics, Search Console, booking
+records, inquiry records, business records); no Vercel upgrade for analytics, no Google Analytics;
+the first-party counter is deferred. Homepage positioning, structure and copy direction approved.
+
+**Done**
+
+- Privacy fix, own branch from `main`: 15 debug lines removed from the booking wizard, which
+  wrote each visitor's name, email, phone and notes to the browser console. Draft pull request 360.
+  Build and both gates pass. Not merged.
+- Hosting finding (`docs/branding/HOSTING-ELIGIBILITY.md`): Vercel's terms limit the free plan to
+  non-commercial use. Two answers: Vercel Pro at 20 dollars a month, or a move to Cloudflare at no
+  added cost as its own project. Nothing changed.
+- Homepage concept, final pass: two Spanish refinements as supplied; one testimonial restored to
+  its published opening words; three defects from the final language review fixed.
+- Commercial previews in `docs/branding/previews/`, English and Mexican Spanish: booking with nine
+  further states, coaching page, corporate program page, contact with four form states.
+- Measurement plan, roadmap and inventory reconciled to one release sequence.
+- Automated check on all eleven review pages at six widths: all pass. It found sideways scrolling
+  at 320 pixels on the concept, the calendar and the gallery; fixed.
+
+**Open, each with its next action**
+
+- Pull request 360 waits for Robert's approval to merge; after merge, run
+  `node scripts/seo/live-check.mjs` until it prints PASSED.
+- Robert chooses between the two hosting answers before release 1 ships.
+- Live sentences flagged in `docs/branding/previews/README.md` need Robert's decision before
+  their pages are migrated.
+- Three homepage wording points are listed in `docs/branding/homepage/README.md` section 3.
+- Next build step: release 1 branch from `main` (groundwork, header and footer, homepage,
+  booking, contact), after Robert reviews the previews.
+
+**Lessons**
+
+- An overflow check at 390 pixels is not enough: three pages passed at 390 and failed at 320.
+- A count typed from memory into a commit message was wrong (26 for 15); read the number from
+  `git diff --numstat` before writing it.
+
+---
+
+
 ## Session: 2026-12-21 — Brand Kit 2.1: plan approved, inventory, gallery, measurement findings (not merged)
 
 ### Accomplished

@@ -1,6 +1,8 @@
-# Conversion measurement: findings and proposed release
+# Conversion measurement: findings and decision
 
-**Status: waiting for one decision from Robert (section 3).** Nothing is built yet.
+**Status: decided by Robert on 2026-12-21.** The baseline uses what already exists. No new
+analytics tool, no paid plan and no new counter. Sections 1 and 2 are the verified findings;
+section 3 is the decision; section 4 is how the baseline is taken.
 
 ## 1. What was verified on 2026-12-21
 
@@ -29,51 +31,48 @@ form, and corporate inquiries sent.
 
 ## 3. The decision
 
-Three ways to record clicks, starts and inquiries. One is needed.
+Robert, 2026-12-21: no Vercel upgrade for custom events, no Google Analytics, no other paid
+platform. The first-party counter that this document recommended earlier is **deferred**, not
+rejected; it can be reopened if the baseline below proves too thin to judge a release.
 
-**A. A small first-party counter (recommended).** One new same-origin endpoint, `/api/event`,
-using the rate limiter and database this site already has. It stores a count per event name, page,
-language, position and day. No cookies, no visitor id, no personal data, no new vendor, no change
-to the security policy, no cost. It is separate from the booking system, so a fault in it cannot
-affect a booking.
+Options considered, for the record:
 
-**B. Upgrade Vercel to Pro.** Custom events then work with the script already on the site, and the
-Hobby deployment limits go away. This is a monthly cost and an account-wide change; it is a
-business decision, not a technical one.
+- **Existing sources only. Chosen.** No cost, no new code, no new data about visitors.
+- First-party counter on the booking worker. Deferred.
+- Vercel Pro for custom events. Declined.
+- Google Analytics. Declined.
 
-**C. Google Analytics.** Free, with channel reports. It adds a third-party script and cookies to
-every page, which brings a consent banner and a privacy-policy change.
+What this costs: clicks on a particular button and the number of people who start the booking form
+without finishing stay unknown. The redesign is judged on outcomes (bookings and inquiries) and on
+page views, not on button-level behaviour.
 
-Recommendation: A, with confidence 80%. The remaining 20% is that channel attribution in A is
-limited to the referrer and campaign tags the browser sends; if detailed channel reports matter
-more than simplicity, B is the better answer.
+## 4. The baseline: five sources, one record
 
-## 4. Proposed events (same under A or B)
+Taken once before release 1, then again four weeks after each release. Each figure is a count for
+a fixed four-week window; with about 60 homepage visitors a week, weekly figures are noise.
 
-| Event               | Fires when                                                         | Recorded with it                         |
-| ------------------- | ------------------------------------------------------------------ | ---------------------------------------- |
-| `booking_cta_click` | A link to the booking page is clicked                              | page, language, position (hero, header…) |
-| `booking_started`   | A date is first selected in the wizard                             | language                                 |
-| `booking_completed` | The booking API answers success with an event id                   | language                                 |
-| `corporate_inquiry` | The corporate guide form or contact form is accepted by the server | page, language                           |
-| `whatsapp_click`    | The WhatsApp booking button is clicked                             | page, language                           |
+1. **Vercel Analytics (page views).** Visitors and page views for the homepage, the booking page,
+   the coaching pages, the corporate pages and the contact page, in each language.
+2. **Google Search Console.** Clicks, impressions and average position for the same pages. Read
+   with `node scripts/seo/gsc-performance.mjs`.
+3. **Booking records.** Completed bookings from the booking worker's own table: one row per
+   created appointment, keyed by the calendar event id, so a count cannot double. Split by language
+   and by channel (calendar or WhatsApp).
+4. **Corporate inquiry and contact records.** Submissions received through the contact form and the
+   corporate guide form, counted from where they arrive.
+5. **Business records.** New paying clients and corporate accounts in the window, from Robert.
 
-Rules:
+The record is a small table in `docs/branding/BASELINE.md`, written when the first window is
+read. It holds counts only: no names, no email addresses, no message text.
 
-- `booking_completed` fires only on the API's success answer and once per event id (remembered in
-  the browser for the session). The worker's table remains the authoritative count; the event
-  exists so completion can be tied to language and page in the same report as clicks.
-- A click is never reported as a booking.
-- No name, email, phone, message text, date or time of the appointment in any event.
-- Bots: events fire only on a real pointer or keyboard activation.
+Two derived figures are reported, both as counts with the rate beside them: bookings per 100
+booking-page visitors, and booking-page visitors per 100 homepage visitors.
 
-## 5. Release shape
+## 5. What ships
 
-- Its own branch from `main`, its own pull request, its own approval and deploy.
-- Touches: one small script included by the layout, the endpoint (option A), the booking form's
-  success handler (one call added), the two forms' success handlers, and removal of the console
-  logging of the visitor's name and email in the booking script.
-- No visual change to any page.
-- Checks: build and tests; a booking made locally against the worker's test path; the live check
-  after deploy; events visible from a production test.
-- Undo: revert the one merge.
+Nothing for measurement. The one related change is a privacy fix, separate from the redesign: the
+booking wizard no longer writes visitor details to the browser console (pull request 360, waiting
+for Robert's approval to merge).
+
+The broken analytics call in `LeadMagnetForm.astro` and the unused `data-analytics-event`
+attribute do nothing today and collect nothing. They are removed when their pages are migrated.
