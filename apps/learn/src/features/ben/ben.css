@@ -194,3 +194,43 @@
     text-shadow: 0 1px 4px #000;
   }
 }
+.ben-modes {
+  display: flex;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 5px;
+}
+.sim .ben-modes button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 11px;
+}
+.sim .ben-modes button[aria-pressed="true"] {
+  background: #194850;
+  color: var(--mint);
+}
+.ben-monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 5rem;
+  letter-spacing: -0.08em;
+  color: var(--mint);
+  background: radial-gradient(circle at 35% 42%, #175261, #07191f);
+}
+.ben-dialog blockquote {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--mint);
+}
+@media (max-width: 850px) {
+  .ben-monogram {
+    position: static;
+    min-width: 80px;
+    height: 80px;
+    font-size: 2rem;
+    border-radius: 50%;
+  }
+}

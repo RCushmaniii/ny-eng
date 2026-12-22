@@ -17,6 +17,52 @@ export function usePlayback() {
     [status, setStatus] = useState(""),
     [warning, setWarning] = useState("");
   const last = useRef<AudioReply | null>(null);
+  const monitor = useRef<null | (() => void)>(null);
+  function measureSignal(ctx: AudioContext, start: number, avatar: boolean) {
+    monitor.current?.();
+    const analyser = ctx.createAnalyser(),
+      data = new Float32Array(analyser.fftSize);
+    let remote: MediaStreamAudioSourceNode | undefined;
+    const since = performance.now();
+    const clear = () => {
+      clearInterval(interval);
+      remote?.disconnect();
+      monitor.current = null;
+    };
+    const interval = window.setInterval(() => {
+      if (performance.now() - since > 8000) {
+        performance.mark("ben-no-signal");
+        clear();
+        return;
+      }
+      if (avatar) {
+        const a = audio.current;
+        if (
+          !a ||
+          a.muted ||
+          a.paused ||
+          !(a.srcObject instanceof MediaStream) ||
+          !a.srcObject.getAudioTracks().length
+        )
+          return;
+        if (!remote) {
+          remote = ctx.createMediaStreamSource(a.srcObject);
+          remote.connect(analyser);
+        }
+      }
+      analyser.getFloatTimeDomainData(data);
+      if (data.some((x) => Math.abs(x) > 0.025)) {
+        performance.measure("ben-audio-signal", { start });
+        clear();
+      }
+    }, 20);
+    monitor.current = clear;
+    return analyser;
+  }
+  const queued = useRef(new Set<AudioBufferSourceNode>());
+  const streaming = useRef(false);
+  const avatarStarted = useRef(false),
+    silent = useRef(false);
   function unlock() {
     context.current ??= new AudioContext();
     void context.current
@@ -24,6 +70,15 @@ export function usePlayback() {
       .catch(() => setWarning("Enable sound in your browser to listen."));
   }
   function stop() {
+    monitor.current?.();
+    if (fallback.current || queued.current.size || source.current)
+      performance.mark("ben-playback-cut");
+    streaming.current = false;
+    for (const player of queued.current) {
+      player.onended = null;
+      player.stop();
+    }
+    queued.current.clear();
     generation.current++;
     clearTimeout(timer.current);
     fallback.current = null;
@@ -76,6 +131,7 @@ export function usePlayback() {
       face.current = avatar;
       function dropped() {
         if (face.current !== avatar) return;
+        performance.mark("ben-avatar-transport-failure");
         disconnect();
         setWarning("Video unavailable. Continuing with voice.");
         fallback.current?.();
@@ -83,6 +139,8 @@ export function usePlayback() {
       avatar.on("stop", dropped);
       avatar.on("error", dropped);
       avatar.on("speaking", () => {
+        avatarStarted.current = true;
+        silent.current = false;
         if (face.current !== avatar || !fallback.current) return;
         clearTimeout(timer.current);
         setStatus("Ben is speaking");
@@ -92,11 +150,15 @@ export function usePlayback() {
             fallback.current = null;
             setStatus("");
           },
-          (last.current?.pcm.length ?? 0) / 64 + 2500,
+          streaming.current ? 32000 : (last.current?.pcm.length ?? 0) / 64 + 2500,
         );
       });
       avatar.on("silent", () => {
         if (face.current !== avatar || !fallback.current) return;
+        if (streaming.current) {
+          silent.current = true;
+          return;
+        }
         clearTimeout(timer.current);
         fallback.current = null;
         setStatus("");
@@ -116,6 +178,7 @@ export function usePlayback() {
   }
   async function play(request: Promise<AudioReply> | null = null, slow = false) {
     stop();
+    setWarning("");
     const seq = generation.current;
     if (request) last.current = null;
     setStatus("Preparing Ben’s voice…");
@@ -175,6 +238,7 @@ export function usePlayback() {
       );
       fallback.current = direct;
       sent.current = performance.now();
+      measureSignal(ctx, sent.current, true);
       const recover = () => {
         if (seq !== generation.current || !fallback.current) return;
         disconnect();
@@ -187,14 +251,148 @@ export function usePlayback() {
       } catch {
         recover();
       }
-    } catch {
+    } catch (err) {
       if (seq === generation.current) {
+        performance.mark(
+          err === "validation"
+            ? "ben-validation-failure"
+            : err === "provider"
+              ? "ben-generation-failure"
+              : "ben-decode-failure",
+        );
         setStatus("");
-        setWarning("Voice unavailable. Continue with text.");
+        setWarning(
+          err === "validation"
+            ? "Audio didn’t match the text, so it was withheld. Read Ben’s message."
+            : err === "provider"
+              ? "Speech generation failed. Read Ben’s message."
+              : "Audio could not be played. Continue with text.",
+        );
       }
     }
   }
+  const avatarFallback = fallback;
+  function stream(start: number) {
+    stop();
+    setWarning("");
+    last.current = null;
+    const seq = generation.current,
+      ctx = context.current;
+    if (!ctx) throw Error("Audio unavailable");
+    let next = 0,
+      all = "",
+      using = face.current,
+      chain = Promise.resolve(),
+      sentAny = false,
+      complete = false;
+    streaming.current = true;
+    let monitorNode: AnalyserNode | undefined;
+    avatarStarted.current = false;
+    silent.current = false;
+    function schedule(raw: Int16Array) {
+      if (!ctx || seq !== generation.current) return;
+      if (ctx.state !== "running") {
+        performance.mark("ben-browser-blocked");
+        setStatus("");
+        setWarning("Sound blocked. Use Repeat to enable playback.");
+        return;
+      }
+      const node = ctx.createBufferSource();
+      const buffer = ctx.createBuffer(1, raw.length, 24000);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < raw.length; i++) data[i] = raw[i]! / 32768;
+      node.buffer = buffer;
+      node.connect(ctx.destination);
+      monitorNode ??= measureSignal(ctx, start, false);
+      if (monitor.current) node.connect(monitorNode);
+      queued.current.add(node);
+      node.onended = () => {
+        queued.current.delete(node);
+        if (complete && !queued.current.size && seq === generation.current) setStatus("");
+      };
+      if (!next) performance.measure("ben-to-audio-scheduled", { start });
+      next = Math.max(next, ctx.currentTime + 0.025);
+      node.start(next);
+      next += buffer.duration;
+      setStatus("Ben is speaking");
+    }
+    function fallback() {
+      if (!using || seq !== generation.current) return;
+      disconnect();
+      using = null;
+      fallbackTimer();
+      setWarning("Video interrupted. Continuing with audio.");
+      schedule(new Int16Array(Uint8Array.from(all, (c) => c.charCodeAt(0)).buffer));
+    }
+    function fallbackTimer() {
+      clearTimeout(timer.current);
+      fallbackRef.current = null;
+    }
+    const fallbackRef = avatarFallback;
+    function push(encoded: string) {
+      if (seq !== generation.current) return;
+      const decoded = atob(encoded);
+      all += decoded;
+      const raw = new Int16Array(Uint8Array.from(decoded, (c) => c.charCodeAt(0)).buffer);
+      if (!using) {
+        schedule(raw);
+        return;
+      }
+      chain = chain
+        .then(async () => {
+          if (!using || seq !== generation.current) return;
+          const offline = new OfflineAudioContext(1, Math.ceil((raw.length * 2) / 3), 16000);
+          const input = offline.createBufferSource();
+          input.buffer = offline.createBuffer(1, raw.length, 24000);
+          input.buffer.getChannelData(0).set(Float32Array.from(raw, (x) => x / 32768));
+          input.connect(offline.destination);
+          input.start();
+          const down = (await offline.startRendering()).getChannelData(0);
+          if (!using || seq !== generation.current) return;
+          const bytes = new Uint8Array(
+            Int16Array.from(down, (x) => Math.round(Math.min(1, Math.max(-1, x)) * 32767)).buffer,
+          );
+          if (!sentAny) {
+            sentAny = true;
+            sent.current = performance.now();
+            if (ctx) measureSignal(ctx, start, true);
+            fallbackRef.current = fallback;
+            timer.current = window.setTimeout(fallback, 4500);
+            setStatus("Preparing video…");
+          }
+          for (let i = 0; i < bytes.length; i += 6000)
+            using.sendAudioData(bytes.slice(i, i + 6000));
+        })
+        .catch(fallback);
+    }
+    return {
+      push,
+      async finish() {
+        await chain;
+        if (seq !== generation.current) return;
+        complete = true;
+        streaming.current = false;
+        if (all) last.current = { pcm: btoa(all), ms: 0, first: 0 };
+        if (!using && !queued.current.size) setStatus("");
+        if (using && sentAny && avatarStarted.current) {
+          clearTimeout(timer.current);
+          if (silent.current) {
+            fallbackRef.current = null;
+            setStatus("");
+          } else
+            timer.current = window.setTimeout(
+              () => {
+                fallbackRef.current = null;
+                setStatus("");
+              },
+              all.length / 48 + 1700,
+            );
+        }
+      },
+    };
+  }
   return {
+    stream,
     video,
     audio,
     connected,

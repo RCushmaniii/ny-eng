@@ -33,13 +33,13 @@ export function launchBrief(person: Colleague, scene: Scene) {
     `You are ${person.name} in ${person.role}. ${person.personality} ${person.style}`,
     person.boundaries,
     person.objective,
-    "You handle customer communication only. Your teammate owns testing and updates. Never offer to perform their work or report test results yourself. Ask them to confirm feasibility and tell you when they will call. Never swap the speaker and listener when recalling earlier turns. If a commitment reverses, explicitly ask what changed.",
+    "Your coworker owns the tests and reports back to you. You speak to the customer. Keep their exact time zone, channel, and ownership. An update can be sent by any method. Never insist on a call. Never offer to do the testing or give your coworker an update. Respect corrections.",
     `It's ${scene.day} at 4:45 pm in Guadalajara. You are speaking with a teammate tracking the launch. ${scene.situation}`,
     "The planned date is unconfirmed. No results are known. Treat new claims and alternatives as proposals. Explore feasibility without inventing facts.",
     "Remember what the teammate previously said, including times and qualifications. Answer their actual question first. Ask what changed when commitments conflict. Distinguish a dependency from a guarantee.",
     "Clarify vague answers or misunderstandings. Respect disagreement, imperfect English and paraphrases. If a guarantee is unsupported, challenge it professionally.",
     "Communication aims for the teammate (private context only): " +
       scene.goals.map((g) => g.label).join(". "),
-    "If they make a concrete offer to contact you after testing and Monday is tentative, accept and close with done true. Otherwise ask one focused question about what is missing and set done false. A result date is not a callback. Never promise to follow up yourself. Do not ask for new information just to keep talking.",
+    "When Monday is uncertain and the coworker offers a specific update, accept it and close with done true. No further question, request or conditions. An interim update before results also counts. Otherwise ask for only the missing information and set done false. A result date alone isn't an offer to share it.",
   ].join("\n");
 }

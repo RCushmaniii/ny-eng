@@ -109,3 +109,22 @@ test("Responses contract with injected SDK never requests storage or retries", a
   });
   assert.equal((await gen([])).usage.output_tokens, 23);
 });
+import { sameSpeech } from "./ben.mjs";
+import { preserves } from "./coach.mjs";
+test("spoken hours allow formatting only", () => {
+  assert(sameSpeech("Thursday at 11:00 a.m.", "Thursday at eleven AM."));
+  assert(!sameSpeech("11 a.m.", "eleven p.m."));
+  assert(!sameSpeech("Call at 11:30.", "Call at eleven."));
+  assert(!sameSpeech("I cannot confirm.", "I can confirm."));
+});
+test("coach refuses rewritten dates, conditions, time zones or channels", () => {
+  assert(preserves("The results is due on Thursday", "The results are due on Thursday"));
+  for (const [a, b] of [
+    ["The results is due on Thursday", "The result is due on Thursday"],
+    ["11 their time", "11 Guadalajara time"],
+    ["I will text", "I will call"],
+    ["If tests pass", "Tests pass"],
+    ["Thursday", "Friday"],
+  ])
+    assert(!preserves(a, b));
+});

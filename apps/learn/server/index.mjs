@@ -80,10 +80,22 @@ createServer(async (req, res) => {
               return json({}, 403);
             if (payload.action === "start") payload.access = localLive.EE_BEN_ACCESS;
           }
+          if (localLive && payload.action === "turn" && payload.stream === true) {
+            res.writeHead(200, { "Content-Type": "application/x-ndjson" });
+            const emit = (data) => {
+              if (!res.destroyed) res.write(JSON.stringify(data) + "\n");
+            };
+            try {
+              emit({ result: await pilot(actor, payload, emit) });
+            } catch (err) {
+              emit({ failure: [400, 403, 409, 410, 429].includes(err.status) ? err.status : 502 });
+            }
+            return res.end();
+          }
           return json(await pilot(actor, payload));
         } catch (error) {
           return json(
-            {},
+            { stage: error.stage === "validation" ? "validation" : "provider" },
             [400, 403, 409, 410, 422, 429].includes(error.status) ? error.status : 502,
           );
         }

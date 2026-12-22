@@ -2,6 +2,39 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 export const journal = fileURLToPath(new URL("../ben.sqlite", import.meta.url));
 const db = new DatabaseSync(journal);
+const metrics = new Set([
+  "ben-session-start",
+  "ben-pause-and-recognition",
+  "ben-playback-cut",
+  "ben-barge-in",
+  "ben-avatar-transport-failure",
+  "ben-avatar-delay",
+  "ben-video-start",
+  "ben-validation-failure",
+  "ben-generation-failure",
+  "ben-decode-failure",
+  "ben-browser-blocked",
+  "ben-to-audio-scheduled",
+  "ben-turn",
+  "ben-transcript-to-ready",
+  "ben-request-failure",
+  "ben-interrupted",
+  "ben-audio-signal",
+  "ben-no-signal",
+  "ben-speech-recognition",
+]);
+export function recordMetrics(events) {
+  if (!Array.isArray(events)) return;
+  db.exec("CREATE TABLE IF NOT EXISTS playback (stamp INTEGER, stage TEXT, ms INTEGER)");
+  const insert = db.prepare("INSERT INTO playback VALUES (?,?,?)");
+  const stamp = Date.now();
+  for (const event of events.slice(-64)) {
+    if (!Array.isArray(event)) continue;
+    const [stage, ms] = event;
+    if (metrics.has(stage) && Number.isSafeInteger(ms) && ms >= 0 && ms <= 300000)
+      insert.run(stamp, stage, ms);
+  }
+}
 db.exec(`CREATE TABLE IF NOT EXISTS pilot_media(id INTEGER PRIMARY KEY, kind TEXT, stamp INTEGER, micros INTEGER, ms INTEGER, first INTEGER, input INTEGER, output INTEGER, state TEXT);
 CREATE TABLE IF NOT EXISTS ben_usage (id INTEGER PRIMARY KEY, stamp INTEGER, input INTEGER, output INTEGER, micros INTEGER, ms INTEGER, state TEXT)`);
 // All text calls share $0.25. Other calls can consume at most $4.70, leaving a margin.
@@ -11,7 +44,7 @@ export function reserveMedia(kind) {
     .prepare(
       `INSERT INTO pilot_media(kind,stamp,micros,state)
  SELECT ?,?,?,'pending' WHERE CASE WHEN ?='face' THEN
- (SELECT count(*) FROM pilot_media WHERE kind='face')<6 ELSE
+ (SELECT count(*) FROM pilot_media WHERE kind='face')<8 ELSE
  (SELECT coalesce(sum(micros),0) FROM pilot_media)+50000<=4700000 END`,
     )
     .run(kind, started, kind === "face" ? 0 : 50000, kind);
@@ -21,7 +54,8 @@ export function reserveMedia(kind) {
       o = usage?.output_tokens;
     const valid = [i, o].every((x) => Number.isSafeInteger(x) && x >= 0);
     // Realtime receives only text. Count all output at the higher audio rate.
-    const micros = kind === "face" ? 0 : valid ? Math.ceil(i * 0.6 + o * 20) : 50000;
+    const micros =
+      kind === "face" ? 0 : valid ? Math.ceil(i * (kind === "native" ? 10 : 0.6) + o * 20) : 50000;
     db.prepare(
       "UPDATE pilot_media SET micros=?,ms=?,first=?,input=?,output=?,state=? WHERE id=?",
     ).run(

@@ -27,6 +27,20 @@ try {
   });
   await page.addInitScript(() => {
     window.peaks = [];
+    const startNode=AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start=function(...args){
+      if(this.context instanceof AudioContext){
+        const meter=this.context.createAnalyser();
+        this.connect(meter);
+        const values=new Float32Array(meter.fftSize);
+        const probe=setInterval(()=>{
+          meter.getFloatTimeDomainData(values);
+          if(values.some(x=>Math.abs(x)>.03))window.peaks.push(Date.now())
+        },20);
+        this.addEventListener("ended",()=>clearInterval(probe),{once:true});
+      }
+      return startNode.apply(this,args);
+    };
     window.addEventListener("click", () => {
       if (window.probe) return;
       const ctx = (window.probe = new AudioContext());
@@ -45,56 +59,80 @@ try {
       }, 50);
     });
   });
+  // Only recognition events and mic input are synthetic. All model, video and audio paths are live.
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () =>
+      new AudioContext().createMediaStreamDestination().stream;
+    window.SpeechRecognition = window.webkitSpeechRecognition = class {
+      start() {
+        window.rec = this;
+        this.onaudiostart?.();
+      }
+      abort() {
+        if (window.rec === this) window.rec = null;
+        this.onend?.();
+      }
+      stop() {
+        this.abort();
+      }
+    };
+    window.say = (text) => {
+      const r = Object.assign([{ transcript: text }], { isFinal: true });
+      window.rec.onresult({ results: [r] });
+    };
+  });
   let start = Date.now();
   await page.goto("http://127.0.0.1:5194/sample?ben");
   const click = (name) => page.getByRole("button", { name, exact: true }).click();
-  await page.getByLabel(/Try live video/).check();
-  start = Date.now();
+  await click("Natural conversation");
+  if(process.argv.includes("--video"))await page.getByLabel(/Try live video/).check();
   await click("Start conversation");
-  await page.waitForSelector("textarea:not([readonly])");
-  const report = async () =>
-    console.log(
-      await page.evaluate((start) => {
-        const v = document.querySelector("video"),
-          a = document.querySelector("audio");
-        return {
-          video: v.videoWidth,
-          frames: v.getVideoPlaybackQuality().totalVideoFrames,
-          audio: a.currentTime,
-          playing: !a.paused,
-          firstSignalMs: window.peaks.find((x) => x > start + 1000) - start,
-          avatarMs: performance.getEntriesByName("ben-avatar-delay").at(-1)?.duration,
-          heading: document.querySelector("h2").textContent,
-          status: document.querySelector("[role=status]").innerText,
-          notice: document.querySelector("[role=alert]")?.textContent,
-        };
-      }, start),
-    );
-  await page.waitForTimeout(2200);
-  await report();
-  await page.screenshot({ path: "../../docs/executive-english/private/ben/live-video.png" });
-  for (const line of [
-    "What about a private walkthrough at the trade fair? Our distributors are asking for something tangible.",
-    "We can't promise Monday yet. I'll send you the results on Thursday afternoon and then we can decide.",
-  ]) {
-    if (!(await page.locator("textarea").count())) break;
-    await page.waitForFunction(()=>!document.querySelector("[role=status]").textContent.trim());
-    await page.locator("textarea").fill(line);
+  await page.waitForFunction(() => window.rec && window.peaks.length > 0);
+  await page.waitForTimeout(450);
+  const ask = async (line) => {
     start = Date.now();
-    await click("Send reply");
+    await page.evaluate((text) => {
+      window.peaks = [];
+      window.say(text);
+    }, line);
     await page.waitForFunction(
-      () =>
-        document.querySelector("textarea:not([readonly])")?.value === "" ||
-        !document.querySelector("textarea") ||
-        document.querySelector("[role=alert]"),
+      (t) => window.peaks.some((x) => x > t + 1500) || document.querySelector("[role=alert]"),
+      start,
     );
-    await page.waitForTimeout(1900);
-    await report();
-  }
+    console.log(
+      await page.evaluate(
+        (t) => ({
+          afterMs: window.peaks.find((x) => x > t + 1500) - t,
+          frames: document.querySelector("video").getVideoPlaybackQuality().totalVideoFrames,
+          warning: document.querySelector("[role=alert]")?.textContent,
+        }),
+        start,
+      ),
+    );
+    await page.waitForTimeout(1700);
+    console.log("reply", await page.locator("h2").innerText());
+  };
+  await page.evaluate(() => {window.interrupt=Date.now();window.say("Wait, I think we could but")});
+  await page.waitForTimeout(1800);
+  console.log("last signal after interrupt",await page.evaluate(()=>Math.max(0,window.peaks.at(-1)-window.interrupt)));
+  await ask(
+    "Wait, what about a private walkthrough at the trade fair? Our distributors need something tangible.",
+  );
+  await page.waitForFunction(
+    () => window.rec && !document.body.innerText.includes("Ben is speaking"),
+  );
+  await page.waitForTimeout(320);
+  await ask(
+    "We cannot promise Monday yet. I'll send the results on Thursday afternoon and then we can decide.",
+  );
+  await page.waitForTimeout(2200);
   if (await page.locator("textarea").count()) await click("End conversation");
-  await page.getByRole("button", { name: "Try again" }).waitFor();
-  console.log("review", (await page.locator(".ben-dialog").innerText()).slice(-670));
-  await page.waitForTimeout(1200);
+  await page.waitForFunction(
+    () =>
+      !document.body.innerText.includes("Reviewing your English") &&
+      document.body.innerText.includes("Try again"),
+  );
+  console.log("review", (await page.locator(".ben-dialog").innerText()).slice(-660));
 } finally {
   await browser.close();
 }

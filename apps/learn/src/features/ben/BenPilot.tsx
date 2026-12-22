@@ -163,7 +163,7 @@ export default function BenPilot() {
     setError("");
     setConsent(false);
   }
-  if(mode==="live")return <Live/>;
+  if (mode === "live") return <Live />;
   return (
     <section className="ben-room">
       <aside>
