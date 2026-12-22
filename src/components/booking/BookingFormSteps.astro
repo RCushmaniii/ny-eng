@@ -1,5 +1,6 @@
 ---
 import DatePicker from "./DatePicker.astro";
+import { whatsappBookingHref } from "@/data/whatsappBooking";
 
 interface Props {
   lang: "en" | "es";
@@ -67,6 +68,24 @@ const t = translations[lang];
   </div>
 
   <!-- Step 1: Date & Time Selection -->
+  <!-- Error message: outside the steps, so it shows on whichever step the visitor is sent to -->
+  <div
+    id="form-error"
+    role="alert"
+    class="hidden bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6 scroll-mt-32"
+  >
+    <p class="text-red-700 dark:text-red-300 text-base"></p>
+    <a
+      id="form-error-whatsapp"
+      href={whatsappBookingHref(lang)}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-analytics-event="whatsapp_booking_clicked"
+      class="hidden mt-2 font-semibold text-red-700 underline dark:text-red-300"
+      >{lang === "es" ? "Reservar por WhatsApp" : "Book on WhatsApp"}</a
+    >
+  </div>
+
   <div class="step-content active" data-step="1">
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
       <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
@@ -123,14 +142,6 @@ const t = translations[lang];
         >
           {t.changeTime}
         </button>
-      </div>
-
-      <!-- Error Message -->
-      <div
-        id="form-error"
-        class="hidden bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6"
-      >
-        <p class="text-red-600 dark:text-red-400 text-sm"></p>
       </div>
 
       <form id="details-form" class="space-y-6 max-w-md mx-auto">
@@ -743,13 +754,36 @@ const t = translations[lang];
     }
 
     // Step 2: Proceed to confirmation
-    // Show error message
-    function showError(message) {
+    // Show error message. It stays until the next attempt: five seconds was not
+    // long enough to read what to do about a booking that may or may not exist.
+    function showError(message, offerWhatsApp = false) {
       const errorDiv = document.getElementById("form-error");
-      const errorText = errorDiv.querySelector("p");
-      errorText.textContent = message;
+      errorDiv.querySelector("p").textContent = message;
+      document.getElementById("form-error-whatsapp").classList.toggle("hidden", !offerWhatsApp);
       errorDiv.classList.remove("hidden");
-      setTimeout(() => errorDiv.classList.add("hidden"), 5000);
+      errorDiv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hideError() {
+      document.getElementById("form-error").classList.add("hidden");
+    }
+
+    // One reference per booking, sent with every attempt. The booking service uses
+    // it as the calendar event's id, so a retry after a lost reply returns the
+    // appointment that already exists instead of creating a second one. Kept for
+    // the tab, so it survives a reload, and dropped once the booking is confirmed.
+    const REF_KEY = "nyet.booking.ref";
+    let bookingRef = null;
+    try {
+      bookingRef = sessionStorage.getItem(REF_KEY);
+    } catch {}
+    if (!/^[0-9a-f]{32}$/.test(bookingRef || "")) {
+      bookingRef = [...crypto.getRandomValues(new Uint8Array(16))]
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+      try {
+        sessionStorage.setItem(REF_KEY, bookingRef);
+      } catch {}
     }
 
     // This handler is now replaced by the confirm-booking handler below
@@ -786,10 +820,13 @@ const t = translations[lang];
     });
 
     // Confirm booking (from Step 2)
+    const confirmLabel = document.getElementById("confirm-booking")?.textContent.trim();
     document.getElementById("confirm-booking")?.addEventListener("click", async (e) => {
       // Immediately prevent any default behavior and stop propagation
       e.preventDefault();
       e.stopImmediatePropagation();
+      if (isBooking) return;
+      hideError();
       // Validate form
       const nameInput = document.getElementById("full-name");
       const emailInput = document.getElementById("email");
@@ -824,20 +861,13 @@ const t = translations[lang];
         return;
       }
 
-      // Prevent double-booking
-      if (isBooking) {
-        return;
-      }
-
+      // One attempt at a time: isBooking blocks a second press until this one settles.
       isBooking = true;
       const btn = document.getElementById("confirm-booking");
-      // Remove all event listeners by cloning the button
-      const newBtn = btn.cloneNode(true);
-      btn.parentNode.replaceChild(newBtn, btn);
-      newBtn.disabled = true;
-      newBtn.style.opacity = "0.6";
-      newBtn.style.cursor = "not-allowed";
-      newBtn.textContent = lang === "es" ? "Procesando..." : "Processing...";
+      btn.disabled = true;
+      btn.style.opacity = "0.6";
+      btn.style.cursor = "not-allowed";
+      btn.textContent = lang === "es" ? "Procesando..." : "Processing...";
 
       // Capture form data
       formData = {
@@ -859,6 +889,7 @@ const t = translations[lang];
           date: dateStr,
           time: selectedTime,
           lang: lang,
+          ref: bookingRef,
           // Collected on this form from the start but never sent until
           // 2026-09-29, so no booking reached the calendar with a phone.
           phone: formData.phone,
@@ -883,11 +914,24 @@ const t = translations[lang];
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(bookingPayload),
+          signal: AbortSignal.timeout(30000),
         });
 
         const data = await response.json();
 
         if (data.ok) {
+          try {
+            sessionStorage.removeItem(REF_KEY);
+          } catch {}
+
+          // An earlier attempt had already gone through: show the appointment that
+          // exists, which may not be the time picked on this attempt.
+          if (data.existing && data.date && data.time) {
+            const [y, mo, d] = data.date.split("-").map(Number);
+            selectedDate = new Date(y, mo - 1, d);
+            selectedTime = data.time;
+          }
+          const dateStr = calendarDate(selectedDate);
 
           // Update summary in Step 3
           const dateOptions = {
@@ -934,22 +978,45 @@ const t = translations[lang];
             });
           }, 100);
         } else {
-          throw new Error(data.error || "Booking failed");
+          throw Object.assign(new Error("Booking failed"), {
+            code: response.status === 429 ? "rate_limited" : data.code,
+          });
         }
       } catch (error) {
-        console.error("❌ Booking error:", error);
-        showError(
-          lang === "es"
-            ? "Hubo un error. Por favor intenta de nuevo."
-            : "There was an error. Please try again.",
-        );
-        // Reset booking state on error
+        console.error("❌ Booking error:", error?.code || error?.name);
+        // Every field keeps what the visitor typed; only the button is reset.
         isBooking = false;
         btn.disabled = false;
         btn.style.opacity = "1";
         btn.style.cursor = "pointer";
-        btn.textContent = lang === "es" ? "Confirmar Cita" : "Confirm Appointment";
-        showStep(2); // Go back to step 2 to see the error
+        btn.textContent = confirmLabel;
+        if (error?.code === "slot_taken") {
+          // Nothing was booked. Back to the times, with the list read again.
+          selectedTime = null;
+          showStep(1);
+          fetchAvailableSlots(selectedDate);
+          showError(
+            lang === "es"
+              ? "Ese horario ya no está disponible. Elige otro; tus datos siguen aquí."
+              : "That time is no longer available. Please pick another. Your details are still here.",
+          );
+        } else if (error?.code === "rate_limited") {
+          showStep(2);
+          showError(
+            lang === "es"
+              ? "Hubo demasiados intentos. Revisa tu correo: si te llegó la confirmación, tu cita está lista. Si no, intenta de nuevo en una hora o reserva por WhatsApp."
+              : "There have been too many attempts. Check your email: if a confirmation arrived, you're booked. If not, try again in an hour, or book on WhatsApp.",
+            true,
+          );
+        } else {
+          showStep(2);
+          showError(
+            lang === "es"
+              ? "No pudimos confirmar tu cita. Tus datos siguen aquí. Primero revisa tu correo: si te llegó la confirmación, tu cita está lista. Si no, intenta de nuevo o reserva por WhatsApp."
+              : "We couldn't confirm your booking. Your details are still here. Check your email first: if a confirmation arrived, you're booked. If not, try again, or book on WhatsApp.",
+            true,
+          );
+        }
       }
     });
 
