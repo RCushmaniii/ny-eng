@@ -34,7 +34,7 @@ export const testimonials: Testimonial[] = [
   {
     content:
       "Coaching with Robert helped me become much more confident and natural when speaking English—especially with U.S. clients. I now feel <strong>more at ease in conversations and better prepared for cross-border meetings.</strong>",
-    author: "Andres Guzman Rubio",
+    author: "Andrés Guzmán Rubio",
     position: "COO – Mexico",
     company: "Driscoll's",
     avatar: andresTestimonial,

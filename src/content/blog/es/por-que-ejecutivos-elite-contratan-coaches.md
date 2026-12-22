@@ -165,7 +165,7 @@ No tienes que esperar a que esa lección aterrice a la mala.
 
 ## Hacia dónde ir desde aquí
 
-Si quieres ver en dónde está tu inglés ejecutivo en este momento, [haz el Quiz de Confianza en Comunicación Ejecutiva](/es/quiz/executives/). Toma cinco minutos y te da una lectura personalizada sobre cuáles de los siete pilares de comunicación son tus fortalezas y cuáles te están frenando en silencio.
+Si quieres ver en dónde está tu inglés ejecutivo en este momento, [haz el Quiz de Confianza en Comunicación Ejecutiva](/es/quiz/executives/). Te da una lectura personalizada sobre cuáles de los siete pilares de comunicación son tus fortalezas y cuáles te están frenando en silencio.
 
 Si quieres los marcos antes de decidir sobre coaching, empieza con [El Manual de Comunicación Ejecutiva](/es/blog/manual-comunicacion-ejecutiva/) o [Por qué el Inglés Ejecutivo Acelera tu Carrera](/es/blog/por-que-ingles-ejecutivo-acelera-tu-carrera/).
 

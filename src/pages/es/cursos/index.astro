@@ -57,7 +57,7 @@ const levelSelector = [
 ];
 
 // Prueba real de clientes, tomada de los testimonios (sin números inventados)
-const featuredAuthors = ["Julio Aldana", "Hugo Blum", "Andres Guzman Rubio"];
+const featuredAuthors = ["Julio Aldana", "Hugo Blum", "Andrés Guzmán Rubio"];
 const featuredTestimonials = featuredAuthors
   .map((name) => testimonials.find((t) => t.author === name))
   .filter((t): t is (typeof testimonials)[number] => Boolean(t));

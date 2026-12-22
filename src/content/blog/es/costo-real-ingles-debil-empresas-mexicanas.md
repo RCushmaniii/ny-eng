@@ -790,7 +790,7 @@ Aquí está la metodología de entrenamiento que produce resultados empresariale
 
 > **"Me complace recomendar a Robert como un profesor de idiomas excepcional y coach de comunicación ejecutiva. Bajo su guía, pasé de sentirme vacilante en discusiones de alto nivel a hablar con seguridad en reuniones de alta gerencia y presentar actualizaciones complejas con claridad y persuasión."**
 >
-> — _Hugo Lopez, Testing & EPM Manager en Continental_
+> — _Hugo López, Gerente Senior de Programas en Continental_
 
 </div>
 

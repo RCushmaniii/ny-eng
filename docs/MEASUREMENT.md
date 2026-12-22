@@ -50,6 +50,6 @@ pull request to revert. Undoing the Worker does not undo the website, and the re
 | --- | --- | --- | --- | --- | --- |
 | Before these releases | 2026-10-05 | `4c73b374-a1de-41b1-9b01-553dce5e27b8` | `6c4532a` | | |
 | Booking retry fix | 2026-12-21, evening | `fb6c7cc5-76ca-4781-bc09-7a34e0c85c17` | `a01b071` | One real booking, repeated at another time: one calendar event, one reminder record. Live page: failure shown, details kept, retry confirmed. `live-check.mjs` passed. The guest invitation email could not be checked: the test address owns the calendar. | Worker: `npx wrangler@4 rollback 4c73b374-a1de-41b1-9b01-553dce5e27b8 --name plain-mode-42c4`. Website: revert pull request 363 |
-| Conversion counter | not deployed | | | | |
+| Conversion counter | 2026-12-21, evening | `6a4f3555-1f2b-45ad-b221-d2be5daa80aa` | `cac7f1d` | Real booking on the Spanish page, day-before email received, cancelled from the cancel page, time open again. Test events stored and left out of the read-out. Wrong origin, bot and unknown event ignored. Hourly limit held while booking kept working. `live-check.mjs` passed. | Off switch above, or Worker: `npx wrangler@4 rollback fb6c7cc5-76ca-4781-bc09-7a34e0c85c17 --name plain-mode-42c4`. Website: revert pull request 362 |
 | Confirmed copy | not deployed | unchanged | | | |
 | New homepage | not deployed | | | | |

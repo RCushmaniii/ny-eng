@@ -19,6 +19,7 @@ import CtaSection from "@components/sections/CtaSection.astro";
 import LeadMagnetForm from "@components/sections/LeadMagnetForm.astro";
 import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
 import ClientRoster from "@components/corporate/ClientRoster.astro";
+import { CORPORATE_ACCOUNTS } from "@data/corporateAccounts";
 import { testimonials as esTestimonials } from "@data/testimonials/es";
 
 const title = "Inglés para Empresas en Guadalajara | Capacitación";
@@ -34,7 +35,6 @@ const FEATURED_CLIENTS = [
   "Continental",
   "Sanmina Corporation",
   "CEVA Logistics",
-  "Terramar Brands",
   "Grupo Kopar",
   "Smarttie",
   "100 Ladrillos",
@@ -46,7 +46,7 @@ const ctaContent = {
   eyebrow: "Programas Corporativos",
   title: "¿Quieres que tu equipo trabaje en inglés con soltura?",
   description:
-    "Empezamos con una llamada corta para entender el tamaño del grupo, los horarios y qué necesita realmente cada persona en su puesto. Respondo en menos de 24 horas.",
+    "Empezamos con una llamada corta para entender el tamaño del grupo, los horarios y qué necesita realmente cada persona en su puesto. Te respondo personalmente lo antes posible.",
   buttonSubtext: "La llamada toma unos 30 minutos.",
   buttonText: "Agenda una llamada",
   buttonLink: "/es/reservar/",
@@ -93,6 +93,7 @@ const ctaContent = {
   </section>
 
   <!-- Roster -->
+  <ClientRoster clients={CORPORATE_ACCOUNTS} caption="Empresas que me contrataron para capacitar a su gente" />
   <ClientRoster clients={corporateClients} caption="Líderes de estas empresas han trabajado conmigo uno a uno" />
 
   <!-- Para quién es -->

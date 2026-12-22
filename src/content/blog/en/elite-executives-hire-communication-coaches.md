@@ -165,7 +165,7 @@ You do not need to wait for that lesson to land the hard way.
 
 ## Where to go from here
 
-If you want to see where your executive English currently stands, [take the Executive Communication Confidence Quiz](/en/quiz/executives/). It takes five minutes and gives you a personalized read on which of the seven communication pillars are your strengths and which are quietly holding you back.
+If you want to see where your executive English currently stands, [take the Executive Communication Confidence Quiz](/en/quiz/executives/). It gives you a personalized read on which of the seven communication pillars are your strengths and which are quietly holding you back.
 
 If you want the underlying frameworks before you decide on coaching, start with [The Executive Communication Playbook](/en/blog/executive-communication-playbook/) or [Why Executive English Accelerates Careers](/en/blog/why-executive-english-accelerates-careers/).
 
