@@ -863,6 +863,7 @@ const t = translations[lang];
 
       // One attempt at a time: isBooking blocks a second press until this one settles.
       isBooking = true;
+      window.nyetCount?.("booking_submitted");
       const btn = document.getElementById("confirm-booking");
       btn.disabled = true;
       btn.style.opacity = "0.6";

@@ -61,6 +61,9 @@ import {
   sendDueConfirmations,
 } from "./lib/booking-confirm.js";
 
+// Conversion counter for the marketing site: counts only, nothing about a person.
+import { handleConversionEvent } from "./lib/conversion-events.js";
+
 // Client address, best header first. Kept here because three surfaces need it.
 function clientIpOf(request) {
   return (
@@ -275,6 +278,14 @@ export default {
           return json({ ok: true, ...result, cached: false }, 200, request, env);
         }
         return json({ ok: true, slots: result.slots, cached: false }, 200, request, env);
+      }
+
+      // Conversion counter: counts only, nothing about a person. See lib/conversion-events.js.
+      if (request.method === "POST" && path === "/event") {
+        return handleConversionEvent(request, env, {
+          clientIp: clientIpOf(request),
+          respond: (status) => new Response(null, { status, headers: corsHeaders(request, env) }),
+        });
       }
 
       // Book: POST /book (with rate limiting)

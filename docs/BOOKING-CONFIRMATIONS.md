@@ -25,3 +25,5 @@ What is specific to this repo:
   After a cancellation the new booking uses a second id made from the same `ref`. If Google refuses the
   id and no live event can be read, the Worker books nothing and answers `booking_uncertain`: a missing
   event is not proof of a cancellation. **Never add a fallback that books without the reference.**
+- The Worker also counts booking steps for the website (`POST /event`, `lib/conversion-events.js`): see
+  `docs/MEASUREMENT.md`.
