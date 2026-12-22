@@ -20,4 +20,8 @@ What is specific to this repo:
   2026-12-21 the main checkout's copy lacked 8 of the 16 live settings, the WhatsApp binding and the
   schedule; deploying it would have stopped the reminders.
 - **A web booking can be retried safely.** The form sends a one-time `ref`, used as the calendar event's
-  id, so Google refuses a second event and the Worker answers with the first one (`existing: true`).
+  id. The Worker looks for that event before booking and answers with it if it is there
+  (`existing: true`). Google also refuses a repeated id, but does not promise to notice every time.
+  After a cancellation the new booking uses a second id made from the same `ref`. If Google refuses the
+  id and no live event can be read, the Worker books nothing and answers `booking_uncertain`: a missing
+  event is not proof of a cancellation. **Never add a fallback that books without the reference.**

@@ -315,7 +315,7 @@ export default {
             // The time may be busy because this same visitor's earlier attempt went
             // through and the reply never reached them. That is their booking, not
             // someone else's: say so instead of sending them to book a second one.
-            const mine = await findBookingByRef(payload?.ref, env);
+            const { event: mine } = await findBookingByRef(payload?.ref, env);
             if (mine) return existingBooking(mine, payload, env, lang, request);
             return json(
               { ok: false, code: "slot_taken", error: t(lang, "slot_taken") },
@@ -326,16 +326,34 @@ export default {
           }
         }
 
+        // Look for an earlier attempt before booking: Google does not promise to
+        // notice a repeated id every time, so its 409 is only the second line of defence.
+        const earlier = await findBookingByRef(payload?.ref, env);
+        if (earlier.event) return existingBooking(earlier.event, payload, env, lang, request);
         let created;
         try {
-          created = await createBooking({ ...payload, viaWhatsApp: internal }, env, tz, lang);
+          if (earlier.spent) throw Object.assign(new Error("booking reference used up"), { status: 409 });
+          created = await createBooking(
+            { ...payload, eventId: earlier.id, viaWhatsApp: internal },
+            env,
+            tz,
+            lang,
+          );
         } catch (err) {
-          // 409 = Google already has an event with this reference as its id.
+          // 409 = Google already has an event with this id.
           if (err?.status !== 409 || !eventIdFor(payload?.ref)) throw err;
-          const mine = await findBookingByRef(payload.ref, env);
+          const { event: mine } = await findBookingByRef(payload.ref, env);
           if (mine) return existingBooking(mine, payload, env, lang, request);
-          // The earlier event was cancelled; its id cannot be reused, so book without it.
-          created = await createBooking({ ...payload, ref: null, viaWhatsApp: internal }, env, tz, lang);
+          // The id is taken but no live event can be read. That does not prove a
+          // cancellation, so never book again here: the form tells the visitor to
+          // check their email and offers WhatsApp.
+          console.error("booking uncertain: event id refused, no live event found");
+          return json(
+            { ok: false, code: "booking_uncertain", error: "Booking could not be confirmed" },
+            503,
+            request,
+            env,
+          );
         }
         const { startsAt, ...result } = created;
         slotsCache.delete(payload.date);
@@ -539,21 +557,33 @@ function eventIdFor(ref) {
   return typeof ref === "string" && /^[0-9a-f]{32}$/.test(ref) ? `book${ref}` : null;
 }
 
-/** The live calendar event an earlier attempt with this reference created, or null. */
+/**
+ * What earlier attempts with this reference left on the calendar.
+ *   event  the live appointment, or null
+ *   id     the event id a new appointment must use (null without a valid reference)
+ *   spent  true when both ids belong to cancelled appointments
+ * A cancelled event's id cannot be used again, so booking after a cancellation moves
+ * to a second id made from the same reference. That keeps the new booking as safe to
+ * retry as the first. Only an event Google reports as cancelled counts as cancelled.
+ */
 async function findBookingByRef(ref, env) {
-  const id = eventIdFor(ref);
-  if (!id) return null;
+  const first = eventIdFor(ref);
+  if (!first) return { event: null, id: null };
   const calendarId = env.GOOGLE_CALENDAR_ID || env.CALENDAR_ID;
-  try {
-    const event = await fetchJSON(
-      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${id}`,
-      { headers: { Authorization: `Bearer ${await getAccessToken(env)}` } },
-    );
-    return event?.status === "cancelled" ? null : event;
-  } catch (err) {
-    if (err?.status === 404 || err?.status === 410) return null;
-    throw err;
+  for (const id of [first, `${first}r`]) {
+    let event;
+    try {
+      event = await fetchJSON(
+        `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${id}`,
+        { headers: { Authorization: `Bearer ${await getAccessToken(env)}` } },
+      );
+    } catch (err) {
+      if (err?.status === 404 || err?.status === 410) return { event: null, id };
+      throw err;
+    }
+    if (event?.status !== "cancelled") return { event, id };
   }
+  return { event: null, id: null, spent: true };
 }
 
 /** Answer a repeated attempt with the appointment that already exists. */
@@ -665,7 +695,7 @@ async function createBooking(data, env, timeZone, lang) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        ...(eventIdFor(data?.ref) ? { id: eventIdFor(data.ref) } : {}),
+        ...(data?.eventId ? { id: data.eventId } : {}),
         summary,
         description,
         start: { dateTime: startDateTime, timeZone },
