@@ -231,6 +231,7 @@ const initialSubmitText = C.submitButton;
                 });
 
                 if (response.ok) {
+                    window.nyetCount?.("contact_sent");
                     statusDiv.textContent = jsStrings.success;
                     statusDiv.className = "mt-4 text-center text-green-600";
                     window.location.href = thankYouRedirect; 
