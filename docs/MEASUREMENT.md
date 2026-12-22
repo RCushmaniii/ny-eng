@@ -41,6 +41,15 @@ In `wrangler.toml` set `CONVERSION_TRACKING = "off"`, then run
 `npm run deploy:worker -- --change CONVERSION_TRACKING --apply`. Booking, contact and reminders do not
 read that setting. Limits: 120 events an hour per address, 3,000 a day in total.
 
-## Release dates, for reading the figures
+## Release record
 
-Record the day each of these reached production: booking retry fix, counter, new homepage.
+Fill a row in as each release is checked on the live site, never before. "Undo" is the exact command or
+pull request to revert. Undoing the Worker does not undo the website, and the reverse.
+
+| Release | Live since (Guadalajara) | Worker version | Website commit | Checked live, with result | Undo |
+| --- | --- | --- | --- | --- | --- |
+| Before these releases | 2026-10-05 | `4c73b374-a1de-41b1-9b01-553dce5e27b8` | `6c4532a` | | |
+| Booking retry fix | not deployed | | | | |
+| Conversion counter | not deployed | | | | |
+| Confirmed copy | not deployed | unchanged | | | |
+| New homepage | not deployed | | | | |

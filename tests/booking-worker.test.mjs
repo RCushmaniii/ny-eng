@@ -51,6 +51,8 @@ let busy;
 let inserted;
 let stored; // events the fake calendar holds, by id
 let loseReply; // true: the next event is created but the answer never arrives
+let unreadable; // 404 or 410: Google will not show any event, though it may still refuse the id
+let missCollisions; // true: Google accepts a second event with an id already in use
 let realFetch;
 let worker;
 let n = 0;
@@ -61,6 +63,8 @@ beforeEach(async () => {
   inserted = [];
   stored = new Map();
   loseReply = false;
+  unreadable = 0;
+  missCollisions = false;
   realFetch = globalThis.fetch;
   globalThis.fetch = async (input, init) => {
     const url = String(input instanceof Request ? input.url : input);
@@ -68,6 +72,7 @@ beforeEach(async () => {
     if (url.startsWith("https://oauth2.googleapis.com/token")) return reply({ access_token: "t", expires_in: 3600 });
     if (url.includes("/freeBusy")) return reply({ calendars: { "personal@test": { busy }, "work@test": { busy: [] } } });
     if (/\/events\/[^/?]+$/.test(url)) {
+      if (unreadable) return new Response("{}", { status: unreadable });
       const found = stored.get(url.split("/").pop());
       return found ? reply(found) : new Response("{}", { status: 404 });
     }
@@ -75,7 +80,7 @@ beforeEach(async () => {
       const ev = JSON.parse(String(init.body));
       // Google refuses a second event with the same id, cancelled or not.
       if (ev.id && !/^[a-v0-9]{5,1024}$/.test(ev.id)) return new Response("{}", { status: 400 });
-      if (ev.id && stored.has(ev.id)) return new Response("{}", { status: 409 });
+      if (ev.id && stored.has(ev.id) && !missCollisions) return new Response("{}", { status: 409 });
       inserted.push(ev);
       busy.push({
         start: new Date(`${ev.start.dateTime}-06:00`).toISOString(),
@@ -242,6 +247,59 @@ test("a cancelled appointment does not block booking again with the same referen
   assert.equal(again.status, 200);
   assert.equal(again.data.existing, undefined);
   assert.equal(inserted.length, 2);
+});
+
+// A refused id with no readable event does not show that the visitor cancelled.
+for (const status of [404, 410]) {
+  test(`Google refuses the reference but answers ${status} for its event: nothing more is booked`, async () => {
+    const e = env();
+    loseReply = true;
+    await book(e, web);
+    unreadable = status;
+    const { status: code, data } = await book(e, { ...web, time: "11:00" });
+    assert.equal(code, 503);
+    assert.equal(data.code, "booking_uncertain");
+    assert.equal(inserted.length, 1);
+    // Once Google shows the event again, the visitor is given that appointment.
+    unreadable = 0;
+    const later = await book(e, { ...web, time: "11:00" });
+    assert.equal(later.data.existing, true);
+    assert.equal(later.data.time, "10:00");
+    assert.equal(inserted.length, 1);
+  });
+}
+
+test("cancelled, booked again, reply lost: the next attempt finds the second booking", async () => {
+  const e = env();
+  const first = await book(e, web);
+  stored.get(first.data.eventId).status = "cancelled";
+  busy = [];
+  loseReply = true;
+  assert.equal((await book(e, web)).status, 500);
+  const { data } = await book(e, { ...web, time: "11:00" });
+  assert.equal(data.existing, true);
+  assert.equal(data.time, "10:00");
+  assert.equal(inserted.length, 2);
+});
+
+test("two requests at the same moment after a cancellation create one new appointment", async () => {
+  const e = env();
+  const first = await book(e, web);
+  stored.get(first.data.eventId).status = "cancelled";
+  busy = [];
+  const both = await Promise.all([book(e, web), book(e, web)]);
+  assert.deepEqual(both.map((r) => r.status), [200, 200]);
+  assert.equal(inserted.length, 2);
+});
+
+test("a later retry does not depend on Google noticing the repeated id", async () => {
+  const e = env();
+  missCollisions = true;
+  loseReply = true;
+  await book(e, web);
+  const { data } = await book(e, { ...web, time: "11:00" });
+  assert.equal(data.existing, true);
+  assert.equal(inserted.length, 1);
 });
 
 test("a malformed or missing reference is ignored and the booking goes through", async () => {
