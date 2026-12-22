@@ -1,5 +1,5 @@
 ---
-// Site footer, Brand Kit 2.1. Same links as the current footer (src/data/footer): the service and
+// The site footer, on every page. Its links come from src/data/footer: the service and
 // course links here are how search engines reach those pages, so none may be dropped.
 // `minimal` is the booking page's footer: the legal links and nothing to wander off to.
 import { Image } from "astro:assets";
@@ -28,7 +28,6 @@ const connectLinks = connect.items.flatMap((i) =>
 const columns = [
   { title: about.title, links: about.links },
   { title: courses.title, links: courses.links },
-  // The new header has no testimonials entry, so the footer carries it.
   { title: resources.title, links: [t.testimonials, ...resources.links] },
   { title: connect.title, links: connectLinks },
 ] as Array<{

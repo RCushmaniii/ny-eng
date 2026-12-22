@@ -26,7 +26,7 @@
 .bk2.bk2-head {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 50;
   border-bottom: 1px solid var(--bk2-line);
 }
 .bk2-head__in {
@@ -39,6 +39,15 @@
   margin: 0 auto;
   padding: 0 clamp(1rem, 4vw, 3rem);
 }
+/* Lessons keep their own progress bar at the top of the screen, so the header scrolls away there. */
+body:has(main .sticky.top-0) .bk2-head {
+  position: relative;
+}
+/* Pages not yet on Brand Kit 2.1 were built for a header floating over them: they leave room for it
+   at the top, or run a dark band behind it. */
+.bk2-under-head {
+  margin-top: -4rem;
+}
 .bk2-head__logo {
   flex: none;
 }
@@ -49,7 +58,8 @@
 .bk2-head__nav {
   display: none;
 }
-.bk2-head .bk2-head__nav a {
+.bk2-head .bk2-head__nav > a,
+.bk2 .bk2-drop__btn {
   color: var(--bk2-navy-900);
   text-decoration: none;
   font-weight: 600;
@@ -58,11 +68,58 @@
   border-bottom: 2px solid transparent;
   white-space: nowrap;
 }
-.bk2-head .bk2-head__nav a:hover {
+.bk2-head .bk2-head__nav > a:hover,
+.bk2 .bk2-drop__btn:hover {
   color: var(--bk2-blue-600);
 }
-.bk2-head .bk2-head__nav a[aria-current="page"] {
+.bk2-drop {
+  position: relative;
+}
+.bk2 .bk2-drop__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border-width: 0 0 2px;
+  line-height: inherit;
+  cursor: pointer;
+}
+.bk2-head .bk2-head__nav > a[aria-current],
+.bk2 .bk2-drop__btn[data-current] {
   border-bottom-color: var(--bk2-gold-500);
+}
+.bk2-drop__btn svg {
+  transition: transform var(--bk2-duration) var(--bk2-ease);
+}
+.bk2-drop__btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.bk2 .bk2-drop__list {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: -1rem;
+  min-width: 14rem;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: var(--bk2-radius-m);
+  box-shadow: var(--bk2-shadow-2);
+}
+.bk2 .bk2-drop__list a {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--bk2-radius-s);
+  color: var(--bk2-navy-900);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.bk2 .bk2-drop__list a:hover {
+  background: var(--bk2-ice);
+  color: var(--bk2-blue-600);
+}
+.bk2 .bk2-drop__list a[aria-current] {
+  box-shadow: inset 3px 0 var(--bk2-gold-500);
 }
 .bk2-head__right {
   display: flex;
@@ -140,6 +197,31 @@
 .bk2-menu[hidden] {
   display: none;
 }
+.bk2-menu__group {
+  padding: 0.9rem 0 0.4rem;
+  border-bottom: 1px solid var(--bk2-line);
+}
+.bk2-menu__group p {
+  color: var(--bk2-slate);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.bk2-menu__group ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+.bk2 .bk2-menu__group a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--bk2-navy-900);
+  font-weight: 700;
+  text-decoration: none;
+}
+.bk2 .bk2-menu a[aria-current] {
+  color: var(--bk2-blue-600);
+}
 .bk2 .bk2-menu > a:not(.bk2-btn) {
   display: flex;
   align-items: center;
@@ -162,7 +244,10 @@
   }
 }
 /* The Spanish button is long: the full menu needs this much room in Spanish. */
-@media (min-width: 1160px) {
+@media (min-width: 1200px) {
+  .bk2-under-head {
+    margin-top: -4.5rem;
+  }
   .bk2-head__in {
     min-height: 4.5rem;
   }

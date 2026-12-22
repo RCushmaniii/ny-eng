@@ -1,46 +1,16 @@
 ---
 /**
- * Layout for pages on Brand Kit 2.1 (Release 1: home, booking, contact, thank-you).
- *
- * It wraps Base.astro and fills the slots Base leaves open for it, so canonical, hreflang, share
- * tags, structured data, chat and measurement stay in one place. Pages that use Base directly keep
- * the current header, footer and fonts, and never load these styles.
+ * Layout for pages whose content is on Brand Kit 2.1. Base.astro supplies the header, footer,
+ * canonical, hreflang, share tags, structured data, chat and measurement for every page; this only
+ * puts the content inside the `.bk2` scope.
  */
+import type { ComponentProps } from "astro/types";
 import Base from "./Base.astro";
-import SiteHeader from "@components/brand-v2/SiteHeader.astro";
-import SiteFooter from "@components/brand-v2/SiteFooter.astro";
-import { brandUi } from "@data/brandChrome";
-import { routeFor, type TKey } from "../lib/i18n";
-import "../styles/brand-v2/core.css";
-import "../styles/brand-v2/site.css";
 
-interface Props {
-  lang: "en" | "es";
-  tkey: TKey;
-  title: string;
-  description: string;
-  ogImage?: { src: string; alt?: string; width?: number; height?: number };
-  noindex?: boolean;
-  /** The booking page: no second booking button and a one-line footer. */
-  focused?: boolean;
-}
-
-const { focused = false, ...base } = Astro.props;
-const { lang, tkey } = base;
-const other = lang === "en" ? "es" : "en";
+type Props = Omit<ComponentProps<typeof Base>, "brand" | "hideCta" | "hideNav" | "belowHeader">;
 ---
 
-<Base {...base}>
-  <link
-    slot="fonts"
-    rel="preload"
-    href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin
-  />
-  <a slot="skip" href="#main-content" class="bk2 bk2-skip">{brandUi[lang].skip}</a>
-  <SiteHeader slot="header" lang={lang} otherLangHref={routeFor[other][tkey]} hideCta={focused} />
+<Base {...Astro.props} brand>
+  <slot name="head" slot="head" />
   <div class="bk2 bk2-main"><slot /></div>
-  <SiteFooter slot="footer" lang={lang} minimal={focused} />
 </Base>
