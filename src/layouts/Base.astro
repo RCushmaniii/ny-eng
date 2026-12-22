@@ -285,6 +285,7 @@ if (translationSlugEs.includes("/es/blog/es/")) {
     <meta name="description" content={description} />
 
     <!-- Preload the body and headline weights declared in global.css, so text does not shift -->
+    <slot name="fonts">
     <link
       rel="preload"
       href="/fonts/noto-sans-v42-latin-regular.woff2"
@@ -299,6 +300,7 @@ if (translationSlugEs.includes("/es/blog/es/")) {
       type="font/woff2"
       crossorigin
     />
+    </slot>
 
     <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl} />
@@ -430,13 +432,17 @@ if (translationSlugEs.includes("/es/blog/es/")) {
     class="antialiased font-sans bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100"
   >
     <!-- Skip to main content link -->
+    <slot name="skip">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded focus:shadow-lg"
       >Skip to content</a
     >
+    </slot>
 
     <div id="page-wrapper" class="flex flex-col min-h-screen">
+      {/* The header, footer, skip and fonts slots are filled only by BrandLayout.astro. */}
+      <slot name="header">
       {
         !hideNav && (
           <Header
@@ -448,12 +454,15 @@ if (translationSlugEs.includes("/es/blog/es/")) {
           />
         )
       }
+      </slot>
 
       <main id="main-content" role="main" class="flex-grow">
         <slot />
       </main>
 
+      <slot name="footer">
       <Footer content={footerData} />
+      </slot>
     </div>
 
     {tkey !== "chat" && <ChatLauncher lang={lang} />}

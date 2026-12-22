@@ -1,0 +1,61 @@
+---
+// Shown after the contact form is sent. Shared by /en/thank-you/ and /es/thank-you/ (noindex).
+import Icon from "@components/brand-v2/Icon.astro";
+import "../../styles/brand-v2/forms.css";
+import "./contact.css";
+
+interface Props {
+  lang: "en" | "es";
+}
+
+const { lang } = Astro.props;
+
+const S = {
+  en: {
+    title: "Thank You!",
+    text: "I’ve received your message and will be in touch soon.",
+    next: "While you wait",
+    links: [
+      { text: "See how coaching works", href: "/en/services/" },
+      { text: "Read client stories", href: "/en/testimonials/" },
+    ],
+    home: "Back to the homepage",
+  },
+  es: {
+    title: "¡Gracias!",
+    text: "He recibido tu mensaje y me pondré en contacto pronto.",
+    next: "Mientras tanto",
+    links: [
+      { text: "Conoce cómo funciona el coaching", href: "/es/servicios/" },
+      { text: "Lee las historias de mis clientes", href: "/es/testimonios/" },
+    ],
+    home: "Volver al inicio",
+  },
+}[lang];
+---
+
+<section class="cp">
+  <div class="bk2-page">
+    <div class="ty">
+      <div class="bk2-confirm">
+        <Icon name="ok" />
+        <h1 class="bk2-h1">{S.title}</h1>
+        <p class="bk2-lead">{S.text}</p>
+      </div>
+      <h2 class="bk2-h3">{S.next}</h2>
+      <ul>
+        {
+          S.links.map((l) => (
+            <li>
+              <a href={l.href}>
+                {l.text}
+                <Icon name="arrow" size={18} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="bk2-btn bk2-btn--secondary" href={`/${lang}/`}>{S.home}</a>
+    </div>
+  </div>
+</section>

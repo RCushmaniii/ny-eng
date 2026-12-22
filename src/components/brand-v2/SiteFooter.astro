@@ -1,0 +1,91 @@
+---
+// Site footer, Brand Kit 2.1. Same links as the current footer (src/data/footer): the service and
+// course links here are how search engines reach those pages, so none may be dropped.
+// `minimal` is the booking page's footer: the legal links and nothing to wander off to.
+import { Image } from "astro:assets";
+import logo from "@assets/images/logos/ny-english-logo-150-dark.webp";
+import { footerContentEn } from "@data/footer/en.ts";
+import { footerContentEs } from "@data/footer/es.ts";
+import { siteConfig } from "@data/config.ts";
+import { bookingCta, brandUi } from "@data/brandChrome";
+
+interface Props {
+  lang: "en" | "es";
+  minimal?: boolean;
+}
+
+const { lang, minimal = false } = Astro.props;
+const t = brandUi[lang];
+const content = lang === "en" ? footerContentEn(siteConfig) : footerContentEs(siteConfig);
+const { about, courses, resources, connect } = content.sections;
+
+const connectLinks = connect.items.flatMap((i) =>
+  i.type === "link"
+    ? [{ ...i, name: i.href === bookingCta[lang].href ? bookingCta[lang].short : i.name }]
+    : [],
+);
+
+const columns = [
+  { title: about.title, links: about.links },
+  { title: courses.title, links: courses.links },
+  // The new header has no testimonials entry, so the footer carries it.
+  { title: resources.title, links: [t.testimonials, ...resources.links] },
+  { title: connect.title, links: connectLinks },
+] as Array<{
+  title: string;
+  links: Array<{ name: string; href: string; target?: string; rel?: string }>;
+}>;
+
+const contact = { name: lang === "en" ? "Contact" : "Contacto", href: `/${lang}/contact/` };
+const legal = minimal
+  ? [...content.legalMenu.filter((l) => l.href.includes("/legal/")), contact]
+  : content.legalMenu;
+---
+
+{
+  minimal ? (
+    <footer class="bk2 bk2-minfoot">
+      <div class="bk2-minfoot__in">
+        <p>{content.copyrightText}</p>
+        <nav aria-label={t.legal}>
+          {legal.map((l) => (
+            <a href={l.href}>{l.name}</a>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  ) : (
+    <footer class="bk2 bk2-foot">
+      <div class="bk2-foot__in">
+        <div class="bk2-foot__brand">
+          <a href={content.logoLink} aria-label={t.home}>
+            <Image src={logo} alt="" />
+          </a>
+          <p>{content.tagline}</p>
+        </div>
+        {columns.map((c) => (
+          <nav aria-label={c.title}>
+            <h2>{c.title}</h2>
+            <ul>
+              {c.links.map((l) => (
+                <li>
+                  <a href={l.href} target={l.target} rel={l.rel}>
+                    {l.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+        <div class="bk2-foot__legal">
+          <p>{content.copyrightText}</p>
+          <nav aria-label={t.legal}>
+            {legal.map((l) => (
+              <a href={l.href}>{l.name}</a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
+  )
+}

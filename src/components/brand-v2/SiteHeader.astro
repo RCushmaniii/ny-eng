@@ -1,0 +1,111 @@
+---
+// Full-width site header, Brand Kit 2.1. Used only through src/layouts/BrandLayout.astro.
+import { Image } from "astro:assets";
+import logo from "@assets/images/logos/ny-english-logo-150.webp";
+import Icon from "./Icon.astro";
+import { bookingCta, brandNav, brandUi } from "@data/brandChrome";
+
+interface Props {
+  lang: "en" | "es";
+  /** The same page in the other language. */
+  otherLangHref: string;
+  /** The booking page asks for one thing, so it carries no second booking button. */
+  hideCta?: boolean;
+}
+
+const { lang, otherLangHref, hideCta = false } = Astro.props;
+const t = brandUi[lang];
+const cta = bookingCta[lang];
+const other = lang === "en" ? "es" : "en";
+const path = Astro.url.pathname;
+// The most specific entry wins, so "Coaching" is not marked on the corporate page.
+const current = brandNav[lang]
+  .filter((n) => path.startsWith(n.href))
+  .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+---
+
+<header class="bk2 bk2-head" id="site-header">
+  <div class="bk2-head__in">
+    <a class="bk2-head__logo" href={`/${lang}/`} aria-label={t.home}>
+      <Image src={logo} alt="" loading="eager" />
+    </a>
+    <nav class="bk2-head__nav" aria-label={t.primary}>
+      {
+        brandNav[lang].map((n) => (
+          <a href={n.href} aria-current={n.href === current ? "page" : undefined}>
+            {n.name}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="bk2-head__right">
+      <a
+        class="bk2-lang"
+        href={otherLangHref}
+        lang={other}
+        hreflang={other}
+        aria-label={t.language}
+      >
+        <span class="bk2-lang__long">{t.language}</span>
+        <span class="bk2-lang__short" aria-hidden="true">{t.languageShort}</span>
+      </a>
+      {
+        !hideCta && (
+          <a class="bk2-btn bk2-btn--primary bk2-btn--small bk2-head__cta" href={cta.href}>
+            {cta.short}
+          </a>
+        )
+      }
+      <button
+        class="bk2-menu-btn"
+        id="mobile-menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+        aria-label={t.menu}
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="bk2-menu" id="mobile-menu-panel" aria-label={t.menu} hidden>
+    {
+      brandNav[lang].map((n) => (
+        <a href={n.href} aria-current={n.href === current ? "page" : undefined}>
+          {n.name}
+          <Icon name="arrow" size={18} />
+        </a>
+      ))
+    }
+    {
+      !hideCta && (
+        <a class="bk2-btn bk2-btn--primary" href={cta.href}>
+          {cta.long}
+        </a>
+      )
+    }
+  </nav>
+</header>
+
+<script>
+  const button = document.getElementById("mobile-menu-button");
+  const panel = document.getElementById("mobile-menu-panel");
+
+  if (button && panel) {
+    const set = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+    };
+    button.addEventListener("click", () => set(panel.hidden));
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || panel.hidden) return;
+      set(false);
+      button.focus();
+    });
+    document.addEventListener("click", (e) => {
+      if (!(e.target as Element).closest("#site-header")) set(false);
+    });
+    // The panel belongs to the phone layout; do not leave it open behind the desktop one.
+    window.matchMedia("(min-width: 1160px)").addEventListener("change", () => set(false));
+  }
+</script>

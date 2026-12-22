@@ -153,6 +153,11 @@ The `routeFor` object in `src/lib/i18n.ts` maps each `TKey` to its EN/ES paths.
 
 ### Page Structure
 
+The homepage, booking, contact and thank-you pages use `BrandLayout.astro` (Brand Kit 2.1), which
+wraps `Base.astro` and replaces its header and footer. Brand styles live in `src/styles/brand-v2/`
+under the `.bk2` class and are imported only by those pages, never by `Base.astro`, so other pages
+keep their look. Homepage copy: `src/data/homepage.ts` and `homepage-faqs.ts`.
+
 Every page uses `Base.astro` layout which handles:
 - HTML head (meta, OG tags, hreflang)
 - Header and Footer components
@@ -161,7 +166,6 @@ Every page uses `Base.astro` layout which handles:
 ### Interactive Components
 
 React components use `client:load` or `client:visible` directives:
-- `HomepageFAQ.tsx` - FAQ accordion
 - `QuizReport.tsx` - Quiz results display
 - `FreeResourcesHub.tsx` - Filterable resource gallery
 
