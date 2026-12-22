@@ -1,27 +1,19 @@
-# Ben Carter · private conversation checkpoint
+# Ben Carter · live private pilot
 
-Run inside apps/learn with Node 22 and the existing app and server dependencies installed.
+Run from apps/learn with Node 22.23 and installed app and server dependencies.
 
 ```powershell
 npm run ben:build
-$env:EE_PORT="5193"
-npm run ben:demo
+$env:EE_PORT="5194"
+npm run ben:live
 ```
 
-Open http://127.0.0.1:5193/sample?ben or follow Try this conversation from the pilot home. Original exercise returns to /sample. Normal builds exclude this screen. The server binds only to loopback.
+Open http://127.0.0.1:5194/sample?ben in Chrome or Edge. Select the Simli video option before starting to use a stock test face. With Quiet mode off, OpenAI generates the opening and each response. Use mic, check the transcript and send. Browser recognition can process audio externally. Typed input also works. Only use fictional details. End to review coaching or let Ben close. A retry starts a new session. No course progress is recorded.
 
-**Demo** uses exact sample lines only. Try a guarantee, retract it and offer a Thursday call. Then try the tentative launch plus update in one reply. Neither path tests understanding. Original question uses Ben’s recording. Device playback uses an available local US voice on request. Speech recognition may send audio to the browser vendor. Use fictional content. No assessment or progress writes.
+Secrets stay in the existing ignored repository-root .env.local. server/pilot-env.mjs selects OPENAI_API_KEY and the project-specific Simli entry only. An ephemeral cookie and strict origin and host checks limit this to one local operator. This does not establish customer identity. No public serving. No face uploads. Reviewed text goes to OpenAI with partial redaction. Generated speech can include details from that text and goes to Simli only with video enabled. No raw mic recordings or transcripts in the usage ledger.
 
-**Development handoff** follows EE-062 and EE-063. Keep the lesson as source of truth. EE_ADVANCED_SCENE selects a grading model for one response. The Ben provider instead keeps the exchange in memory for up to five minutes, six turns and eight attempts. Review the transcript before sending. End or navigate away to release the session. Closing a browser may leave a slot until expiry. Do not use this single-process pilot as customer authentication.
+The persistent ben.sqlite reservations cap text and coaching at $0.25 and speech at $4.70. Do not reset the ledger. Charges are conservative token estimates, subject to invoice reconciliation. Six template token requests of at most five minutes each are allowed for the free experiment. This assumes the account has free capacity remaining. Stop on quota errors. No subscription or recharge.
 
-**Live verification remains gated.** After explicit budget approval, use a restricted OpenAI project key from https://platform.openai.com/api-keys in an ignored apps/learn/.env.ben.local file. Set OPENAI_API_KEY, EE_PORT=5194, EE_ALLOW_PAID=yes, EE_BEN_USD=0.25 and EE_BEN_ACCESS to a unique random 32+ character local code. Never enter the provider key in the browser. Start with the following command only after authorization.
+EE-062/063 apply. The controller holds six turns for up to five minutes. A closed browser can leave a slot until expiry. The old EE_ADVANCED_SCENE flag selects a grader only. The isolated pilot uses a separate live controller and separate coaching. The original lesson remains at /sample.
 
-```powershell
-node --env-file=.env.ben.local --experimental-strip-types server/index.mjs --ben-live
-```
-
-Use http://127.0.0.1:5194/sample?ben and the pilot code. Live sends redacted text history and the role brief to OpenAI with store disabled. Redaction is partial. Avoid personal or confidential information. No photos or raw audio go to the app server. ben.sqlite contains times, token counts, estimated microdollars and state only. Unknown charges reserve one cent each. This cumulative local estimate is not a provider billing guarantee. Reconcile against project usage. Stop the server after testing.
-
-**Verification** runs with npm run ben:test, npm run test:server and npm test -- --configLoader native. With Playwright and Chromium available, run node scripts/ben-check.mjs against the demo on port 5193. PLAYWRIGHT_PATH and CHROME_PATH may point to local installations. Allow the one-minute request window to reset between runs. Browser coverage uses synthetic recognition and intercepted AI responses. Screenshots stay in ignored private documentation.
-
-**Live acceptance** requires paired trials of a clear commitment versus vague timing, a guarantee versus a retraction, two paraphrases, imperfect English, a request for clarification, an earlier-turn reference and an unrelated request. Check that Ben neither invents results nor tutors, responds to corrections, asks only for missing information and ends when appropriate. Record latency and cost separately from semantic failures. Reject invented promises and penalizing equivalent language. Next test hesitant speech with real users, then evidence-based coaching. Keep animation and course mastery disconnected.
+Offline checks use npm run ben:test, npm run test:server and npm test -- --configLoader native. npm run ben:demo is the old scripted fixture and must use a separate port. scripts/verify-live.mjs --metered uses a local Chromium installation and incurs real usage. Never point it at learners.

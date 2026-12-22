@@ -5,6 +5,7 @@ import { Player, stopAudio, useVoice } from "../studio/Sound";
 import { task } from "../studio/practice";
 import ben from "../studio/ben.webp";
 import "./ben.css";
+import Live from "./Live";
 
 type Mode = "demo" | "live";
 type Exchange = { text: string; reply: string };
@@ -162,6 +163,7 @@ export default function BenPilot() {
     setError("");
     setConsent(false);
   }
+  if(mode==="live")return <Live/>;
   return (
     <section className="ben-room">
       <aside>

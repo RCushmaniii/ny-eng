@@ -9,11 +9,12 @@ const pilotMode = process.argv.includes("--ben-demo")
   : process.argv.includes("--ben-live")
     ? "live"
     : null;
+const localLive = pilotMode === "live" ? (await import("./pilot-env.mjs")).settings() : null;
 const pilot =
-  pilotMode && (await import("./ben.mjs")).createPilot({ ...process.env, EE_BEN_MODE: pilotMode });
+  pilotMode && (await import("./ben.mjs")).createPilot(localLive ?? { EE_BEN_MODE: pilotMode });
 const root = fileURLToPath(new URL(pilot ? "../dist-ben/" : "../dist/", import.meta.url));
 const service = createService(pilot ? {} : process.env);
-const port = Number(process.env.EE_PORT || 5182);
+const port = Number(process.env.EE_PORT || (localLive ? 5194 : 5182));
 const origin = pilot
   ? "http://127.0.0.1:" + port
   : process.env.EE_ORIGIN || "http://localhost:" + port;
@@ -34,13 +35,17 @@ createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'",
+    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none';" +
+      (localLive
+        ? " connect-src 'self' wss://api.simli.ai wss://*.simli.ai wss://*.livekit.cloud https://*.livekit.cloud https://*.simli.ai; worker-src 'self' blob:;"
+        : ""),
   );
   const json = (obj, status = 200) => {
     res.writeHead(status, { "Content-Type": "application/json" });
     res.end(JSON.stringify(obj));
   };
   try {
+    if (localLive && req.headers.host !== "127.0.0.1:" + port) return json({}, 403);
     const path = new URL(req.url, "http://localhost").pathname;
     if (path.startsWith("/api/")) {
       if (req.headers.origin && req.headers.origin !== origin) return json({}, 403);
@@ -69,7 +74,13 @@ createServer(async (req, res) => {
       }
       if (pilot && path === "/api/ben") {
         try {
-          return json(await pilot(actor, JSON.parse(body)));
+          const payload = JSON.parse(body);
+          if (localLive) {
+            if (!req.headers.cookie?.split("; ").includes("ben_local=" + localLive.EE_BEN_ACCESS))
+              return json({}, 403);
+            if (payload.action === "start") payload.access = localLive.EE_BEN_ACCESS;
+          }
+          return json(await pilot(actor, payload));
         } catch (error) {
           return json(
             {},
@@ -94,6 +105,11 @@ createServer(async (req, res) => {
     if (req.method !== "GET" || !file.startsWith(resolve(root) + sep) || !mime)
       return json({}, 404);
     const data = await readFile(file);
+    if (localLive && mime === "text/html")
+      res.setHeader(
+        "Set-Cookie",
+        "ben_local=" + localLive.EE_BEN_ACCESS + "; HttpOnly; SameSite=Strict; Path=/api/ben",
+      );
     res.setHeader("Content-Type", mime);
     if (path.startsWith("/assets/"))
       res.setHeader("Cache-Control", "public,max-age=31536000,immutable");

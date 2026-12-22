@@ -116,9 +116,8 @@ try {
   });
   await page.goto("http://127.0.0.1:5193/sample?ben");
   const start = page.getByRole("button", { name: "Start conversation" });
-  await page.getByLabel("Pilot code").fill("test-only");
-  assert(await start.isDisabled());
-  await page.getByLabel(/Send my edited/).check();
+  await page.getByText(/Starting sends/).waitFor();
+  await page.evaluate(() => document.documentElement.classList.add("quiet"));
   await start.click();
   await page.getByRole("button", { name: "Use mic" }).click();
   await page.waitForFunction(() => document.querySelector("textarea")?.value === "We still testing");

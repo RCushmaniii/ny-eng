@@ -10,6 +10,7 @@
   "scripts": {
     "ben:build": "npm run build -- --mode ben-pilot --outDir dist-ben --configLoader native",
     "ben:demo": "node --experimental-strip-types server/index.mjs --ben-demo",
+    "ben:live": "node --experimental-strip-types server/index.mjs --ben-live",
     "ben:test": "node --experimental-strip-types --test server/ben.test.mjs",
     "dev": "vite",
     "dev:phone": "vite --mode phone --host",
@@ -23,7 +24,8 @@
   },
   "dependencies": {
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "simli-client": "3.2.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
