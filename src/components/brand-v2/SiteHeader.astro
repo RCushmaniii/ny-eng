@@ -178,7 +178,7 @@ const quizFlow = /\/quiz\/(.+\/)?(question|results|report)\//.test(path);
       if (to && to !== button && !panel.contains(to)) set(false);
     });
     // Each belongs to one layout; do not leave it open behind the other.
-    window.matchMedia("(min-width: 1200px)").addEventListener("change", () => set(false));
+    window.matchMedia("(min-width: 1240px)").addEventListener("change", () => set(false));
   };
   disclose(header?.querySelector(".bk2-drop__btn"));
   disclose(header?.querySelector(".bk2-menu-btn"));

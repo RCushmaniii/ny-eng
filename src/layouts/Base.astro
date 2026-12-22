@@ -279,7 +279,7 @@ const otherLangHref = lang === "en" ? translationSlugEs : translationSlugEn;
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Preloaded so text does not shift. Pages not yet on Brand Kit 2.1 also use Noto Sans -->
+    <!-- Preloaded so text does not shift -->
     <link
       rel="preload"
       href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
@@ -287,18 +287,6 @@ const otherLangHref = lang === "en" ? translationSlugEs : translationSlugEn;
       type="font/woff2"
       crossorigin
     />
-    {
-      !brand &&
-        ["regular", "700"].map((weight) => (
-          <link
-            rel="preload"
-            href={`/fonts/noto-sans-v42-latin-${weight}.woff2`}
-            as="font"
-            type="font/woff2"
-            crossorigin
-          />
-        ))
-    }
 
     <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl} />
@@ -358,7 +346,7 @@ const otherLangHref = lang === "en" ? translationSlugEs : translationSlugEn;
     <meta name="twitter:image:alt" content={ogAlt} />
 
     <!-- Theme color for browser UI -->
-    <meta name="theme-color" content="#3557c1" />
+    <meta name="theme-color" content="#1749d3" />
 
     <!-- Icons & Sitemap -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />

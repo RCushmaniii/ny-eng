@@ -4,16 +4,16 @@
 
 .mc {
   --mc-surface: #ffffff;
-  --mc-ink: #0f172a;
-  --mc-ink-soft: #334155;
-  --mc-ink-faint: #64748b;
-  --mc-line: #e2e8f0;
-  --mc-accent: #4338ca;
-  --mc-accent-soft: #eef2ff;
-  --mc-good: #047857;
-  --mc-good-soft: #ecfdf5;
-  --mc-warn: #b45309;
-  --mc-warn-soft: #fffbeb;
+  --mc-ink: #101c38;
+  --mc-ink-soft: #33405a;
+  --mc-ink-faint: #5b6781;
+  --mc-line: #dbe3f4;
+  --mc-accent: #1239ad;
+  --mc-accent-soft: #eff4ff;
+  --mc-good: #0b7559;
+  --mc-good-soft: #eefaf6;
+  --mc-warn: #8a5a00;
+  --mc-warn-soft: #fff9ec;
   --mc-bad: #be123c;
   --mc-bad-soft: #fff1f2;
   --mc-radius: 14px;
@@ -108,7 +108,7 @@
   color: var(--mc-warn);
 }
 .mc .mc-takeaways {
-  background: #0f172a;
+  background: #101c38;
   margin-top: 44px;
 }
 .mc .mc-takeaways .mc-box-title {
@@ -119,7 +119,7 @@
   padding-left: 20px;
 }
 .mc .mc-takeaways li {
-  color: #cbd5e1;
+  color: #b9c6e3;
   margin-top: 8px;
 }
 .mc .mc-takeaways li b,
@@ -434,7 +434,7 @@
   border-radius: 10px;
 }
 .mc .mc-timer {
-  background: #0f172a;
+  background: #101c38;
   border-radius: 12px;
   padding: 16px 18px;
   display: grid;
@@ -446,12 +446,12 @@
   flex-wrap: wrap;
 }
 .mc .mc-time {
-  border: 1px solid #475569;
+  border: 1px solid #46536d;
   border-radius: 8px;
   padding: 5px 11px;
   font-size: 14px;
   font-weight: 600;
-  color: #e2e8f0;
+  color: #dbe3f4;
 }
 .mc .mc-clock {
   display: flex;
@@ -463,7 +463,7 @@
 .mc .mc-phase {
   font-size: 15px;
   font-weight: 600;
-  color: #a5b4fc;
+  color: #8fb0ff;
 }
 .mc .mc-count {
   font-size: 34px;
@@ -475,14 +475,14 @@
 .mc .mc-track {
   height: 6px;
   border-radius: 99px;
-  background: #334155;
+  background: #33405a;
   overflow: hidden;
 }
 .mc .mc-track > i {
   display: block;
   height: 100%;
   width: 0;
-  background: #818cf8;
+  background: #6390ff;
   transition: width 0.25s linear;
 }
 .mc .mc-btn {
@@ -494,12 +494,12 @@
   padding: 10px 22px;
   border-radius: 10px;
   border: 0;
-  background: #6366f1;
+  background: #356bff;
   color: #ffffff;
   cursor: pointer;
 }
 .mc .mc-btn:hover {
-  background: #818cf8;
+  background: #6390ff;
 }
 .mc .mc-check {
   list-style: none;

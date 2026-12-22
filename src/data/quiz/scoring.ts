@@ -178,7 +178,7 @@ export function getScoreTier(score: number): ScoreTier {
 export const SCORE_TIER_INFO = {
   "Executive Presence": {
     range: "70-100",
-    color: "#10b981", // Green
+    color: "#119b76", // Green
     icon: "✅",
     headline: "You Have Executive Presence",
     summary:
@@ -191,7 +191,7 @@ export const SCORE_TIER_INFO = {
   },
   "Passive Proficiency": {
     range: "40-69",
-    color: "#f59e0b", // Orange
+    color: "#f5a623", // Orange
     icon: "⚠️",
     headline: "The Invisible Ceiling",
     summary:
@@ -204,7 +204,7 @@ export const SCORE_TIER_INFO = {
   },
   "Credibility Gap": {
     range: "0-39",
-    color: "#ef4444", // Red
+    color: "#d8432f", // Red
     icon: "🚫",
     headline: "English Gaps Are Limiting Your Growth",
     summary:
@@ -302,9 +302,9 @@ function createGapAnalysis(
  * @returns Hex color code
  */
 export function getScoreColor(score: number): string {
-  if (score >= 70) return "#10b981"; // Green
-  if (score >= 40) return "#f59e0b"; // Orange
-  return "#ef4444"; // Red
+  if (score >= 70) return "#119b76"; // Green
+  if (score >= 40) return "#f5a623"; // Orange
+  return "#d8432f"; // Red
 }
 
 /**

@@ -39,6 +39,9 @@
   src: url("/fonts/bruno-ace-sc-v5-latin-regular.woff2") format("woff2");
 }
 
+/* "Plus Jakarta Sans" is declared in brand-v2/foundations.css. Noto Sans stays as the fallback for
+   characters it lacks (phonetic symbols); the browser fetches it only on a page that has one. */
+
 /* Tailwind directives */
 @tailwind base;
 @tailwind components;
@@ -52,15 +55,15 @@
 }
 
 /* Force button styling to work correctly */
-button[class*="bg-[#3557c1]"],
-a[class*="bg-[#3557c1]"] {
-  background-color: #3557c1 !important;
+button[class*="bg-[#1749d3]"],
+a[class*="bg-[#1749d3]"] {
+  background-color: #1749d3 !important;
   color: #ffffff !important;
 }
 
-button[class*="bg-[#3557c1]"]:hover,
-a[class*="bg-[#3557c1]"]:hover {
-  background-color: #4b6ed4 !important;
+button[class*="bg-[#1749d3]"]:hover,
+a[class*="bg-[#1749d3]"]:hover {
+  background-color: #1239ad !important;
   color: #ffffff !important;
 }
 
@@ -102,37 +105,37 @@ section[class*="bg-background-dark"] li {
 }
 
 :root {
-  --font-base: NotoSansKR, sans-serif;
-  --font-display: BrunoAceSC, display;
-  --font-bruno-ace: BrunoAceSC, sans-serif;
-  --font-noto-sans-kr: NotoSansKR, sans-serif;
-  --font-logo: BrunoAceSC, sans-serif;
-  --font-headline: NotoSansKR, sans-serif;
+  --font-base: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif;
+  --font-bruno-ace: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif;
+  --font-noto-sans-kr: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif;
+  --font-logo: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #3557c1;
-  --color-primary-light: #4b6ed4;
-  --color-primary-dark: #1a3c8c;
-  --color-secondary: #cc9900;
-  --color-secondary-light: #e6b800;
-  --color-secondary-dark: #997300;
-  --color-accent: #1e3c8c;
+  --color-primary: #1749d3;
+  --color-primary-light: #1239ad;
+  --color-primary-dark: #1239ad;
+  --color-secondary: #a56800;
+  --color-secondary-light: #f5a623;
+  --color-secondary-dark: #8a5a00;
+  --color-accent: #1239ad;
 
-  --color-text: #1f2937;
-  --color-text-offset: #4b5563;
-  --color-background: #f8f9ff;
-  --color-background-light: #eef1ff;
-  --color-background-dark: #1a1f3c;
-  --color-border: #e5e7eb;
+  --color-text: #33405a;
+  --color-text-offset: #46536d;
+  --color-background: #f6f8fd;
+  --color-background-light: #eff4ff;
+  --color-background-dark: #101c38;
+  --color-border: #dbe3f4;
 
-  --color-headline: #1a1f3c;
-  --color-headline-light: #1a1f3c;
+  --color-headline: #101c38;
+  --color-headline-light: #101c38;
   --color-headline-dark: #ffffff;
-  --color-body-base: #1a1f3c;
-  --color-body-light: #1a1f3c;
+  --color-body-base: #33405a;
+  --color-body-light: #33405a;
   --color-body-dark: #ffffff;
-  --color-eyebrow: #1e3c8c;
-  --color-eyebrow-light: #1e3c8c;
-  --color-eyebrow-dark: #e6b800;
+  --color-eyebrow: #1239ad;
+  --color-eyebrow-light: #1239ad;
+  --color-eyebrow-dark: #f5a623;
 
   --color-input: var(--color-background-light);
   --color-input-light: var(--color-background-light);
@@ -147,7 +150,7 @@ section[class*="bg-background-dark"] li {
   --color-nav-text-current: var(--color-primary);
   --color-nav-submenu-bg: var(--color-background-light);
   --color-nav-mobile-text: #ffffff;
-  --color-nav-mobile-text-hover: #e6b800;
+  --color-nav-mobile-text-hover: #f5a623;
   --color-nav-mobile-text-active: #ffffff;
   --color-nav-mobile-text-current: #ffffff;
 
@@ -163,16 +166,16 @@ section[class*="bg-background-dark"] li {
   --text-4xl: 2.25rem;
   --text-5xl: 3rem;
 
-  --text-h1: clamp(2rem, 5vw + 1rem, 4rem);
-  --text-h2: clamp(1.5rem, 4vw + 0.5rem, 2.5rem);
-  --text-h3: clamp(1.25rem, 3vw + 0.25rem, 2rem);
-  --text-h4: clamp(1rem, 2vw + 0.125rem, 1.5rem);
+  --text-h1: clamp(2.125rem, 1.55rem + 2.45vw, 3.5rem);
+  --text-h2: clamp(1.75rem, 1.42rem + 1.4vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.17rem + 0.35vw, 1.5rem);
+  --text-h4: 1.125rem;
   --text-h5: clamp(0.875rem, 1.5vw + 0.0625rem, 1.25rem);
   --text-h6: clamp(0.75rem, 1.2vw + 0.03125rem, 1rem);
 
-  --text-article-h1: clamp(2rem, 5vw + 1rem, 4rem);
-  --text-article-h2: clamp(1.5rem, 4vw + 0.5rem, 2.25rem);
-  --text-article-h3: clamp(1.25rem, 3vw + 0.25rem, 1.75rem);
+  --text-article-h1: clamp(2.125rem, 1.55rem + 2.45vw, 3.25rem);
+  --text-article-h2: clamp(1.6rem, 1.42rem + 0.9vw, 2.1rem);
+  --text-article-h3: clamp(1.25rem, 1.17rem + 0.35vw, 1.5rem);
   --text-article-h4: clamp(1rem, 2vw + 0.125rem, 1.35rem);
   --text-article-h5: clamp(0.875rem, 1.5vw + 0.0625rem, 1.15rem);
   --text-article-h6: clamp(0.75rem, 1.2vw + 0.03125rem, 0.9rem);
@@ -182,12 +185,12 @@ section[class*="bg-background-dark"] li {
   --text-large: clamp(1.25rem, 3vw + 0.25rem, 1.5rem);
   --text-xlarge: clamp(2rem, 5vw + 1rem, 4rem);
 
-  --spacing-small: clamp(2rem, 10vw + 1rem, 6rem);
-  --spacing-base: clamp(4rem, 10vw + 1rem, 8rem);
-  --spacing-large: clamp(6rem, 10vw + 1rem, 10rem);
+  --spacing-small: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --spacing-base: clamp(3.5rem, 2.2rem + 5.5vw, 7rem);
+  --spacing-large: clamp(6rem, 5rem + 3vw, 8rem);
 
   --container-small: 1000px;
-  --container-base: 1400px;
+  --container-base: 1240px;
 
   --border-radius-small: 0.5rem;
   --border-radius-base: 1rem;
@@ -222,18 +225,18 @@ section[class*="bg-background-dark"] li {
   --z-toast: 1070;
   --z-tooltip: 1080;
 
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-  --color-info: #3b82f6;
-  --color-primary-active: #254191;
+  --color-success: #119b76;
+  --color-warning: #f5a623;
+  --color-danger: #d8432f;
+  --color-info: #356bff;
+  --color-primary-active: #1239ad;
   --color-secondary-active: #22d3ee;
-  --color-accent-active: #d97706;
+  --color-accent-active: #a56800;
 }
 
 @layer base {
   html {
-    font-family: NotoSansKR, ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif;
     scroll-behavior: smooth;
   }
 
@@ -241,7 +244,7 @@ section[class*="bg-background-dark"] li {
     background-color: var(--color-background);
     font-size: var(--text-base);
     font-weight: 400;
-    font-family: NotoSansKR, ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif;
   }
 
   /* Ensure form elements use the correct font */
@@ -250,13 +253,13 @@ section[class*="bg-background-dark"] li {
   input,
   textarea,
   button {
-    font-family: NotoSansKR, ui-sans-serif, system-ui, sans-serif !important;
+    font-family: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif !important;
   }
 
   /* Force font on select dropdown options */
   select#industry-filter,
   select#industry-filter option {
-    font-family: NotoSansKR, ui-sans-serif, system-ui, sans-serif !important;
+    font-family: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -265,7 +268,7 @@ section[class*="bg-background-dark"] li {
   @media (max-width: 768px) {
     select,
     select option {
-      font-family: NotoSansKR, ui-sans-serif, system-ui, sans-serif !important;
+      font-family: "Plus Jakarta Sans", NotoSansKR, ui-sans-serif, system-ui, sans-serif !important;
       font-size: 16px !important;
     }
   }
@@ -288,25 +291,25 @@ section[class*="bg-background-dark"] li {
   }
 
   [data-theme="zeus"] {
-    --color-primary: #3557c1;
-    --color-primary-light: #4b6ed4;
-    --color-primary-dark: #1a3c8c;
-    --color-secondary: #cc9900;
-    --color-secondary-light: #e6b800;
-    --color-secondary-dark: #997300;
-    --color-accent: #1e3c8c;
-    --color-background: #f8f9ff;
-    --color-background-light: #eef1ff;
-    --color-background-dark: #1a1f3c;
-    --color-headline: #1a1f3c;
-    --color-headline-light: #1a1f3c;
+    --color-primary: #1749d3;
+    --color-primary-light: #1239ad;
+    --color-primary-dark: #1239ad;
+    --color-secondary: #a56800;
+    --color-secondary-light: #f5a623;
+    --color-secondary-dark: #8a5a00;
+    --color-accent: #1239ad;
+    --color-background: #f6f8fd;
+    --color-background-light: #eff4ff;
+    --color-background-dark: #101c38;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #1a1f3c;
-    --color-body-light: #1a1f3c;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
-    --color-eyebrow: #1e3c8c;
-    --color-eyebrow-light: #1e3c8c;
-    --color-eyebrow-dark: #e6b800;
+    --color-eyebrow: #1239ad;
+    --color-eyebrow-light: #1239ad;
+    --color-eyebrow-dark: #f5a623;
     --color-input: var(--color-background-light);
     --color-input-light: var(--color-background-light);
     --color-input-dark: var(--color-background-dark);
@@ -319,7 +322,7 @@ section[class*="bg-background-dark"] li {
     --color-nav-text-current: var(--color-primary);
     --color-nav-submenu-bg: var(--color-background-light);
     --color-nav-mobile-text: #ffffff;
-    --color-nav-mobile-text-hover: #e6b800;
+    --color-nav-mobile-text-hover: #f5a623;
     --color-nav-mobile-text-active: #ffffff;
     --color-nav-mobile-text-current: #ffffff;
     --color-header-logo: var(--color-primary);
@@ -337,11 +340,11 @@ section[class*="bg-background-dark"] li {
     --color-background: #f0f8ff;
     --color-background-light: #e0f4ff;
     --color-background-dark: #001e2b;
-    --color-headline: #001e2b;
-    --color-headline-light: #001e2b;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #001e2b;
-    --color-body-light: #001e2b;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
     --color-eyebrow: #003d66;
     --color-eyebrow-light: #003d66;
@@ -372,11 +375,11 @@ section[class*="bg-background-dark"] li {
     --color-background: #ffffff;
     --color-background-light: #f5f5f5;
     --color-background-dark: #1a1a1a;
-    --color-headline: #1a1a1a;
-    --color-headline-light: #1a1a1a;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #333333;
-    --color-body-light: #333333;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
     --color-eyebrow: #9933cc;
     --color-eyebrow-light: #9933cc;
@@ -407,11 +410,11 @@ section[class*="bg-background-dark"] li {
     --color-background: #fff8f0;
     --color-background-light: #fff0e0;
     --color-background-dark: #332200;
-    --color-headline: #332200;
-    --color-headline-light: #332200;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #332200;
-    --color-body-light: #332200;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
     --color-eyebrow: #cc3600;
     --color-eyebrow-light: #cc3600;
@@ -442,11 +445,11 @@ section[class*="bg-background-dark"] li {
     --color-background: #f5f5f5;
     --color-background-light: #ffffff;
     --color-background-dark: #333333;
-    --color-headline: #333333;
-    --color-headline-light: #333333;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #333333;
-    --color-body-light: #333333;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
     --color-eyebrow: #248f54;
     --color-eyebrow-light: #248f54;
@@ -477,11 +480,11 @@ section[class*="bg-background-dark"] li {
     --color-background: #0a0a0a;
     --color-background-light: #1a1a1a;
     --color-background-dark: #000000;
-    --color-headline: #ffffff;
-    --color-headline-light: #ffffff;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #ffffff;
-    --color-body-light: #ffffff;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
     --color-eyebrow: #ff4d4d;
     --color-eyebrow-light: #ff4d4d;
@@ -510,21 +513,21 @@ section[class*="bg-background-dark"] li {
     --color-primary-light: #808000;
     --color-primary-dark: #4d4d00;
     --color-secondary: #b38600;
-    --color-secondary-light: #cc9900;
+    --color-secondary-light: #a56800;
     --color-secondary-dark: #806100;
     --color-accent: #806100;
     --color-background: #fdfbf6;
     --color-background-light: #f5f0e1;
     --color-background-dark: #2d2d1a;
-    --color-headline: #2d2d1a;
-    --color-headline-light: #2d2d1a;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #2d2d1a;
-    --color-body-light: #2d2d1a;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
     --color-eyebrow: #4d4d00;
     --color-eyebrow-light: #4d4d00;
-    --color-eyebrow-dark: #cc9900;
+    --color-eyebrow-dark: #a56800;
     --color-input: var(--color-background-light);
     --color-input-light: var(--color-background-light);
     --color-input-dark: var(--color-background-dark);
@@ -555,11 +558,11 @@ section[class*="bg-background-dark"] li {
     --color-background: #f8faff;
     --color-background-light: #f0f4fa;
     --color-background-dark: #1a2333;
-    --color-headline: #1a2333;
-    --color-headline-light: #1a2333;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #1a2333;
-    --color-body-light: #1a2333;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
     --color-eyebrow: #264d73;
     --color-eyebrow-light: #264d73;
@@ -590,11 +593,11 @@ section[class*="bg-background-dark"] li {
     --color-background: #fff0ff;
     --color-background-light: #ffe6ff;
     --color-background-dark: #330033;
-    --color-headline: #330033;
-    --color-headline-light: #330033;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #330033;
-    --color-body-light: #330033;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
     --color-eyebrow: #660066;
     --color-eyebrow-light: #660066;
@@ -625,11 +628,11 @@ section[class*="bg-background-dark"] li {
     --color-background: #f8f7f2;
     --color-background-light: #f0efe5;
     --color-background-dark: #2b2b1a;
-    --color-headline: #2b2b1a;
-    --color-headline-light: #2b2b1a;
+    --color-headline: #101c38;
+    --color-headline-light: #101c38;
     --color-headline-dark: #ffffff;
-    --color-body-base: #2b2b1a;
-    --color-body-light: #2b2b1a;
+    --color-body-base: #33405a;
+    --color-body-light: #33405a;
     --color-body-dark: #ffffff;
     --color-eyebrow: #445624;
     --color-eyebrow-light: #445624;
@@ -991,4 +994,36 @@ pre[class*="language-"] {
   .quirk-table td:nth-child(4) {
     grid-column: 2 / -1;
   }
+}
+
+/* ── Brand Kit 2.1 on pages that are not inside `.bk2` ─────────────────────── */
+main :is(h1, h2) {
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+main :is(h1, h2):not([class*="font-"]) {
+  font-weight: 800;
+}
+/* Links that look like buttons, written out by hand on each page. */
+main a:is([class*="bg-amber-"], [class*="bg-primary"], [class*="bg-indigo-6"], [class*="bg-blue-6"], [class*="bg-[#25D366]"])[class*="px-"][class*="py-"] {
+  border-radius: 999px;
+}
+/* White on gold cannot be read: gold carries navy text. */
+main :is(a, button)[class*="bg-amber-"].text-white:not([class*="bg-amber-6"], [class*="bg-amber-7"]) {
+  color: #101c38 !important;
+}
+/* src/components/ui/Button.astro: blue on light surfaces, gold on dark ones. */
+.brand-btn {
+  background: #1749d3;
+  color: #fff !important;
+}
+.brand-btn:hover {
+  background: #1239ad;
+}
+:is([class*="bg-slate-9"], [class*="bg-slate-8"], [class*="from-slate-9"], [class*="bg-background-dark"], [class*="bg-primary"], .bg-black, .on-dark) .brand-btn {
+  background: #f5a623;
+  color: #101c38 !important;
+}
+:is([class*="bg-slate-9"], [class*="bg-slate-8"], [class*="from-slate-9"], [class*="bg-background-dark"], [class*="bg-primary"], .bg-black, .on-dark) .brand-btn:hover {
+  background: #ffb93d;
 }

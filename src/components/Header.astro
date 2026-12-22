@@ -546,7 +546,7 @@ const isCurrentPage = (link: string | undefined) => {
         innerElement.style.backgroundColor = "#ffffff";
         innerElement.style.boxShadow =
           "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)";
-        innerElement.style.borderColor = "#e5e7eb";
+        innerElement.style.borderColor = "#dbe3f4";
 
         if (logoForDark && logoForWhite) {
           logoForDark.classList.add("hidden");
@@ -555,16 +555,16 @@ const isCurrentPage = (link: string | undefined) => {
 
         navLinks.forEach((link) => {
           if (link instanceof HTMLElement) {
-            link.style.setProperty("color", "#374151", "important");
+            link.style.setProperty("color", "#33405a", "important");
           }
         });
 
         if (mobileMenuBtn instanceof HTMLElement) {
-          mobileMenuBtn.style.setProperty("color", "#374151", "important");
+          mobileMenuBtn.style.setProperty("color", "#33405a", "important");
         }
 
         if (langSwitcher instanceof HTMLElement) {
-          langSwitcher.style.setProperty("color", "#64748b", "important");
+          langSwitcher.style.setProperty("color", "#5b6781", "important");
         }
 
         // Desktop lang switcher: restore solid style
@@ -654,7 +654,7 @@ const isCurrentPage = (link: string | undefined) => {
   }
 
   .header-transparent .nav-link:hover {
-    color: #ffc107 !important;
+    color: #f5a623 !important;
   }
 
   /* Mobile menu button and lang switcher on transparent header */

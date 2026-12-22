@@ -7,7 +7,8 @@ export const bookingCta = {
   es: {
     href: "/es/reservar/",
     long: "Agenda tu llamada sin costo",
-    short: "Agenda tu llamada sin costo",
+    // The header button. Spanish menu labels are long and leave no room for "sin costo".
+    short: "Agenda tu llamada",
   },
 } as const;
 

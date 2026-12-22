@@ -43,6 +43,9 @@
 body:has(main .sticky.top-0) .bk2-head {
   position: relative;
 }
+body:has(main .sticky.top-0) .bk2-under-head {
+  margin-top: 0;
+}
 /* Pages not yet on Brand Kit 2.1 were built for a header floating over them: they leave room for it
    at the top, or run a dark band behind it. */
 .bk2-under-head {
@@ -243,8 +246,8 @@ body:has(main .sticky.top-0) .bk2-head {
     display: inline-flex;
   }
 }
-/* The Spanish button is long: the full menu needs this much room in Spanish. */
-@media (min-width: 1200px) {
+/* The Spanish labels are long: below this width the menu button is easier to read. */
+@media (min-width: 1240px) {
   .bk2-under-head {
     margin-top: -4.5rem;
   }
@@ -256,7 +259,7 @@ body:has(main .sticky.top-0) .bk2-head {
   }
   .bk2-head__nav {
     display: flex;
-    gap: clamp(0.9rem, 1.8vw, 1.75rem);
+    gap: clamp(1rem, 1.6vw, 1.5rem);
   }
   .bk2 .bk2-menu-btn {
     display: none;

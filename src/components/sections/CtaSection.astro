@@ -20,9 +20,9 @@ export interface Props {
 const { content } = Astro.props;
 ---
 
-<section id="cta" class="bg-[#0A192F] text-white relative overflow-hidden">
+<section id="cta" class="bg-[#101c38] text-white relative overflow-hidden">
   <!-- Subtle background pattern -->
-  <div class="absolute inset-0 bg-gradient-to-br from-[#0A192F] via-[#192233] to-[#0A192F] opacity-70"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-[#101c38] via-[#1a2a52] to-[#101c38] opacity-70"></div>
   
   <div class="container mx-auto px-6 py-20 lg:py-24 relative z-10">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -67,7 +67,7 @@ const { content } = Astro.props;
       </div>
 
       <!-- Right Side: The Assurance -->
-      <div class="bg-[#192233]/60 backdrop-blur-sm p-8 rounded-xl border border-blue-700/30 shadow-2xl">
+      <div class="bg-[#1a2a52]/60 backdrop-blur-sm p-8 rounded-xl border border-blue-700/30 shadow-2xl">
         <h3 class="text-xl font-bold mb-6 text-blue-100">{content.whatToExpectTitle}</h3>
         <ul class="space-y-4">
           {content.whatToExpectList.map((item) => (
