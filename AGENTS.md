@@ -121,7 +121,7 @@ src/
 ├── data/               # TypeScript data files
 │   ├── services.ts     # Service definitions
 │   ├── quiz/           # Quiz config, scoring, questions
-│   ├── header/         # Navigation (en.ts, es.ts)
+│   ├── brandChrome.ts  # Menu, header button, closing section text (both languages)
 │   └── footer/         # Footer links
 ├── content/            # Astro content collections
 │   ├── blog/en/        # English blog posts (markdown)
@@ -160,8 +160,24 @@ keep their look. Homepage copy: `src/data/homepage.ts` and `homepage-faqs.ts`.
 
 Every page uses `Base.astro` layout which handles:
 - HTML head (meta, OG tags, hreflang)
-- Header and Footer components
+- Header, closing section and footer (`src/components/brand-v2/`), on every page
 - JSON-LD structured data
+
+### Brand Kit 2.1 lives in shared parts
+
+One edit changes every page, so change the shared part and never restyle a page by hand.
+
+- **Menu, header button, closing text:** `src/data/brandChrome.ts`. Header, closing band and footer:
+  `src/components/brand-v2/`. The full menu starts at 1240px because the Spanish labels need it.
+- **Colors, type, corners:** `src/styles/brand-v2/palette.mjs` redefines Tailwind's own color names
+  (`slate`, `indigo`, `amber`), so ordinary classes are on brand. Its anchors match
+  `src/styles/brand-v2/foundations.css`: change both together.
+- **Coaching and corporate sections** (hero, challenge, steps, client story, closing offer,
+  questions): `src/components/sections/` with `src/styles/brand-v2/sections.css`.
+- **`Base` props:** `focused` (booking: short header, no footer menu), `hideNav` (quiz questions: logo
+  only), `hideCta` (the page has its own closing offer), `belowHeader` (the page starts below the
+  header; other pages slide under it and leave room at the top).
+- **The free first call has one name:** "Book your free 30-minute call" / "Agenda tu llamada sin costo".
 
 ### Interactive Components
 

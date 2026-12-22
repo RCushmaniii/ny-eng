@@ -227,7 +227,7 @@ section[class*="bg-background-dark"] li {
 
   --color-success: #119b76;
   --color-warning: #f5a623;
-  --color-danger: #d8432f;
+  --color-danger: #c93724;
   --color-info: #3064f5;
   --color-primary-active: #1239ad;
   --color-secondary-active: #22d3ee;
@@ -1032,7 +1032,7 @@ main .bg-amber-500.text-white:hover {
 }
 
 /* A card that is one big link: its text reads as text, not as a link. */
-:where(main a:has(p)) {
+main a:has(p):not([class*="text-"]) {
   color: #33405a;
 }
 
@@ -1043,9 +1043,19 @@ main .bg-amber-500.text-white:hover {
 :is(.text-amber-400, .text-amber-500):where(main p, main span, main li, main div, main a):where(:not(:is([class*="bg-slate-9"], [class*="bg-gray-9"], [class*="bg-slate-8"], [class*="bg-gray-8"], [class*="from-slate-9"], [class*="from-gray-9"], [class*="from-slate-8"], [class*="bg-black"], [class*="bg-indigo-9"], [class*="from-indigo-9"], [class*="bg-blue-9"], [class*="from-blue-9"], [class*="from-indigo-6"], [class*="from-emerald-9"], [class*="from-violet-9"]) *)) {
   color: #996000;
 }
-main :is(.bg-gray-900, .bg-slate-900) .text-primary:where(:not(.bg-white *)) {
+main :is(.bg-gray-900, .bg-slate-900) .text-primary:where(:not(:is(.bg-gray-900, .bg-slate-900, .bg-gray-800) .bg-white *)) {
   color: #ffb93d;
 }
-main :is(.bg-gray-800, .bg-slate-800, .bg-gray-900, .bg-slate-900) :is(.text-gray-500, .text-slate-500):where(:not(.bg-white *)) {
+main :is(.bg-gray-800, .bg-slate-800, .bg-gray-900, .bg-slate-900) :is(.text-gray-500, .text-slate-500):where(:not(:is(.bg-gray-900, .bg-slate-900, .bg-gray-800) .bg-white *)) {
   color: #b9c6e3;
+}
+
+/* A wide table in an article scrolls inside itself on a phone. */
+@media (max-width: 639px) {
+  main article table,
+  main .prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }

@@ -13,7 +13,7 @@ const {
   sections,
   showCta = true,
   ctaHeading = "Ready to turn fluency into influence?",
-  ctaButtonText = "Book Your Free Discovery Call",
+  ctaButtonText = "Book your free 30-minute call",
   ctaButtonLink = "/en/book/",
 } = Astro.props;
 ---
@@ -238,7 +238,7 @@ const {
   .cta-section {
     margin-top: 3rem;
     padding: 3rem 2rem;
-    background: linear-gradient(135deg, #0f2f8c 0%, #3064f5 100%);
+    background: #101c38;
     border-radius: 16px;
     text-align: center;
   }
@@ -252,20 +252,17 @@ const {
 
   .cta-button {
     display: inline-block;
-    padding: 1rem 2rem;
-    background: linear-gradient(135deg, #f5a623 0%, #996000 100%);
-    color: white;
-    font-size: 1.125rem;
-    font-weight: 600;
-    border-radius: 8px;
+    padding: 0.9rem 1.75rem;
+    background: #f5a623;
+    color: #101c38;
+    font-weight: 700;
+    border-radius: 999px;
     text-decoration: none;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    transition: background-color 0.2s ease;
   }
 
   .cta-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+    background: #ffb93d;
   }
 
   @media (max-width: 768px) {
