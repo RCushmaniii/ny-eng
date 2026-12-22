@@ -57,12 +57,12 @@ const validCategories = postCategories.filter((categoryName: string) => {
 
 <a
   href={`/${lang}/blog/${cleanSlug}/`}
-  class="group flex flex-col h-full overflow-hidden bg-white rounded-lg border border-black transition-all duration-300 hover:border-primary"
+  class="group flex flex-col h-full overflow-hidden bg-white rounded-lg border border-slate-200 transition-all duration-300 hover:border-primary"
   data-aos="fade-up"
   data-aos-delay={index * 100}
 >
   <div
-    class="relative aspect-[16/9] overflow-hidden border-black border-b group-hover:border-primary transition-colors duration-300"
+    class="relative aspect-[16/9] overflow-hidden border-slate-200 border-b group-hover:border-primary transition-colors duration-300"
   >
     {
       featuredImage && typeof featuredImage === "object" ? (
@@ -105,13 +105,13 @@ const validCategories = postCategories.filter((categoryName: string) => {
     </h2>
 
     <p
-      class="mt-2 mb-16 text-body-base line-clamp-4 flex-grow text-small group-hover:text-gray-700 transition-colors duration-300"
+      class="mt-2 mb-4 text-body-base line-clamp-4 flex-grow text-small group-hover:text-gray-700 transition-colors duration-300"
     >
       {excerpt ?? "Read more..."}
     </p>
 
     <!-- Reading time + audience at the bottom -->
-    <div class="absolute bottom-6 left-4 right-4">
+    <div class="mt-auto">
       {(readingTime || audience) ? (
         <p class="text-sm text-gray-500 dark:text-gray-400">
           {readingTime}{readingTime && audience ? " · " : ""}{audience}

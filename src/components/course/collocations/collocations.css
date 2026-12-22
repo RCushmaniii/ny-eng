@@ -387,7 +387,7 @@
   background: var(--cx-good);
 }
 .colx .item.weak .head::before {
-  background: #a56800;
+  background: #996000;
 }
 .colx .chev {
   position: absolute;

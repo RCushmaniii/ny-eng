@@ -80,7 +80,7 @@ const heroContent = {
   description={seoDescription}
   customHreflangs={customHreflangs}
 >
-  <main>
+  <div>
     <InnerHero content={heroContent} />
     <BlogList
       posts={allEnglishPosts}
@@ -88,5 +88,5 @@ const heroContent = {
       currentCategorySlug={categoryData.slug}
       lang="en"
     />
-  </main>
+  </div>
 </Base>

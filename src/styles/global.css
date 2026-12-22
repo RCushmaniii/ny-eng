@@ -115,7 +115,7 @@ section[class*="bg-background-dark"] li {
   --color-primary: #1749d3;
   --color-primary-light: #1239ad;
   --color-primary-dark: #1239ad;
-  --color-secondary: #a56800;
+  --color-secondary: #996000;
   --color-secondary-light: #f5a623;
   --color-secondary-dark: #8a5a00;
   --color-accent: #1239ad;
@@ -228,10 +228,10 @@ section[class*="bg-background-dark"] li {
   --color-success: #119b76;
   --color-warning: #f5a623;
   --color-danger: #d8432f;
-  --color-info: #356bff;
+  --color-info: #3064f5;
   --color-primary-active: #1239ad;
   --color-secondary-active: #22d3ee;
-  --color-accent-active: #a56800;
+  --color-accent-active: #996000;
 }
 
 @layer base {
@@ -294,7 +294,7 @@ section[class*="bg-background-dark"] li {
     --color-primary: #1749d3;
     --color-primary-light: #1239ad;
     --color-primary-dark: #1239ad;
-    --color-secondary: #a56800;
+    --color-secondary: #996000;
     --color-secondary-light: #f5a623;
     --color-secondary-dark: #8a5a00;
     --color-accent: #1239ad;
@@ -513,7 +513,7 @@ section[class*="bg-background-dark"] li {
     --color-primary-light: #808000;
     --color-primary-dark: #4d4d00;
     --color-secondary: #b38600;
-    --color-secondary-light: #a56800;
+    --color-secondary-light: #996000;
     --color-secondary-dark: #806100;
     --color-accent: #806100;
     --color-background: #fdfbf6;
@@ -527,7 +527,7 @@ section[class*="bg-background-dark"] li {
     --color-body-dark: #ffffff;
     --color-eyebrow: #4d4d00;
     --color-eyebrow-light: #4d4d00;
-    --color-eyebrow-dark: #a56800;
+    --color-eyebrow-dark: #996000;
     --color-input: var(--color-background-light);
     --color-input-light: var(--color-background-light);
     --color-input-dark: var(--color-background-dark);
@@ -1009,8 +1009,11 @@ main a:is([class*="bg-amber-"], [class*="bg-primary"], [class*="bg-indigo-6"], [
   border-radius: 999px;
 }
 /* White on gold cannot be read: gold carries navy text. */
-main :is(a, button)[class*="bg-amber-"].text-white:not([class*="bg-amber-6"], [class*="bg-amber-7"]) {
+main .text-white:is(.bg-amber-400, .bg-amber-500) {
   color: #101c38 !important;
+}
+main .bg-amber-500.text-white:hover {
+  background-color: #ffb93d;
 }
 /* src/components/ui/Button.astro: blue on light surfaces, gold on dark ones. */
 .brand-btn {
@@ -1026,4 +1029,23 @@ main :is(a, button)[class*="bg-amber-"].text-white:not([class*="bg-amber-6"], [c
 }
 :is([class*="bg-slate-9"], [class*="bg-slate-8"], [class*="from-slate-9"], [class*="bg-background-dark"], [class*="bg-primary"], .bg-black, .on-dark) .brand-btn:hover {
   background: #ffb93d;
+}
+
+/* A card that is one big link: its text reads as text, not as a link. */
+:where(main a:has(p)) {
+  color: #33405a;
+}
+
+/* The mid grey and the bright gold are for dark surfaces; on light ones they turn dark enough to read. */
+:is(.text-slate-400, .text-gray-400):where(main *):where(:not(:is([class*="bg-slate-9"], [class*="bg-gray-9"], [class*="bg-slate-8"], [class*="bg-gray-8"], [class*="from-slate-9"], [class*="from-gray-9"], [class*="from-slate-8"], [class*="bg-black"], [class*="bg-indigo-9"], [class*="from-indigo-9"], [class*="bg-blue-9"], [class*="from-blue-9"], [class*="from-indigo-6"], [class*="from-emerald-9"], [class*="from-violet-9"]) *)) {
+  color: #5b6781;
+}
+:is(.text-amber-400, .text-amber-500):where(main p, main span, main li, main div, main a):where(:not(:is([class*="bg-slate-9"], [class*="bg-gray-9"], [class*="bg-slate-8"], [class*="bg-gray-8"], [class*="from-slate-9"], [class*="from-gray-9"], [class*="from-slate-8"], [class*="bg-black"], [class*="bg-indigo-9"], [class*="from-indigo-9"], [class*="bg-blue-9"], [class*="from-blue-9"], [class*="from-indigo-6"], [class*="from-emerald-9"], [class*="from-violet-9"]) *)) {
+  color: #996000;
+}
+main :is(.bg-gray-900, .bg-slate-900) .text-primary:where(:not(.bg-white *)) {
+  color: #ffb93d;
+}
+main :is(.bg-gray-800, .bg-slate-800, .bg-gray-900, .bg-slate-900) :is(.text-gray-500, .text-slate-500):where(:not(.bg-white *)) {
+  color: #b9c6e3;
 }

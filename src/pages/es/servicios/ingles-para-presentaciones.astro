@@ -94,10 +94,10 @@ const ctaContent = {
   eyebrow: "",
   title: "Ya lideras. Ahora suena así — en inglés.",
   description:
-    "Reserva una sesión estratégica privada. 30 minutos: identificaré las brechas entre tu inglés y el impacto que tu próxima presentación exige.",
-  buttonText: "Reservar Mi Sesión Estratégica",
+    "Agenda tu llamada de 30 minutos sin costo: identificaré las brechas entre tu inglés y el impacto que tu próxima presentación exige.",
+  buttonText: "Agenda tu llamada sin costo",
   buttonLink: "/es/reservar/",
-  whatToExpectTitle: "En Tu Sesión Gratuita, Haremos:",
+  whatToExpectTitle: "En tu llamada de 30 minutos sin costo vamos a:",
   whatToExpectList: [
     "Evaluar cómo tu inglés impacta tu entrega bajo presión",
     "Identificar los momentos específicos donde tu confianza baja",
@@ -109,6 +109,7 @@ const faqs = serviceFaqs["high-stakes-english"]?.es || [];
 ---
 
 <Base
+  hideCta={true}
   title={title}
   description={seoDescription}
   lang="es"
