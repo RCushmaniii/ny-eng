@@ -15,6 +15,7 @@ export const prerender = true;
  */
 
 import Base from "@layouts/Base.astro";
+import InnerHero from "@components/sections/InnerHero.astro";
 import CtaSection from "@components/sections/CtaSection.astro";
 import LeadMagnetForm from "@components/sections/LeadMagnetForm.astro";
 import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
@@ -76,21 +77,14 @@ const ctaContent = {
   />
 
   <!-- Hero -->
-  <section class="bg-slate-900 text-white pt-36 pb-20 px-8">
-    <div class="site-container--small mx-auto max-w-3xl text-center">
-      <p class="text-sm font-semibold uppercase tracking-wide mb-4 opacity-80">
-        Capacitación de inglés empresarial
-      </p>
-      <h1 class="text-4xl md:text-5xl font-bold mb-6">
-        Clases de Inglés para Empresas en Guadalajara
-      </h1>
-      <p class="text-lg opacity-90">
-        Capacitación personalizada para gerentes, directores y equipos que necesitan trabajar en
-        inglés con clientes, proveedores y líderes internacionales. En línea o en tus oficinas, en
-        Guadalajara y Zapopan.
-      </p>
-    </div>
-  </section>
+  <InnerHero
+    content={{
+      eyebrow: "Capacitación de inglés empresarial",
+      title: "Clases de Inglés para Empresas en Guadalajara",
+      description:
+        "Capacitación personalizada para gerentes, directores y equipos que necesitan trabajar en inglés con clientes, proveedores y líderes internacionales. En línea o en tus oficinas, en Guadalajara y Zapopan.",
+    }}
+  />
 
   <!-- Roster -->
   <ClientRoster clients={CORPORATE_ACCOUNTS} caption="Empresas que me contrataron para capacitar a su gente" />

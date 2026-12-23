@@ -220,7 +220,7 @@ const branches: MapNode[] = [
 ];
 
 // One accent per top-level branch, from the site palette.
-const colors = ["#1749d3", "#0f766e", "#8a5a00", "#be185d", "#4633a3", "#33405a"];
+const colors = ["#1749d3", "#0b7559", "#8a5a00", "#9c2716", "#4633a3", "#33405a"];
 const countLeaves = (n: MapNode): number =>
   n.children?.length ? n.children.reduce((sum, c) => sum + countLeaves(c), 0) : 1;
 const total = branches.reduce((sum, b) => sum + countLeaves(b), 0);

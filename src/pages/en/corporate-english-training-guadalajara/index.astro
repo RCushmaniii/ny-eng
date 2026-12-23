@@ -15,6 +15,7 @@ export const prerender = true;
  */
 
 import Base from "@layouts/Base.astro";
+import InnerHero from "@components/sections/InnerHero.astro";
 import CtaSection from "@components/sections/CtaSection.astro";
 import LeadMagnetForm from "@components/sections/LeadMagnetForm.astro";
 import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
@@ -76,21 +77,14 @@ const ctaContent = {
   />
 
   <!-- Hero -->
-  <section class="bg-slate-900 text-white pt-36 pb-20 px-8">
-    <div class="site-container--small mx-auto max-w-3xl text-center">
-      <p class="text-sm font-semibold uppercase tracking-wide mb-4 opacity-80">
-        Corporate English training
-      </p>
-      <h1 class="text-4xl md:text-5xl font-bold mb-6">
-        English Training for Companies in Guadalajara
-      </h1>
-      <p class="text-lg opacity-90">
-        Customized training for managers, directors and teams who need to work in English with
-        clients, suppliers and international leadership. Online or at your offices, across
-        Guadalajara and Zapopan.
-      </p>
-    </div>
-  </section>
+  <InnerHero
+    content={{
+      eyebrow: "Corporate English training",
+      title: "English Training for Companies in Guadalajara",
+      description:
+        "Customized training for managers, directors and teams who need to work in English with clients, suppliers and international leadership. Online or at your offices, across Guadalajara and Zapopan.",
+    }}
+  />
 
   <!-- Roster -->
   <ClientRoster clients={CORPORATE_ACCOUNTS} caption="Companies that hired me to train their people" />

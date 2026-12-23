@@ -217,7 +217,7 @@ Esto no se trata de gramática. Se trata de utilidades, riesgo y capacidad estra
 
 ---
 
-<a name="section-a"></a>
+<a id="section-a"></a>
 
 ## El Impacto Oculto en el P&L
 
@@ -241,7 +241,7 @@ Aquí es donde desaparece el dinero:
 
 **Discusiones de alcance:** El cliente agrega "una pequeña función" a mitad del proyecto. Tu gerente de cuenta intuye que es aumento de alcance pero no tiene el lenguaje para rechazarlo diplomáticamente. Te comes el costo.
 
-<div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eff4ff; border-left: 4px solid #1749d3; padding: 1.5rem; margin: 2rem 0;">
 
 ![Visualización del Impacto de Costos](./images/real-cost/cost-impact-visual.jpg)
 
@@ -281,7 +281,7 @@ Seis semanas de entrenamiento de comunicación ejecutiva de alta presión. Prese
 
 Costo del entrenamiento: ~$3,000. Costo de perder el contrato: $180,000.
 
-<div style="background: #fff7ed; border-left: 4px solid #f97316; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff9ec; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Trabajar con Robert ha sido uno de los pasos más impactantes que he dado para avanzar en mi comunicación profesional. Como CTO, su coaching me dio las herramientas para proyectar verdadera presencia ejecutiva en inglés. He aprendido a estructurar presentaciones para generar impacto, manejar hablar improvisado bajo presión y liderar conversaciones con claridad y confianza."**
 >
@@ -349,7 +349,7 @@ Simulaciones de negociación. Juegos de rol con compradores agresivos. Práctica
 
 Costo del entrenamiento: ~$5,000. Costo del descuento innecesario: $40,000 en el primer año, más el efecto de anclaje a largo plazo en el precio.
 
-<div style="background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eefaf6; border-left: 4px solid #119b76; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Ser fundador significa constantemente hacer pitch, persuadir y liderar. El coaching de Robert me dio las herramientas de lenguaje—y la confianza—para hacerlo todo en inglés. Ha hecho una diferencia real al presentar contratos y conectar con mi equipo."**
 >
@@ -378,7 +378,7 @@ El inglés "suficientemente bueno" funciona bien en situaciones de baja presión
 
 ---
 
-<a name="section-b"></a>
+<a id="section-b"></a>
 
 ## Retrasos de Proyectos, Riesgos de Calidad e Impuesto de Coordinación
 
@@ -438,7 +438,7 @@ Tienes dos o tres personas que son verdaderamente fluidas en inglés. Se convier
 
 Esto crea un sistema de dos niveles. Los bilingües ascienden. El resto se queda estancado.
 
-<div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff4dc; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 ![Se Requiere Inglés Fluido](./images/real-cost/fluent-english-required.jpg)
 
@@ -474,7 +474,7 @@ Eso es conservador. No incluye:
 
 Para una empresa de 100 personas, el impuesto de coordinación puede alcanzar fácilmente $500,000 anuales.
 
-<div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eff4ff; border-left: 4px solid #1749d3; padding: 1.5rem; margin: 2rem 0;">
 
 ![ROI de Entrenamiento](./images/real-cost/training-roi.jpg)
 
@@ -525,7 +525,7 @@ Estas no son garantías. Pero ilustran por qué tratar el inglés como inversió
 
 ---
 
-<a name="section-c"></a>
+<a id="section-c"></a>
 
 ## Talento Estancado: Cuellos de Botella en Promociones + Riesgo de Retención
 
@@ -556,7 +556,7 @@ Las empresas terminan promoviendo a personas que son "suficientemente buenas té
 
 Este no es un sistema justo. Pero es la realidad.
 
-<div style="background: #fff7ed; border-left: 4px solid #f97316; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff9ec; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 > **"El principal desafío que enfrenté cuando comencé a trabajar en entornos globales fue la falta de fluidez para expresar mis ideas técnicas de manera efectiva. Robert me ha estado asesorando, y hemos practicado varios escenarios juntos. Ahora me siento mucho más fluido y seguro. He podido movilizar equipos multinacionales y alinearlos alrededor de estrategias que tienen sentido para todos."**
 >
@@ -643,7 +643,7 @@ Estas son habilidades. Pueden entrenarse. Pero las clases aleatorias de inglés 
 
 ---
 
-<a name="section-d"></a>
+<a id="section-d"></a>
 
 ## Por Qué las Clases Aleatorias Fallan (Y Qué las Reemplaza)
 
@@ -778,7 +778,7 @@ Esto no es una clase semanal. Es práctica estructurada integrada con el trabajo
 
 ---
 
-<a name="section-e"></a>
+<a id="section-e"></a>
 
 ## La Metodología que Realmente Funciona
 
@@ -786,7 +786,7 @@ Esto no es una clase semanal. Es práctica estructurada integrada con el trabajo
 
 Aquí está la metodología de entrenamiento que produce resultados empresariales medibles. Esto no es teoría—es cómo construyes capacidad de comunicación que sobrevive la presión.
 
-<div style="background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eefaf6; border-left: 4px solid #119b76; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Me complace recomendar a Robert como un profesor de idiomas excepcional y coach de comunicación ejecutiva. Bajo su guía, pasé de sentirme vacilante en discusiones de alto nivel a hablar con seguridad en reuniones de alta gerencia y presentar actualizaciones complejas con claridad y persuasión."**
 >
@@ -896,7 +896,7 @@ Tus elecciones de lenguaje señalan tu identidad. Entrena para coincidir con la 
 
 El contenido es similar. La percepción es completamente diferente.
 
-<div style="background: #fff7ed; border-left: 4px solid #f97316; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff9ec; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Antes de trabajar con Robert, a veces me sentía insegura presentando en inglés durante llamadas de alto riesgo y reuniones en tiempo real con clientes internacionales. Su coaching me ha ayudado a desarrollar mayor confianza al hablar, ampliar mi vocabulario y dar estructura a mis ideas. Ahora, me siento más segura y fluida en mi comunicación y tengo mejor desempeño en discusiones técnicas y negociaciones."**
 >
@@ -955,7 +955,7 @@ El conocimiento es necesario. El desempeño es lo que impulsa resultados empresa
 
 ---
 
-<a name="section-f"></a>
+<a id="section-f"></a>
 
 ## Kit de Herramientas Prácticas
 
@@ -1175,7 +1175,7 @@ Estas son plantillas realistas para escenarios de negocios de alta frecuencia. P
 
 ---
 
-<a name="section-g"></a>
+<a id="section-g"></a>
 
 ## Preguntas Frecuentes
 
@@ -1493,7 +1493,7 @@ La pregunta no es si arreglarlo. La pregunta es qué tan sistemáticamente está
 
 Solo la opción 3 produce ROI medible.
 
-<div style="background: #f0f9ff; border: 2px solid #3b82f6; padding: 2rem; margin: 2rem 0; border-radius: 12px; text-align: center;">
+<div style="background: #eff4ff; border: 2px solid #1749d3; padding: 2rem; margin: 2rem 0; border-radius: 12px; text-align: center;">
 
 ### ¿Listo para Dejar de Perder Dinero por Brechas de Comunicación?
 
@@ -1505,7 +1505,7 @@ Solo la opción 3 produce ROI medible.
 
 **Sin pitch. Sin presión. Solo claridad sobre cómo se ve el entrenamiento sistemático de inglés para tu negocio.**
 
-<a href="https://www.nyenglishteacher.com/en/book/" style="display: inline-block; background: #3b82f6; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1rem;">Agenda Tu Llamada de Estrategia Gratuita →</a>
+<a href="https://www.nyenglishteacher.com/en/book/" style="display: inline-block; background: #1749d3; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1rem;">Agenda Tu Llamada de Estrategia Gratuita →</a>
 
 </div>
 
@@ -1513,7 +1513,7 @@ Solo la opción 3 produce ROI medible.
 
 ### Lo Que Dicen Nuestros Clientes
 
-<div style="background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eefaf6; border-left: 4px solid #119b76; padding: 1.5rem; margin: 2rem 0;">
 
 > **"El coaching de Robert me ayudó a elevar cómo me comunico con ejecutivos senior en toda Norteamérica. Soy más estratégico y persuasivo en entrevistas, presentaciones y reuniones transfronterizas—especialmente en situaciones de alto riesgo. Su enfoque es práctico, enfocado e increíblemente efectivo."**
 >
@@ -1521,7 +1521,7 @@ Solo la opción 3 produce ROI medible.
 
 </div>
 
-<div style="background: #fff7ed; border-left: 4px solid #f97316; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff9ec; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 > **"El coaching de Robert no solo mejoró mi inglés—aumentó mi confianza al presentar a clientes e inversionistas. Nuestras conversaciones sobre negocios, tecnología y temas globales ampliaron mi vocabulario del mundo real y agudizaron cómo me comunico. ¡Un verdadero cambio de juego!"**
 >
@@ -1566,9 +1566,9 @@ Si estás listo para tratar el inglés como un sistema de capacidad—no como un
 
 <div style="text-align: center; margin: 3rem 0;">
 
-<a href="https://www.nyenglishteacher.com/en/book/" style="display: inline-block; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; padding: 1.25rem 3rem; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1.125rem; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">Agenda Tu Llamada de Estrategia Gratuita →</a>
+<a href="https://www.nyenglishteacher.com/en/book/" style="display: inline-block; background: #1749d3; color: white; padding: 1.25rem 3rem; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1.125rem; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">Agenda Tu Llamada de Estrategia Gratuita →</a>
 
-<p style="margin-top: 1rem; color: #64748b; font-size: 0.875rem;">Sin tarjeta de crédito requerida. Cero obligación. Solo una conversación sobre lo que es posible.</p>
+<p style="margin-top: 1rem; color: #5b6781; font-size: 0.875rem;">Sin tarjeta de crédito requerida. Cero obligación. Solo una conversación sobre lo que es posible.</p>
 
 </div>
 

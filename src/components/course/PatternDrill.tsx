@@ -61,7 +61,7 @@ export default function PatternDrill({ data, lang }: Props) {
           <span key={i}>
             {part}
             {i < parts.length - 1 && (
-              <span className="inline-block min-w-[3.5rem] mx-1 border-b-2 border-dashed border-amber-400 align-bottom">
+              <span className="inline-block min-w-[3.5rem] mx-1 border-b-2 border-dashed border-blue-500 align-bottom">
                 &nbsp;
               </span>
             )}
@@ -75,8 +75,8 @@ export default function PatternDrill({ data, lang }: Props) {
     const pct = Math.round((score / data.items.length) * 100);
     return (
       <div className="text-center py-12 space-y-6">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-100">
-          <CheckCircle size={36} className="text-amber-500" />
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-100">
+          <CheckCircle size={36} className="text-blue-600" />
         </div>
         <div>
           <p className="text-4xl font-bold text-slate-900">{pct}%</p>
@@ -99,7 +99,7 @@ export default function PatternDrill({ data, lang }: Props) {
         </p>
         <button
           onClick={handleRestart}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors shadow-md"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-md"
         >
           <RotateCcw size={18} />
           {es ? "Intentar de nuevo" : "Try again"}
@@ -121,7 +121,7 @@ export default function PatternDrill({ data, lang }: Props) {
       </div>
       <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / data.items.length) * 100}%` }}
         />
       </div>
@@ -131,7 +131,7 @@ export default function PatternDrill({ data, lang }: Props) {
         {/* Instruction */}
         <div className="bg-slate-50 px-5 py-3 border-b border-slate-200">
           <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
-            <Puzzle size={16} className="text-amber-500" />
+            <Puzzle size={16} className="text-blue-600" />
             {es ? data.instructionEs : data.instruction}
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function PatternDrill({ data, lang }: Props) {
           {/* Options */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {current.options.map((opt, i) => {
-              let cls = "border-slate-200 hover:border-amber-300 hover:bg-amber-50 text-slate-700";
+              let cls = "border-slate-200 hover:border-blue-300 hover:bg-blue-50 text-slate-700";
               if (answered) {
                 if (i === correctIndex) cls = "border-emerald-400 bg-emerald-50 text-emerald-800";
                 else if (i === selected) cls = "border-rose-400 bg-rose-50 text-rose-700";
@@ -192,7 +192,7 @@ export default function PatternDrill({ data, lang }: Props) {
           <button
             onClick={handleNext}
             disabled={!answered}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {isLast ? (es ? "Ver Resultados" : "See Results") : es ? "Siguiente" : "Next"}
             <ArrowRight size={18} />

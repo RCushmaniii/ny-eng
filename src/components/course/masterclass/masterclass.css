@@ -14,7 +14,7 @@
   --mc-good-soft: #eefaf6;
   --mc-warn: #8a5a00;
   --mc-warn-soft: #fff9ec;
-  --mc-bad: #be123c;
+  --mc-bad: #9c2716;
   --mc-bad-soft: #fff1f2;
   --mc-radius: 14px;
   color: var(--mc-ink);
@@ -71,7 +71,7 @@
 .mc .mc-kicker,
 .mc .mc-lab {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -150,7 +150,7 @@
   border-radius: 99px;
   background: var(--mc-accent);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -277,7 +277,7 @@
 }
 .mc .mc-who {
   display: inline-block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -285,7 +285,7 @@
   margin-right: 8px;
 }
 .mc .mc-line-note {
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--mc-ink-faint);
   margin-top: 4px;
   padding-left: 12px;
@@ -449,7 +449,7 @@
   border: 1px solid #46536d;
   border-radius: 8px;
   padding: 5px 11px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: #dbe3f4;
 }

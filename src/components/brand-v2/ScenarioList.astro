@@ -1,0 +1,43 @@
+---
+// Curriculum as numbered professional situations: where it happens, what it is
+// called, and the challenge the learner will face. Two columns on desktop,
+// read top to bottom, then across.
+import { ArrowRight } from "lucide-astro";
+
+interface Props {
+  items: {
+    id: number;
+    /** Omit for a scenario that is not published yet. */
+    href?: string;
+    setting: string;
+    title: string;
+    challenge: string;
+  }[];
+}
+
+const { items } = Astro.props;
+const rows = Math.ceil(items.length / 2);
+---
+
+<ol class="bk2-scenarios" style={`--bk2-rows:${rows}`}>
+  {
+    items.map((s) => {
+      const Tag = s.href ? "a" : "div";
+      return (
+        <li>
+          <Tag class="bk2-scenario" href={s.href}>
+            <span class="bk2-scenario__n bk2-num" aria-hidden="true">
+              {String(s.id).padStart(2, "0")}
+            </span>
+            <span>
+              <span class="bk2-scenario__setting">{s.setting}</span>
+              <span class="bk2-scenario__title">{s.title}</span>
+              <span class="bk2-scenario__challenge">{s.challenge}</span>
+            </span>
+            {s.href && <ArrowRight aria-hidden="true" />}
+          </Tag>
+        </li>
+      );
+    })
+  }
+</ol>

@@ -203,7 +203,7 @@ You already ran the lane. The English just has to say so.
 
 I coached Andrea Oliveira, Director of Business Development at CEVA Logistics, on this precise problem — interviews, presentations, and cross-border meetings in English.
 
-<div style="background: #fdf9f0; border-left: 4px solid #C9A24B; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff9ec; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Robert's coaching helped me elevate how I communicate with senior executives across North America. I'm more strategic and persuasive in interviews, presentations, and cross-border meetings—especially in high-stakes situations. His approach is practical, focused, and incredibly effective."**
 >

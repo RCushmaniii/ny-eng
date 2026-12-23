@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 
 // i18n helpers (your existing helpers)
 import { routeFor, getAllTKeys } from "./src/lib/i18n.ts";
+import rehypeAccessible from "./src/lib/rehype-accessible.mjs";
 
 // Every literal (non-pattern, header-independent) redirect source in vercel.json,
 // in slash form. A sitemap must never list a URL that 3XXs: /en/quiz/ and
@@ -178,6 +179,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default defineConfig({
+  markdown: { rehypePlugins: [rehypeAccessible] },
   site: SITE,
   output: "static",
   // API routes are excluded from build - they won't be included in dist/

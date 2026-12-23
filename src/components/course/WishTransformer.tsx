@@ -134,7 +134,7 @@ export default function WishTransformer({ transformations, lang }: Props) {
             </button>
           ) : (
             <div className="space-y-3">
-              <div className="bg-gradient-to-br from-rose-50 to-rose-100 border-2 border-rose-300 rounded-xl p-4">
+              <div className="bg-rose-50 border-2 border-rose-300 rounded-xl p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1">
                     <p className="text-base text-slate-900 font-medium leading-relaxed">
@@ -162,7 +162,7 @@ export default function WishTransformer({ transformations, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-500 text-white font-medium hover:bg-rose-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rose-500 text-white font-medium hover:bg-rose-400 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente" : "Next"}
           </button>

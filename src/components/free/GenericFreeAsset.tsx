@@ -153,7 +153,7 @@ function QuestionsContent({
                 {currentContent.quickRef.intro}
               </p>
             )}
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={lang === "es" ? "Tabla" : "Table"}>
               <table className="w-full border-collapse">
                 <thead>
                   <tr className="bg-slate-900 text-white">
@@ -736,7 +736,7 @@ function QuestionCard({ question, labels }: QuestionCardProps) {
       {/* Question Number - Large Serif Style */}
       <div className="flex items-start gap-6 mb-6 pb-6 border-b border-slate-100">
         <div className="flex-shrink-0">
-          <span className="text-5xl md:text-6xl font-serif text-slate-300 leading-none">
+          <span className="text-5xl md:text-6xl font-extrabold text-blue-600 leading-none">
             {String(question.number).padStart(2, "0")}
           </span>
         </div>
@@ -939,7 +939,7 @@ export default function GenericFreeAsset({
               aria-label={activeTab === "en" ? "Download PDF" : "Descargar PDF"}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-all duration-200 shadow-sm no-print"
+              className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700 transition-all duration-200 shadow-sm no-print"
             >
               <Download className="w-4 h-4" />
               <span className="hidden sm:inline">
@@ -1037,7 +1037,7 @@ export default function GenericFreeAsset({
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-20 bg-gradient-to-br from-slate-900 to-slate-800">
+      <section className="py-16 md:py-20 bg-slate-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="grid md:grid-cols-2 gap-6">
             {/* Download CTA */}
@@ -1070,7 +1070,7 @@ export default function GenericFreeAsset({
             {/* Book Call CTA */}
             <a
               href={bookingUrl}
-              className="group bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl p-6 md:p-8 text-left hover:shadow-xl hover:shadow-blue-600/20 transition-all duration-300"
+              className="group bg-blue-600 hover:bg-blue-700 rounded-2xl p-6 md:p-8 text-left transition-all duration-300"
             >
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
@@ -1080,7 +1080,7 @@ export default function GenericFreeAsset({
                   <h3 className="text-xl font-bold text-white">
                     {currentCta.bookCall}
                   </h3>
-                  <p className="text-blue-200 text-sm">
+                  <p className="text-blue-50 text-sm">
                     {currentCta.bookSubtext}
                   </p>
                 </div>

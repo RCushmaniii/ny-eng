@@ -37,6 +37,13 @@ interface TierInfo {
 
 // --- Main Component ---
 
+// The score bands are green, gold and red. As text on pale blue they need the darker step.
+const TIER_TEXT: Record<string, string> = {
+  "#119b76": "#0b7559",
+  "#f5a623": "#7a4d00",
+  "#c93724": "#9c2716",
+};
+
 export default function QuizReport() {
   // --- State ---
   const [isLoading, setIsLoading] = useState(true);
@@ -56,12 +63,15 @@ export default function QuizReport() {
 
   // --- Effect to load data from sessionStorage on mount ---
   useEffect(() => {
+    const assessmentsUrl = window.location.pathname.startsWith("/es/")
+      ? "/es/assessments/"
+      : "/en/assessments/";
     const answersJson = sessionStorage.getItem("quizAnswers");
     const leadDataJson = sessionStorage.getItem("leadData");
 
     if (!answersJson) {
       // Fallback redirect if no data
-      window.location.href = "/en/assessments/";
+      window.location.href = assessmentsUrl;
       return;
     }
 
@@ -75,7 +85,7 @@ export default function QuizReport() {
       console.error("Failed to parse quiz answers:", e);
       // Clear corrupted data and redirect
       sessionStorage.removeItem("quizAnswers");
-      window.location.href = "/en/assessments/";
+      window.location.href = assessmentsUrl;
       return;
     }
 
@@ -311,7 +321,7 @@ export default function QuizReport() {
             <div className="score-content">
               <div
                 className="score-tier"
-                style={{ color: tierInfo.color, margin: 0 }}
+                style={{ color: TIER_TEXT[tierInfo.color] ?? tierInfo.color, margin: 0 }}
               >
                 {tierInfo.tier}
               </div>

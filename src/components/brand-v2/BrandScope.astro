@@ -1,0 +1,14 @@
+---
+// The course library, the master-class overview and the scenario page, from the approved design
+// pilot. Use it inside BrandLayout or Base with `brand`; it adds the stylesheet those pages need.
+import "../../styles/brand-v2/courses.css";
+
+interface Props {
+  as?: "div" | "article";
+  class?: string;
+}
+
+const { as: Tag = "div", class: className } = Astro.props;
+---
+
+<Tag class:list={["bk2", className]}><slot /></Tag>

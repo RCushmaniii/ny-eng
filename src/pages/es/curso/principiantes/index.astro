@@ -47,26 +47,23 @@ const iconMap: Record<string, any> = {
   description="Curso gratis de inglés para hispanohablantes. Empieza con palabras que ya conoces. 10 lecciones interactivas con audio. Sin gramática — solo oraciones reales."
 >
   <!-- Hero -->
-  <section class="relative w-full overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-32 pb-20 md:pt-40 md:pb-28">
-    <div class="absolute inset-0 opacity-10">
-      <div class="absolute top-20 left-10 w-72 h-72 bg-amber-500 rounded-full blur-3xl"></div>
-      <div class="absolute bottom-10 right-20 w-96 h-96 bg-orange-500 rounded-full blur-3xl"></div>
-    </div>
-    <div class="site-container mx-auto px-4 relative z-10 text-white">
+  <section class="bk-opener relative w-full overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
+
+    <div class="site-container mx-auto px-4 relative z-10 text-slate-700">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/20 text-amber-400 text-sm font-semibold mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100 text-blue-600 text-sm font-semibold mb-6">
           <Sparkles class="w-4 h-4" />
           Curso Gratuito — 10 Unidades — Sin Registro
         </div>
         <h1
-          class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+          class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight"
           style="font-family: inherit;"
         >
           Ya Hablas Inglés.<br />
-          <span class="text-amber-400">Solo No Lo Sabes Todavía.</span>
+          <span class="text-blue-600">Solo No Lo Sabes Todavía.</span>
         </h1>
-        <p class="text-xl text-slate-300 mb-8 max-w-2xl leading-relaxed">
-          Si hablas español, ya llevas más de <strong class="text-white">1,500 palabras en inglés</strong> dentro de ti.
+        <p class="text-xl text-slate-700 mb-8 max-w-2xl leading-relaxed">
+          Si hablas español, ya llevas más de <strong class="text-slate-900">1,500 palabras en inglés</strong> dentro de ti.
           Este curso las desbloquea — y construye tus primeras conversaciones reales desde el día uno.
         </p>
         <div class="flex flex-wrap gap-4">
@@ -84,7 +81,7 @@ const iconMap: Record<string, any> = {
     <div class="site-container mx-auto px-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="text-center space-y-3 p-6">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-amber-600">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 text-blue-600">
             <Globe class="w-7 h-7" />
           </div>
           <h3 class="text-xl font-bold text-slate-900">Más de 1,500 Palabras que Ya Conoces</h3>
@@ -93,7 +90,7 @@ const iconMap: Record<string, any> = {
           </p>
         </div>
         <div class="text-center space-y-3 p-6">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-amber-600">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 text-blue-600">
             <Volume2 class="w-7 h-7" />
           </div>
           <h3 class="text-xl font-bold text-slate-900">Audio en Cada Oración</h3>
@@ -102,7 +99,7 @@ const iconMap: Record<string, any> = {
           </p>
         </div>
         <div class="text-center space-y-3 p-6">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-amber-600">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 text-blue-600">
             <Zap class="w-7 h-7" />
           </div>
           <h3 class="text-xl font-bold text-slate-900">Oraciones Reales Desde el Día Uno</h3>
@@ -134,14 +131,14 @@ const iconMap: Record<string, any> = {
               class:list={[
                 "group flex items-start gap-4 p-5 rounded-xl border transition-all duration-200",
                 isAvailable
-                  ? "bg-amber-50 border-amber-300 hover:shadow-md hover:border-amber-400 cursor-pointer"
+                  ? "bg-blue-50 border-blue-300 hover:shadow-md hover:border-blue-500 cursor-pointer"
                   : "bg-white border-slate-200 opacity-75",
               ]}
             >
               <div
                 class:list={[
                   "flex items-center justify-center w-12 h-12 rounded-xl shrink-0",
-                  isAvailable ? "bg-amber-500 text-white" : "bg-slate-100 text-slate-400",
+                  isAvailable ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-400",
                 ]}
               >
                 {Icon && <Icon class="w-6 h-6" />}
@@ -151,7 +148,7 @@ const iconMap: Record<string, any> = {
                   <span
                     class:list={[
                       "text-xs font-bold uppercase tracking-wider",
-                      isAvailable ? "text-amber-600" : "text-slate-400",
+                      isAvailable ? "text-blue-600" : "text-slate-400",
                     ]}
                   >
                     Unidad {unit.id}
@@ -180,15 +177,15 @@ const iconMap: Record<string, any> = {
         <div class="max-w-4xl mx-auto mt-6">
           <a
             href="/es/curso/principiantes/examen/"
-            class="group flex items-center gap-4 p-5 rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 hover:bg-amber-100 hover:border-amber-500 transition-all duration-200 cursor-pointer"
+            class="group flex items-center gap-4 p-5 rounded-xl border-2 border-dashed border-blue-500 bg-blue-50 hover:bg-blue-100 hover:border-blue-600 transition-all duration-200 cursor-pointer"
           >
-            <div class="flex items-center justify-center w-12 h-12 rounded-xl shrink-0 bg-amber-500 text-white">
+            <div class="flex items-center justify-center w-12 h-12 rounded-xl shrink-0 bg-blue-600 text-white">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Después de la Unidad 10</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Después de la Unidad 10</span>
               <h3 class="text-lg font-bold text-slate-900 mt-0.5">Examen Final</h3>
               <p class="text-sm text-slate-500 mt-1">20 preguntas sobre las 10 unidades — vocabulario, gramática y traducción</p>
             </div>
@@ -245,14 +242,14 @@ const iconMap: Record<string, any> = {
         <div class="mt-6 flex flex-wrap gap-3 justify-center">
           <a
             href="/es/about/"
-            class="text-amber-600 hover:text-amber-700 font-medium underline underline-offset-2"
+            class="text-blue-600 hover:text-blue-700 font-medium underline underline-offset-2"
           >
             Sobre Robert
           </a>
           <span class="text-slate-300">|</span>
           <a
             href="/es/servicios/"
-            class="text-amber-600 hover:text-amber-700 font-medium underline underline-offset-2"
+            class="text-blue-600 hover:text-blue-700 font-medium underline underline-offset-2"
           >
             Servicios de Coaching Avanzado
           </a>

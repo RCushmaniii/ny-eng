@@ -60,7 +60,7 @@ const CATEGORY_BADGE: Record<string, string> = {
   pattern: "bg-indigo-100 text-indigo-700",
   phrasing: "bg-blue-100 text-blue-700",
   tone: "bg-rose-100 text-rose-700",
-  structure: "bg-teal-100 text-teal-700",
+  structure: "bg-slate-100 text-slate-700",
 };
 
 function categoryLabel(cat: string, en: boolean): string {
@@ -274,7 +274,7 @@ export default function CourseExam({
     return (
       <div className="max-w-2xl mx-auto text-center space-y-6 py-8">
         <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-100 text-amber-600">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="w-8 h-8"
@@ -302,15 +302,15 @@ export default function CourseExam({
             </p>
             <ul className="space-y-1.5 text-sm">
               <li className="flex items-start gap-2">
-                <span className="text-amber-500 font-bold mt-0.5">{slotCount}</span>
+                <span className="text-blue-600 font-bold mt-0.5">{slotCount}</span>
                 {en ? "multiple-choice questions" : "preguntas de opción múltiple"}
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-amber-500 font-bold mt-0.5">{distinctCats.length}</span>
+                <span className="text-blue-600 font-bold mt-0.5">{distinctCats.length}</span>
                 {en ? `categories: ${catList}` : `categorías: ${catList}`}
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-amber-500 font-bold mt-0.5">{passingScore}%</span>
+                <span className="text-blue-600 font-bold mt-0.5">{passingScore}%</span>
                 {en ? "to pass" : "para aprobar"}
               </li>
             </ul>
@@ -322,7 +322,7 @@ export default function CourseExam({
           </div>
           <button
             onClick={startExam}
-            className="w-full px-6 py-3.5 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors shadow-lg text-lg"
+            className="w-full px-6 py-3.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg text-lg"
           >
             {en ? "Start Exam" : "Comenzar Examen"}
           </button>
@@ -345,17 +345,17 @@ export default function CourseExam({
         <div
           className={`rounded-2xl p-8 text-center space-y-4 ${
             passed
-              ? "bg-gradient-to-b from-emerald-50 to-white border border-emerald-200"
-              : "bg-gradient-to-b from-rose-50 to-white border border-rose-200"
+              ? "bg-emerald-50 border border-emerald-200"
+              : "bg-rose-50 border border-rose-200"
           }`}
         >
           <div
-            className={`inline-flex items-center justify-center w-24 h-24 rounded-full text-white text-3xl font-bold ${
+            className={`inline-flex items-center justify-center w-24 h-24 rounded-full text-3xl font-bold ${
               tier.color === "emerald"
-                ? "bg-emerald-500"
+                ? "bg-emerald-700 text-white"
                 : tier.color === "amber"
-                  ? "bg-amber-500"
-                  : "bg-rose-500"
+                  ? "bg-amber-500 text-slate-900"
+                  : "bg-rose-600 text-white"
             }`}
           >
             {result.percentage}%
@@ -432,7 +432,7 @@ export default function CourseExam({
 
         {/* Certificate / Celebration (if passed) */}
         {passed && (
-          <div className="bg-gradient-to-b from-amber-500 to-amber-600 rounded-2xl p-8 text-center text-white space-y-4">
+          <div className="bg-blue-600 rounded-2xl p-8 text-center text-white space-y-4">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/20">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -450,7 +450,7 @@ export default function CourseExam({
               </svg>
             </div>
             <h3 className="text-2xl font-bold">{en ? "Course Complete!" : "¡Curso Completado!"}</h3>
-            <p className="text-amber-100">
+            <p className="text-white">
               {en
                 ? (completionMessage ??
                   "You passed the First Steps Into English final exam. You have a solid foundation in English — 1,500+ words, 11 modal structures, and all three time frames.")
@@ -476,7 +476,7 @@ export default function CourseExam({
           </a>
           <a
             href={en ? "/en/contact/" : "/es/contact/"}
-            className="px-6 py-3 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors shadow-lg"
+            className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg"
           >
             {en ? "Book a Free Consultation" : "Agenda una Consulta Gratuita"}
           </a>
@@ -504,7 +504,7 @@ export default function CourseExam({
         </div>
         <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
           <div
-            className="h-full bg-amber-500 rounded-full transition-all duration-300"
+            className="h-full bg-blue-600 rounded-full transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -530,7 +530,7 @@ export default function CourseExam({
         <div className="space-y-3">
           {shuffledOptions.map((option, i) => {
             const letter = String.fromCharCode(65 + i); // A, B, C, D
-            let borderClass = "border-slate-200 hover:border-amber-300 hover:bg-amber-50";
+            let borderClass = "border-slate-200 hover:border-blue-300 hover:bg-blue-50";
             let bgClass = "";
 
             if (showFeedback) {
@@ -545,7 +545,7 @@ export default function CourseExam({
                 bgClass = "opacity-50";
               }
             } else if (i === selectedOption) {
-              borderClass = "border-amber-400 bg-amber-50";
+              borderClass = "border-blue-500 bg-blue-50";
             }
 
             return (
@@ -606,7 +606,7 @@ export default function CourseExam({
         {showFeedback && (
           <button
             onClick={handleNext}
-            className="w-full px-6 py-3 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors"
+            className="w-full px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors"
           >
             {currentIndex < totalQuestions - 1
               ? en

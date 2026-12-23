@@ -70,12 +70,12 @@ a[class*="bg-[#1749d3]"]:hover {
 button[class*="bg-[#25D366]"],
 a[class*="bg-[#25D366]"] {
   background-color: #25d366 !important;
-  color: #ffffff !important;
+  color: #101c38 !important;
 }
 
 button[class*="bg-[#25D366]"]:hover,
 a[class*="bg-[#25D366]"]:hover {
-  color: #ffffff !important;
+  color: #101c38 !important;
 }
 
 /* Removed redundant font rules - handled by Tailwind config */

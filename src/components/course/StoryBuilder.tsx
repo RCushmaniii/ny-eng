@@ -61,7 +61,7 @@ export default function StoryBuilder({ items, lang }: Props) {
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -70,7 +70,7 @@ export default function StoryBuilder({ items, lang }: Props) {
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / items.length) * 100}%` }}
         />
       </div>
@@ -114,11 +114,11 @@ export default function StoryBuilder({ items, lang }: Props) {
         {/* Strategic narrative */}
         <div className="px-6 pb-6">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 flex items-center gap-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 flex items-center gap-1">
               <BookOpen size={12} />
               {lang === "es" ? "La narrativa estratégica:" : "The strategic narrative:"}
             </p>
-            <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-200">
+            <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200">
               5-Step Story
             </span>
           </div>
@@ -126,7 +126,7 @@ export default function StoryBuilder({ items, lang }: Props) {
           {!revealed ? (
             <button
               onClick={handleReveal}
-              className="w-full py-4 rounded-xl border-2 border-dashed border-amber-300 text-amber-600 font-medium hover:bg-amber-50 transition-colors"
+              className="w-full py-4 rounded-xl border-2 border-dashed border-blue-300 text-blue-600 font-medium hover:bg-blue-50 transition-colors"
             >
               {lang === "es"
                 ? "Toca para revelar la narrativa estratégica"
@@ -134,8 +134,8 @@ export default function StoryBuilder({ items, lang }: Props) {
             </button>
           ) : (
             <div className="space-y-3">
-              <div className="bg-gradient-to-br from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl overflow-hidden">
-                <ul className="divide-y divide-amber-200">
+              <div className="bg-blue-50 border-2 border-blue-300 rounded-xl overflow-hidden">
+                <ul className="divide-y divide-blue-200">
                   {current.steps.map((step, idx) => (
                     <li key={idx} className="p-4">
                       <div className="flex items-center gap-2 mb-1.5">
@@ -154,8 +154,8 @@ export default function StoryBuilder({ items, lang }: Props) {
                     </li>
                   ))}
                 </ul>
-                <div className="px-4 py-3 bg-amber-100 border-t-2 border-amber-300 flex items-center justify-between gap-3">
-                  <p className="text-sm font-medium text-amber-800">
+                <div className="px-4 py-3 bg-blue-100 border-t-2 border-blue-300 flex items-center justify-between gap-3">
+                  <p className="text-sm font-medium text-blue-800">
                     {lang === "es"
                       ? "Escucha toda la narrativa integrada:"
                       : "Listen to the full integrated narrative:"}
@@ -178,7 +178,7 @@ export default function StoryBuilder({ items, lang }: Props) {
                   <p className="text-sm text-slate-700 leading-relaxed flex items-start gap-2">
                     <Sparkles
                       size={12}
-                      className="text-amber-500 shrink-0 mt-0.5"
+                      className="text-blue-600 shrink-0 mt-0.5"
                     />
                     <span>{why}</span>
                   </p>
@@ -193,7 +193,7 @@ export default function StoryBuilder({ items, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-white font-medium hover:bg-amber-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente narrativa" : "Next narrative"}
           </button>

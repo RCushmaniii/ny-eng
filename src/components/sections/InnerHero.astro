@@ -8,8 +8,12 @@ import { bookingCta } from "@data/brandChrome";
 import "../../styles/brand-v2/sections.css";
 
 interface HeroContent {
+  /** Small label above the title. */
+  eyebrow?: string;
   title: string;
   description?: string;
+  /** One line under the introduction. */
+  note?: string;
   /** Overrides the booking button. */
   cta?: { text: string; link: string };
   // Accepted from existing pages; the design no longer uses a background photograph.
@@ -41,8 +45,10 @@ const who =
   <section class:list={["bks-hero", !commercial && "bks-hero--plain"]}>
     <div class:list={["bk2-page", commercial && "bks-hero__grid"]}>
       <div>
+        {content.eyebrow && <p class="bk2-eyebrow bks-hero__eyebrow">{content.eyebrow}</p>}
         <h1 class="bks-h1"><span>{first}</span>{second && <span> {second}</span>}</h1>
         {content.description && <p class="bk2-lead">{content.description}</p>}
+        {content.note && <p class="bks-hero__note">{content.note}</p>}
         {
           cta && (
             <p class="bks-hero__cta">

@@ -93,7 +93,7 @@ export default function NarrativeTimeline({ stories, lang }: Props) {
               onClick={() => switchStory(i)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 i === activeStory
-                  ? "bg-amber-500 text-white"
+                  ? "bg-blue-600 text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -122,14 +122,14 @@ export default function NarrativeTimeline({ stories, lang }: Props) {
       <div className="flex items-center justify-between">
         <button
           onClick={revealAll}
-          className="text-xs text-slate-500 hover:text-amber-600 inline-flex items-center gap-1 transition-colors font-medium"
+          className="text-xs text-slate-500 hover:text-blue-700 inline-flex items-center gap-1 transition-colors font-medium"
         >
           <Eye size={12} />
           {lang === "es" ? "Mostrar todo" : "Reveal all"}
         </button>
         <button
           onClick={reset}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Reset"}
@@ -149,7 +149,7 @@ export default function NarrativeTimeline({ stories, lang }: Props) {
                 {/* Dot on timeline */}
                 <div
                   className={`absolute left-4 top-3 w-5 h-5 rounded-full border-4 border-white shadow ${
-                    isRevealed ? "bg-amber-500" : "bg-slate-300"
+                    isRevealed ? "bg-blue-600" : "bg-slate-300"
                   }`}
                 />
 
@@ -161,7 +161,7 @@ export default function NarrativeTimeline({ stories, lang }: Props) {
                 {!isRevealed ? (
                   <button
                     onClick={() => toggleEvent(idx)}
-                    className="w-full text-left p-4 rounded-xl border-2 border-dashed border-slate-200 text-slate-400 hover:border-amber-300 hover:text-amber-600 transition-colors"
+                    className="w-full text-left p-4 rounded-xl border-2 border-dashed border-slate-200 text-slate-400 hover:border-blue-300 hover:text-blue-700 transition-colors"
                   >
                     {lang === "es"
                       ? "Toca para revelar este momento"

@@ -1,0 +1,20 @@
+---
+// Course metadata: short, verified facts in a ruled row. Never a guess — every
+// value passed here must come from course data or from the page's own schema.
+interface Props {
+  items: { value: string; label: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="bk2-facts">
+  {
+    items.map((item) => (
+      <div>
+        <dt>{item.label}</dt>
+        <dd class="bk2-num">{item.value}</dd>
+      </div>
+    ))
+  }
+</dl>

@@ -46,7 +46,7 @@ export default function PhrasalVerbExplorer({ groups, lang }: Props) {
             >
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl font-bold text-amber-600">
+                  <span className="text-2xl font-bold text-blue-600">
                     {group.baseVerb}
                   </span>
                   <span className="text-sm text-slate-400">
@@ -72,7 +72,7 @@ export default function PhrasalVerbExplorer({ groups, lang }: Props) {
                 {!allRevealed && (
                   <button
                     onClick={() => revealAll(gi)}
-                    className="text-xs text-amber-600 hover:text-amber-700 font-medium"
+                    className="text-xs text-blue-600 hover:text-blue-700 font-medium"
                   >
                     {lang === "es" ? "Revelar todos" : "Reveal all"}
                   </button>
@@ -92,14 +92,14 @@ export default function PhrasalVerbExplorer({ groups, lang }: Props) {
                         <div className="flex items-center gap-3">
                           <span className="text-lg font-bold text-slate-900">
                             {pv.baseVerb}{" "}
-                            <span className="text-amber-600">{pv.particle}</span>
+                            <span className="text-blue-600">{pv.particle}</span>
                           </span>
                           <AudioButton text={pv.verb} size="sm" />
                         </div>
                         {!isRevealed && (
                           <button
                             onClick={() => revealVerb(key)}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-100 text-amber-700 text-sm font-medium hover:bg-amber-200 transition-colors"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-100 text-blue-700 text-sm font-medium hover:bg-blue-200 transition-colors"
                           >
                             <Eye size={14} />
                             {lang === "es" ? "Revelar" : "Reveal"}
@@ -119,7 +119,7 @@ export default function PhrasalVerbExplorer({ groups, lang }: Props) {
                             </p>
                           </div>
 
-                          <div className="bg-amber-50 rounded-lg p-3">
+                          <div className="bg-blue-50 rounded-lg p-3">
                             <div className="flex items-start gap-2">
                               <AudioButton text={pv.example} size="sm" />
                               <div>
