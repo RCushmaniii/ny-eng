@@ -43,15 +43,6 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
   that the app falls back cleanly to self-review. Blocks: any learner outside this machine
   using the app. **Next:** Robert picks the gate; then load the `pre-mortem` skill, check the
   static fallback locally with `vite preview`, and only then create the project and the record.
-- [ ] **Three PNG favicons on the live site are corrupt.** `public/favicon-16x16.png`,
-  `favicon-32x32.png` and `apple-touch-icon.png` begin with the bytes `EF BF BD` where a PNG
-  begins with `89`: a text-encoding pass damaged them, so browsers cannot read them and fall
-  back to `favicon.ico`, which is intact. iPhones get no home-screen icon. Found 2026-12-20;
-  Robert chose to keep the original Statue of Liberty image, so the fix is to regenerate the
-  three files from it, not to change the design. **Next:** on his word ("repair the main site
-  favicon files"), rebuild them from `favicon.ico` and
-  `public/images/logos/new-york-english-sq-og-transparent.png`, and add a live-check rule that
-  every icon a page names is a readable image.
 - [ ] **The live site check can cry wolf and can stay silent.** The feature team's trial run on
   2026-12-19 (code-auditor, verdict accept) found two faults in `scripts/seo/live-check.mjs` and
   `.github/workflows/live-check.yml`: a crash of the checker opens the same alarm as a site
