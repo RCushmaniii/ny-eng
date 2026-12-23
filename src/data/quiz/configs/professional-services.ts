@@ -6,7 +6,7 @@ export const professionalServicesConfig: QuizConfig = {
   en: {
     title: "Professional Communication Confidence Assessment",
     subtitle:
-      "For doctors, lawyers, and consultants. See how your English impacts liability, trust, client authority, and professional credibility in North America.",
+      "Six questions for doctors, lawyers and consultants who work in English. Get your score, your two focus areas and practical advice to start with.",
 
     questions: [
       {
@@ -18,20 +18,17 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Fully confident—I control tone, detail, and precision perfectly.",
+            label: "Fully confident—I control tone, detail, and precision perfectly.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Mostly confident—I get facts right but worry I lose subtle nuance.",
+            label: "Mostly confident—I get facts right but worry I lose subtle nuance.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              "Anxious—I second-guess words, fearing misunderstandings creates liability.",
+            label: "Anxious—I second-guess words, fearing misunderstandings creates liability.",
           },
           {
             index: 3,
@@ -49,26 +46,22 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Seamlessly—I make the complex feel simple and build trust instantly.",
+            label: "Seamlessly—I make the complex feel simple and build trust instantly.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Functionally—They understand facts, but I struggle to sound warm.",
+            label: "Functionally—They understand facts, but I struggle to sound warm.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              'Poorly—Clients look confused or ask for a "simpler version."',
+            label: 'Poorly—Clients look confused or ask for a "simpler version."',
           },
           {
             index: 3,
             score: 0,
-            label:
-              "I don't—I rely on written summaries or translators for heavy details.",
+            label: "I don't—I rely on written summaries or translators for heavy details.",
           },
         ],
       },
@@ -81,8 +74,7 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "It holds firm—I defend my position calmly and persuasively in English.",
+            label: "It holds firm—I defend my position calmly and persuasively in English.",
           },
           {
             index: 1,
@@ -99,8 +91,7 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              "It breaks—I defer to email to avoid saying the wrong thing in English.",
+            label: "It breaks—I defer to email to avoid saying the wrong thing in English.",
           },
         ],
       },
@@ -124,14 +115,12 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 2,
             score: 3,
-            label:
-              "Uncomfortable—I over-apologize or soften the message too much.",
+            label: "Uncomfortable—I over-apologize or soften the message too much.",
           },
           {
             index: 3,
             score: 0,
-            label:
-              "Avoidant—I hide behind email to avoid the live conversation entirely.",
+            label: "Avoidant—I hide behind email to avoid the live conversation entirely.",
           },
         ],
       },
@@ -144,26 +133,22 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Effortlessly—I pivot, reframe, and answer without missing a beat.",
+            label: "Effortlessly—I pivot, reframe, and answer without missing a beat.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Competently—I answer correctly, but speak slower than usual.",
+            label: "Competently—I answer correctly, but speak slower than usual.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              "Rigidly—I need a moment to translate, creating awkward silences.",
+            label: "Rigidly—I need a moment to translate, creating awkward silences.",
           },
           {
             index: 3,
             score: 0,
-            label:
-              "Anxiously—I freeze up or give short answers to end the pressure.",
+            label: "Anxiously—I freeze up or give short answers to end the pressure.",
           },
         ],
       },
@@ -182,14 +167,12 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              "Mostly—I am professional and polite, but feel slightly more distant.",
+            label: "Mostly—I am professional and polite, but feel slightly more distant.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              "It's muted—I feel \"clinical\" because I'm focused on grammar.",
+            label: "It's muted—I feel \"clinical\" because I'm focused on grammar.",
           },
           {
             index: 3,
@@ -202,80 +185,80 @@ export const professionalServicesConfig: QuizConfig = {
 
     gapDefinitions: {
       clarity: {
-        name: "Precision & Liability",
+        name: "Precision & Clarity",
         lowScoreImpact:
-          "Imprecise language creates liability exposure. Clients may misunderstand critical advice, leading to poor decisions or legal disputes.",
+          "Clients and patients make decisions based on what they understood. A simple structure helps them remember what matters.",
         recommendation:
-          'My Advice: Practice explaining complex concepts using "signposting" language (e.g., "There are three key risks here...").',
+          'Practice explaining complex concepts using "signposting" language (e.g., "There are three key risks here...").',
         urgency: "high",
       },
       confidence: {
         name: "Authority & Presence",
         lowScoreImpact:
-          "When you can't defend your recommendations persuasively, clients question your expertise—even when you're right.",
+          "Good advice sometimes gets questioned. Calm, prepared wording helps you explain your reasoning.",
         recommendation:
-          'My Advice: Rehearse "pushback phrases" that allow you to stand your ground politely but firmly.',
+          'Rehearse "pushback phrases" that allow you to stand your ground politely but firmly.',
         urgency: "high",
       },
       "real-time": {
         name: "Rapid-Fire Response",
         lowScoreImpact:
-          "Hesitation under pressure signals uncertainty. In adversarial situations, opponents exploit this to undermine your credibility.",
+          "Unexpected questions are part of the job. A phrase that gives you a few seconds makes them easier to handle.",
         recommendation:
-          'My Advice: Use "buying time" phrases ("That\'s a crucial point, let me address it specifically...") to gain seconds to think.',
+          'Use "buying time" phrases ("That\'s an important point. Let me think about it for a moment.") while you think.',
         urgency: "medium",
       },
       negotiation: {
         name: "Friction Management",
         lowScoreImpact:
-          "Avoiding difficult conversations erodes trust. Clients sense your discomfort and may question your candor.",
+          "Fees and difficult news are easier to discuss with wording you've already practiced.",
         recommendation:
-          "My Advice: Role-play delivering bad news or fee increases until the language feels neutral and factual, not emotional.",
+          "Role-play delivering bad news or fee increases until the words feel clear, calm and kind.",
         urgency: "medium",
       },
       cultural: {
         name: "Rapport & Trust",
         lowScoreImpact:
-          "Without rapport, relationships stay transactional. Clients won't refer you or stick with you through difficult outcomes.",
+          "People remember how they were treated as well as what they were told. A few warm phrases help.",
         recommendation:
-          'My Advice: Focus on "active listening" cues and small talk openers to humanize the interaction before diving into business.',
+          'Focus on "active listening" cues and small talk openers to humanize the interaction before diving into business.',
         urgency: "low",
       },
     },
 
     results: {
-      impactTitle: "The Cost of the Distance Your English Creates",
+      impactTitle: "What Your Answers Suggest",
       tiers: {
         "Credibility Gap": {
-          title: "Your Patients Nod, But They Don't Trust You",
+          title: "Start With Your Most Common Conversations",
           description:
-            "Your clinical expertise is flawless. You've spent years mastering your craft. But when you explain a diagnosis or treatment plan in English, something gets lost. Patients nod politely, but you can see the doubt in their eyes. They leave without scheduling the procedure. They don't follow your recommendations. They seek second opinions from less qualified providers who 'just explain things better.' Your English isn't just creating distance—it's costing you patient compliance, referrals, and the trust you've earned through excellence.",
+            "Your answers suggest that explaining your work in English still takes a lot of effort. Write simple versions of the three explanations you give most often, and practice them out loud.",
         },
         "Passive Proficiency": {
-          title: "You Sound Clinical When You Need to Sound Caring",
+          title: "Add Warmth to Your Precision",
           description:
-            "Patients understand your words, but they don't feel your empathy. You're so focused on getting the English right that you sound robotic. Cold. Distant. You can explain the facts, but you struggle to reassure worried parents or anxious patients. You can answer questions, but you can't build the warm authority that makes patients say 'yes' to treatment plans. And in healthcare, that warmth isn't a nice-to-have—it's what drives compliance, prevents lawsuits, and generates referrals.",
+            "Your answers suggest you communicate the facts well. Practice the phrases that reassure people and check that they understood.",
         },
         "Executive Presence": {
-          title: "Your Bedside Manner Translates Perfectly",
+          title: "Refine the Difficult Conversations",
           description:
-            "You've mastered the balance between clinical precision and human warmth in English. Patients trust both your expertise and your care. They accept treatment plans without hesitation. They refer their friends and family. The opportunity now is refinement—developing the subtle communication skills that transform you from 'excellent clinician' to 'the doctor everyone wants.' The kind of presence that commands premium fees and builds a practice through word-of-mouth alone.",
+            "Your answers suggest you combine precision and warmth in English. Keep refining how you deliver difficult news and explain complex choices.",
         },
       },
       eliteComparison: {
-        title: "The 5 Habits I See in the Top 1% of Leaders",
+        title: "Five Habits of Strong Communicators",
         items: [
-          "They translate medical complexity into patient clarity. They make worried parents feel informed, not overwhelmed—building trust through understanding, not jargon.",
-          "They deliver difficult diagnoses with warm authority. Bad news doesn't shake their presence. Patients trust them more, not less, when things go wrong.",
-          "They explain treatment plans without sounding defensive. When patients question their recommendations, they educate rather than lecture—and patients accept the plan.",
-          "They build rapport before the exam. The first two minutes of every appointment establish the trust that makes everything else easier.",
-          "They handle anxious patients with composure. Worried parents, skeptical patients, difficult family members—nothing breaks their professional warmth.",
+          "They explain the next step before the technical detail.",
+          "They acknowledge a worry before they answer it.",
+          "They present the options and explain their recommendation.",
+          "They check understanding without sounding condescending.",
+          "They say \"I don't know yet\" when it's true, and explain what happens next.",
         ],
       },
       cta: {
-        title: "Ready to Improve Your English Fast?",
-        subtext: "Quick discussion. Personal. No pressure.",
-        buttonText: "Book a Session with Me",
+        title: "Want to Talk Through Your Results?",
+        subtext: "A free 30-minute call with me. We'll look at your two focus areas. No pressure.",
+        buttonText: "Book a Free Call",
         footerText: "",
       },
     },
@@ -284,7 +267,7 @@ export const professionalServicesConfig: QuizConfig = {
   es: {
     title: "Evaluación de Comunicación Profesional",
     subtitle:
-      "Para médicos, abogados y consultores. Descubre cómo tu inglés impacta tu autoridad, confianza, riesgo profesional y credibilidad con clientes norteamericanos.",
+      "Seis preguntas para médicos, abogados y consultores que trabajan en inglés. Recibe tu puntaje, tus dos áreas prioritarias y consejos prácticos.",
 
     questions: [
       {
@@ -296,14 +279,12 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Totalmente seguro—controlo el tono, detalle y precisión perfectamente.",
+            label: "Totalmente seguro—controlo el tono, detalle y precisión perfectamente.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Mayormente seguro—acierto en los hechos pero temo perder matices.",
+            label: "Mayormente seguro—acierto en los hechos pero temo perder matices.",
           },
           {
             index: 2,
@@ -327,26 +308,22 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Perfectamente—hago que lo complejo parezca simple y genero confianza.",
+            label: "Perfectamente—hago que lo complejo parezca simple y genero confianza.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Funcionalmente—entienden los hechos, pero me cuesta sonar cálido.",
+            label: "Funcionalmente—entienden los hechos, pero me cuesta sonar cálido.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              'Pobremente—los clientes parecen confundidos o piden una "versión más simple".',
+            label: 'Pobremente—los clientes parecen confundidos o piden una "versión más simple".',
           },
           {
             index: 3,
             score: 0,
-            label:
-              "No lo hago—dependo de resúmenes escritos o traductores para los detalles.",
+            label: "No lo hago—dependo de resúmenes escritos o traductores para los detalles.",
           },
         ],
       },
@@ -359,8 +336,7 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Se mantiene firme—defiendo mi postura con calma y persuasión en inglés.",
+            label: "Se mantiene firme—defiendo mi postura con calma y persuasión en inglés.",
           },
           {
             index: 1,
@@ -377,8 +353,7 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              "Se rompe—prefiero responder por email para no equivocarme en inglés.",
+            label: "Se rompe—prefiero responder por email para no equivocarme en inglés.",
           },
         ],
       },
@@ -396,20 +371,17 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              "Algo cómodo—transmito el mensaje, pero sueno más brusco de lo que quisiera.",
+            label: "Algo cómodo—transmito el mensaje, pero sueno más brusco de lo que quisiera.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              "Incómodo—me disculpo demasiado o suavizo tanto el mensaje que se pierde.",
+            label: "Incómodo—me disculpo demasiado o suavizo tanto el mensaje que se pierde.",
           },
           {
             index: 3,
             score: 0,
-            label:
-              "Evitativo—me escondo detrás del email para evitar hablar en vivo.",
+            label: "Evitativo—me escondo detrás del email para evitar hablar en vivo.",
           },
         ],
       },
@@ -422,26 +394,22 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Sin esfuerzo—me adapto, reencuadro y respondo sin perder el ritmo.",
+            label: "Sin esfuerzo—me adapto, reencuadro y respondo sin perder el ritmo.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Competentemente—respondo bien, pero hablo más lento de lo habitual.",
+            label: "Competentemente—respondo bien, pero hablo más lento de lo habitual.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              "Rígidamente—necesito traducir mentalmente, creando silencios incómodos.",
+            label: "Rígidamente—necesito traducir mentalmente, creando silencios incómodos.",
           },
           {
             index: 3,
             score: 0,
-            label:
-              "Ansiosamente—me bloqueo o doy respuestas cortas para acabar la presión.",
+            label: "Ansiosamente—me bloqueo o doy respuestas cortas para acabar la presión.",
           },
         ],
       },
@@ -454,26 +422,22 @@ export const professionalServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Totalmente—genero confianza y conexión tan fácil como en mi idioma.",
+            label: "Totalmente—genero confianza y conexión tan fácil como en mi idioma.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Mayormente—soy profesional, pero me siento un poco más distante.",
+            label: "Mayormente—soy profesional, pero me siento un poco más distante.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              'Apagado—me siento "clínico" porque me enfoco en la gramática.',
+            label: 'Apagado—me siento "clínico" porque me enfoco en la gramática.',
           },
           {
             index: 3,
             score: 0,
-            label:
-              "Bloqueado—me siento rígido, robótico e incapaz de conectar.",
+            label: "Bloqueado—me siento rígido, robótico e incapaz de conectar.",
           },
         ],
       },
@@ -481,80 +445,81 @@ export const professionalServicesConfig: QuizConfig = {
 
     gapDefinitions: {
       clarity: {
-        name: "Precisión y Responsabilidad",
+        name: "Precisión y claridad",
         lowScoreImpact:
-          "El lenguaje impreciso crea riesgo legal. Los clientes pueden malinterpretar consejos críticos, llevando a malas decisiones.",
+          "Tus clientes y pacientes deciden con base en lo que entendieron. Una estructura sencilla les ayuda a recordar lo importante.",
         recommendation:
-          'Mi Consejo: Practica explicar conceptos complejos usando lenguaje de "señalización" (ej. "Hay tres riesgos clave aquí...").',
+          'Practica explicar conceptos complejos usando frases que marquen el orden, como "There are three key risks here..."',
         urgency: "high",
       },
       confidence: {
         name: "Autoridad y Presencia",
         lowScoreImpact:
-          "Cuando no puedes defender tus recomendaciones persuasivamente, los clientes cuestionan tu experiencia, aunque tengas razón.",
+          "A veces también se cuestiona un buen consejo. Tener frases preparadas te ayuda a explicar tu razonamiento con calma.",
         recommendation:
-          'Mi Consejo: Ensaya frases de "rechazo cortés" que te permitan mantener tu postura con firmeza pero educación.',
+          'Ensaya frases en inglés para mantener tu postura con firmeza y cortesía, como "I understand your concern. Here\'s why I recommend this."',
         urgency: "high",
       },
       "real-time": {
         name: "Respuesta Rápida",
         lowScoreImpact:
-          "La vacilación bajo presión señala incertidumbre. En situaciones adversas, los oponentes explotan esto para minar tu credibilidad.",
+          "Las preguntas inesperadas son parte del trabajo. Una frase que te dé unos segundos hace que sea más fácil responderlas.",
         recommendation:
-          'Mi Consejo: Usa frases para "ganar tiempo" ("Ese es un punto crucial, permíteme abordarlo específicamente...") para pensar.',
+          'Usa frases para "ganar tiempo" ("That\'s an important point. Let me think about it for a moment.") mientras piensas.',
         urgency: "medium",
       },
       negotiation: {
         name: "Manejo de Fricción",
         lowScoreImpact:
-          "Evitar conversaciones difíciles erosiona la confianza. Los clientes notan tu incomodidad y pueden cuestionar tu franqueza.",
+          "Es más fácil hablar de honorarios o dar noticias difíciles con frases que ya practicaste.",
         recommendation:
-          "Mi Consejo: Haz role-play dando malas noticias hasta que el lenguaje se sienta neutral y factual, no emocional.",
+          "Haz role-play dando malas noticias hasta que las palabras se sientan claras, tranquilas y amables.",
         urgency: "medium",
       },
       cultural: {
         name: "Rapport y Confianza",
         lowScoreImpact:
-          "Sin rapport, las relaciones son transaccionales. Los clientes no te referirán ni se quedarán contigo en momentos difíciles.",
+          "Las personas recuerdan cómo las trataste, además de lo que les dijiste. Unas cuantas frases cálidas ayudan.",
         recommendation:
-          'Mi Consejo: Enfócate en señales de "escucha activa" y frases de apertura para humanizar la interacción.',
+          'Enfócate en señales de "escucha activa" y frases de apertura para humanizar la interacción.',
         urgency: "low",
       },
     },
 
     results: {
-      impactTitle: "El Costo de la Distancia que Crea tu Inglés",
+      impactTitle: "Lo que sugieren tus respuestas",
       tiers: {
         "Credibility Gap": {
-          title: "Tus pacientes asienten, pero no confían en ti",
+          title: "Empieza por tus conversaciones más frecuentes",
           description:
-            "Tu experiencia clínica es impecable. Llevas años dominando tu oficio. Pero al explicar un diagnóstico o tratamiento en inglés, algo se pierde. Los pacientes asienten por educación, pero ves la duda en sus ojos. No siguen tus recomendaciones o buscan una segunda opinión con alguien menos calificado que 'simplemente explica mejor'. Tu inglés te está costando la adherencia al tratamiento y las referencias que mereces.",
+            "Tus respuestas sugieren que explicar tu trabajo en inglés todavía te exige mucho esfuerzo. Escribe versiones sencillas de las tres explicaciones que das más seguido y practícalas en voz alta.",
         },
         "Passive Proficiency": {
-          title: "Suenas clínico cuando necesitas sonar humano",
+          title: "Suma calidez a tu precisión",
           description:
-            "Los pacientes entienden tus palabras, pero no sienten tu empatía. Estás tan concentrado en no equivocarte en inglés que suenas robótico. Frío. Distante. Puedes explicar los hechos, pero te cuesta tranquilizar a padres preocupados o pacientes ansiosos. En salud y leyes, esa calidez no es un lujo: es lo que evita demandas y genera lealtad.",
+            "Tus respuestas sugieren que comunicas bien los datos. Practica las frases que dan tranquilidad y las que confirman que te entendieron.",
         },
         "Executive Presence": {
-          title: "Tu 'Trato Humano' se traduce perfectamente",
+          title: "Afina las conversaciones difíciles",
           description:
-            "Has dominado el equilibrio entre precisión técnica y calidez humana en inglés. Los clientes confían tanto en tu experiencia como en tu cuidado. Aceptan tus planes sin dudar. La oportunidad ahora es el refinamiento: desarrollar las habilidades sutiles que te transforman de 'excelente profesional' a 'el experto que todos quieren'.",
+            "Tus respuestas sugieren que combinas precisión y calidez en inglés. Sigue afinando cómo das noticias difíciles y cómo explicas decisiones complejas.",
         },
       },
       eliteComparison: {
-        title: "Los 5 Hábitos que veo en el Top 1% de Líderes",
+        title: "Cinco hábitos de quienes se comunican bien",
         items: [
-          "Traducen la complejidad en claridad. Hacen que los clientes se sientan informados, no abrumados—construyendo confianza a través del entendimiento, no de la jerga.",
-          "Dan noticias difíciles con autoridad cálida. Las malas noticias no sacuden su presencia. Los pacientes confían más en ellos cuando las cosas van mal.",
-          "Explican planes sin sonar defensivos. Cuando cuestionan sus recomendaciones, educan en lugar de sermonear.",
-          "Construyen rapport antes del examen. Los primeros dos minutos establecen la confianza que facilita todo lo demás.",
-          "Manejan pacientes ansiosos con compostura. Nada rompe su calidez profesional.",
+          "Explican el siguiente paso antes que el detalle técnico.",
+          "Reconocen una preocupación antes de responderla.",
+          "Presentan las opciones y explican su recomendación.",
+          "Confirman que se entendió sin sonar condescendientes.",
+          'Dicen "todavía no lo sé" cuando es cierto y explican qué sigue.',
         ],
       },
       cta: {
-        title: "¿Listo para mejorar tu inglés rápido?",
-        subtext: "Plática breve. Personal. Sin presión.",
-        buttonText: "Agendar una sesión conmigo",
+        title: "¿Quieres platicar sobre tus resultados?",
+        subtext:
+          "Una llamada gratuita de 30 minutos conmigo. Revisamos tus dos áreas prioritarias. Sin presión.",
+        buttonText: "Agendar llamada gratuita",
         footerText: "",
       },
     },

@@ -56,10 +56,7 @@ export type Language = "en" | "es";
  * - Passive Proficiency: 40-69 (Understands but struggles to be heard)
  * - Credibility Gap: 0-39 (Critical gaps limiting growth)
  */
-export type ScoreTier =
-  | "Executive Presence"
-  | "Passive Proficiency"
-  | "Credibility Gap";
+export type ScoreTier = "Executive Presence" | "Passive Proficiency" | "Credibility Gap";
 
 // =============================================================================
 // ANSWER STRUCTURE
@@ -168,9 +165,9 @@ export interface LanguageConfig {
   gapDefinitions: Record<QuizCategory, GapDefinition>;
 
   /** Customized result messaging per tier */
-  results?: {
+  results: {
     /** Section header (default: "The Real Cost") */
-    impactTitle?: string;
+    impactTitle: string;
 
     /** Messages for each score tier */
     tiers: Record<
@@ -182,13 +179,13 @@ export interface LanguageConfig {
     >;
 
     /** Customized "Elite Comparison" section (default: "What Elite Firms Do Differently") */
-    eliteComparison?: {
+    eliteComparison: {
       title: string;
       items: string[];
     };
 
     /** Customized "CTA" section */
-    cta?: {
+    cta: {
       title: string;
       subtext: string;
       buttonText: string;
@@ -223,12 +220,13 @@ export interface QuizConfig {
 /**
  * Category-specific scores (0-100 for each)
  */
+/** A category is absent when the quiz has no question about it. */
 export interface CategoryScores {
-  clarity: number;
-  confidence: number;
-  realTime: number;
-  negotiation: number;
-  cultural: number;
+  clarity?: number;
+  confidence?: number;
+  realTime?: number;
+  negotiation?: number;
+  cultural?: number;
 }
 
 /**

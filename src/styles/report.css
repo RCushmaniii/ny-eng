@@ -198,6 +198,10 @@
   letter-spacing: -0.02em;
 }
 
+.score-description + .score-description {
+  margin-top: 1rem;
+}
+
 .score-description {
   font-size: 1.125rem;
   color: #5b6781;
@@ -299,7 +303,7 @@
    ======================================== */
 
 .impact-section {
-  background: #fdf3f1;
+  background: #f5f8ff;
   border-top: 1px solid #dbe3f4;
   border-bottom: 1px solid #dbe3f4;
 }
@@ -312,7 +316,7 @@
 }
 
 .impact-icon {
-  color: #c0321f;
+  color: #1749d3;
   flex-shrink: 0;
 }
 
@@ -320,7 +324,7 @@
   background: white;
   padding: 2rem;
   border-radius: 12px;
-  border-left: 4px solid #c0321f;
+  border-left: 4px solid #1749d3;
 }
 
 .impact-content-title {
@@ -593,7 +597,7 @@
   }
 
   .impact-section {
-    background: #fdf3f1 !important;
+    background: #f5f8ff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
