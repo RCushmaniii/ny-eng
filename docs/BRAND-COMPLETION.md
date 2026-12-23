@@ -36,8 +36,6 @@ the rest of the site to it. Nothing here adds a feature, a route or a paid servi
 
 ## Known, not changed
 
-- The quiz report is written in English on the Spanish site too, and its button goes to the
-  English booking page. It needs Spanish content, not styling.
 - In `ErrorSpotter` the words are clickable text, so the exercise cannot be done from a keyboard.
 
 ## Undoing it
@@ -45,5 +43,7 @@ the rest of the site to it. Nothing here adds a feature, a route or a paid servi
 Revert the pull request, or promote the previous Vercel production deployment (commit d233500).
 No data, route or configuration on a server changes, so either is complete.
 To show the scenario answers straight away instead of behind a button, add `open` to the
-`<details>` in `src/components/brand-v2/ScenarioV2.astro`. To take the unreleased Executive
-English section off the course library, remove `CastPreview` from the two library pages.
+`<details>` in `src/components/brand-v2/ScenarioV2.astro`.
+
+The "In development" Executive English section was removed from both course libraries on 2026-12-23
+(Robert). `CastPreview` and its images stay in the repo for its launch; nothing uses it now.

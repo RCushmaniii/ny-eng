@@ -14,7 +14,6 @@ import Faq from "@components/brand-v2/Faq.astro";
 import Outcomes from "@components/brand-v2/Outcomes.astro";
 import Persona from "@components/brand-v2/Persona.astro";
 import Voices from "@components/brand-v2/Voices.astro";
-import CastPreview from "@components/brand-v2/CastPreview.astro";
 import robert from "../../../assets/images/about/me-blue-shirt.jpg";
 import { courseInfo, units } from "@data/course/units";
 import { elementaryInfo, elementaryUnits } from "@data/elementary/units";
@@ -737,40 +736,6 @@ const mcHours = (workload: string) => {
         </div>
       </div>
     </section>
-
-    <!-- Executive English: a product in development. No link to it, no claim it is open. -->
-    <CastPreview
-      id="cast"
-      status="In development"
-      title="Next: Executive English, with four colleagues who don't make it easy."
-      lead="I'm building a speaking simulator for the moments these courses prepare you for: one real situation at a plant in Guadalajara, the same four colleagues every time, and a different kind of answer needed for each. It isn't open yet."
-      people={{
-        dana: {
-          role: "Director of Operations, your manager",
-          line: "“The parts have been pushed back to Friday.”",
-        },
-        marco: { role: "Purchasing", line: "“We should’ve flagged it sooner.”" },
-        priya: { role: "Communications", line: "“Let’s hold off on the announcement.”" },
-        ben: {
-          role: "Sales",
-          line: "“So can I tell the customer we’re launching on Monday?”",
-        },
-      }}
-      note="Dana, Marco, Priya and Ben are fictional, illustrated colleagues. The lines are from the first lesson."
-      nowLabel="Available today"
-      nowLinks={[
-        {
-          text: "Communicate Like a Leader",
-          href: "/en/course/executive/",
-          detail: "The free C1–C2 course: ten units you read, hear and repeat on your own.",
-        },
-        {
-          text: "Executive English coaching",
-          href: "/en/services/executive-english/",
-          detail: "Private sessions with me, built around your own meetings.",
-        },
-      ]}
-    />
 
     <!-- Real client proof — the coaching behind the courses -->
     <section class="bk2-band bk2-band--lavender" aria-labelledby="coaching">

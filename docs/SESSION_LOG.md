@@ -239,7 +239,7 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
       plan (shelved): Cloudflare Workers static assets; redirects (178, 12 dynamic) and headers (25)
       fit the free limits; server functions unmeasured. **Closes when** Vercel raises it (then run the
       contingency's feasibility stage) or Robert revisits it. Not a task to work unprompted.
-## Session: 2026-12-22 — Brand Kit 2.1 completed across the site (awaiting Robert's approval)
+## Session: 2026-12-22 — Brand Kit 2.1 completed across the site (approved 2026-12-23)
 
 - **Done:** all 712 pages measured before and after with one rule set: Complete 284 to 710,
   Partial 81 to 2, Legacy 347 to 0. The first audit's figures (196 / 322 / 194) used an earlier,
@@ -249,6 +249,10 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 - **Also fixed:** three corrupt icon files plus a live-check rule for them, unlabelled inputs,
   scrollable tables without keyboard focus, the contents links in the "real cost" article, and the
   Spanish quiz report redirect that went to the English assessments page.
+- **2026-12-23, on approval:** the "In development" Executive English section came off both course
+  libraries (component kept). The Spanish quiz report was in English because `QuizReport.tsx`
+  loaded the English configuration on every page; it now reads the existing Spanish one and its
+  button goes to `/es/reservar/`.
 - **Lessons:** a bulk colour change merged two of the four tense colours; a check for "two colours
   became one" caught it. The first exercise comparison passed only because the exercises had not
   loaded; count distinct states before trusting a match.

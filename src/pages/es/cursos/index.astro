@@ -14,7 +14,6 @@ import Faq from "@components/brand-v2/Faq.astro";
 import Outcomes from "@components/brand-v2/Outcomes.astro";
 import Persona from "@components/brand-v2/Persona.astro";
 import Voices from "@components/brand-v2/Voices.astro";
-import CastPreview from "@components/brand-v2/CastPreview.astro";
 import robert from "../../../assets/images/about/me-blue-shirt.jpg";
 import { courseInfo, units } from "@data/course/units";
 import { elementaryInfo, elementaryUnits } from "@data/elementary/units";
@@ -757,41 +756,6 @@ const startMasterClass = "Empezar la clase magistral";
         </div>
       </div>
     </section>
-
-    <!-- Executive English: un producto en desarrollo. Sin enlace al producto y sin decir que ya está abierto. -->
-    <CastPreview
-      id="cast"
-      status="En desarrollo"
-      title="Lo que sigue: Executive English, con cuatro colegas que no te la ponen fácil."
-      lead="Estoy construyendo un simulador para practicar el inglés hablado en los momentos para los que te preparan estos cursos: una situación real en una planta en Guadalajara, los mismos cuatro colegas cada vez y un tipo de respuesta distinto para cada uno. Todavía no está abierto."
-      people={{
-        dana: {
-          role: "Directora de Operaciones, tu jefa",
-          line: "“The parts have been pushed back to Friday.”",
-        },
-        marco: { role: "Compras", line: "“We should’ve flagged it sooner.”" },
-        priya: { role: "Comunicación", line: "“Let’s hold off on the announcement.”" },
-        ben: {
-          role: "Ventas",
-          line: "“So can I tell the customer we’re launching on Monday?”",
-        },
-      }}
-      note="Dana, Marco, Priya y Ben son colegas ficticios, ilustrados. Las frases son de la primera lección."
-      nowLabel="Disponible hoy"
-      nowLinks={[
-        {
-          text: executiveInfo.titleEs,
-          href: "/es/curso/ejecutivo/",
-          detail:
-            "El curso gratuito C1–C2: diez unidades que lees, escuchas y repites por tu cuenta.",
-        },
-        {
-          text: "Coaching de inglés para ejecutivos",
-          href: "/es/servicios/ingles-para-ejecutivos/",
-          detail: "Sesiones privadas conmigo, armadas alrededor de tus propias juntas.",
-        },
-      ]}
-    />
 
     <!-- Prueba real de clientes — el coaching detrás de los cursos -->
     <section class="bk2-band bk2-band--lavender" aria-labelledby="coaching">

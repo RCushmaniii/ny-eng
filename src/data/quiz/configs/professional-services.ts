@@ -275,7 +275,7 @@ export const professionalServicesConfig: QuizConfig = {
       cta: {
         title: "Ready to Improve Your English Fast?",
         subtext: "Quick discussion. Personal. No pressure.",
-        buttonText: "👉 Book a Session with Me",
+        buttonText: "Book a Session with Me",
         footerText: "",
       },
     },
@@ -554,7 +554,7 @@ export const professionalServicesConfig: QuizConfig = {
       cta: {
         title: "¿Listo para mejorar tu inglés rápido?",
         subtext: "Plática breve. Personal. Sin presión.",
-        buttonText: "👉 Agendar una sesión conmigo",
+        buttonText: "Agendar una sesión conmigo",
         footerText: "",
       },
     },
