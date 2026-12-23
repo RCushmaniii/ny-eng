@@ -40,7 +40,7 @@ const hub = courseRoute(course, lang);
       </a>
       <div
         class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold mb-3"
-        style="color:#a5b4fc"
+        style="color:#8fb0ff"
       >
         <span>{ui.lesson} {index + 1} {ui.of} {course.lessons.length}</span>
         <span class="inline-flex items-center gap-1.5">
@@ -50,11 +50,11 @@ const hub = courseRoute(course, lang);
       </div>
       <h1
         class="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight"
-        style="font-family: 'Noto Sans KR', sans-serif;"
+        style="font-family: inherit;"
       >
         {p(lesson.title)}
       </h1>
-      <p class="text-lg leading-relaxed" style="color:#cbd5e1">{p(lesson.summary)}</p>
+      <p class="text-lg leading-relaxed" style="color:#b9c6e3">{p(lesson.summary)}</p>
     </div>
   </div>
 </section>
@@ -88,11 +88,11 @@ const hub = courseRoute(course, lang);
               <span class="min-w-0">
                 <span
                   class="block text-xs font-semibold uppercase tracking-wider"
-                  style="color:#64748b"
+                  style="color:#5b6781"
                 >
                   {ui.prev}
                 </span>
-                <span class="block font-semibold leading-snug" style="color:#0f172a">
+                <span class="block font-semibold leading-snug" style="color:#101c38">
                   {p(prev.title)}
                 </span>
               </span>
@@ -108,7 +108,7 @@ const hub = courseRoute(course, lang);
           <span class="min-w-0">
             <span
               class="block text-xs font-semibold uppercase tracking-wider"
-              style="color:#c7d2fe"
+              style="color:#c9d8ff"
             >
               {next ? ui.next : p(course.name)}
             </span>
@@ -122,7 +122,7 @@ const hub = courseRoute(course, lang);
 
       <div class="rounded-2xl bg-slate-900 p-8 mt-10">
         <h2 class="text-xl font-bold text-white mb-2">{ui.coachTitle}</h2>
-        <p class="leading-relaxed mb-5" style="color:#cbd5e1">{ui.coachText}</p>
+        <p class="leading-relaxed mb-5" style="color:#b9c6e3">{ui.coachText}</p>
         <a
           href={ui.coachHref}
           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold transition-colors"
@@ -144,24 +144,24 @@ const hub = courseRoute(course, lang);
     min-height: 52px;
     padding: 12px 20px;
     border-radius: 12px;
-    border: 2px solid #4338ca;
+    border: 2px solid #1239ad;
     background: #ffffff;
-    color: #4338ca;
+    color: #1239ad;
     cursor: pointer;
     transition:
       background-color 0.15s,
       color 0.15s;
   }
   .mc-done:hover {
-    background: #eef2ff;
+    background: #eff4ff;
   }
   .mc-done[aria-pressed="true"] {
-    background: #047857;
-    border-color: #047857;
+    background: #0b7559;
+    border-color: #0b7559;
     color: #ffffff;
   }
   .mc-done:focus-visible {
-    outline: 2px solid #4338ca;
+    outline: 2px solid #1239ad;
     outline-offset: 2px;
   }
 </style>

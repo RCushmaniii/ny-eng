@@ -62,9 +62,9 @@ const ctaContent = {
   eyebrow: "Take the Final Step",
   title: "Transform Your Medical Communication",
   description: "A free, no-obligation strategy session is the best way to understand how targeted coaching can improve patient care and boost your confidence.",
-  buttonText: "Book My Free Strategy Session",
+  buttonText: "Book your free 30-minute call",
   buttonLink: "/en/book/",
-  whatToExpectTitle: "In Your Free Session, We Will:",
+  whatToExpectTitle: "On your free 30-minute call, we will:",
   whatToExpectList: [
     "Assess your current medical English communication skills",
     "Identify specific areas for improvement in patient interactions",
@@ -77,6 +77,7 @@ const faqs = serviceFaqs["medical-english"]?.en || [];
 ---
 
 <Base
+  hideCta={true}
   title={title}
   description={seoDescription}
   lang="en"

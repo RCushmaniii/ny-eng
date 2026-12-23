@@ -65,10 +65,10 @@ const ctaContent = {
   eyebrow: "",
   title: "You already lead. Now sound like it — in English.",
   description:
-    "Book a private strategy session. 30 minutes: I'll spot the gaps between your English and the precision your professional role demands.",
-  buttonText: "Book My Professional Strategy Session",
+    "Book your free 30-minute call: I'll spot the gaps between your English and the precision your professional role demands.",
+  buttonText: "Book your free 30-minute call",
   buttonLink: "/en/book/",
-  whatToExpectTitle: "In Your Free Session, We Will:",
+  whatToExpectTitle: "On your free 30-minute call, we will:",
   whatToExpectList: [
     "Assess how your English impacts patient or client trust",
     "Identify the specific interactions where precision matters most",
@@ -81,6 +81,7 @@ const faqs = serviceFaqs["professional-english"]?.en || [];
 ---
 
 <Base
+  hideCta={true}
   title={title}
   description={seoDescription}
   lang="en"
@@ -120,8 +121,8 @@ const faqs = serviceFaqs["professional-english"]?.en || [];
   }
 
   <!-- Related coaching -->
-  <div class="text-center py-4 -mt-8 bg-slate-900">
-    <a href="/en/services/medical-english/" class="block text-blue-400 hover:text-blue-300 font-medium transition-colors">
+  <div class="text-center pb-16 bg-white">
+    <a href="/en/services/medical-english/" class="block text-primary hover:underline font-medium transition-colors">
       In healthcare? Explore Medical English coaching &rarr;
     </a>
   </div>

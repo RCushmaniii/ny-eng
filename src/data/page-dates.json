@@ -1,7 +1,7 @@
 {
   "/en/": {
-    "published": "2025-02-12",
-    "modified": "2026-09-07"
+    "published": "2025-05-12",
+    "modified": "2026-12-21"
   },
   "/en/404/": {
     "published": "2025-05-12",
@@ -221,7 +221,7 @@
   },
   "/en/book/": {
     "published": "2025-10-18",
-    "modified": "2026-10-06"
+    "modified": "2026-12-21"
   },
   "/en/chat-test/": {
     "published": "2026-01-11",
@@ -237,11 +237,11 @@
   },
   "/en/contact/": {
     "published": "2025-06-12",
-    "modified": "2026-03-30"
+    "modified": "2026-12-21"
   },
   "/en/corporate-english-training-guadalajara/": {
     "published": "2026-09-01",
-    "modified": "2026-12-21"
+    "modified": "2026-12-22"
   },
   "/en/course/advanced/": {
     "published": "2026-04-10",
@@ -925,7 +925,7 @@
   },
   "/en/faqs/": {
     "published": "2025-02-19",
-    "modified": "2026-09-07"
+    "modified": "2026-12-22"
   },
   "/en/for-hr-managers/": {
     "published": "2026-04-22",
@@ -957,23 +957,23 @@
   },
   "/en/quiz/executives/": {
     "published": "2025-11-26",
-    "modified": "2026-10-12"
+    "modified": "2026-12-22"
   },
   "/en/quiz/high-stakes/": {
     "published": "2025-11-26",
-    "modified": "2026-10-12"
+    "modified": "2026-12-22"
   },
   "/en/quiz/it-services/": {
     "published": "2025-11-26",
-    "modified": "2026-10-12"
+    "modified": "2026-12-22"
   },
   "/en/quiz/professional-services/": {
     "published": "2025-11-26",
-    "modified": "2026-10-12"
+    "modified": "2026-12-22"
   },
   "/en/resources/": {
     "published": "2025-12-21",
-    "modified": "2026-05-09"
+    "modified": "2026-12-22"
   },
   "/en/resources/10-common-mistakes-executive-english/": {
     "published": "2025-12-10",
@@ -1113,19 +1113,19 @@
   },
   "/en/site-index/": {
     "published": "2026-01-19",
-    "modified": "2026-11-24"
+    "modified": "2026-12-22"
   },
   "/en/testimonials/": {
     "published": "2025-10-03",
-    "modified": "2026-05-06"
+    "modified": "2026-12-22"
   },
   "/en/thank-you/": {
     "published": "2025-04-11",
-    "modified": "2026-03-14"
+    "modified": "2026-12-21"
   },
   "/es/": {
     "published": "2025-05-12",
-    "modified": "2026-09-07"
+    "modified": "2026-12-21"
   },
   "/es/404/": {
     "published": "2025-05-12",
@@ -1357,7 +1357,7 @@
   },
   "/es/contact/": {
     "published": "2025-06-12",
-    "modified": "2025-06-12"
+    "modified": "2026-12-21"
   },
   "/es/curso/avanzado/": {
     "published": "2026-04-10",
@@ -2041,7 +2041,7 @@
   },
   "/es/faqs/": {
     "published": "2025-02-19",
-    "modified": "2026-09-07"
+    "modified": "2026-12-22"
   },
   "/es/guia/auditoria-ingles-corporativo/": {
     "published": "2026-10-12",
@@ -2049,11 +2049,11 @@
   },
   "/es/indice-del-sitio/": {
     "published": "2026-01-19",
-    "modified": "2026-11-24"
+    "modified": "2026-12-22"
   },
   "/es/ingles-para-empresas-guadalajara/": {
     "published": "2026-09-01",
-    "modified": "2026-12-21"
+    "modified": "2026-12-22"
   },
   "/es/legal/cancellation-policy/": {
     "published": "2026-07-01",
@@ -2081,23 +2081,23 @@
   },
   "/es/quiz/executives/": {
     "published": "2025-11-26",
-    "modified": "2026-10-12"
+    "modified": "2026-12-22"
   },
   "/es/quiz/high-stakes/": {
     "published": "2025-11-26",
-    "modified": "2026-10-12"
+    "modified": "2026-12-22"
   },
   "/es/quiz/it-services/": {
     "published": "2025-11-26",
-    "modified": "2026-10-12"
+    "modified": "2026-12-22"
   },
   "/es/quiz/professional-services/": {
     "published": "2025-11-26",
-    "modified": "2026-10-12"
+    "modified": "2026-12-22"
   },
   "/es/recursos/": {
     "published": "2025-12-21",
-    "modified": "2026-05-09"
+    "modified": "2026-12-22"
   },
   "/es/recursos/10-errores-comunes-ingles-ejecutivo/": {
     "published": "2025-12-10",
@@ -2185,7 +2185,7 @@
   },
   "/es/reservar/": {
     "published": "2025-10-18",
-    "modified": "2026-10-06"
+    "modified": "2026-12-21"
   },
   "/es/servicios/": {
     "published": "2025-06-23",
@@ -2245,6 +2245,6 @@
   },
   "/es/thank-you/": {
     "published": "2025-06-12",
-    "modified": "2026-03-14"
+    "modified": "2026-12-21"
   }
 }

@@ -117,21 +117,21 @@ export default function QuizReport() {
     if (scoreBreakdown.scoreTier === "Executive Presence") {
       currentTierInfo = {
         tier: scoreBreakdown.scoreTier,
-        color: "#10b981",
+        color: "#119b76",
         description:
           "You demonstrate strong communication skills in high-stakes situations. Small refinements could help you command even greater influence.",
       };
     } else if (scoreBreakdown.scoreTier === "Passive Proficiency") {
       currentTierInfo = {
         tier: scoreBreakdown.scoreTier,
-        color: "#f59e0b",
+        color: "#f5a623",
         description:
           "You understand almost everything, but you struggle to be heard. Great ideas are landing softer than they should. The good news? This is fixable.",
       };
     } else {
       currentTierInfo = {
         tier: scoreBreakdown.scoreTier,
-        color: "#ef4444",
+        color: "#c93724",
         description:
           "Communication challenges are holding you back more than you realize. Colleagues interpret hesitation as lack of expertise—even when your skills are world-class.",
       };
@@ -192,7 +192,7 @@ export default function QuizReport() {
       title: "Let's See If This Applies to Your Team",
       subtext:
         "This assessment reveals patterns. A 30-minute conversation reveals solutions.",
-      buttonText: "Book Your Free Discovery Call",
+      buttonText: "Book your free 30-minute call",
       footerText:
         "No pitch. No pressure. Just a conversation about what's possible for your team.",
     };

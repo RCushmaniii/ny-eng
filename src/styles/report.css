@@ -5,7 +5,7 @@
 /* Base Container */
 .report-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  background: linear-gradient(135deg, #f6f8fd 0%, #eef2fb 100%);
   padding: 3rem 1.5rem 3rem;
 }
 
@@ -38,8 +38,8 @@
 .spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid #e2e8f0;
-  border-top-color: #3b82f6;
+  border: 4px solid #dbe3f4;
+  border-top-color: #3064f5;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -52,7 +52,7 @@
 
 .loading-text {
   font-size: 1.125rem;
-  color: #64748b;
+  color: #5b6781;
   font-weight: 500;
   margin: 0;
 }
@@ -63,8 +63,8 @@
 
 .report-header {
   padding: 3rem 3rem 2rem;
-  border-bottom: 1px solid #e2e8f0;
-  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border-bottom: 1px solid #dbe3f4;
+  background: linear-gradient(135deg, #f6f8fd 0%, #ffffff 100%);
 }
 
 .header-grid {
@@ -77,32 +77,32 @@
 .report-title {
   font-size: clamp(1.75rem, 4vw, 2.25rem);
   font-weight: 800;
-  color: #0f172a;
+  color: #101c38;
   margin: 0 0 1rem 0;
   letter-spacing: -0.02em;
 }
 
 .quiz-type-info {
   font-size: 1rem;
-  color: #3b82f6;
+  color: #3064f5;
   margin-bottom: 0.75rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dbe3f4;
 }
 
 .quiz-type-info strong {
-  color: #1e293b;
+  color: #1a2a52;
 }
 
 .recipient-info {
   font-size: 1.125rem;
-  color: #64748b;
+  color: #5b6781;
   margin-bottom: 0.5rem;
 }
 
 .report-meta {
   font-size: 0.875rem;
-  color: #94a3b8;
+  color: #8794b0;
 }
 
 .header-right {
@@ -129,17 +129,17 @@
   padding: 0.625rem 1.25rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #334155;
+  color: #33405a;
   background: white;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #b9c6e3;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .download-pdf-button:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: #f6f8fd;
+  border-color: #8794b0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
@@ -149,8 +149,8 @@
 
 .hero-section {
   padding: 4rem 3rem;
-  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #eff4ff 0%, #dfe8ff 100%);
+  border-bottom: 1px solid #dbe3f4;
 }
 
 .score-display {
@@ -164,7 +164,7 @@
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #3064f5 0%, #1749d3 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -201,7 +201,7 @@
 
 .score-description {
   font-size: 1.125rem;
-  color: #64748b;
+  color: #5b6781;
   line-height: 1.6;
   margin: 0;
 }
@@ -217,7 +217,7 @@
 .section-heading {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
-  color: #0f172a;
+  color: #101c38;
   margin: 0 0 2rem 0;
   letter-spacing: -0.01em;
 }
@@ -228,23 +228,23 @@
 
 .ai-assessment-section {
   padding: 2.5rem 3rem;
-  background: linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%);
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #eff4ff 0%, #eff4ff 100%);
+  border-top: 1px solid #dbe3f4;
+  border-bottom: 1px solid #dbe3f4;
 }
 
 .ai-assessment-content {
   background: white;
   border-radius: 12px;
   padding: 2rem;
-  border-left: 4px solid #2563eb;
+  border-left: 4px solid #1749d3;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .ai-assessment-paragraph {
   font-size: 1rem;
   line-height: 1.7;
-  color: #334155;
+  color: #33405a;
   margin: 0 0 1rem;
 }
 
@@ -278,7 +278,7 @@
 /* Styles for the JS-rendered insight cards */
 .insight-card {
   padding: 1rem;
-  background: #f8fafc;
+  background: #f6f8fd;
   border-left-width: 4px;
   border-left-style: solid;
   border-radius: 8px;
@@ -286,12 +286,12 @@
 
 .insight-card-q {
   font-weight: 600;
-  color: #0f172a;
+  color: #101c38;
   margin-bottom: 0.5rem;
 }
 
 .insight-card-text {
-  color: #64748b;
+  color: #5b6781;
   line-height: 1.6;
 }
 
@@ -300,9 +300,9 @@
    ======================================== */
 
 .impact-section {
-  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #fdf3f1 0%, #fdecea 100%);
+  border-top: 1px solid #dbe3f4;
+  border-bottom: 1px solid #dbe3f4;
 }
 
 .impact-header {
@@ -313,7 +313,7 @@
 }
 
 .impact-icon {
-  color: #dc2626;
+  color: #c0321f;
   flex-shrink: 0;
 }
 
@@ -321,19 +321,19 @@
   background: white;
   padding: 2rem;
   border-radius: 12px;
-  border-left: 4px solid #dc2626;
+  border-left: 4px solid #c0321f;
 }
 
 .impact-content-title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #0f172a;
+  color: #101c38;
   line-height: 1.6;
   margin-bottom: 1rem;
 }
 
 .impact-content-text {
-  color: #64748b;
+  color: #5b6781;
   line-height: 1.6;
 }
 
@@ -353,7 +353,7 @@
 }
 
 .elite-icon {
-  color: #10b981;
+  color: #119b76;
   flex-shrink: 0;
 }
 
@@ -372,14 +372,14 @@
   padding-left: 1.5rem;
   position: relative;
   margin-bottom: 0.75rem;
-  color: #475569;
+  color: #46536d;
   line-height: 1.6;
 }
 
 .elite-list-item span {
   position: absolute;
   left: 0;
-  color: #10b981;
+  color: #119b76;
   font-weight: 700;
 }
 
@@ -388,7 +388,7 @@
    ======================================== */
 
 .cta-section {
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  background: linear-gradient(135deg, #1a2a52 0%, #101c38 100%);
   padding: 4rem 3rem;
   text-align: center;
 }
@@ -409,7 +409,7 @@
 
 .cta-subtext {
   font-size: 1.125rem;
-  color: #cbd5e1;
+  color: #b9c6e3;
   margin: 0 0 2.5rem 0;
   line-height: 1.6;
 }
@@ -423,7 +423,7 @@
   font-size: 1.125rem;
   font-weight: 700;
   color: white;
-  background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+  background: linear-gradient(135deg, #f97316 0%, #c0321f 100%);
   border: none;
   border-radius: 12px;
   text-decoration: none;
@@ -453,7 +453,7 @@
 
 .cta-note {
   font-size: 0.9375rem;
-  color: #94a3b8;
+  color: #8794b0;
   margin: 0;
   font-style: italic;
 }
@@ -594,19 +594,19 @@
 
   /* Ensure background colors print */
   .hero-section {
-    background: #eff6ff !important;
+    background: #eff4ff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   .impact-section {
-    background: #fef2f2 !important;
+    background: #fdf3f1 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   .cta-section {
-    background: #1e293b !important;
+    background: #1a2a52 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

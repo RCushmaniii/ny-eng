@@ -72,7 +72,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
   lang="en"
   tkey="quiz/it-services"
   hideCta={true}
-  hideNav={true}
+  belowHeader={true}
 >
   <QuizSchema lang="en" slot="head" />
 
@@ -572,7 +572,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
       display: inline-block;
       font-size: 0.875rem;
       font-weight: 700;
-      color: #0f172a;
+      color: #101c38;
       background: rgba(251, 191, 36, 0.95);
       padding: 0.625rem 1.25rem;
       border-radius: 9999px;
@@ -605,7 +605,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .discover-label {
       font-size: 1.125rem;
-      color: #f1f5f9;
+      color: #eef2fb;
       margin: 0 0 0.5rem 0;
       font-weight: 500;
       text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.8);
@@ -629,14 +629,14 @@ const testimonials = getQuizTestimonials("en", "it-services");
     }
 
     .benefit :global(svg) {
-      color: #10b981;
+      color: #119b76;
       flex-shrink: 0;
       filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.5));
     }
 
     .trust-line {
       font-size: 0.9375rem;
-      color: #cbd5e1;
+      color: #b9c6e3;
       text-align: center;
       margin-top: 1rem;
       font-weight: 500;
@@ -645,15 +645,15 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     /* Gold CTA Button Override */
     :global(.gold-cta) {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
-      color: #0f172a !important;
+      background: linear-gradient(135deg, #ffb93d 0%, #f5a623 100%) !important;
+      color: #101c38 !important;
       font-weight: 700 !important;
       box-shadow: 0 4px 16px rgba(251, 191, 36, 0.4) !important;
       border: none !important;
     }
 
     :global(.gold-cta:hover) {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+      background: #f5a623 !important;
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(251, 191, 36, 0.5) !important;
     }
@@ -661,7 +661,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
     /* Shared Section Styles */
     .section-intro {
       font-size: 1.125rem;
-      color: #475569;
+      color: #46536d;
       text-align: center;
       max-width: 800px;
       margin: 0 auto 2.5rem;
@@ -687,7 +687,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
     .business-case-section h2 {
       font-size: 2rem;
       font-weight: 700;
-      color: #1e293b;
+      color: #1a2a52;
       text-align: center;
       margin-bottom: 1rem;
     }
@@ -713,8 +713,8 @@ const testimonials = getQuizTestimonials("en", "it-services");
     }
 
     .cost-item {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #f6f8fd;
+      border: 1px solid #dbe3f4;
       border-radius: 1rem;
       padding: 1.5rem;
       text-align: center;
@@ -722,26 +722,26 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .cost-icon {
       margin-bottom: 1rem;
-      color: #ef4444;
+      color: #c93724;
     }
 
     .cost-item h3 {
       font-size: 1.125rem;
       font-weight: 600;
-      color: #1e293b;
+      color: #1a2a52;
       margin-bottom: 0.5rem;
     }
 
     .cost-item p {
       font-size: 0.9375rem;
-      color: #475569;
+      color: #46536d;
       line-height: 1.5;
       margin: 0;
     }
 
     .monetary-reality {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border: 2px solid #f59e0b;
+      background: linear-gradient(135deg, #fff4dc 0%, #ffe3ae 100%);
+      border: 2px solid #f5a623;
       border-radius: 1rem;
       padding: 1.5rem 2rem;
       max-width: 800px;
@@ -751,7 +751,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .monetary-reality p {
       font-size: 1.125rem;
-      color: #78350f;
+      color: #4d3300;
       margin: 0;
       line-height: 1.6;
     }
@@ -759,13 +759,13 @@ const testimonials = getQuizTestimonials("en", "it-services");
     /* SECTION 2: Gaps Section */
     .gaps-section {
       padding: 4rem 1.5rem;
-      background: #f8fafc;
+      background: #f6f8fd;
     }
 
     .gaps-section h2 {
       font-size: 2rem;
       font-weight: 700;
-      color: #1e293b;
+      color: #1a2a52;
       text-align: center;
       margin-bottom: 1rem;
     }
@@ -780,7 +780,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .gap-card {
       background: white;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #dbe3f4;
       border-radius: 1rem;
       padding: 2rem;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -793,35 +793,35 @@ const testimonials = getQuizTestimonials("en", "it-services");
       gap: 1rem;
       margin-bottom: 1rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #dbe3f4;
     }
 
     .gap-header :global(.gap-icon) {
-      color: #3b82f6;
+      color: #3064f5;
     }
 
     .gap-header h3 {
       font-size: 1.375rem;
       font-weight: 700;
-      color: #1e293b;
+      color: #1a2a52;
       margin: 0;
     }
 
     .gap-subtitle {
       font-size: 1rem;
-      color: #64748b;
+      color: #5b6781;
       font-style: italic;
     }
 
     .gap-description {
       font-size: 1rem;
-      color: #475569;
+      color: #46536d;
       line-height: 1.6;
       margin-bottom: 1.5rem;
     }
 
     .what-we-measure {
-      background: #f8fafc;
+      background: #f6f8fd;
       border-radius: 0.5rem;
       padding: 1.25rem;
       margin-bottom: 1.5rem;
@@ -830,7 +830,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
     .what-we-measure h4 {
       font-size: 0.875rem;
       font-weight: 600;
-      color: #1e293b;
+      color: #1a2a52;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-bottom: 0.75rem;
@@ -847,7 +847,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .what-we-measure li {
       font-size: 0.9375rem;
-      color: #475569;
+      color: #46536d;
       padding-left: 1.5rem;
       position: relative;
     }
@@ -856,17 +856,17 @@ const testimonials = getQuizTestimonials("en", "it-services");
       content: "✓";
       position: absolute;
       left: 0;
-      color: #10b981;
+      color: #119b76;
       font-weight: bold;
     }
 
     .why-matters {
       font-size: 0.9375rem;
-      color: #475569;
+      color: #46536d;
       line-height: 1.6;
       margin: 0;
       padding-left: 1rem;
-      border-left: 3px solid #3b82f6;
+      border-left: 3px solid #3064f5;
     }
 
     /* SECTION 3: Who Section */
@@ -878,7 +878,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
     .who-section h2 {
       font-size: 2rem;
       font-weight: 700;
-      color: #1e293b;
+      color: #1a2a52;
       text-align: center;
       margin-bottom: 2.5rem;
     }
@@ -898,8 +898,8 @@ const testimonials = getQuizTestimonials("en", "it-services");
     }
 
     .who-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #f6f8fd;
+      border: 1px solid #dbe3f4;
       border-radius: 1rem;
       padding: 2rem;
     }
@@ -907,7 +907,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
     .who-card h3 {
       font-size: 1.25rem;
       font-weight: 600;
-      color: #1e293b;
+      color: #1a2a52;
       margin-bottom: 1.5rem;
     }
 
@@ -922,7 +922,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .who-card li {
       font-size: 0.9375rem;
-      color: #475569;
+      color: #46536d;
       padding-left: 1.5rem;
       position: relative;
       line-height: 1.5;
@@ -932,7 +932,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
       content: "→";
       position: absolute;
       left: 0;
-      color: #3b82f6;
+      color: #3064f5;
       font-weight: bold;
     }
 
@@ -940,20 +940,20 @@ const testimonials = getQuizTestimonials("en", "it-services");
       content: "✓";
       position: absolute;
       left: 0;
-      color: #10b981;
+      color: #119b76;
       font-weight: bold;
     }
 
     /* SECTION 4: Comparison Table */
     .comparison-section {
       padding: 4rem 1.5rem;
-      background: #f8fafc;
+      background: #f6f8fd;
     }
 
     .comparison-section h2 {
       font-size: 2rem;
       font-weight: 700;
-      color: #1e293b;
+      color: #1a2a52;
       text-align: center;
       margin-bottom: 1rem;
     }
@@ -974,7 +974,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
     }
 
     .comparison-table th {
-      background: #1e293b;
+      background: #1a2a52;
       color: white;
       font-size: 1rem;
       font-weight: 600;
@@ -983,18 +983,18 @@ const testimonials = getQuizTestimonials("en", "it-services");
     }
 
     .comparison-table th:first-child {
-      background: #ef4444;
+      background: #c93724;
     }
 
     .comparison-table th:last-child {
-      background: #10b981;
+      background: #0d8464;
     }
 
     .comparison-table td {
       padding: 1rem 1.5rem;
       font-size: 0.9375rem;
-      color: #475569;
-      border-bottom: 1px solid #e2e8f0;
+      color: #46536d;
+      border-bottom: 1px solid #dbe3f4;
     }
 
     .comparison-table tr:last-child td {
@@ -1002,16 +1002,16 @@ const testimonials = getQuizTestimonials("en", "it-services");
     }
 
     .comparison-table td:first-child {
-      background: #fef2f2;
+      background: #fdf3f1;
     }
 
     .comparison-table td:last-child {
-      background: #f0fdf4;
+      background: #eefaf6;
     }
 
     .comparison-conclusion {
       font-size: 1.125rem;
-      color: #1e293b;
+      color: #1a2a52;
       text-align: center;
       max-width: 700px;
       margin: 2rem auto 0;
@@ -1026,7 +1026,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
     .testimonials-section h2 {
       font-size: 2rem;
       font-weight: 700;
-      color: #1e293b;
+      color: #1a2a52;
       text-align: center;
       margin-bottom: 2.5rem;
     }
@@ -1046,8 +1046,8 @@ const testimonials = getQuizTestimonials("en", "it-services");
     }
 
     .testimonial-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #f6f8fd;
+      border: 1px solid #dbe3f4;
       border-radius: 1rem;
       padding: 2rem;
       display: flex;
@@ -1056,7 +1056,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .testimonial-card blockquote {
       font-size: 1rem;
-      color: #475569;
+      color: #46536d;
       line-height: 1.7;
       font-style: italic;
       margin: 0 0 1.5rem 0;
@@ -1068,41 +1068,41 @@ const testimonials = getQuizTestimonials("en", "it-services");
       flex-direction: column;
       gap: 0.25rem;
       padding-top: 1rem;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid #dbe3f4;
     }
 
     .testimonial-author strong {
       font-size: 1rem;
-      color: #1e293b;
+      color: #1a2a52;
     }
 
     .testimonial-author span {
       font-size: 0.875rem;
-      color: #64748b;
+      color: #5b6781;
     }
 
     .testimonial-author .location {
       font-size: 0.8125rem;
-      color: #94a3b8;
+      color: #5b6781;
     }
 
     /* FAQ Section */
     .faq-section {
       padding: 4rem 1.5rem;
-      background: #f8fafc;
+      background: #f6f8fd;
     }
 
     .faq-section h2 {
       font-size: 2rem;
       font-weight: 700;
-      color: #1e293b;
+      color: #1a2a52;
       text-align: center;
       margin-bottom: 3rem;
     }
 
     .faq-item {
       background: white;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #dbe3f4;
       border-radius: 0.75rem;
       margin-bottom: 1rem;
       overflow: hidden;
@@ -1128,13 +1128,13 @@ const testimonials = getQuizTestimonials("en", "it-services");
     .faq-item summary h3 {
       font-size: 1.125rem;
       font-weight: 600;
-      color: #1e293b;
+      color: #1a2a52;
       margin: 0;
       flex: 1;
     }
 
     .faq-item summary :global(.chevron) {
-      color: #64748b;
+      color: #5b6781;
       transition: transform 0.2s;
       flex-shrink: 0;
     }
@@ -1149,7 +1149,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .faq-answer p {
       font-size: 1rem;
-      color: #475569;
+      color: #46536d;
       line-height: 1.7;
       margin: 0;
     }
@@ -1157,7 +1157,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
     /* Final CTA Section (Dark Background) */
     .final-cta-section {
       padding: 5rem 1.5rem;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #1a2a52 0%, #101c38 100%);
       text-align: center;
     }
 
@@ -1170,7 +1170,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .final-cta-text {
       font-size: 1.125rem;
-      color: #cbd5e1;
+      color: #b9c6e3;
       max-width: 700px;
       margin: 0 auto 1.5rem;
       line-height: 1.7;
@@ -1179,7 +1179,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
     .final-cta-highlight {
       font-size: 1.25rem;
       font-weight: 600;
-      color: #fbbf24;
+      color: #ffb93d;
       margin-bottom: 2rem;
     }
 
@@ -1189,7 +1189,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
     .trust-final {
       font-size: 0.9375rem;
-      color: #94a3b8;
+      color: #8794b0;
       margin-top: 1.5rem;
     }
 

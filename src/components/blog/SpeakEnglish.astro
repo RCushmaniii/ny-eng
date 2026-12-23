@@ -82,28 +82,28 @@ const showSwitcher = options.length > 1;
     margin: 0 auto 2rem;
     max-width: 48rem;
     padding: 0.75rem 1rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dbe3f4;
     border-radius: 0.75rem;
-    background: #f8fafc;
+    background: #f6f8fd;
     font-size: 0.9375rem;
     line-height: 1.4;
   }
   .tts-voice-switch__label {
     font-weight: 600;
-    color: #0f172a;
+    color: #101c38;
   }
   .tts-voice-switch__options {
     display: inline-flex;
     padding: 0.1875rem;
     border-radius: 9999px;
-    background: #e2e8f0;
+    background: #dbe3f4;
   }
   .tts-voice-switch__btn {
     padding: 0.3125rem 0.9375rem;
     border: 0;
     border-radius: 9999px;
     background: transparent;
-    color: #475569;
+    color: #46536d;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -112,19 +112,19 @@ const showSwitcher = options.length > 1;
       color 0.15s ease;
   }
   .tts-voice-switch__btn:hover {
-    color: #0f172a;
+    color: #101c38;
   }
   .tts-voice-switch__btn[aria-pressed="true"] {
     background: #ffffff;
-    color: #0f172a;
+    color: #101c38;
     box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
   }
   .tts-voice-switch__btn:focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #1749d3;
     outline-offset: 2px;
   }
   .tts-voice-switch__hint {
-    color: #64748b;
+    color: #5b6781;
   }
   /* Repeats are reminders, so they sit quieter than the one at the top. */
   .tts-voice-switch--repeat {
@@ -135,7 +135,7 @@ const showSwitcher = options.length > 1;
   }
   .tts-voice-switch--repeat .tts-voice-switch__label {
     font-weight: 500;
-    color: #475569;
+    color: #46536d;
   }
   @media (max-width: 480px) {
     .tts-voice-switch__hint {
@@ -153,19 +153,19 @@ const showSwitcher = options.length > 1;
     border: none;
     border-radius: 50%;
     background: #e8ecff;
-    color: #4f46e5;
+    color: #1749d3;
     cursor: pointer;
     vertical-align: middle;
     transition: background 0.15s, transform 0.15s;
     flex-shrink: 0;
   }
   .speak-btn:hover {
-    background: #4f46e5;
+    background: #1749d3;
     color: #fff;
     transform: scale(1.1);
   }
   .speak-btn.speaking {
-    background: #4f46e5;
+    background: #1749d3;
     color: #fff;
     animation: pulse-speak 1s infinite;
   }

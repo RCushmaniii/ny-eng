@@ -1,0 +1,16 @@
+---
+/**
+ * Layout for pages whose content is on Brand Kit 2.1. Base.astro supplies the header, footer,
+ * canonical, hreflang, share tags, structured data, chat and measurement for every page; this only
+ * puts the content inside the `.bk2` scope.
+ */
+import type { ComponentProps } from "astro/types";
+import Base from "./Base.astro";
+
+type Props = Omit<ComponentProps<typeof Base>, "brand" | "hideCta" | "hideNav" | "belowHeader">;
+---
+
+<Base {...Astro.props} brand>
+  <slot name="head" slot="head" />
+  <div class="bk2 bk2-main"><slot /></div>
+</Base>

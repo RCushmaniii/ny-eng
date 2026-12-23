@@ -1,5 +1,6 @@
 // tailwind.config.mjs
 import defaultTheme from "tailwindcss/defaultTheme";
+import { brandPalette } from "./src/styles/brand-v2/palette.mjs";
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -15,11 +16,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["NotoSansKR", ...defaultTheme.fontFamily.sans],
-        heading: ["BrunoAceSC", "sans-serif"],
-        display: ["BrunoAceSC", "sans-serif"],
+        sans: ['"Plus Jakarta Sans"', "NotoSansKR", ...defaultTheme.fontFamily.sans],
+        heading: ['"Plus Jakarta Sans"', "NotoSansKR", "sans-serif"],
+        display: ['"Plus Jakarta Sans"', "NotoSansKR", "sans-serif"],
+      },
+      borderRadius: {
+        md: "0.5rem",
+        lg: "0.75rem",
+        xl: "0.875rem",
+        "2xl": "1.375rem",
       },
       colors: {
+        ...brandPalette,
         // Primary colors
         primary: {
           DEFAULT: "var(--color-primary)",

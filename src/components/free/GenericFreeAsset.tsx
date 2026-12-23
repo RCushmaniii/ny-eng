@@ -936,6 +936,7 @@ export default function GenericFreeAsset({
             <a
               href={pdfPath}
               download={pdfFile}
+              aria-label={activeTab === "en" ? "Download PDF" : "Descargar PDF"}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-all duration-200 shadow-sm no-print"

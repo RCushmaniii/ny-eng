@@ -36,7 +36,7 @@ const inputTextClass = getInputTextColor(background);
     {options ? (
         // Multiple checkboxes
         <>
-            <label class:list={`block text-sm font-medium mb-2 ${labelClass}`} style="font-family: 'Noto Sans KR', sans-serif;">
+            <label class:list={`block text-sm font-medium mb-2 ${labelClass}`} style="font-family: inherit;">
                 {label}
                 {required && <span class="text-red-500">*</span>}
             </label>
@@ -61,7 +61,7 @@ const inputTextClass = getInputTextColor(background);
                         <label 
                             for={`${id}-${index}`}
                             class:list={`text-sm font-medium ${inputTextClass}`}
-                            style="font-family: 'Noto Sans KR', sans-serif;"
+                            style="font-family: inherit;"
                         >
                             {option.label}
                         </label>
@@ -89,7 +89,7 @@ const inputTextClass = getInputTextColor(background);
             <label 
                 for={id}
                 class:list={`text-sm font-medium ${inputTextClass}`}
-                style="font-family: 'Noto Sans KR', sans-serif;"
+                style="font-family: inherit;"
             >
                 {label}
                 {required && <span class="text-red-500">*</span>}

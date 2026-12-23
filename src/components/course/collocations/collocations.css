@@ -4,16 +4,16 @@
 
 .colx {
   --cx-surface: #ffffff;
-  --cx-ink: #0f172a;
-  --cx-ink-soft: #475569;
-  --cx-ink-faint: #64748b;
-  --cx-line: #e2e8f0;
-  --cx-accent: #4338ca;
-  --cx-accent-soft: #eef2ff;
-  --cx-good: #047857;
-  --cx-good-soft: #ecfdf5;
-  --cx-warn: #b45309;
-  --cx-warn-soft: #fffbeb;
+  --cx-ink: #101c38;
+  --cx-ink-soft: #46536d;
+  --cx-ink-faint: #5b6781;
+  --cx-line: #dbe3f4;
+  --cx-accent: #1239ad;
+  --cx-accent-soft: #eff4ff;
+  --cx-good: #0b7559;
+  --cx-good-soft: #eefaf6;
+  --cx-warn: #8a5a00;
+  --cx-warn-soft: #fff9ec;
   --cx-bad: #be123c;
   --cx-bad-soft: #fff1f2;
   --cx-radius: 14px;
@@ -387,7 +387,7 @@
   background: var(--cx-good);
 }
 .colx .item.weak .head::before {
-  background: #d97706;
+  background: #996000;
 }
 .colx .chev {
   position: absolute;
@@ -487,7 +487,7 @@
 }
 .colx .p-3 {
   color: var(--cx-ink-faint);
-  background: #f1f5f9;
+  background: #eef2fb;
 }
 .colx .note,
 .colx .trap {
@@ -578,8 +578,8 @@
   border-color: var(--cx-accent);
 }
 .colx button.btn.primary:hover {
-  background: #3730a3;
-  border-color: #3730a3;
+  background: #0f2f8c;
+  border-color: #0f2f8c;
   color: #ffffff;
 }
 .colx .meta {
