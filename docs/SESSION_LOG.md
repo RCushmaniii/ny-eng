@@ -230,6 +230,26 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
       plan (shelved): Cloudflare Workers static assets; redirects (178, 12 dynamic) and headers (25)
       fit the free limits; server functions unmeasured. **Closes when** Vercel raises it (then run the
       contingency's feasibility stage) or Robert revisits it. Not a task to work unprompted.
+
+## 2026-12-23: honest quiz pages, encouraging results, Guadalajara online only
+
+- The four quizzes (EN and ES) are now described as what they are: a six-question
+  self-assessment. Removed every statistic, money figure and promise that had no source,
+  including a "30-day roadmap" the report never contained.
+- Results labels are encouraging in the report and in the email. The internal tier names stay
+  in the database only. Labels, results email and AI instructions live in one file,
+  `api/_lib/quiz-copy.ts`; `tests/quiz-copy.test.mjs` fails if an old claim returns.
+- The email used to print the raw English label to Spanish speakers, and the AI paragraph was
+  not told the score is a self-assessment. Both fixed; the AI is asked for Mexican
+  Professional Spanish with "tú".
+- Scoring fault fixed: High-Stakes has no negotiation question, and that counted as 0, so every
+  report named "Persuasion & Defense" as the weakest area. Skills a quiz does not ask about are
+  now left out. Total scores and score bands did not change. Stored High-Stakes rows from before
+  this date still carry the wrong first focus area.
+- The Guadalajara corporate pages say sessions are online by Google Meet.
+- `/en/quiz/` and `/es/quiz/` still hold old copy and old sample images, but nobody can reach
+  them: `vercel.json` redirects both.
+
 ## Session: 2026-12-22 — Brand Kit 2.1 completed across the site (approved 2026-12-23)
 
 - **Done:** all 712 pages measured before and after with one rule set: Complete 284 to 710,

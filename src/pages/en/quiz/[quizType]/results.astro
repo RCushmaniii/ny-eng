@@ -36,10 +36,10 @@ const title = `Results | ${config.title}`;
 
 // Quiz-specific descriptions for SEO uniqueness
 const quizDescriptions: Record<string, string> = {
-  "executives": "Get your Executive Communication Score and personalized roadmap. Discover how your leadership English compares to Fortune 500 standards.",
-  "it-services": "Get your Technical Communication Score and action plan. See how effectively you translate complex concepts for global clients.",
-  "professional-services": "Get your Professional Services Communication Score. Measure how well you build trust with international clients and patients.",
-  "high-stakes": "Get your High-Stakes Presentation Score and preparation roadmap. See where you stand for interviews, pitches, and critical moments.",
+  "executives": "Your executive English self-assessment results: a score from 0 to 100, your two focus areas and a practical suggestion for each one.",
+  "it-services": "Your technical English self-assessment results: a score from 0 to 100, your two focus areas and a practical suggestion for each one.",
+  "professional-services": "Your professional English self-assessment results: a score from 0 to 100, your two focus areas and a practical suggestion for each.",
+  "high-stakes": "Your high-stakes English self-assessment results: a score from 0 to 100, your two focus areas and a practical suggestion for each.",
 };
 const description = quizDescriptions[quizType] || `Get your ${config.title} results and personalized communication roadmap.`;
 
@@ -151,8 +151,7 @@ const customHreflangs = [
         <div class="capture-header">
           <h2>You're Almost There!</h2>
           <p class="capture-subtext">
-            Unlock your Communication Confidence Score and see exactly which
-            areas you need to improve today.
+            Tell me where to send your summary, and see your score and your two focus areas.
           </p>
         </div>
 

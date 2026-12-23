@@ -391,7 +391,7 @@
 }
 
 .ql .comparison-table th:first-child {
-  background: #c93724;
+  background: #1a2a52;
 }
 
 .ql .comparison-table th:last-child {
@@ -410,7 +410,7 @@
 }
 
 .ql .comparison-table td:first-child {
-  background: #fdf3f1;
+  background: #f5f8ff;
 }
 
 .ql .comparison-table td:last-child {

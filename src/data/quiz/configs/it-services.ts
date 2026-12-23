@@ -6,7 +6,7 @@ export const itServicesConfig: QuizConfig = {
   en: {
     title: "IT Communication Confidence Assessment",
     subtitle:
-      "Discover if your English is the bottleneck between your current role and the Senior Leadership positions you deserve.",
+      "Six questions about explaining technical work, live calls and client conversations in English. Get your score and the two areas to practice first.",
 
     questions: [
       {
@@ -18,8 +18,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Rarely—I capture the English nuance correctly the first time.",
+            label: "Rarely—I capture the English nuance correctly the first time.",
           },
           {
             index: 1,
@@ -68,8 +67,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              "I Don't—I avoid presenting in English; I let a PM or Lead translate for me.",
+            label: "I Don't—I avoid presenting in English; I let a PM or Lead translate for me.",
           },
         ],
       },
@@ -82,26 +80,22 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Never—I am confident enough to troubleshoot live in English.",
+            label: "Never—I am confident enough to troubleshoot live in English.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Rarely—Only when the issue is genuinely complex and requires research.",
+            label: "Rarely—Only when the issue is genuinely complex and requires research.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              "Often—I am afraid of saying the wrong thing in English, so I default to email.",
+            label: "Often—I am afraid of saying the wrong thing in English, so I default to email.",
           },
           {
             index: 3,
             score: 0,
-            label:
-              "Always—I avoid live voice calls entirely to prevent being put on the spot.",
+            label: "Always—I avoid live voice calls entirely to prevent being put on the spot.",
           },
         ],
       },
@@ -114,8 +108,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Yes—I can be firm and diplomatic in English, protecting my boundaries.",
+            label: "Yes—I can be firm and diplomatic in English, protecting my boundaries.",
           },
           {
             index: 1,
@@ -140,20 +133,17 @@ export const itServicesConfig: QuizConfig = {
       {
         id: 5,
         category: "real-time",
-        question:
-          "If you are forced to lead a high-stakes client meeting alone, how do you feel?",
+        question: "If you are forced to lead a high-stakes client meeting alone, how do you feel?",
         answers: [
           {
             index: 0,
             score: 10,
-            label:
-              "Confident—I can drive the strategic conversation and handle curveballs.",
+            label: "Confident—I can drive the strategic conversation and handle curveballs.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Nervous but Capable—I can handle the agenda, but I dread the Q&A session.",
+            label: "Nervous but Capable—I can handle the agenda, but I dread the Q&A session.",
           },
           {
             index: 2,
@@ -164,8 +154,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              "Panic—I would try to reschedule to avoid handling the comms alone.",
+            label: "Panic—I would try to reschedule to avoid handling the comms alone.",
           },
         ],
       },
@@ -184,14 +173,12 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              "Somewhat Comfortable—I try, but my conversation feels stiff or rehearsed.",
+            label: "Somewhat Comfortable—I try, but my conversation feels stiff or rehearsed.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              'Uncomfortable—I stick strictly to technical tickets to avoid "social English."',
+            label: 'Uncomfortable—I stick strictly to technical tickets to avoid "social English."',
           },
           {
             index: 3,
@@ -206,79 +193,78 @@ export const itServicesConfig: QuizConfig = {
     gapDefinitions: {
       clarity: {
         name: "Clear Communication",
-        lowScoreImpact:
-          "Misunderstandings slow projects and damage your reputation. Clients question your technical expertise not because you lack skills, but because your explanations aren't landing.",
+        lowScoreImpact: "Clear explanations help clients and teammates act on your technical work.",
         recommendation:
-          'My Advice: Practice explaining technical concepts using the "executive summary first" framework. Record yourself and refine until jargon-free.',
+          'Practice explaining technical concepts using the "executive summary first" framework. Record yourself and refine until jargon-free.',
         urgency: "high",
       },
       confidence: {
         name: "Confident Real-Time Response",
         lowScoreImpact:
-          "Saying \"I'll get back to you\" kills your authority. Clients interpret hesitation as incompetence, even when it's just language processing time.",
+          "It's fine to need a moment. The right phrase tells people you're thinking, and it keeps you in the conversation.",
         recommendation:
-          'My Advice: Build a mental library of phrases for buying time gracefully: "Let me make sure I answer that precisely..." while formulating your response.',
+          'Build a mental library of phrases for buying time gracefully: "Let me make sure I answer that precisely..." while formulating your response.',
         urgency: "high",
       },
       "real-time": {
         name: "Spontaneous Communication",
         lowScoreImpact:
-          "Inability to think and speak simultaneously in English creates awkward pauses, makes you seem unprepared, and reduces your professional presence.",
+          "On a live call, you solve the problem and describe it at the same time. That's a skill you can practice.",
         recommendation:
-          'My Advice: Practice "thinking out loud" exercises. Narrate your problem-solving process in English to build real-time fluency.',
+          'Practice "thinking out loud" exercises. Narrate your problem-solving process in English to build real-time fluency.',
         urgency: "medium",
       },
       negotiation: {
         name: "Negotiation & Persuasion",
         lowScoreImpact:
-          "Weak pushback leads to burnout. You accept impossible deadlines because defending your position in English feels too risky.",
+          "Scope and deadlines are easier to discuss when you have polite, firm wording ready.",
         recommendation:
-          "My Advice: Rehearse negotiation scripts until defending your position feels natural. Role-play tough client scenarios with a coach.",
+          "Rehearse negotiation scripts until defending your position feels natural. Practice with a colleague or record yourself.",
         urgency: "medium",
       },
       cultural: {
         name: "Cultural Fluency & Rapport",
         lowScoreImpact:
-          "Relationships stay transactional. You miss opportunities to build trust, understand client motivations, or become a strategic partner.",
+          "Casual conversation helps clients get to know the person behind the tickets.",
         recommendation:
-          "My Advice: Study North American business culture norms. Practice casual conversation starters. Learn when small talk is expected vs. optional.",
+          'Prepare two casual questions for the first minutes of a call, such as "How was your weekend?" Listen to the answer and ask one follow-up question.',
         urgency: "low",
       },
     },
 
     results: {
-      impactTitle: "The Cost to Your Career",
+      impactTitle: "What Your Answers Suggest",
       tiers: {
         "Credibility Gap": {
-          title: "The Technician Trap",
+          title: "Make Your Technical Work Easier to Follow",
           description:
-            "Your technical skills say 'Senior Architect,' but your English says 'Junior Dev.' The gap between your actual intelligence and your ability to express it is costing you promotions. You are watching less talented engineers climb the ladder simply because they can navigate the politics and 'sell' their ideas in English, while you stay stuck in execution mode.",
+            "Your answers suggest that live conversations in English still feel difficult. Start with a 60-second explanation of one project, without jargon, and say it out loud until it feels natural.",
         },
         "Passive Proficiency": {
-          title: "The Invisible Ceiling",
+          title: "Speak Up a Little Earlier",
           description:
-            "You understand almost everything, but you struggle to be heard. You have great ideas, but in meetings, you stay quiet because you can't find the words fast enough. You are reliable, but not 'visible' enough for leadership.",
+            "Your answers suggest you follow the conversation well and that joining in live takes more effort. Prepare one point before each meeting and share it in the first ten minutes.",
         },
         "Executive Presence": {
-          title: "Ready for the Global Stage",
+          title: "Ready for Bigger Conversations",
           description:
-            "You have the technical and communication skills to lead international teams. Focus on refining your executive presence to command higher rates and senior roles.",
+            "Your answers suggest you explain technical work in English comfortably. The next step is connecting it to business decisions and leading the discussion.",
         },
       },
       eliteComparison: {
-        title: "The 5 Habits I See in the Top 1% of Leaders",
+        title: "Five Habits of Strong Communicators",
         items: [
-          "They don't just share information; they sell a vision. Whether in an interview or a board meeting, they translate complex details into a compelling strategic narrative.",
-          "They navigate friction with nuance. They can push back on a CEO or disagree with a client without sounding aggressive. They master 'Diplomatic English'.",
-          "They think in English, not translation. They handle rapid-fire Q&A without the 'buffering' pause. Their answers feel immediate and authoritative.",
-          "They own the narrative during a crisis. If a project is failing, they pivot the conversation with confidence rather than apologizing.",
-          "They leverage personality as a superpower. They don't turn into 'robots' in English. They use humor and storytelling to build trust.",
+          "They start with why it matters, then explain how it works.",
+          "They explain a trade-off without relying on jargon.",
+          "They can say no to a request and offer an alternative.",
+          "They say what they know, what they don't know yet and when they'll follow up.",
+          "They talk with clients as people, not only about tickets.",
         ],
       },
       cta: {
-        title: "Ready to Improve Your English Fast?",
-        subtext: "Quick discussion. Personal. No pressure.",
-        buttonText: "Book a Session with Me",
+        title: "Want to Talk Through Your Results?",
+        subtext: "A free 30-minute call with me. We'll look at your two focus areas. No pressure.",
+        buttonText: "Book a Free Call",
         footerText: "",
       },
     },
@@ -287,7 +273,7 @@ export const itServicesConfig: QuizConfig = {
   es: {
     title: "Evaluación de Confianza para TI",
     subtitle:
-      "Descubre si tu inglés es el cuello de botella entre tu rol actual y los puestos de liderazgo que mereces.",
+      "Seis preguntas sobre cómo explicas temas técnicos y conversas con clientes en inglés. Recibe tu puntaje y las dos áreas que conviene practicar primero.",
 
     questions: [
       {
@@ -299,8 +285,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Rara vez—Capto los matices del inglés correctamente a la primera.",
+            label: "Rara vez—Capto los matices del inglés correctamente a la primera.",
           },
           {
             index: 1,
@@ -349,8 +334,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              "No lo hago—Evito presentar en inglés; dejo que un PM o Líder traduzca por mí.",
+            label: "No lo hago—Evito presentar en inglés; dejo que un PM o Líder traduzca por mí.",
           },
         ],
       },
@@ -363,8 +347,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Nunca—Tengo la confianza suficiente para resolver problemas en vivo en inglés.",
+            label: "Nunca—Tengo la confianza suficiente para resolver problemas en vivo en inglés.",
           },
           {
             index: 1,
@@ -381,8 +364,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              "Siempre—Evito las llamadas de voz para no ser puesto en aprietos.",
+            label: "Siempre—Evito las llamadas de voz para no ser puesto en aprietos.",
           },
         ],
       },
@@ -395,8 +377,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Sí—Puedo ser firme y diplomático en inglés, protegiendo mis límites.",
+            label: "Sí—Puedo ser firme y diplomático en inglés, protegiendo mis límites.",
           },
           {
             index: 1,
@@ -427,8 +408,7 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Seguro—Puedo dirigir la conversación estratégica y manejar imprevistos.",
+            label: "Seguro—Puedo dirigir la conversación estratégica y manejar imprevistos.",
           },
           {
             index: 1,
@@ -439,14 +419,12 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 2,
             score: 3,
-            label:
-              "Mucha Ansiedad—Sufro durante la reunión, y sé que el cliente nota mi duda.",
+            label: "Mucha Ansiedad—Sufro durante la reunión, y sé que el cliente nota mi duda.",
           },
           {
             index: 3,
             score: 0,
-            label:
-              "Pánico—Intentaría reprogramar para evitar hablar solo con el cliente.",
+            label: "Pánico—Intentaría reprogramar para evitar hablar solo con el cliente.",
           },
         ],
       },
@@ -465,14 +443,12 @@ export const itServicesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              "Algo cómodo—Lo intento, pero mi conversación se siente rígida o ensayada.",
+            label: "Algo cómodo—Lo intento, pero mi conversación se siente rígida o ensayada.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              'Incómodo—Me limito estrictamente a lo técnico para evitar el "inglés social".',
+            label: 'Incómodo—Me limito estrictamente a lo técnico para evitar el "inglés social".',
           },
           {
             index: 3,
@@ -488,78 +464,79 @@ export const itServicesConfig: QuizConfig = {
       clarity: {
         name: "Comunicación Clara",
         lowScoreImpact:
-          "Los malentendidos frenan proyectos y dañan tu reputación. Los clientes cuestionan tu experiencia técnica no porque te falten habilidades, sino porque tus explicaciones no llegan.",
+          "Las explicaciones claras ayudan a que clientes y colegas aprovechen tu trabajo técnico.",
         recommendation:
-          'Mi consejo: Practica explicar conceptos técnicos empezando por el "resumen ejecutivo". Grábate y refina hasta eliminar la jerga.',
+          'Practica explicar conceptos técnicos empezando por el "resumen ejecutivo". Grábate y refina hasta eliminar la jerga.',
         urgency: "high",
       },
       confidence: {
         name: "Seguridad en Tiempo Real",
         lowScoreImpact:
-          'Decir "Te respondo después" mata tu autoridad. Los clientes interpretan la duda como incompetencia, aunque solo estés procesando el idioma.',
+          "Es normal necesitar un momento. La frase adecuada muestra que estás pensando y te mantiene en la conversación.",
         recommendation:
-          "Mi consejo: Construye una biblioteca mental de frases para ganar tiempo con elegancia mientras formulas tu respuesta.",
+          'Practica frases para darte unos segundos, como "Let me make sure I answer that precisely...", mientras preparas tu respuesta.',
         urgency: "high",
       },
       "real-time": {
         name: "Comunicación Espontánea",
         lowScoreImpact:
-          "No poder pensar y hablar a la vez crea pausas incómodas y reduce tu presencia profesional. Te ves inseguro aunque sepas la respuesta.",
+          "En una llamada en vivo resuelves el problema y lo describes al mismo tiempo. Es una habilidad que se puede practicar.",
         recommendation:
-          'Mi consejo: Practica ejercicios de "pensar en voz alta". Narra tu proceso de solución de problemas en inglés para ganar fluidez.',
+          'Practica ejercicios de "pensar en voz alta". Narra tu proceso de solución de problemas en inglés para ganar fluidez.',
         urgency: "medium",
       },
       negotiation: {
         name: "Negociación y Persuasión",
         lowScoreImpact:
-          'Si no sabes defender tu postura, terminas con "burnout". Aceptas fechas imposibles porque discutir en inglés se siente demasiado arriesgado.',
+          "Es más fácil hablar de alcance y fechas cuando tienes listas frases corteses y firmes.",
         recommendation:
-          "Mi consejo: Ensaya guiones de negociación hasta que defender tus límites se sienta natural. Practica escenarios difíciles.",
+          "Ensaya guiones de negociación hasta que defender tus límites se sienta natural. Practica escenarios difíciles.",
         urgency: "medium",
       },
       cultural: {
         name: "Fluidez Cultural y Rapport",
         lowScoreImpact:
-          "Las relaciones se quedan frías. Pierdes la oportunidad de generar confianza o de convertirte en un socio estratégico.",
+          "La plática informal ayuda a que los clientes conozcan a la persona detrás de los tickets.",
         recommendation:
-          "Mi consejo: Estudia las normas de la cultura de negocios de EE.UU. Practica cómo iniciar una plática casual sin miedo.",
+          'Prepara dos preguntas informales para los primeros minutos de una llamada, como "How was your weekend?" Escucha la respuesta y haz una pregunta más.',
         urgency: "low",
       },
     },
 
     results: {
-      impactTitle: "El Costo para Tu Carrera",
+      impactTitle: "Lo que sugieren tus respuestas",
       tiers: {
         "Credibility Gap": {
-          title: "La Trampa del Técnico",
+          title: "Haz que tu trabajo técnico sea más fácil de seguir",
           description:
-            "Tus habilidades técnicas dicen 'Arquitecto Senior', pero tu inglés dice 'Desarrollador Junior'. Esta brecha te está costando ascensos. Ves a ingenieros menos talentosos subir de puesto solo porque saben 'vender' sus ideas en inglés, mientras tú te quedas estancado en la ejecución.",
+            "Tus respuestas sugieren que las conversaciones en vivo en inglés todavía te cuestan. Empieza con una explicación de 60 segundos de un proyecto, sin tecnicismos, y dila en voz alta hasta que se sienta natural.",
         },
         "Passive Proficiency": {
-          title: "El Techo Invisible",
+          title: "Participa un poco antes",
           description:
-            "Entiendes casi todo, pero te cuesta que te escuchen. Tienes grandes ideas, pero en las reuniones te quedas callado porque no encuentras las palabras rápido. Eres confiable, pero no tienes la 'visibilidad' para ser líder.",
+            "Tus respuestas sugieren que sigues bien la conversación y que participar en vivo te exige más esfuerzo. Prepara un punto antes de cada junta y compártelo en los primeros diez minutos.",
         },
         "Executive Presence": {
-          title: "Listo para el Escenario Global",
+          title: "Prepárate para conversaciones más grandes",
           description:
-            "Tienes el nivel técnico y de comunicación para liderar equipos internacionales. Enfócate en pulir tu presencia ejecutiva para comandar mejores tarifas y roles senior.",
+            "Tus respuestas sugieren que explicas tu trabajo técnico en inglés con comodidad. El siguiente paso es conectarlo con las decisiones del negocio y dirigir la conversación.",
         },
       },
       eliteComparison: {
-        title: "Los 5 Hábitos que veo en el Top 1% de Líderes",
+        title: "Cinco hábitos de quienes se comunican bien",
         items: [
-          "No solo informan; venden una visión. Traducen detalles complejos en una narrativa estratégica que impulsa decisiones.",
-          "Navegan la fricción con tacto. Pueden decir 'no' a un CEO o estar en desacuerdo con un cliente sin sonar agresivos. Dominan el 'Inglés Diplomático'.",
-          "Piensan en inglés, no traducen. Manejan preguntas rápidas sin esa pausa de 'cargando...'. Sus respuestas se sienten inmediatas y con autoridad.",
-          "Controlan la narrativa en crisis. Si un proyecto falla, giran la conversación con seguridad en lugar de solo disculparse.",
-          "Usan su personalidad como superpoder. No se vuelven 'robots' en inglés. Usan el humor y la empatía para generar confianza.",
+          "Empiezan por qué importa y luego explican cómo funciona.",
+          "Explican ventajas y desventajas sin depender de tecnicismos.",
+          "Pueden decir que no a una solicitud y ofrecer una alternativa.",
+          "Dicen lo que saben, lo que todavía no saben y cuándo darán seguimiento.",
+          "Conversan con los clientes como personas, no solo sobre tickets.",
         ],
       },
       cta: {
-        title: "¿Listo para mejorar tu inglés rápido?",
-        subtext: "Plática breve. Personal. Sin presión.",
-        buttonText: "Agendar una sesión conmigo",
+        title: "¿Quieres platicar sobre tus resultados?",
+        subtext:
+          "Una llamada gratuita de 30 minutos conmigo. Revisamos tus dos áreas prioritarias. Sin presión.",
+        buttonText: "Agendar llamada gratuita",
         footerText: "",
       },
     },

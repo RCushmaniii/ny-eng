@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { Calendar, TrendingUp, AlertCircle, Download } from "lucide-react"; // Use lucide-react inside a .tsx file
+import { Calendar, TrendingUp, Lightbulb, Download } from "lucide-react"; // Use lucide-react inside a .tsx file
 import { getQuizConfig } from "@data/quiz/configs";
 import { calculateQuizScore } from "@data/quiz/scoring";
 import type { QuizType, ScoreBreakdown } from "@data/quiz/types";
+import { SELF_ASSESSMENT_NOTE, TIER_COPY } from "../../api/_lib/quiz-copy";
 import "@styles/report.css";
 
 // --- Helper Types & Functions ---
@@ -37,11 +38,10 @@ interface TierInfo {
 
 // --- Main Component ---
 
-// The score bands are green, gold and red. As text on pale blue they need the darker step.
+// The score bands are green, gold and blue. As text on pale blue they need the darker step.
 const TIER_TEXT: Record<string, string> = {
   "#119b76": "#0b7559",
   "#f5a623": "#7a4d00",
-  "#c93724": "#9c2716",
 };
 
 type Lang = "en" | "es";
@@ -52,65 +52,37 @@ const pageLang = (): Lang =>
 const COPY = {
   en: {
     locale: "en-US",
-    guest: "Valued Client",
+    guest: "Guest",
     loading: "Loading Report...",
-    title: "Your Communication Confidence Report",
-    pdfTitle: "Communication Confidence Report",
+    title: "Your English Communication Report",
+    pdfTitle: "English Communication Report",
     assessment: "Assessment:",
     preparedFor: "Prepared for:",
     generated: "Report Generated:",
     outOf: "out of 100",
-    personalized: "Your Personalized Assessment",
-    areas: "Your Top Improvement Areas",
-    priority: "Priority",
-    impact: "Impact:",
-    fix: "Fix:",
+    personalized: "A Note on Your Answers",
+    areas: "Where to Focus First",
+    priority: "Area",
+    impact: "Why it matters:",
+    fix: "Try this:",
     bookUrl: "/en/book/",
-    tiers: {
-      "Executive Presence": {
-        name: "Executive Presence",
-        text: "You demonstrate strong communication skills in high-stakes situations. Small refinements could help you command even greater influence.",
-      },
-      "Passive Proficiency": {
-        name: "Passive Proficiency",
-        text: "You understand almost everything, but you struggle to be heard. Great ideas are landing softer than they should. The good news? This is fixable.",
-      },
-      "Credibility Gap": {
-        name: "Credibility Gap",
-        text: "Communication challenges are holding you back more than you realize. Colleagues interpret hesitation as lack of expertise—even when your skills are world-class.",
-      },
-    },
   },
   es: {
     locale: "es-MX",
     guest: "Invitado",
     loading: "Cargando informe...",
-    title: "Tu Informe de Confianza en la Comunicación",
-    pdfTitle: "Informe de Confianza en la Comunicación",
+    title: "Tu informe de comunicación en inglés",
+    pdfTitle: "Informe de comunicación en inglés",
     assessment: "Evaluación:",
     preparedFor: "Preparado para:",
     generated: "Fecha del informe:",
     outOf: "de 100",
-    personalized: "Tu evaluación personalizada",
-    areas: "Tus principales áreas de mejora",
-    priority: "Prioridad",
-    impact: "Impacto:",
+    personalized: "Una nota sobre tus respuestas",
+    areas: "En qué enfocarte primero",
+    priority: "Área",
+    impact: "Por qué importa:",
     fix: "Qué hacer:",
     bookUrl: "/es/reservar/",
-    tiers: {
-      "Executive Presence": {
-        name: "Presencia Ejecutiva",
-        text: "Te comunicas con solidez en situaciones de alto impacto. Con pequeños ajustes puedes tener todavía más influencia.",
-      },
-      "Passive Proficiency": {
-        name: "Dominio Pasivo",
-        text: "Entiendes casi todo, pero te cuesta hacerte escuchar. Tus buenas ideas llegan con menos fuerza de la que deberían. ¿La buena noticia? Esto tiene solución.",
-      },
-      "Credibility Gap": {
-        name: "Brecha de Credibilidad",
-        text: "Las dificultades al comunicarte te frenan más de lo que crees. Tus colegas interpretan la duda como falta de experiencia, aunque tu nivel profesional sea excelente.",
-      },
-    },
   },
 } as const;
 
@@ -160,9 +132,7 @@ export default function QuizReport() {
     }
 
     try {
-      lead = leadDataJson
-        ? JSON.parse(leadDataJson)
-        : { name: copy.guest };
+      lead = leadDataJson ? JSON.parse(leadDataJson) : { name: copy.guest };
     } catch (e) {
       console.error("Failed to parse lead data:", e);
       // Use fallback for lead data, don't block the report
@@ -192,83 +162,30 @@ export default function QuizReport() {
     const colors = {
       "Executive Presence": "#119b76",
       "Passive Proficiency": "#f5a623",
-      "Credibility Gap": "#c93724",
+      "Credibility Gap": "#1749d3",
     };
     const currentTierInfo: TierInfo = {
-      tier: copy.tiers[scoreBreakdown.scoreTier].name,
-      description: copy.tiers[scoreBreakdown.scoreTier].text,
+      tier: TIER_COPY[scoreBreakdown.scoreTier][lang].name,
+      description: TIER_COPY[scoreBreakdown.scoreTier][lang].text,
       color: colors[scoreBreakdown.scoreTier],
     };
 
-    // Determine Impact Info based on config + score
-    const impact = { sectionTitle: "The Real Cost", title: "", text: "" };
-    const { totalScore, scoreTier } = scoreBreakdown;
-
-    if (config.results) {
-      if (config.results.impactTitle) {
-        impact.sectionTitle = config.results.impactTitle;
-      }
-      if (config.results.tiers[scoreTier]) {
-        const tierResult = config.results.tiers[scoreTier];
-        impact.title = tierResult.title;
-        impact.text = tierResult.description;
-      }
-    }
-
-    // Fallback if title is still empty (legacy or not in config)
-    if (!impact.title) {
-      // Fallback to legacy hardcoded defaults
-      if (totalScore < 40) {
-        impact.title =
-          "Deals are falling through due to communication breakdowns.";
-        impact.text =
-          "Your team's hesitation and unclear communication are directly costing you contracts. Clients sense the uncertainty and choose competitors who sound more confident—even if they're less qualified.";
-      } else if (totalScore < 70) {
-        impact.title = "You're leaving money on the table in negotiations.";
-        impact.text =
-          "Your team can close deals, but they're conceding too quickly on price and scope. The inability to defend value in real-time is costing you 15-20% on every contract.";
-      } else {
-        impact.title = "You're close—but small gaps are limiting your ceiling.";
-        impact.text =
-          "Your team communicates well, but elite firms command 30-40% higher rates by mastering the subtle art of executive presence and strategic positioning.";
-      }
-    }
-
-    // Determine Elite Comparison Info
-    let currentEliteInfo: EliteInfo = {
-      title: "What Elite Firms Do Differently",
-      items: [
-        "They answer client questions confidently in real-time, never deferring to email",
-        "They defend pricing and push back on unfavorable terms without hesitation",
-        "Junior team members can lead client meetings independently",
-        "They build rapport through natural small talk and relationship-building",
-        "They explain complex solutions clearly, making clients feel confident in their expertise",
-      ],
+    // Every config carries results in both languages (tests/quiz-copy.test.mjs),
+    // so there is no English fallback that could reach a Spanish report.
+    const { results } = config;
+    const impact = {
+      sectionTitle: results.impactTitle,
+      title: results.tiers[scoreBreakdown.scoreTier].title,
+      text: results.tiers[scoreBreakdown.scoreTier].description,
     };
-
-    if (config.results && config.results.eliteComparison) {
-      currentEliteInfo = config.results.eliteComparison;
-    }
-
-    // Determine CTA Info
-    let currentCtaInfo: CtaInfo = {
-      title: "Let's See If This Applies to Your Team",
-      subtext:
-        "This assessment reveals patterns. A 30-minute conversation reveals solutions.",
-      buttonText: "Book your free 30-minute call",
-      footerText:
-        "No pitch. No pressure. Just a conversation about what's possible for your team.",
-    };
-
-    if (config.results && config.results.cta) {
-      currentCtaInfo = config.results.cta;
-    }
 
     // Load AI assessment from sessionStorage (set by results page after API response)
     let assessment: string | null = null;
     try {
       assessment = sessionStorage.getItem("aiAssessment");
-    } catch { /* Silent fail */ }
+    } catch {
+      /* Silent fail */
+    }
 
     // --- Set State ---
     setLeadData(lead);
@@ -277,22 +194,14 @@ export default function QuizReport() {
     setScoreData(scoreBreakdown);
     setTierInfo(currentTierInfo);
     setImpactInfo(impact);
-    setEliteInfo(currentEliteInfo);
-    setCtaInfo(currentCtaInfo);
+    setEliteInfo(results.eliteComparison);
+    setCtaInfo(results.cta);
     if (assessment) setAiAssessment(assessment);
     setIsLoading(false);
   }, []);
 
   // --- Render ---
-  if (
-    isLoading ||
-    !scoreData ||
-    !leadData ||
-    !tierInfo ||
-    !impactInfo ||
-    !eliteInfo ||
-    !ctaInfo
-  ) {
+  if (isLoading || !scoreData || !leadData || !tierInfo || !impactInfo || !eliteInfo || !ctaInfo) {
     return (
       <div className="report-container">
         <div className="loading-state">
@@ -314,9 +223,7 @@ export default function QuizReport() {
         <header className="report-header">
           <div className="header-grid">
             <div className="header-content">
-              <h1 className="report-title">
-                {copy.title}
-              </h1>
+              <h1 className="report-title">{copy.title}</h1>
               {quizTitle && (
                 <div className="quiz-type-info">
                   <strong>{copy.assessment}</strong> {quizTitle}
@@ -342,11 +249,16 @@ export default function QuizReport() {
                 className="download-pdf-button no-print"
                 onClick={() => {
                   const originalTitle = document.title;
-                  const monthYear = new Date().toLocaleDateString(copy.locale, { month: "long", year: "numeric" });
+                  const monthYear = new Date().toLocaleDateString(copy.locale, {
+                    month: "long",
+                    year: "numeric",
+                  });
                   document.title = `${copy.pdfTitle} - ${monthYear}`;
                   window.print();
                   // Restore title after print dialog closes
-                  setTimeout(() => { document.title = originalTitle; }, 1000);
+                  setTimeout(() => {
+                    document.title = originalTitle;
+                  }, 1000);
                 }}
                 type="button"
               >
@@ -372,6 +284,7 @@ export default function QuizReport() {
                 {tierInfo.tier}
               </div>
               <p className="score-description">{tierInfo.description}</p>
+              <p className="score-description">{SELF_ASSESSMENT_NOTE[pageLang()]}</p>
             </div>
           </div>
         </section>
@@ -382,7 +295,9 @@ export default function QuizReport() {
             <h2 className="section-heading">{copy.personalized}</h2>
             <div className="ai-assessment-content">
               {aiAssessment.split("\n\n").map((paragraph, i) => (
-                <p key={i} className="ai-assessment-paragraph">{paragraph}</p>
+                <p key={i} className="ai-assessment-paragraph">
+                  {paragraph}
+                </p>
               ))}
             </div>
           </section>
@@ -393,12 +308,9 @@ export default function QuizReport() {
           <h2 className="section-heading">{copy.areas}</h2>
           <div className="insights-grid">
             {/* Primary Gap */}
-            <div
-              className="insight-card"
-              style={{ borderLeftColor: tierInfo.color }}
-            >
+            <div className="insight-card" style={{ borderLeftColor: tierInfo.color }}>
               <div className="insight-card-q">
-                {copy.priority} #1: {primaryGap.categoryName}
+                {copy.priority} 1: {primaryGap.categoryName}
               </div>
               <div className="insight-card-text">
                 <strong>{copy.impact}</strong> {primaryGap.impact}
@@ -408,12 +320,9 @@ export default function QuizReport() {
               </div>
             </div>
             {/* Secondary Gap */}
-            <div
-              className="insight-card"
-              style={{ borderLeftColor: tierInfo.color }}
-            >
+            <div className="insight-card" style={{ borderLeftColor: tierInfo.color }}>
               <div className="insight-card-q">
-                {copy.priority} #2: {secondaryGap.categoryName}
+                {copy.priority} 2: {secondaryGap.categoryName}
               </div>
               <div className="insight-card-text">
                 <strong>{copy.impact}</strong> {secondaryGap.impact}
@@ -428,7 +337,7 @@ export default function QuizReport() {
         {/* Business Impact Section */}
         <section className="impact-section">
           <div className="impact-header">
-            <AlertCircle className="impact-icon" size={40} />
+            <Lightbulb className="impact-icon" size={40} />
             <h2 className="section-heading" style={{ marginBottom: 0 }}>
               {impactInfo.sectionTitle}
             </h2>
@@ -464,19 +373,12 @@ export default function QuizReport() {
           <div className="cta-container">
             <h2 className="cta-heading">{ctaInfo.title}</h2>
             <p className="cta-subtext">{ctaInfo.subtext}</p>
-            <a
-              href={copy.bookUrl}
-              className="cta-button"
-            >
+            <a href={copy.bookUrl} className="cta-button">
               <Calendar className="cta-button-icon" size={24} />
-              <span className="cta-button-text-desktop">
-                {ctaInfo.buttonText}
-              </span>
-              <span className="cta-button-text-mobile">
-                {ctaInfo.buttonText}
-              </span>
+              <span className="cta-button-text-desktop">{ctaInfo.buttonText}</span>
+              <span className="cta-button-text-mobile">{ctaInfo.buttonText}</span>
             </a>
-            <p className="cta-note">{ctaInfo.footerText}</p>
+            {ctaInfo.footerText && <p className="cta-note">{ctaInfo.footerText}</p>}
           </div>
         </section>
       </div>

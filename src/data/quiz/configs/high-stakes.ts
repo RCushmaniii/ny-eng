@@ -6,7 +6,7 @@ export const highStakesConfig: QuizConfig = {
   en: {
     title: "High-Stakes Communication Confidence Assessment",
     subtitle:
-      "Discover if your English is bridging the gap between your expertise and your impact in high-pressure presentations, interviews, and critical meetings.",
+      "Six questions about interviews, presentations and pressure moments in English. Get your score, your two focus areas and practical advice to start with.",
 
     questions: [
       {
@@ -50,8 +50,7 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Direct Thought. I think and answer in English instantly without translating.",
+            label: "Direct Thought. I think and answer in English instantly without translating.",
           },
           {
             index: 1,
@@ -120,8 +119,7 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              '"Is it me?" I briefly wonder if I mispronounced something, but I keep going.',
+            label: '"Is it me?" I briefly wonder if I mispronounced something, but I keep going.',
           },
           {
             index: 2,
@@ -146,14 +144,12 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "100%. I am the same person in English as I am in my native language.",
+            label: "100%. I am the same person in English as I am in my native language.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Mostly. I can be friendly, but I’m less likely to make jokes or use sarcasm.",
+            label: "Mostly. I can be friendly, but I’m less likely to make jokes or use sarcasm.",
           },
           {
             index: 2,
@@ -184,8 +180,7 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              "Quick Fix. I quickly rephrase it and move on without losing much rhythm.",
+            label: "Quick Fix. I quickly rephrase it and move on without losing much rhythm.",
           },
           {
             index: 2,
@@ -207,78 +202,78 @@ export const highStakesConfig: QuizConfig = {
       cultural: {
         name: "Professional Identity & Presence",
         lowScoreImpact:
-          'The "Junior Effect." Your expertise is lost because you can\'t express nuance, humor, or authority. You feel like a different, less capable person in English.',
+          "You have nuance, humor and authority in your own language. Storytelling practice helps more of that come through in English.",
         recommendation:
-          'My Advice: Stop focusing on "perfect grammar" and start focusing on "emotional impact." Practice storytelling and authoritative phrasing to regain your executive voice.',
+          "Choose one story from your work and tell it out loud in three sentences: the situation, what you did and what changed. Repeat it until you don't need notes.",
         urgency: "high",
       },
       "real-time": {
-        name: "Mental Processing Speed",
+        name: "Thinking in English",
         lowScoreImpact:
-          'The "Translation Lag." Translating in your head makes you slow to respond, killing the momentum of Q&A sessions and high-stakes negotiations.',
+          "Translating in your head takes time you'd rather spend on the answer. Thinking out loud in English helps you rely on it less.",
         recommendation:
-          'My Advice: You need to break the translation habit. Practice "thinking out loud" drills to wire your brain to formulate thoughts directly in English.',
+          "Set a timer for one minute and describe what you're doing at work, out loud and in English. If a word is missing, explain it another way and keep going.",
         urgency: "high",
       },
       clarity: {
         name: "Strategic Vocabulary",
         lowScoreImpact:
-          'The "Dumbing Down" Trap. You simplify your brilliant ideas to fit your limited vocabulary, making you sound less intelligent than you actually are.',
+          "Having the right phrase ready lets you share the full idea instead of a simplified version.",
         recommendation:
-          'My Advice: Build a "Power Phrase" library. Don\'t just learn words; learn full strategic phrases for pivoting, clarifying, and emphasizing points.',
+          'Keep a short list of full phrases, such as "What I\'d recommend is..." or "Let me put that another way." Use one in your next meeting.',
         urgency: "medium",
       },
       confidence: {
-        name: "Psychological Resilience",
+        name: "Staying Steady Under Pressure",
         lowScoreImpact:
-          "Accent Anxiety. You interpret neutral reactions as negative judgment of your English. This insecurity becomes a self-fulfilling prophecy, making you nervous and shaky.",
+          "A frown can mean someone is thinking about your point, not your accent. Keeping your attention on the listener helps you stay steady.",
         recommendation:
-          'My Advice: Shift focus from "How do I sound?" to "What do they need?" When you obsess over value, your accent becomes secondary.',
+          "Before you speak, write down one thing your listener needs to know. If you feel nervous, go back to that point.",
         urgency: "high",
       },
       negotiation: {
         name: "Persuasion & Defense",
         lowScoreImpact:
-          "When you can't defend your position under pressure, interviewers and stakeholders fill the vacuum with their own conclusions. You lose control of the narrative, and strong ideas get dismissed because they weren't defended with conviction.",
+          "A challenge is often a request for more detail. Bridge phrases help you answer it calmly.",
         recommendation:
-          "My Advice: Build a library of 'bridge phrases' that let you redirect without confrontation: 'That's an important angle — and here's what the data actually shows...' Practice until defending your position feels like a conversation, not a fight.",
+          'Practice two bridge phrases: "That\'s a fair question. Here\'s how I see it..." and "Let me give you an example." Say them out loud until they feel natural.',
         urgency: "medium",
       },
     },
 
     results: {
-      impactTitle: "The Real Cost of the Language Gap",
+      impactTitle: "What Your Answers Suggest",
       tiers: {
         "Credibility Gap": {
-          title: "You're Trapped in a Smaller Version of Yourself",
+          title: "Prepare for One Moment at a Time",
           description:
-            "In your native language, you're sharp, persuasive, and commanding. In English, you become someone else—hesitant, simplified, diminished. The person in the room isn't the real you. And every high-stakes moment is being judged on this lesser version. You're not losing because you lack ability. You're losing because your ability can't get through the language barrier.",
+            "Your answers suggest that pressure makes English harder for you, which is common. Choose one upcoming interview or presentation and practice its first two minutes out loud.",
         },
         "Passive Proficiency": {
-          title: "Your Intelligence Is Getting Lost in Translation",
+          title: "Bring More of Yourself Into English",
           description:
-            "You know you're smart. But when you speak English under pressure, your ideas come out slower, simpler, and less impressive than they actually are. You're being evaluated on your delivery, not your thinking. And in high-stakes moments—interviews, presentations, negotiations—that gap between what you know and what you can express is costing you opportunities you've earned.",
+            "Your answers suggest you know what you want to say, and that pressure sometimes gets in the way. Practicing full answers out loud, without reading them, is a good next step.",
         },
         "Executive Presence": {
-          title: "Your English Matches Your Expertise",
+          title: "Keep Sharpening Your Delivery",
           description:
-            "You've closed the gap between your intelligence and your expression. You can think and speak in English without the translation delay that undermines most non-native speakers. The opportunity now is mastery—developing the subtle skills that make you not just competent, but commanding.",
+            "Your answers suggest you stay steady in English under pressure. Work on stories, pauses and strong closings to make your message more memorable.",
         },
       },
       eliteComparison: {
-        title: "The 5 Habits I See in the Top 1% of Leaders",
+        title: "Five Habits of Strong Communicators",
         items: [
-          "They think in English, not through it. No mental translation, no buffering pause—just immediate, fluid responses that sound native-level confident.",
-          "They don't 'dumb down' their ideas. They have the vocabulary to express complex thoughts with precision, not simplification.",
-          "They interpret confusion as disagreement, not judgment. When someone frowns, they clarify their argument—they don't panic about their accent.",
-          "They own their accent instead of hiding from it. They speak with authority, and their accent becomes a mark of their global perspective, not a liability.",
-          "They perform under pressure. Unexpected questions, aggressive interviewers, hostile audiences—they handle it all without losing their presence.",
+          "They prepare key ideas instead of memorizing a script.",
+          "They take a short pause before they answer a hard question.",
+          "They tell one specific story instead of listing qualities.",
+          "They correct a mistake quickly, or let it go, and continue.",
+          "They speak clearly in their own accent and keep their attention on the listener.",
         ],
       },
       cta: {
-        title: "Ready to Improve Your English Fast?",
-        subtext: "Quick discussion. Personal. No pressure.",
-        buttonText: "Book a Session with Me",
+        title: "Want to Talk Through Your Results?",
+        subtext: "A free 30-minute call with me. We'll look at your two focus areas. No pressure.",
+        buttonText: "Book a Free Call",
         footerText: "",
       },
     },
@@ -287,7 +282,7 @@ export const highStakesConfig: QuizConfig = {
   es: {
     title: "Evaluación de Comunicación de Alto Nivel",
     subtitle:
-      "Descubre si tu inglés está creando una brecha entre tu experiencia y tu impacto en presentaciones de alta presión, entrevistas y reuniones críticas.",
+      "Seis preguntas sobre entrevistas, presentaciones y momentos de presión en inglés. Recibe tu puntaje, tus dos áreas prioritarias y consejos prácticos.",
     questions: [
       {
         id: 1,
@@ -298,8 +293,7 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Sin diferencia. Me siento igual de poderoso, ingenioso y autoritario.",
+            label: "Sin diferencia. Me siento igual de poderoso, ingenioso y autoritario.",
           },
           {
             index: 1,
@@ -330,14 +324,12 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Pensamiento directo. Pienso y respondo en inglés al instante sin traducir.",
+            label: "Pensamiento directo. Pienso y respondo en inglés al instante sin traducir.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Buffering. Hago una pausa de un segundo para organizar mis ideas en inglés.",
+            label: "Buffering. Hago una pausa de un segundo para organizar mis ideas en inglés.",
           },
           {
             index: 2,
@@ -400,8 +392,7 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              '"¿Soy yo?". Me pregunto brevemente si pronuncié mal algo, pero sigo adelante.',
+            label: '"¿Soy yo?". Me pregunto brevemente si pronuncié mal algo, pero sigo adelante.',
           },
           {
             index: 2,
@@ -412,8 +403,7 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              '"Estoy fallando". Asumo que los he perdido por completo debido a mi inglés.',
+            label: '"Estoy fallando". Asumo que los he perdido por completo debido a mi inglés.',
           },
         ],
       },
@@ -426,8 +416,7 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "100%. Soy la misma persona en inglés que en mi idioma nativo.",
+            label: "100%. Soy la misma persona en inglés que en mi idioma nativo.",
           },
           {
             index: 1,
@@ -458,14 +447,12 @@ export const highStakesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Lo ignoro. Los nativos también cometen errores. Mantengo mi flujo.",
+            label: "Lo ignoro. Los nativos también cometen errores. Mantengo mi flujo.",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Arreglo rápido. Lo reformulo rápidamente y sigo sin perder el ritmo.",
+            label: "Arreglo rápido. Lo reformulo rápidamente y sigo sin perder el ritmo.",
           },
           {
             index: 2,
@@ -487,78 +474,79 @@ export const highStakesConfig: QuizConfig = {
       cultural: {
         name: "Identidad y Presencia Profesional",
         lowScoreImpact:
-          'El "Efecto Junior". Tu experiencia se pierde porque no puedes expresar matices, humor o autoridad. Te sientes como una persona diferente y menos capaz en inglés.',
+          "En tu idioma tienes matices, humor y autoridad. Practicar cómo contar historias ayuda a que eso también se note en inglés.",
         recommendation:
-          'Mi Consejo: Deja de concentrarte en la "gramática perfecta" y comienza a enfocarte en el "impacto emocional". Practica la narración para recuperar tu voz ejecutiva.',
+          "Elige una historia de tu trabajo y cuéntala en inglés, en voz alta y en tres frases: la situación, lo que hiciste y qué cambió. Repítela hasta que no necesites notas.",
         urgency: "high",
       },
       "real-time": {
-        name: "Velocidad de Procesamiento Mental",
+        name: "Pensar en inglés",
         lowScoreImpact:
-          'El "Retraso de Traducción". Traducir en tu cabeza te hace lento para responder, matando el impulso de las sesiones de preguntas y respuestas.',
+          "Traducir mentalmente te quita tiempo que prefieres dedicar a la respuesta. Pensar en voz alta en inglés te ayuda a depender menos de eso.",
         recommendation:
-          'Mi Consejo: Necesitas romper el hábito de traducción. Practica ejercicios de "pensar en voz alta" para conectar tu cerebro directamente al inglés.',
+          "Pon un minuto en el cronómetro y describe en inglés, en voz alta, lo que estás haciendo en el trabajo. Si te falta una palabra, explícala de otra forma y sigue.",
         urgency: "high",
       },
       clarity: {
         name: "Vocabulario Estratégico",
         lowScoreImpact:
-          'La trampa de "Simplificar Demasiado". Simplificas tus ideas brillantes para ajustarlas a tu vocabulario limitado, sonando menos inteligente de lo que eres.',
+          "Tener lista la frase adecuada te permite compartir la idea completa y no una versión simplificada.",
         recommendation:
-          'Mi Consejo: Construye una biblioteca de "Frases de Poder". No solo aprendas palabras; aprende frases estratégicas completas para pivotar y enfatizar puntos.',
+          'Ten una lista corta de frases completas, como "What I\'d recommend is..." o "Let me put that another way." Usa una en tu próxima junta.',
         urgency: "medium",
       },
       confidence: {
-        name: "Resiliencia Psicológica",
+        name: "Mantener la calma bajo presión",
         lowScoreImpact:
-          "Ansiedad por el Acento. Interpretas reacciones neutrales como juicios negativos de tu inglés. Esta inseguridad se convierte en una profecía autocumplida.",
+          "Un ceño fruncido puede significar que alguien está pensando en tu idea, no en tu acento. Poner la atención en quien te escucha te ayuda a mantener la calma.",
         recommendation:
-          'Mi Consejo: Cambia el enfoque de "¿Cómo sueno?" a "¿Qué necesitan?". Cuando te obsesionas con el valor, tu acento se vuelve secundario.',
+          "Antes de hablar, escribe una cosa que necesita saber quien te escucha. Si te ganan los nervios, regresa a ese punto.",
         urgency: "high",
       },
       negotiation: {
         name: "Persuasión y Defensa",
         lowScoreImpact:
-          "Cuando no puedes defender tu posición bajo presión, los entrevistadores y stakeholders llenan el vacío con sus propias conclusiones. Pierdes el control de la narrativa, y buenas ideas se descartan porque no fueron defendidas con convicción.",
+          "Cuando alguien te cuestiona, muchas veces solo pide más detalle. Las frases puente te ayudan a responder con calma.",
         recommendation:
-          "Mi Consejo: Construye una biblioteca de 'frases puente' que te permitan redirigir sin confrontación: 'Ese es un ángulo importante — y esto es lo que muestran los datos...' Practica hasta que defender tu posición se sienta como una conversación, no una pelea.",
+          'Practica dos frases puente: "That\'s a fair question. Here\'s how I see it..." y "Let me give you an example." Dilas en voz alta hasta que se sientan naturales.',
         urgency: "medium",
       },
     },
 
     results: {
-      impactTitle: "El Costo Real de la Brecha Lingüística",
+      impactTitle: "Lo que sugieren tus respuestas",
       tiers: {
         "Credibility Gap": {
-          title: "Atrapado en una Versión Menor de Ti Mismo",
+          title: "Prepárate para un momento a la vez",
           description:
-            "En tu idioma nativo eres agudo, persuasivo y tienes mando. En inglés, te conviertes en otra persona: vacilante, simplificado, disminuido. La persona en la sala no es el verdadero tú. No estás perdiendo oportunidades por falta de capacidad; estás perdiendo porque tu capacidad no logra atravesar la barrera del idioma.",
+            "Tus respuestas sugieren que la presión hace que el inglés te cueste más, y eso es muy común. Elige una entrevista o presentación próxima y practica en voz alta los primeros dos minutos.",
         },
         "Passive Proficiency": {
-          title: "Tu Inteligencia se Pierde en la Traducción",
+          title: "Lleva más de ti al inglés",
           description:
-            "Sabes que eres inteligente. Pero cuando hablas inglés bajo presión, tus ideas salen más lentas, más simples y menos impresionantes de lo que realmente son. Te están evaluando por tu entrega, no por tu pensamiento. Y en los momentos decisivos, esa brecha entre lo que sabes y lo que puedes expresar te está costando oportunidades.",
+            "Tus respuestas sugieren que sabes lo que quieres decir y que a veces la presión se interpone. Practicar respuestas completas en voz alta, sin leerlas, es un buen siguiente paso.",
         },
         "Executive Presence": {
-          title: "Tu Inglés Iguala a tu Experiencia",
+          title: "Sigue afinando tu forma de presentar",
           description:
-            "Has cerrado la brecha entre tu inteligencia y tu expresión. Puedes pensar y hablar en inglés sin el retraso de traducción que socava a la mayoría. La oportunidad ahora es la maestría: desarrollar las habilidades sutiles que te hacen no solo competente, sino inolvidable.",
+            "Tus respuestas sugieren que mantienes la calma en inglés bajo presión. Trabaja en tus historias, tus pausas y tus cierres para que tu mensaje sea más memorable.",
         },
       },
       eliteComparison: {
-        title: "Los 5 Hábitos que veo en el Top 1% de Líderes",
+        title: "Cinco hábitos de quienes se comunican bien",
         items: [
-          "Piensan en inglés, no a través de él. Sin traducción mental, sin pausa de 'buffering': solo respuestas inmediatas y fluidas.",
-          "No 'rebajan el nivel' de sus ideas. Tienen el vocabulario para expresar pensamientos complejos con precisión, no con simplificación.",
-          "Interpretan la confusión como desacuerdo, no como juicio. Cuando alguien frunce el ceño, aclaran su argumento; no entran en pánico por su acento.",
-          "Son dueños de su acento en lugar de esconderse. Hablan con autoridad, y su acento se convierte en una marca de perspectiva global, no en un defecto.",
-          "Rinden bajo presión. Preguntas inesperadas, entrevistadores agresivos, audiencias hostiles: lo manejan todo sin perder su presencia.",
+          "Preparan ideas clave en lugar de memorizar un guion.",
+          "Hacen una pausa breve antes de responder una pregunta difícil.",
+          "Cuentan una historia específica en lugar de enumerar cualidades.",
+          "Corrigen un error rápido, o lo dejan pasar, y continúan.",
+          "Hablan con claridad y con su propio acento, con la atención puesta en quien los escucha.",
         ],
       },
       cta: {
-        title: "¿Listo para mejorar tu inglés rápido?",
-        subtext: "Plática breve. Personal. Sin presión.",
-        buttonText: "Agendar una sesión conmigo",
+        title: "¿Quieres platicar sobre tus resultados?",
+        subtext:
+          "Una llamada gratuita de 30 minutos conmigo. Revisamos tus dos áreas prioritarias. Sin presión.",
+        buttonText: "Agendar llamada gratuita",
         footerText: "",
       },
     },
