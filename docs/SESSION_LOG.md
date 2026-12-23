@@ -256,8 +256,11 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 - **Lessons:** a bulk colour change merged two of the four tense colours; a check for "two colours
   became one" caught it. The first exercise comparison passed only because the exercises had not
   loaded; count distinct states before trusting a match.
-- **Next:** Robert approves, then merge, wait for the deploy, and run
-  `node scripts/seo/live-check.mjs` until it prints PASSED.
+- **Launched 2026-12-23:** pull request 368 merged as 61dfedb. On production: `live-check.mjs`
+  PASSED (588 sitemap pages, icons included), 176 of 176 redirects, 48 page views with no fault, and
+  54 of 54 conversion checks with every submission intercepted. Rollback: promote the Vercel
+  deployment `ny-a4src4a0q` (d233500), or revert 61dfedb.
+- **Still untested:** Safari, physical phones, a real booking and a real form submission.
 
 ---
 
