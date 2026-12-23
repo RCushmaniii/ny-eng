@@ -128,3 +128,56 @@ test("coach refuses rewritten dates, conditions, time zones or channels", () => 
   ])
     assert(!preserves(a, b));
 });
+
+import { framing, usage } from "./avatar.mjs";
+
+test("Ben uses one server-selected face and never accepts client framing or identity", async () => {
+  const face = { faceId: "verified", camera: { zoom: 1.32 } };
+  let count = 0;
+  const pilot = createPilot({ ...env, avatars: { ben: face }, SIMLI_API_KEY: "mock" }, {
+    generate: fake, reserve: ledger(":memory:", 1),
+    token: async (_, selected) => {
+      count++;
+      assert.deepEqual(selected, face);
+      return { token: "opaque" };
+    },
+  });
+  const { id } = await pilot(actor, { ...start, animated: true });
+  const request = { action: "avatar", id, faceId: "other", camera: { zoom: 4 } };
+  assert.deepEqual(await pilot(actor, request), { token: "opaque" });
+  await pilot(actor, request);
+  assert.equal(count, 1);
+  await pilot(actor, { action: "end", id });
+  await assert.rejects(pilot(actor, request), { status: 410 });
+});
+test("quiet sessions cannot start voice or video even with conflicting flags", async () => {
+  const pilot = createPilot({ ...env, avatars: { ben: {} }, SIMLI_API_KEY: "mock" }, {
+    generate: fake, reserve: ledger(":memory:", 1), token: () => assert.fail(),
+  });
+  const { id } = await pilot(actor, { ...start, animated: true, quiet: true, natural: true });
+  for (const action of ["audio","avatar"])
+    await assert.rejects(pilot(actor, { action, id, index: 0 }), { status: 400 });
+  assert.equal((await pilot(actor, { action:"turn", id, index:0, text:"Maybe." })).reply, "What can I say?");
+});
+test("reject unsupported framing and untrusted token fields", () => {
+  const p = { faceId:"verified", frame:"square", x:0.5, y:1, camera:{zoom:1.32,pos_y_off:0.25} };
+  assert.equal(framing(p).streaming_width,768);
+  for (const camera of [{zoom:0},{zoom:4.01},{rot_y_off:NaN},{maxSessionLength:1000}])
+    assert.equal(framing({...p,camera}),null);
+});
+test("reconcile distinct connections including retries, separate renders and missing bills", () => {
+  const row = { faceId:"verified", id:"a", sessionTotalTime:60, estimatedCost:{simliBilledSeconds:20} };
+  assert.deepEqual(usage([row,row,{...row,id:"retry"},{...row,id:"unknown",estimatedCost:null},
+    {...row,id:"still",kind:"StaticContent"},{...row,id:"other",faceId:"other"}],"verified"),
+    { sessions:3,durationSeconds:180,knownBilledSeconds:40,knownBilledMinutes:40/60,missingBilling:1 });
+});
+
+import { verifiedFeedback } from "./coach.mjs";
+test("audit can retain a verified correction without praise from a different line", () => {
+  const out = { category:"Grammar", evidence:"Our tests is running.", alternative:"Our tests are running.", strength:"You promised an email." };
+  const verdict = { addressedWrongPerson:false, ignoresCorrection:false, correctionSafe:true, strengthSafe:false };
+  assert.deepEqual(verifiedFeedback(out, verdict), {...out,strength:""});
+  assert.deepEqual(verifiedFeedback(out, {...verdict,correctionSafe:false}), {withheld:true});
+  assert.deepEqual(verifiedFeedback(out, {...verdict,ignoresCorrection:true}), {withheld:true});
+  assert.deepEqual(verifiedFeedback({...out,alternative:"Our test is running."}, verdict), {withheld:true});
+});

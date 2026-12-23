@@ -2,10 +2,15 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "../../router";
 import { useVoice } from "../studio/Sound";
 import { task } from "../studio/practice";
-import ben from "../studio/ben.webp";
 import { usePlayback } from "./usePlayback";
 import { listen } from "./natural";
+import { recognitionConstructor } from "../lesson/speech";
 import { replyStream } from "./stream";
+
+// Private artwork may be absent in a public checkout.
+const portrait = Object.values(import.meta.glob<string>("../../../../../docs/executive-english/private/ben/ben-still.webp", {
+  eager: true, query: "?url", import: "default",
+}))[0];
 
 type Feedback = Record<
   "category" | "strength" | "evidence" | "focus" | "alternative" | "why" | "retry",
@@ -35,9 +40,10 @@ function release(id: string) {
     .map((e) => [e.name, Math.round(e.duration)]);
   if (id) void post({ action: "end", id, metrics }).catch(() => {});
 }
-export default function Live() {
+export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
   const media = usePlayback();
-  const [natural, setNatural] = useState(false),
+
+  const [natural, setNatural] = useState(() => !document.documentElement.classList.contains("quiet") && !!recognitionConstructor()),
     [muted, setMuted] = useState(false),
     [micState, setMicState] = useState(""),
     [caption, setCaption] = useState(""),
@@ -49,7 +55,7 @@ export default function Live() {
     playing = useRef(false);
   const autoTurn = useRef<(s: string, end: number) => void>(() => {});
   const [round, setRound] = useState(0);
-  const [video, setVideo] = useState(false),
+  const [video, setVideo] = useState(videoAvailable && natural),
     [draft, setDraft] = useState(""),
     [busy, setBusy] = useState(""),
     [error, setError] = useState("");
@@ -57,6 +63,8 @@ export default function Live() {
     [feedback, setFeedback] = useState<Feedback>(),
     [dispute, setDispute] = useState(false);
   const [phase, setPhase] = useState<"intro" | "talk" | "review">("intro");
+  const [blocked, setBlocked] = useState(false);
+  const channel = useRef<BroadcastChannel | null>(null);
   const session = useRef(""),
     lock = useRef(false),
     epoch = useRef(0),
@@ -135,15 +143,28 @@ export default function Live() {
     session.current = "";
   }
   useEffect(() => {
+    // A deliberate handoff between tabs. Never broadcast text, audio or session credentials.
+    const tabs = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("ee-ben-local");
+    channel.current = tabs;
+    if (tabs) tabs.onmessage = ({ data }) => {
+      if (data !== "end-other-practice" || !session.current) return;
+      leave();
+      setPhase("review");
+      setBusy("");
+      setError("Conversation ended from another tab. You can review the transcript here.");
+    };
     const hide = () => {
       if (document.hidden) {
         media.stop();
+        media.disconnect();
         mute();
       }
     };
     window.addEventListener("pagehide", leave);
     document.addEventListener("visibilitychange", hide);
     return () => {
+      tabs?.close();
+      channel.current = null;
       window.removeEventListener("pagehide", leave);
       document.removeEventListener("visibilitychange", hide);
       leave();
@@ -172,11 +193,13 @@ export default function Live() {
         setError("Coaching unavailable. Your conversation is still here for review.");
       }
     }
+    media.report();
     release(session.current);
     session.current = "";
   }
   async function act(action: "start" | "turn" | "finish", spoken?: string) {
     if (lock.current) return;
+    setBlocked(false);
     lock.current = true;
     stopMic();
     const version = epoch.current;
@@ -196,6 +219,7 @@ export default function Live() {
           action,
           mode: "live",
           consent: true,
+          quiet: quiet(),
           animated: video && !quiet(),
           natural: natural && !quiet(),
         });
@@ -254,9 +278,12 @@ export default function Live() {
       mute();
       media.stop();
       setCaption("");
+      setBlocked(e === 429 && action === "start");
       setError(
         e === 429
-          ? "Practice limit reached. End this session or try again later."
+          ? action === "start"
+            ? "Only one conversation can run at a time. End the other conversation or retry in a minute. An abandoned session expires five minutes after it started."
+            : "This reply hit a request or usage limit. Your transcript is still here. You can end the conversation."
           : e === 410
             ? "Session expired. Your transcript is still available. End to restart."
             : e === 409
@@ -308,6 +335,7 @@ export default function Live() {
     const deadline = window.setTimeout(() => {
       mute();
       media.stop();
+      media.disconnect();
       setError("The session has ended. Your transcript is available here.");
     }, 299000);
     return () => clearTimeout(deadline);
@@ -318,18 +346,13 @@ export default function Live() {
   const pending =
     !!busy || media.status.includes("Connecting") || media.status.includes("Preparing");
   return (
-    <section className="ben-room">
+    <section className={media.connected ? "ben-room ben-call" : "ben-room"}>
       <aside>
-        {!video && <img hidden={media.connected} src={ben} alt="" />}
-        {video && !media.connected && (
-          <span className="ben-monogram" aria-hidden="true">
-            BC
-          </span>
-        )}
+        {!media.connected && portrait && <img className="ben-approved" src={portrait} alt="Ben Carter" />}
         <video ref={media.video} hidden={!media.connected} autoPlay muted playsInline />
         <audio ref={media.audio} autoPlay />
         <div>
-          <small>Sales · {video ? "Test avatar" : "4:45 PM"}</small>
+          <small>Sales · {media.connected ? "Live video" : portrait ? "Ben’s portrait" : "Voice and text"}</small>
           <h1>Ben Carter</h1>
         </div>
       </aside>
@@ -359,24 +382,31 @@ export default function Live() {
                 ? "Use headphones. The mic listens automatically, including while Ben speaks. Pause to think. Your words are sent after a pause. Mute to type or review."
                 : "Speak or type. Check your words before sending."}
             </p>
-            <label>
+            {videoAvailable && <label>
               <input
                 type="checkbox"
                 checked={video}
                 onChange={(e) => setVideo(e.target.checked)}
                 disabled={pending}
               />{" "}
-              Try live video with a Simli test face
-            </label>
+              Live video with Ben
+            </label>}
             <small>
               Starting sends {natural ? "automatically transcribed" : "reviewed"} replies to OpenAI
               for AI conversation, generated speech and coaching. Safety logs may last up to 30
-              days. Use fictional details. Video sends Ben’s generated audio to Simli. Your browser
+              days. Use fictional details. {video && "Video sends Ben’s generated audio to Simli. "}Your browser
               may process speech externally. Quiet mode skips audio and video.
             </small>
             <button className="main-cta" onClick={() => act("start")} disabled={pending}>
               Start conversation
             </button>
+            {blocked && channel.current && (
+              <button onClick={() => {
+                channel.current?.postMessage("end-other-practice");
+                setBlocked(false);
+                setError("End requested in this browser. Select Start conversation to retry.");
+              }}>End practice in another tab</button>
+            )}
           </>
         ) : (
           <>
@@ -390,7 +420,16 @@ export default function Live() {
                 </div>
               ))}
             </details>
-            {turns.length > 0 && <p className="ben-you">You · {turns.at(-1)?.text}</p>}
+            {media.connected && talking && (
+              <details>
+                <summary>Camera framing</summary>
+                <div className="ben-actions">
+                  {(["Original", "Medium", "Close"] as const).map(name =>
+                    <button key={name} onClick={() => media.frame(name)}>{name}</button>)}
+                </div>
+              </details>
+            )}
+            {(!natural || !talking) && turns.length > 0 && <p className="ben-you">You · {turns.at(-1)?.text}</p>}
             <h2 aria-live="polite">{latest}</h2>
             <div className="ben-actions">
               {media.status ? (
@@ -425,7 +464,7 @@ export default function Live() {
             {talking && (
               <>
                 {natural && (
-                  <div className="ben-actions">
+                  <div className="ben-actions ben-controls">
                     <button
                       className="main-cta"
                       disabled={muted && !!draft}
@@ -440,7 +479,7 @@ export default function Live() {
                     >
                       {muted ? "Resume mic" : "Mute mic"}
                     </button>
-                    <span role="status">{muted ? "Mic off" : micState || "Waiting for Ben"}</span>
+                    <span role="status">{muted ? "Mic off" : media.status || busy || micState || "Waiting for Ben"}</span>
                     <button
                       onClick={() => {
                         mute();
@@ -457,7 +496,8 @@ export default function Live() {
                     </button>
                   </div>
                 )}
-                <label>
+                {natural && !muted && draft && <p aria-live="polite">Heard · {draft}</p>}
+                <label hidden={natural && !muted}>
                   Your reply
                   <textarea
                     ref={input}
@@ -535,8 +575,10 @@ export default function Live() {
                 <h3>English coaching</h3>
                 {feedback && !dispute && (
                   <>
-                    <strong>What you did well</strong>
-                    <p>{feedback.strength}</p>
+                    {feedback.strength && <>
+                      <strong>What you did well</strong>
+                      <p>{feedback.strength}</p>
+                    </>}
                     {!feedback.limited && (
                       <>
                         <strong>{feedback.category}</strong>
@@ -617,7 +659,7 @@ export default function Live() {
               : voice.phase === "starting"
                 ? "Starting microphone…"
                 : "Finishing…"
-            : voice.problem || busy || media.status}
+            : voice.problem || (talking && natural && !muted ? "" : busy || media.status)}
         </div>
         {media.warning && !intro && <small>{media.warning}</small>}
         {error && <p role="alert">{error}</p>}

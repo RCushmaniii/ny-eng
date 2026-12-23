@@ -18,6 +18,7 @@ export function usePlayback() {
     [warning, setWarning] = useState("");
   const last = useRef<AudioReply | null>(null);
   const monitor = useRef<null | (() => void)>(null);
+  const remoteSpeaking = useRef<null | (() => void)>(null);
   function measureSignal(ctx: AudioContext, start: number, avatar: boolean) {
     monitor.current?.();
     const analyser = ctx.createAnalyser(),
@@ -53,6 +54,9 @@ export function usePlayback() {
       analyser.getFloatTimeDomainData(data);
       if (data.some((x) => Math.abs(x) > 0.025)) {
         performance.measure("ben-audio-signal", { start });
+        // Live media can arrive without Simli's separate SPEAK notification.
+        // Do not replay an answer the learner is already hearing.
+        if (avatar && !avatarStarted.current && fallback.current) remoteSpeaking.current?.();
         clear();
       }
     }, 20);
@@ -70,6 +74,7 @@ export function usePlayback() {
       .catch(() => setWarning("Enable sound in your browser to listen."));
   }
   function stop() {
+    silence();
     monitor.current?.();
     if (fallback.current || queued.current.size || source.current)
       performance.mark("ben-playback-cut");
@@ -94,7 +99,32 @@ export function usePlayback() {
     }
     setStatus("");
   }
+  // Local wall time is diagnostic only. Simli history owns billed seconds.
+  const meter = useRef<{ connected: number; speech: number; speaking: number } | null>(null);
+  function silence() {
+    const m = meter.current;
+    if (m?.speaking) {
+      m.speech += performance.now() - m.speaking;
+      m.speaking = 0;
+    }
+  }
+  function report() {
+    const m = meter.current;
+    if (!m) return;
+    silence();
+    const duration = performance.now() - m.connected;
+    performance.measure("ben-connected", { start: m.connected, duration });
+    performance.measure("ben-idle", { start: m.connected, duration: Math.max(0, duration - m.speech) });
+    meter.current = null;
+  }
+  function frame(name: "Original" | "Medium" | "Close") {
+    const camera = name === "Original" ? {} : name === "Medium"
+      ? { zoom: 1.32, pos_y_off: 0.25 } : { zoom: 1.65, pos_y_off: 0.52 };
+    face.current?.setCamera(camera, { lerpSeconds: 0.35 });
+  }
   function disconnect() {
+    report();
+    remoteSpeaking.current = null;
     connection.current++;
     const old = face.current;
     face.current = null;
@@ -136,12 +166,17 @@ export function usePlayback() {
         setWarning("Video unavailable. Continuing with voice.");
         fallback.current?.();
       }
+      avatar.on("startup_error", () => {
+        if (face.current === avatar) performance.mark("ben-startup-error");
+      });
       avatar.on("stop", dropped);
       avatar.on("error", dropped);
-      avatar.on("speaking", () => {
+      const speaking = () => {
+        if (face.current !== avatar || !fallback.current) return;
+        const m = meter.current;
+        if (m && !m.speaking) m.speaking = performance.now();
         avatarStarted.current = true;
         silent.current = false;
-        if (face.current !== avatar || !fallback.current) return;
         clearTimeout(timer.current);
         setStatus("Ben is speaking");
         performance.measure("ben-avatar-delay", { start: sent.current });
@@ -152,8 +187,11 @@ export function usePlayback() {
           },
           streaming.current ? 32000 : (last.current?.pcm.length ?? 0) / 64 + 2500,
         );
-      });
+      };
+      remoteSpeaking.current = speaking;
+      avatar.on("speaking", speaking);
       avatar.on("silent", () => {
+        if (face.current === avatar) silence();
         if (face.current !== avatar || !fallback.current) return;
         if (streaming.current) {
           silent.current = true;
@@ -165,6 +203,7 @@ export function usePlayback() {
       });
       await Promise.race([avatar.start(), new Promise((_, reject) => setTimeout(reject, 11000))]);
       if (face.current !== avatar) return;
+      meter.current = { connected: performance.now(), speech: 0, speaking: 0 };
       setConnected(true);
       performance.measure("ben-video-start", { start });
     } catch {
@@ -178,7 +217,7 @@ export function usePlayback() {
   }
   async function play(request: Promise<AudioReply> | null = null, slow = false) {
     stop();
-    setWarning("");
+    if (face.current || !request) setWarning("");
     const seq = generation.current;
     if (request) last.current = null;
     setStatus("Preparing Ben’s voice…");
@@ -236,6 +275,7 @@ export function usePlayback() {
       const data = new Uint8Array(
         Int16Array.from(down, (x) => Math.round(Math.min(1, Math.max(-1, x)) * 32767)).buffer,
       );
+      avatarStarted.current = false;
       fallback.current = direct;
       sent.current = performance.now();
       measureSignal(ctx, sent.current, true);
@@ -392,6 +432,8 @@ export function usePlayback() {
     };
   }
   return {
+    report,
+    frame,
     stream,
     video,
     audio,

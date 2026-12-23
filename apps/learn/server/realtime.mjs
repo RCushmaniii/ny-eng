@@ -1,5 +1,5 @@
 import { reserveMedia } from "./media.mjs";
-export function streamVoice(env, lifetime) {
+export function streamVoice(env, lifetime, voice) {
   let socket,
     ready,
     active = false;
@@ -50,7 +50,7 @@ export function streamVoice(env, lifetime) {
       try {
         timeout.throwIfAborted();
         const ws = await connect();
-        const message = { type: "input_text", text: JSON.stringify(history) };
+        const message = { type: "input_text", text: "Previous dialogue: " + JSON.stringify(history.slice(0,-1)) + "\nYour colleague now says: " + history.at(-1).content };
         await new Promise((resolve, reject) => {
           const bad = () => reject(Error("generation"));
           ws.onclose = ws.onerror = bad;
@@ -92,10 +92,10 @@ export function streamVoice(env, lifetime) {
                 conversation: "none",
                 output_modalities: ["audio"],
                 max_output_tokens: 680,
-                audio: { output: { voice: "cedar", format: { type: "audio/pcm", rate: 24000 } } },
+                audio: { output: { voice, format: { type: "audio/pcm", rate: 24000 } } },
                 instructions:
                   brief +
-                  " The input is chronological dialogue. The assistant is you. The user is your coworker. Answer only the latest coworker message in spoken English, no labels or metadata, never mention completion flags. Keep to one sentence. Never guess a time zone, change a channel, or assume results are available in the morning.",
+                  " The input is chronological dialogue. The assistant is you. The user is your coworker. Answer only the latest coworker message in spoken English, no labels or metadata, never mention completion flags. Use one complete, idiomatic sentence. Avoid clipped phrases and corporate jargon. Never guess a time zone, change a channel, or assume results are available in the morning.",
                 input: [
                   {
                     type: "message",

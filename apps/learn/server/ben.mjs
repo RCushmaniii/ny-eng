@@ -4,15 +4,17 @@ import { randomUUID } from "node:crypto";
 import { rubric, redact } from "./assessment.mjs";
 import { LESSON_1 } from "../src/features/lesson/lesson1.ts";
 
-import { salesColleague, launchBrief } from "./launch.ts";
+import { salesColleague } from "./character.ts";
+import { launchBrief } from "./launch.ts";
 import { coach } from "./coach.mjs";
 import { streamVoice } from "./realtime.mjs";
-import { journal, speak, template, recordMetrics } from "./media.mjs";
+import { journal, speak, avatarToken, recordMetrics } from "./media.mjs";
 
 const scene = rubric("l1-can-we-launch");
 const limit = 6;
 const model = "gpt-6-luna";
-const instructions = launchBrief(salesColleague(LESSON_1.cast.ben), scene);
+const person = salesColleague(LESSON_1.cast.ben);
+const instructions = launchBrief(person, scene);
 const samples = [
   ["It should be fine.", "What’s still up in the air for Monday?"],
   [
@@ -132,6 +134,7 @@ export function createPilot(env, deps = {}) {
   const generate = live ? (deps.generate ?? provider(env)) : null;
   const reserve = live ? (deps.reserve ?? ledger(journal, ceiling)) : null;
   const now = deps.now ?? Date.now;
+  const avatar = live && env.SIMLI_API_KEY && env.avatars?.[person.avatarKey];
   const sessions = new Map();
   function expire() {
     for (const [id, s] of sessions)
@@ -146,7 +149,7 @@ export function createPilot(env, deps = {}) {
   return async (actor, b, emit) => {
     expire();
     if (!b || typeof b !== "object") fail(400);
-    if (b.action === "mode") return { mode: env.EE_BEN_MODE };
+    if (b.action === "mode") return { mode: env.EE_BEN_MODE, video: !!avatar };
     if (b.action === "start") {
       if (
         b.mode !== env.EE_BEN_MODE ||
@@ -161,12 +164,13 @@ export function createPilot(env, deps = {}) {
         history: [],
         next: 0,
         attempts: 0,
-        animated: b.animated === true,
+        delivery: b.quiet === true || !person.voice.live ? "text"
+          : b.animated === true && avatar ? "video" : "voice",
         lifetime: new AbortController(),
       });
-      if (live && b.natural === true) {
+      if (live && b.natural === true && sessions.get(id).delivery !== "text") {
         const s = sessions.get(id);
-        s.voice = streamVoice(env, s.lifetime.signal);
+        s.voice = streamVoice(env, s.lifetime.signal, person.voice.live);
         s.voice.warm();
       }
       return { id, examples: live ? [] : options([]).map((i) => samples[i][0]) };
@@ -180,14 +184,14 @@ export function createPilot(env, deps = {}) {
       if (live) recordMetrics(b.metrics);
       return {};
     }
-    if (live && b.action === "avatar" && s.animated && !s.done) {
-      s.token ??= template(env).then((token) => ({ token }));
+    if (live && b.action === "avatar" && s.delivery === "video" && !s.done) {
+      s.token ??= (deps.token ?? avatarToken)(env, avatar, s.lifetime.signal);
       return s.token;
     }
-    if (live && b.action === "audio" && !s.pending && b.index === s.next) {
+    if (live && b.action === "audio" && s.delivery !== "text" && !s.pending && b.index === s.next) {
       const message = s.history.at(-1)?.content ?? scene.question;
       if (!s.audio)
-        s.audio = speak(env, message, s.lifetime.signal).then((result) => {
+        s.audio = speak(env, message, s.lifetime.signal, person.voice.live).then((result) => {
           if (!sameSpeech(message, result.transcript))
             throw Object.assign(Error("Validation"), { stage: "validation", status: 502 });
           return result;

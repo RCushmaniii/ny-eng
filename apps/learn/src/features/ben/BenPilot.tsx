@@ -24,6 +24,7 @@ function release(id: string) {
   if (id) void api({ action: "end", id }).catch(() => {});
 }
 export default function BenPilot() {
+  const [videoAvailable, setVideoAvailable] = useState(false);
   const [mode, setMode] = useState<Mode>();
   const [access, setAccess] = useState("");
   const [consent, setConsent] = useState(false);
@@ -55,7 +56,7 @@ export default function BenPilot() {
     let disposed = false;
     api({ action: "mode" })
       .then((r) => {
-        if (!disposed) setMode(r.mode);
+        if (!disposed) { setVideoAvailable(r.video === true); setMode(r.mode); }
       })
       .catch((error) => {
         if (!disposed)
@@ -163,7 +164,7 @@ export default function BenPilot() {
     setError("");
     setConsent(false);
   }
-  if (mode === "live") return <Live />;
+  if (mode === "live") return <Live videoAvailable={videoAvailable} />;
   return (
     <section className="ben-room">
       <aside>

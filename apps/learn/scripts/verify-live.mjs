@@ -82,10 +82,10 @@ try {
     };
   });
   let start = Date.now();
-  await page.goto("http://127.0.0.1:5194/sample?ben");
+  await page.goto("http://127.0.0.1:5194/sample?ben" + (process.argv.includes("--video") ? "#speak" : ""));
   const click = (name) => page.getByRole("button", { name, exact: true }).click();
   await click("Natural conversation");
-  if(process.argv.includes("--video"))await page.getByLabel(/Try live video/).check();
+  await page.getByLabel(/Live video with Ben/).setChecked(process.argv.includes("--video"));
   await click("Start conversation");
   await page.waitForFunction(() => window.rec && window.peaks.length > 0);
   await page.waitForTimeout(450);

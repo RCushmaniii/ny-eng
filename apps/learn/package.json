@@ -9,6 +9,8 @@
   },
   "scripts": {
     "ben:build": "npm run build -- --mode ben-pilot --outDir dist-ben --configLoader native",
+    "ben:status": "node server/avatar-report.mjs --status",
+    "ben:usage": "node server/avatar-report.mjs",
     "ben:demo": "node --experimental-strip-types server/index.mjs --ben-demo",
     "ben:live": "node --experimental-strip-types server/index.mjs --ben-live",
     "ben:test": "node --experimental-strip-types --test server/ben.test.mjs",
