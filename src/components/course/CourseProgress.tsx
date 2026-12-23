@@ -75,7 +75,7 @@ export default function CourseProgress({
           <div className="flex items-center gap-3">
             <a
               href={basePath + "/"}
-              className="text-sm text-slate-500 hover:text-amber-600 transition-colors"
+              className="text-sm text-slate-500 hover:text-blue-700 transition-colors"
             >
               {lang === "es" ? "← Curso" : "← Course"}
             </a>
@@ -98,7 +98,7 @@ export default function CourseProgress({
                   key={u.id}
                   className={`w-2.5 h-2.5 rounded-full transition-colors ${
                     u.id === currentUnit
-                      ? "bg-amber-500 scale-125"
+                      ? "bg-blue-600 scale-125"
                       : completed.includes(u.id)
                         ? "bg-emerald-400"
                         : "bg-slate-200"
@@ -130,10 +130,10 @@ export default function CourseProgress({
                     href={`${basePath}/${u.slug}/`}
                     className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors ${
                       isCurrent
-                        ? "bg-amber-50 border border-amber-300 text-amber-800 font-semibold"
+                        ? "bg-blue-50 border border-blue-300 text-blue-800 font-semibold"
                         : isComplete
                           ? "bg-emerald-50 border border-emerald-200 text-emerald-700"
-                          : "bg-slate-50 border border-slate-200 text-slate-600 hover:border-amber-200"
+                          : "bg-slate-50 border border-slate-200 text-slate-600 hover:border-blue-200"
                     }`}
                   >
                     {isComplete ? (

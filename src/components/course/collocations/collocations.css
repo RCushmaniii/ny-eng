@@ -14,7 +14,7 @@
   --cx-good-soft: #eefaf6;
   --cx-warn: #8a5a00;
   --cx-warn-soft: #fff9ec;
-  --cx-bad: #be123c;
+  --cx-bad: #9c2716;
   --cx-bad-soft: #fff1f2;
   --cx-radius: 14px;
   --cx-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
@@ -53,7 +53,7 @@
   background: var(--cx-accent-soft);
   border-radius: 12px;
   color: var(--cx-ink-soft);
-  font-size: 14.5px;
+  font-size: 15px;
 }
 .colx .howto p {
   margin: 0;
@@ -67,7 +67,7 @@
 }
 
 .colx .idxlabel {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cx-ink-faint);
@@ -90,7 +90,7 @@
   padding: 10px 12px;
   background: var(--cx-surface);
   color: var(--cx-ink);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.35;
   transition: 0.15s;
   min-height: 44px;
@@ -116,7 +116,7 @@
 }
 .colx .index .c {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--cx-ink-faint);
   font-variant-numeric: tabular-nums;
   flex: 0 0 auto;
@@ -157,7 +157,7 @@
   font-variant-numeric: tabular-nums;
 }
 .colx button.btn {
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.4;
   padding: 7px 13px;
   border-radius: 99px;
@@ -208,7 +208,7 @@
   margin-top: 10px;
 }
 .colx .chip {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.4;
   padding: 5px 11px;
   border-radius: 99px;
@@ -246,7 +246,7 @@
 }
 .colx .cheat p.lead {
   margin: 0 0 14px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--cx-ink-faint);
 }
 .colx .grid {
@@ -262,12 +262,12 @@
 }
 .colx .cell b {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--cx-accent);
   margin-bottom: 2px;
 }
 .colx .cell span {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--cx-ink-soft);
   line-height: 1.45;
   display: block;
@@ -286,7 +286,7 @@
   margin-bottom: 4px;
 }
 .colx .sec-num {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--cx-accent);
@@ -302,7 +302,7 @@
 }
 .colx .rule {
   margin: 8px 0 14px;
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--cx-ink-soft);
   border-left: 3px solid var(--cx-accent);
   padding: 8px 0 8px 12px;
@@ -362,10 +362,10 @@
 .colx .q .hint {
   font-weight: 400;
   color: var(--cx-ink-soft);
-  font-size: 14.5px;
+  font-size: 15px;
 }
 .colx .tap {
-  font-size: 12.5px;
+  font-size: 15px;
   color: var(--cx-ink-faint);
   margin-top: 2px;
   display: block;
@@ -455,7 +455,7 @@
   gap: 8px;
 }
 .colx .var {
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--cx-ink-soft);
   border-left: 2px solid var(--cx-line);
   padding: 1px 0 1px 11px;
@@ -492,7 +492,7 @@
 .colx .note,
 .colx .trap {
   margin: 9px 0 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--cx-ink-soft);
   border-radius: 9px;
   padding: 8px 11px;
@@ -523,7 +523,7 @@
   font-size: 15.5px;
 }
 .colx .intro.small {
-  font-size: 14.5px;
+  font-size: 15px;
   margin-bottom: 22px;
 }
 .colx .intro b {
@@ -545,7 +545,7 @@
 }
 .colx label.lbl {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cx-ink-faint);
@@ -569,7 +569,7 @@
   flex-wrap: wrap;
 }
 .colx .card button.btn {
-  font-size: 14.5px;
+  font-size: 15px;
   padding: 10px 20px;
 }
 .colx button.btn.primary {
@@ -631,7 +631,7 @@
   margin-top: 16px;
   border-radius: 11px;
   padding: 13px 15px;
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--cx-ink-soft);
 }
 .colx .v-ok {
@@ -660,7 +660,7 @@
 }
 .colx .also {
   margin-top: 7px;
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--cx-ink-faint);
 }
 .colx .score {
@@ -682,7 +682,7 @@
   margin-top: 20px;
 }
 .colx .missed h3 {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cx-ink-faint);
@@ -692,7 +692,7 @@
 .colx .mrow {
   padding: 9px 0;
   border-bottom: 1px solid var(--cx-line);
-  font-size: 14.5px;
+  font-size: 15px;
 }
 .colx .mrow:last-child {
   border-bottom: 0;

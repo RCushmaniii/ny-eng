@@ -70,7 +70,7 @@ export default function DeductionLab({ scenarios, lang }: Props) {
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -79,13 +79,13 @@ export default function DeductionLab({ scenarios, lang }: Props) {
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / scenarios.length) * 100}%` }}
         />
       </div>
 
       {/* Clue card */}
-      <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 text-white">
+      <div className="bg-slate-900 rounded-2xl p-6 text-white">
         <div className="flex items-start gap-3">
           <Search className="w-5 h-5 text-amber-400 shrink-0 mt-1" />
           <div>
@@ -125,7 +125,7 @@ export default function DeductionLab({ scenarios, lang }: Props) {
                     : isSelected
                       ? "border-rose-400 bg-rose-50"
                       : "border-slate-200 bg-white opacity-60"
-                  : "border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50"
+                  : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50"
               }`}
             >
               <div className="flex items-start gap-3">
@@ -147,7 +147,7 @@ export default function DeductionLab({ scenarios, lang }: Props) {
               </div>
               {showCorrectness && (isSelected || isCorrect) && (
                 <div className="mt-3 pt-3 border-t border-slate-200 flex items-start gap-2">
-                  <Sparkles size={12} className="text-amber-500 shrink-0 mt-0.5" />
+                  <Sparkles size={12} className="text-blue-600 shrink-0 mt-0.5" />
                   <p className="text-sm text-slate-600 leading-relaxed">
                     {lang === "es" ? d.whyEs : d.why}
                   </p>
@@ -160,7 +160,7 @@ export default function DeductionLab({ scenarios, lang }: Props) {
 
       {/* Audio for the most likely deduction */}
       {showResult && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center justify-between">
+        <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-center justify-between">
           <p className="text-sm text-slate-700">
             {lang === "es" ? "Escucha la deducción correcta:" : "Hear the correct deduction:"}
           </p>
@@ -176,7 +176,7 @@ export default function DeductionLab({ scenarios, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-white font-medium hover:bg-amber-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente escenario" : "Next scenario"}
           </button>

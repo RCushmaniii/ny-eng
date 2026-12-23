@@ -1,0 +1,41 @@
+---
+// A master class card. The header is a "specimen": one real piece of language
+// from the class, set large. Pass it as the `specimen` slot so the page can
+// mark it up (<s> for the mistake, <b> for the fix, <i> for a separator).
+// The whole card is one link.
+import { ArrowRight } from "lucide-astro";
+import Outcomes from "./Outcomes.astro";
+
+interface Props {
+  href: string;
+  level: string;
+  title: string;
+  tagline: string;
+  outcomes: string[];
+  meta: string[];
+  cta: string;
+}
+
+const { href, level, title, tagline, outcomes, meta, cta } = Astro.props;
+---
+
+<a class="bk2-class" href={href}>
+  <div class="bk2-class__specimen" aria-hidden="true"><slot name="specimen" /></div>
+  <div class="bk2-class__body">
+    <p class="bk2-eyebrow">{level}</p>
+    <h3 class="bk2-h3">{title}</h3>
+    <p class="bk2-class__tagline">{tagline}</p>
+    {
+      Astro.slots.has("default") && (
+        <p class="bk2-class__desc">
+          <slot />
+        </p>
+      )
+    }
+    <Outcomes items={outcomes} />
+  </div>
+  <div class="bk2-class__foot">
+    <ul class="bk2-meta">{meta.map((m) => <li>{m}</li>)}</ul>
+    <span class="bk2-go">{cta}<ArrowRight aria-hidden="true" /></span>
+  </div>
+</a>

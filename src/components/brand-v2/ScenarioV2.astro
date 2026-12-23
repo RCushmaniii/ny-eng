@@ -1,0 +1,273 @@
+---
+// The body of a "Drive the Decision" scenario page, used by DriveScenarioPage.astro for all ten
+// scenarios in both languages. The layout's own words are in ./labels.ts; the scenario's words
+// come from its `…Es` fields. The model reply and its audio are English in both languages,
+// because the English delivery is what the learner is practising.
+//
+// The learner is asked to answer before the two replies are shown (a native <details>, so it
+// works without script). To show the replies straight away, add `open` to that <details>. The
+// model reply is laid out move by move when the scenario provides `modelMoves`.
+import { ArrowRight, ChevronDown, CheckCircle2, XCircle } from "lucide-astro";
+import AudioButton from "@components/course/AudioButton";
+import {
+  driveBonuses,
+  driveInfo,
+  scenarios,
+  type ScenarioContent,
+} from "@data/drive-the-decision/scenarios";
+import BrandScope from "./BrandScope.astro";
+import { scenarioLabels, type Lang } from "./labels";
+import Pager from "./Pager.astro";
+import Persona from "./Persona.astro";
+import ScenarioRail from "./ScenarioRail.astro";
+
+interface Props {
+  scenario: ScenarioContent;
+  lang?: Lang;
+}
+
+const { scenario, lang = "en" } = Astro.props;
+const es = lang === "es";
+const t = scenarioLabels[lang];
+
+const base = driveInfo.basePath[lang];
+const total = scenarios.length;
+const prev = scenarios.find((s) => s.id === scenario.id - 1);
+const next = scenarios.find((s) => s.id === scenario.id + 1);
+const drillHref = `${base}/${driveInfo.drillSlug[lang]}/`;
+
+const slugOf = (s: ScenarioContent) => (es ? s.slugEs : s.slug);
+const titleOf = (s: ScenarioContent) => (es ? s.titleEs : s.title);
+const courseTitle = es ? driveInfo.titleEs : driveInfo.title;
+
+// What this scenario says, in the page's language.
+const view = {
+  title: titleOf(scenario),
+  subtitle: es ? scenario.subtitleEs : scenario.subtitle,
+  setting: es ? scenario.settingEs : scenario.setting,
+  setup: es ? scenario.setupEs : scenario.setup,
+  challenger: es ? scenario.challengerEs : scenario.challenger,
+  challenge: es ? scenario.challengeEs : scenario.challenge,
+  weakResponse: es ? scenario.weakResponseEs : scenario.weakResponse,
+  modelResponse: es ? scenario.modelResponseEs : scenario.modelResponse,
+  yourTurnPrompt: es ? scenario.yourTurnPromptEs : scenario.yourTurnPrompt,
+  yourTurnStarter: es ? scenario.yourTurnStarterEs : scenario.yourTurnStarter,
+  stakes: scenario.stakes?.map((s) => ({
+    value: es ? (s.valueEs ?? s.value) : s.value,
+    label: es ? (s.labelEs ?? s.label) : s.label,
+  })),
+};
+
+// The audio reads `modelResponse`. The moves are only a way of laying that same
+// text out, so they must add up to it exactly.
+const moves = scenario.modelMoves;
+if (moves && moves.map((m) => m.text).join(" ") !== scenario.modelResponse) {
+  throw new Error(
+    `Scenario ${scenario.id}: modelMoves no longer adds up to modelResponse. Fix the data in src/data/drive-the-decision/scenarios.ts.`,
+  );
+}
+
+// The button's other states. English keeps the button's own defaults, so the
+// English page sends it the same props as before.
+const listenStates = es
+  ? {
+      loadingLabel: t.listenLoading,
+      playingLabel: t.listenPlaying,
+      playingStatusLabel: t.listenStatus,
+    }
+  : {};
+
+// A move with several sentences (three levers, say) is shown one per line.
+const sentences = (text: string) => text.split(/(?<=[.!?])\s+(?=[A-Z])/);
+
+const prevLink = prev
+  ? { href: `${base}/${slugOf(prev)}/`, label: t.prevScenario, title: titleOf(prev) }
+  : { href: `${base}/`, label: t.overview, title: courseTitle };
+
+const drill = driveBonuses[0];
+const nextLink = next
+  ? { href: `${base}/${slugOf(next)}/`, label: t.nextScenario, title: titleOf(next) }
+  : { href: drillHref, label: t.finishWithDrill, title: es ? drill.titleEs : drill.title };
+---
+
+<BrandScope as="article">
+  <header class="bk2-scn-hero">
+    <div class="bk2-wrap bk2-scn-hero__grid">
+      <div class="bk2-scn-hero__body">
+        <ScenarioRail
+          courseTitle={courseTitle}
+          courseHref={`${base}/`}
+          positionLabel={t.position(scenario.id, total)}
+          navLabel={t.railNav}
+          current={scenario.id}
+          items={scenarios.map((s) => ({
+            id: s.id,
+            title: titleOf(s),
+            href: `${base}/${slugOf(s)}/`,
+          }))}
+        />
+        {/* A non-breaking space keeps the dash on the line it belongs to. */}
+        <h1 class="bk2-h1">{view.title.replace(" — ", "\u00a0— ")}</h1>
+        <p class="bk2-scn-hero__sub">{view.subtitle}</p>
+        <h2 class="bk2-visually-hidden">{t.setupHeading}</h2>
+        <p class="bk2-scn-hero__setup">{view.setup}</p>
+        {
+          view.stakes && (
+            <dl class="bk2-stakes">
+              {view.stakes.map((s) => (
+                <div>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+      </div>
+
+      <div class="bk2-stage bk2-stage--plain">
+        <div class="bk2-stage__card bk2-said">
+          <h2 class="bk2-visually-hidden">{t.challengeHeading}</h2>
+          <Persona name={view.challenger} role={view.setting} />
+          <blockquote class="bk2-said__quote">“{view.challenge}”</blockquote>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="bk2-band bk2-pause-band" aria-labelledby="bk2-your-move">
+    <div class="bk2-wrap">
+      <div class="bk2-pause">
+        <p class="bk2-eyebrow">{t.pauseEyebrow}</p>
+        <h2 class="bk2-h2" id="bk2-your-move">{t.pauseTitle}</h2>
+        <p class="bk2-lead">{t.pauseLead}</p>
+      </div>
+    </div>
+  </section>
+
+  <details class="bk2-reveal">
+    <summary>
+      <span class="bk2-btn bk2-btn--primary">
+        <span class="bk2-reveal__when-closed">{t.revealClosed}</span>
+        <span class="bk2-reveal__when-open">{t.revealOpen}</span>
+        <ChevronDown aria-hidden="true" />
+      </span>
+    </summary>
+
+    <section class="bk2-band bk2-reveal__first" aria-label={t.answersLabel}>
+      <div class="bk2-wrap">
+        <div class="bk2-compare">
+          <div class="bk2-answer bk2-answer--weak">
+            <div class="bk2-answer__head">
+              <h3 class="bk2-answer__tag"><XCircle aria-hidden="true" />{t.weakTitle}</h3>
+              <p class="bk2-small">{t.weakHint}</p>
+            </div>
+            <p class="bk2-answer__text">“{view.weakResponse}”</p>
+            <p class="bk2-caption">{t.weakNoAudio}</p>
+          </div>
+
+          <div class="bk2-answer bk2-answer--model">
+            <div class="bk2-answer__head">
+              <h3 class="bk2-answer__tag"><CheckCircle2 aria-hidden="true" />{t.modelTitle}</h3>
+              <p class="bk2-small">{t.modelHint}</p>
+            </div>
+            <div class="bk2-answer__panel">
+              {
+                moves ? (
+                  <ol class="bk2-moves" lang="en">
+                    {moves.map((m) => (
+                      <li>
+                        <span class="bk2-moves__label" lang={es ? "es-MX" : "en"}>
+                          {es ? (m.labelEs ?? m.label) : m.label}
+                        </span>
+                        <span class="bk2-moves__text">
+                          {sentences(m.text).map((line) => (
+                            <span>{line} </span>
+                          ))}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p class="bk2-answer__plain">“{view.modelResponse}”</p>
+                )
+              }
+              <div class="bk2-answer__audio">
+                <AudioButton
+                  client:visible={{ rootMargin: "800px" }}
+                  variant="labelled"
+                  text={scenario.modelResponse}
+                  lang="en-US"
+                  idleLabel={t.listenIdle}
+                  {...listenStates}
+                />
+                <span class="bk2-small">{t.listenAside}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bk2-band bk2-band--tint" aria-labelledby="bk2-why">
+      <div class="bk2-wrap">
+        <div class="bk2-opener">
+          <p class="bk2-eyebrow">{t.whyEyebrow}</p>
+          <h2 class="bk2-h2" id="bk2-why">{t.whyTitle}</h2>
+        </div>
+        <ol class="bk2-strategy">
+          {
+            scenario.whyItWorks.map((point) => (
+              <li>
+                <span set:html={es ? point.es : point.en} />
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="bk2-band bk2-band--inverse" aria-labelledby="bk2-turn">
+      <div class="bk2-wrap bk2-turn">
+        <div class="bk2-turn__body">
+          <p class="bk2-eyebrow">{t.turnEyebrow}</p>
+          <h2 class="bk2-h2" id="bk2-turn">{t.turnTitle}</h2>
+          <p class="bk2-turn__prompt">{view.yourTurnPrompt}</p>
+          <div class="bk2-turn__starter">
+            <p class="bk2-eyebrow">{t.starter}</p>
+            <p>{view.yourTurnStarter}</p>
+          </div>
+        </div>
+        <div>
+          <p class="bk2-lead" style="margin-bottom: var(--bk2-space-5)">
+            {t.roundsLead}
+          </p>
+          <ol class="bk2-rounds">
+            {
+              t.rounds.map((round) => (
+                <li>
+                  <b>{round}</b>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+  </details>
+
+  <section class="bk2-band bk2-band--tight" aria-label={t.nextLabel}>
+    <div class="bk2-wrap bk2-next-up">
+      <Pager prev={prevLink} next={nextLink} navLabel={t.pagerNav} />
+      <div class="bk2-next-up__aside">
+        <p>
+          {t.afterAll(total)}
+          <a class="bk2-go" href={drillHref} style="margin-left: 0.5rem">
+            {t.openDrill}<ArrowRight aria-hidden="true" />
+          </a>
+        </p>
+        <a href={`${base}/`}>{t.backToOverview}</a>
+      </div>
+    </div>
+  </section>
+</BrandScope>

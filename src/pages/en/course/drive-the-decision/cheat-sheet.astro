@@ -88,34 +88,34 @@ const faqs = [
   description="Drive the Decision on one printable page: the four moves of a decisive reply, the six hedges to delete, and twelve weak-to-strong boardroom rewrites."
 >
   <!-- Hero -->
-  <section class="bg-gradient-to-b from-slate-900 to-cyan-950 pt-28 pb-12 md:pt-32 md:pb-16 print:hidden">
-    <div class="site-container mx-auto px-4 text-white">
+  <section class="bk-opener pt-28 pb-12 md:pt-32 md:pb-16 print:hidden">
+    <div class="site-container mx-auto px-4 text-slate-700">
       <div class="max-w-3xl">
-        <div class="flex items-center gap-2 text-cyan-300 text-sm font-semibold mb-3">
+        <div class="flex items-center gap-2 text-blue-600 text-sm font-semibold mb-3">
           <FileText class="w-4 h-4" />
           Bonus · Master Class Cheat Sheet
         </div>
         <h1
-          class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight"
+          class="text-3xl md:text-5xl font-bold text-slate-900 mb-4 leading-tight"
           style="font-family: inherit;"
         >
           Stop Explaining. Start Deciding.
         </h1>
-        <p class="text-lg text-slate-300 max-w-2xl leading-relaxed mb-6">
+        <p class="text-lg text-slate-700 max-w-2xl leading-relaxed mb-6">
           Four moves, six hedges to delete, and twelve rewrites — the whole
           master class compressed onto one page you can scan before you walk in.
         </p>
         <div class="flex flex-wrap gap-3">
           <button
             onclick="window.print()"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold text-sm transition-colors"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors"
           >
             <Printer class="w-4 h-4" />
             Print this page
           </button>
           <a
             href="/en/course/drive-the-decision/"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition-colors text-sm font-medium"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-300 text-blue-700 hover:text-blue-800 hover:border-blue-600 transition-colors text-sm font-medium"
           >
             <ArrowLeft class="w-4 h-4" />
             Back to the master class
@@ -136,7 +136,7 @@ const faqs = [
     <div class="site-container mx-auto px-4">
       <div class="max-w-5xl mx-auto">
         <div class="flex items-center gap-3 mb-2">
-          <Target class="w-6 h-6 text-cyan-600 print:hidden" />
+          <Target class="w-6 h-6 text-blue-600 print:hidden" />
           <h2 class="text-2xl md:text-3xl font-bold text-slate-900 print:text-xl">
             The Four Moves
           </h2>
@@ -150,7 +150,7 @@ const faqs = [
           {moves.map((m) => (
             <div class="rounded-2xl border border-slate-200 p-5 print:p-3 print:break-inside-avoid">
               <div class="flex items-start gap-3 mb-3">
-                <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-600 text-white shrink-0 font-bold text-sm">
+                <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white shrink-0 font-bold text-sm">
                   {m.n}
                 </div>
                 <div>
@@ -186,7 +186,7 @@ const faqs = [
     <div class="site-container mx-auto px-4">
       <div class="max-w-5xl mx-auto">
         <div class="flex items-center gap-3 mb-2">
-          <AlertTriangle class="w-6 h-6 text-amber-600 print:hidden" />
+          <AlertTriangle class="w-6 h-6 text-blue-600 print:hidden" />
           <h2 class="text-2xl md:text-3xl font-bold text-slate-900 print:text-xl">
             Six Hedges to Delete
           </h2>
@@ -195,7 +195,7 @@ const faqs = [
           These are not grammar errors. Your English is already good enough —
           these six phrases are what make it sound tentative anyway.
         </p>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Table">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-100 print:bg-white">
@@ -224,7 +224,7 @@ const faqs = [
     <div class="site-container mx-auto px-4">
       <div class="max-w-5xl mx-auto">
         <div class="flex items-center gap-3 mb-2">
-          <Zap class="w-6 h-6 text-cyan-600 print:hidden" />
+          <Zap class="w-6 h-6 text-blue-600 print:hidden" />
           <h2 class="text-2xl md:text-3xl font-bold text-slate-900 print:text-xl">
             Twelve Rewrites, Twelve Questions
           </h2>
@@ -238,7 +238,7 @@ const faqs = [
           {drillItems.map((d) => (
             <div class="rounded-xl border border-slate-200 overflow-hidden print:break-inside-avoid">
               <div class="bg-slate-100 px-4 py-2 print:bg-white print:border-b print:border-slate-300">
-                <span class="text-xs font-bold uppercase tracking-wider text-cyan-700">{d.category}</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-700">{d.category}</span>
                 <p class="font-semibold text-slate-900 text-sm">"{d.prompt}"</p>
               </div>
               <div class="grid md:grid-cols-2">
@@ -275,7 +275,7 @@ const faqs = [
           <details class="group bg-white rounded-xl border border-slate-200 p-5" open>
             <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-900 list-none">
               <span>{f.q}</span>
-              <ArrowRight class="w-4 h-4 text-cyan-500 shrink-0 ml-3 transition-transform group-open:rotate-90 print:hidden" />
+              <ArrowRight class="w-4 h-4 text-blue-600 shrink-0 ml-3 transition-transform group-open:rotate-90 print:hidden" />
             </summary>
             <p class="mt-3 text-slate-600 leading-relaxed">{f.a}</p>
           </details>
@@ -285,13 +285,13 @@ const faqs = [
   </section>
 
   <!-- CTA -->
-  <section class="py-12 md:py-16 bg-cyan-950 text-white print:hidden">
+  <section class="bk-band py-12 md:py-16 print:hidden">
     <div class="site-container mx-auto px-4">
       <div class="max-w-3xl mx-auto text-center">
         <h2 class="text-2xl md:text-3xl font-bold mb-3" style="font-family: inherit;">
           Ten scenarios, worked end to end
         </h2>
-        <p class="text-slate-300 mb-6 leading-relaxed">
+        <p class="text-slate-700 mb-6 leading-relaxed">
           This page is the compressed version. The master class runs ten real
           boardroom situations — investor pushback, a missed quarter, layoffs,
           declining a major deal — with the model reply and the reasoning behind
@@ -300,14 +300,14 @@ const faqs = [
         <div class="flex flex-wrap gap-3 justify-center">
           <a
             href="/en/course/drive-the-decision/"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors"
           >
             Take the free master class
             <ArrowRight class="w-4 h-4" />
           </a>
           <a
             href="/en/course/executive-pushback/cheat-sheet/"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition-colors font-medium"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-300 text-blue-700 hover:text-blue-800 hover:border-blue-600 transition-colors font-medium"
           >
             Executive Pushback cheat sheet
           </a>

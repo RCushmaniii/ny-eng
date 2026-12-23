@@ -45,28 +45,25 @@ const iconMap: Record<string, any> = {
   description="Curso intermedio de inglés gratis de 10 unidades para hispanohablantes B1-B2. Domina phrasal verbs, tiempos complejos y habla natural con diálogos reales."
 >
   <!-- Hero -->
-  <section class="relative w-full overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-32 pb-20 md:pt-40 md:pb-28">
-    <div class="absolute inset-0 opacity-10">
-      <div class="absolute top-20 left-10 w-72 h-72 bg-amber-500 rounded-full blur-3xl"></div>
-      <div class="absolute bottom-10 right-20 w-96 h-96 bg-orange-500 rounded-full blur-3xl"></div>
-    </div>
-    <div class="site-container mx-auto px-4 relative z-10 text-white">
+  <section class="bk-opener relative w-full overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
+
+    <div class="site-container mx-auto px-4 relative z-10 text-slate-700">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/20 text-amber-400 text-sm font-semibold mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100 text-blue-600 text-sm font-semibold mb-6">
           <Sparkles class="w-4 h-4" />
           Curso Gratis — 10 Unidades — Nivel B1-B2
         </div>
         <h1
-          class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
+          class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight"
           style="font-family: inherit;"
         >
           Deja de Traducir.<br />
-          <span class="text-amber-400">Empieza a Pensar en Inglés.</span>
+          <span class="text-blue-600">Empieza a Pensar en Inglés.</span>
         </h1>
-        <p class="text-xl text-slate-300 mb-8 max-w-2xl leading-relaxed">
+        <p class="text-xl text-slate-700 mb-8 max-w-2xl leading-relaxed">
           Ya sabes lo básico. Pero todavía piensas en español y traduces en tu cabeza.
-          Este curso rompe ese hábito — con <strong class="text-white">phrasal verbs</strong>,
-          <strong class="text-white">diálogos reales</strong>, y las estructuras gramaticales
+          Este curso rompe ese hábito — con <strong class="text-slate-900">phrasal verbs</strong>,
+          <strong class="text-slate-900">diálogos reales</strong>, y las estructuras gramaticales
           que separan al intermedio del fluido.
         </p>
         <div class="flex flex-wrap gap-4">
@@ -76,7 +73,7 @@ const iconMap: Record<string, any> = {
           </Button>
           <a
             href="/es/curso/principiantes/"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition-colors text-sm font-medium"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-300 text-blue-700 hover:text-blue-800 hover:border-blue-600 transition-colors text-sm font-medium"
           >
             ¿Necesitas lo básico primero?
           </a>
@@ -90,7 +87,7 @@ const iconMap: Record<string, any> = {
     <div class="site-container mx-auto px-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="text-center space-y-3 p-6">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-amber-600">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 text-blue-600">
             <Puzzle class="w-7 h-7" />
           </div>
           <h3 class="text-xl font-bold text-slate-900">Modales y Construcción de Oraciones</h3>
@@ -99,7 +96,7 @@ const iconMap: Record<string, any> = {
           </p>
         </div>
         <div class="text-center space-y-3 p-6">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-amber-600">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 text-blue-600">
             <MessageCircle class="w-7 h-7" />
           </div>
           <h3 class="text-xl font-bold text-slate-900">Diálogos del Mundo Real</h3>
@@ -108,7 +105,7 @@ const iconMap: Record<string, any> = {
           </p>
         </div>
         <div class="text-center space-y-3 p-6">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-100 text-amber-600">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 text-blue-600">
             <Zap class="w-7 h-7" />
           </div>
           <h3 class="text-xl font-bold text-slate-900">Corrección de Errores</h3>
@@ -140,14 +137,14 @@ const iconMap: Record<string, any> = {
               class:list={[
                 "group flex items-start gap-4 p-5 rounded-xl border transition-all duration-200",
                 isAvailable
-                  ? "bg-amber-50 border-amber-300 hover:shadow-md hover:border-amber-400 cursor-pointer"
+                  ? "bg-blue-50 border-blue-300 hover:shadow-md hover:border-blue-500 cursor-pointer"
                   : "bg-white border-slate-200 opacity-75",
               ]}
             >
               <div
                 class:list={[
                   "flex items-center justify-center w-12 h-12 rounded-xl shrink-0",
-                  isAvailable ? "bg-amber-500 text-white" : "bg-slate-100 text-slate-400",
+                  isAvailable ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-400",
                 ]}
               >
                 {Icon && <Icon class="w-6 h-6" />}
@@ -157,7 +154,7 @@ const iconMap: Record<string, any> = {
                   <span
                     class:list={[
                       "text-xs font-bold uppercase tracking-wider",
-                      isAvailable ? "text-amber-600" : "text-slate-400",
+                      isAvailable ? "text-blue-600" : "text-slate-400",
                     ]}
                   >
                     Unidad {unit.id}
@@ -188,15 +185,15 @@ const iconMap: Record<string, any> = {
       <div class="max-w-4xl mx-auto mt-6">
         <a
           href="/es/curso/intermedio/examen/"
-          class="group flex items-center gap-4 p-5 rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 hover:bg-amber-100 hover:border-amber-500 transition-all duration-200 cursor-pointer"
+          class="group flex items-center gap-4 p-5 rounded-xl border-2 border-dashed border-blue-500 bg-blue-50 hover:bg-blue-100 hover:border-blue-600 transition-all duration-200 cursor-pointer"
         >
-          <div class="flex items-center justify-center w-12 h-12 rounded-xl shrink-0 bg-amber-500 text-white">
+          <div class="flex items-center justify-center w-12 h-12 rounded-xl shrink-0 bg-blue-600 text-white">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Después de la Unidad 10</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Después de la Unidad 10</span>
             <h3 class="text-lg font-bold text-slate-900 mt-0.5">Examen Final</h3>
             <p class="text-sm text-slate-500 mt-1">20 preguntas sobre las 10 unidades — modales, condicionales, narrativas, opiniones y deducciones</p>
           </div>
@@ -248,14 +245,14 @@ const iconMap: Record<string, any> = {
         <div class="flex flex-wrap gap-3 justify-center">
           <a
             href="/es/curso/principiantes/"
-            class="text-amber-600 hover:text-amber-700 font-medium underline underline-offset-2"
+            class="text-blue-600 hover:text-blue-700 font-medium underline underline-offset-2"
           >
             ¿Necesitas lo básico? Empieza con Primeros Pasos
           </a>
           <span class="text-slate-300">|</span>
           <a
             href="/es/servicios/"
-            class="text-amber-600 hover:text-amber-700 font-medium underline underline-offset-2"
+            class="text-blue-600 hover:text-blue-700 font-medium underline underline-offset-2"
           >
             ¿Listo para coaching ejecutivo?
           </a>
@@ -270,18 +267,18 @@ const iconMap: Record<string, any> = {
       <div class="max-w-4xl mx-auto">
         <a
           href="/es/curso/tiempos-del-pasado/"
-          class="group block bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 rounded-2xl border border-emerald-700/40 overflow-hidden hover:shadow-xl hover:border-emerald-500 transition-all duration-200"
+          class="group block bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden hover:shadow-xl hover:border-slate-700 transition-all duration-200"
         >
           <div class="grid md:grid-cols-3 gap-0">
             <div class="md:col-span-2 p-7 md:p-8 text-white">
-              <div class="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+              <div class="flex items-center gap-2 text-blue-300 text-xs font-bold uppercase tracking-wider mb-3">
                 <Sparkles class="w-3.5 h-3.5" />
                 Clase Magistral Gratis · Combina con Este Curso
               </div>
               <h3 class="text-xl md:text-2xl font-bold mb-2" style="font-family: inherit;">
                 ¿Atorado entre "I did" y "I have done"?
               </h3>
-              <p class="text-emerald-100 text-sm md:text-base leading-relaxed mb-4">
+              <p class="text-blue-300 text-sm md:text-base leading-relaxed mb-4">
                 Elegir el tiempo pasado correcto es lo que más congela a los hispanohablantes B1-B2 en conversación real.
                 Toma la <strong class="text-white">Clase Magistral de Tiempos del Pasado</strong> de 5 lecciones junto con este curso —
                 visualiza la escena, elige el tiempo automáticamente.
@@ -291,10 +288,10 @@ const iconMap: Record<string, any> = {
                 <ArrowRight class="w-4 h-4" />
               </span>
             </div>
-            <div class="bg-emerald-950/40 p-7 md:p-8 flex items-center justify-center border-t md:border-t-0 md:border-l border-emerald-700/30">
+            <div class="bg-slate-900 p-7 md:p-8 flex items-center justify-center border-t md:border-t-0 md:border-l border-slate-700">
               <div class="text-center">
-                <div class="text-4xl font-bold text-emerald-300 mb-1">5</div>
-                <div class="text-emerald-100 text-sm">lecciones<br />4 tiempos + mapa</div>
+                <div class="text-4xl font-bold text-blue-300 mb-1">5</div>
+                <div class="text-blue-300 text-sm">lecciones<br />4 tiempos + mapa</div>
               </div>
             </div>
           </div>

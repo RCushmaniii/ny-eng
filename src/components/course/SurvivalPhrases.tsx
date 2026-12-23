@@ -179,7 +179,7 @@ export default function SurvivalPhrases({ categories, lang }: Props) {
                   </button>
                 ) : (
                   <div className="space-y-3">
-                    <div className="bg-gradient-to-br from-rose-50 to-rose-100 border-2 border-rose-300 rounded-xl p-4">
+                    <div className="bg-rose-50 border-2 border-rose-300 rounded-xl p-4">
                       <div className="flex items-start justify-between gap-3">
                         <p className="text-base font-bold text-slate-900 flex-1 leading-relaxed">
                           "{phrase.english}"
@@ -191,7 +191,7 @@ export default function SurvivalPhrases({ categories, lang }: Props) {
                       <p className="text-sm text-slate-500 mt-2">{phrase.spanish}</p>
                     </div>
                     <div className="flex items-start gap-2 px-1">
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                      <AlertTriangle className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
                       <p className="text-sm text-slate-500 leading-relaxed">
                         {lang === "es" ? phrase.whyExactEs : phrase.whyExact}
                       </p>

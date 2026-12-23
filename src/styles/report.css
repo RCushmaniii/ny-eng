@@ -5,7 +5,7 @@
 /* Base Container */
 .report-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f6f8fd 0%, #eef2fb 100%);
+  background: #f6f8fd;
   padding: 3rem 1.5rem 3rem;
 }
 
@@ -21,7 +21,7 @@
   margin: 0 auto;
   background: white;
   border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  border: 1px solid #dbe3f4;
   overflow: hidden;
 }
 
@@ -64,7 +64,7 @@
 .report-header {
   padding: 3rem 3rem 2rem;
   border-bottom: 1px solid #dbe3f4;
-  background: linear-gradient(135deg, #f6f8fd 0%, #ffffff 100%);
+  background: #ffffff;
 }
 
 .header-grid {
@@ -102,7 +102,7 @@
 
 .report-meta {
   font-size: 0.875rem;
-  color: #8794b0;
+  color: #5b6781;
 }
 
 .header-right {
@@ -132,7 +132,7 @@
   color: #33405a;
   background: white;
   border: 1px solid #b9c6e3;
-  border-radius: 8px;
+  border-radius: 999px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -149,7 +149,7 @@
 
 .hero-section {
   padding: 4rem 3rem;
-  background: linear-gradient(135deg, #eff4ff 0%, #dfe8ff 100%);
+  background: #eff4ff;
   border-bottom: 1px solid #dbe3f4;
 }
 
@@ -164,12 +164,11 @@
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3064f5 0%, #1749d3 100%);
+  background: #1749d3;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
   flex-shrink: 0;
 }
 
@@ -228,7 +227,7 @@
 
 .ai-assessment-section {
   padding: 2.5rem 3rem;
-  background: linear-gradient(135deg, #eff4ff 0%, #eff4ff 100%);
+  background: #eff4ff;
   border-top: 1px solid #dbe3f4;
   border-bottom: 1px solid #dbe3f4;
 }
@@ -300,7 +299,7 @@
    ======================================== */
 
 .impact-section {
-  background: linear-gradient(135deg, #fdf3f1 0%, #fdecea 100%);
+  background: #fdf3f1;
   border-top: 1px solid #dbe3f4;
   border-bottom: 1px solid #dbe3f4;
 }
@@ -388,7 +387,7 @@
    ======================================== */
 
 .cta-section {
-  background: linear-gradient(135deg, #1a2a52 0%, #101c38 100%);
+  background: #101c38;
   padding: 4rem 3rem;
   text-align: center;
 }
@@ -422,14 +421,13 @@
   padding: 1.25rem 2.5rem;
   font-size: 1.125rem;
   font-weight: 700;
-  color: white;
-  background: linear-gradient(135deg, #f97316 0%, #c0321f 100%);
+  color: #101c38;
+  background: #f5a623;
   border: none;
-  border-radius: 12px;
+  border-radius: 999px;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 12px 32px rgba(249, 115, 22, 0.4);
   margin-bottom: 1.5rem;
 }
 
@@ -443,17 +441,12 @@
 }
 
 .cta-button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(249, 115, 22, 0.5);
-}
-
-.cta-button:active {
-  transform: translateY(-2px);
+  background: #ffb93d;
 }
 
 .cta-note {
   font-size: 0.9375rem;
-  color: #8794b0;
+  color: #b9c6e3;
   margin: 0;
   font-style: italic;
 }

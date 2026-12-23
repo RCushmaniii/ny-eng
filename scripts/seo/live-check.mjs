@@ -170,6 +170,18 @@ for (const file of FIXED_FILES) {
   await res.body?.cancel();
   if (res.status !== 200) notServed.push(`${file} (HTTP ${res.status})`);
 }
+// Every icon the pages name must be a readable image. Three were corrupt until 2026-12-22: a
+// text-encoding pass had replaced their first byte, so browsers dropped them and said nothing.
+const badIcons = [];
+const home = await (await fetch(`${SITE}/en/`)).text();
+for (const [tag] of home.matchAll(/<link\b[^>]*rel="(?:apple-touch-)?icon"[^>]*>/g)) {
+  const href = tag.match(/href="([^"]+)"/)?.[1];
+  if (!href) continue;
+  const res = await fetch(new URL(href, SITE));
+  const head = Buffer.from(await res.arrayBuffer()).subarray(0, 4).toString("hex");
+  if (res.status !== 200 || !["89504e47", "00000100"].includes(head))
+    badIcons.push(`${href} (HTTP ${res.status}, starts ${head})`);
+}
 const unindexable = pages.filter((p) => p.faults.length);
 
 const ms = pages.map((p) => p.ms).sort((a, b) => a - b);
@@ -198,6 +210,7 @@ console.log(
 );
 console.log(`Crawlers refused (${CRAWLERS.length} tried): ${refused.length}`, refused.join(" "));
 console.log(`Files not served: ${notServed.length}`, notServed.join(" "));
+console.log(`Icons that are not readable images: ${badIcons.length}`, badIcons.join(" "));
 console.log(
   `Lessons with Article + dates: ${lessons.length - noArticle.length} of ${lessons.length}`,
 );
@@ -225,6 +238,7 @@ const failures =
   undescribed.length +
   robotsFaults.length +
   refused.length +
-  notServed.length;
+  notServed.length +
+  badIcons.length;
 console.log(failures ? `\nFAILED: ${failures} fault(s) above.` : "\nPASSED.");
 process.exitCode = failures ? 1 : 0;

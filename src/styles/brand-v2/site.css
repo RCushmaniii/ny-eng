@@ -399,3 +399,38 @@ body:has(main .sticky.top-0) .bk2-under-head {
 .bk2-minfoot a {
   padding: 0.3rem 0;
 }
+
+/* ── Older page bodies ────────────────────────────────────────────────────────
+   Pages written before Brand Kit 2.1 use Tailwind classes. These rules give their opener and
+   section headings the kit's look in one place. A dark opener is not part of the kit: use
+   `bk-opener` (page top, holds the h1) or `bk-band` (any later section). */
+.bk-opener {
+  background: linear-gradient(180deg, #fff 0%, #eff4ff 100%);
+}
+.bk-band {
+  background: #eff4ff;
+}
+#main-content :is(h1, h2):not(.bk2 *) {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+#main-content h1:not(.bk2 *) {
+  letter-spacing: -0.035em;
+}
+
+/* Lesson text. Nothing a learner reads is under 15px; short labels in capitals stay smaller.
+   Limited to course pages so no other layout moves. */
+.bk-lesson :is(.text-sm, .text-xs:not(.uppercase)) {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.bk-lesson :is(.text-xs.uppercase, .text-\[10px\], .text-\[11px\]) {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+/* Fixed-size number chips keep their figure inside the circle. */
+.bk-lesson :is(.w-5, .w-6).rounded-full {
+  font-size: 0.75rem;
+  line-height: 1;
+}

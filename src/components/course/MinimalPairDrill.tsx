@@ -45,7 +45,7 @@ export default function MinimalPairDrill({ pairs, lang }: Props) {
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-violet-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-600 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -54,7 +54,7 @@ export default function MinimalPairDrill({ pairs, lang }: Props) {
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-violet-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-500 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / pairs.length) * 100}%` }}
         />
       </div>
@@ -63,7 +63,7 @@ export default function MinimalPairDrill({ pairs, lang }: Props) {
       <div className="bg-white rounded-2xl border-2 border-slate-200 overflow-hidden">
         {/* Distinction label */}
         <div className="px-6 pt-6 pb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-violet-600">
+          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
             {lang === "es" ? current.distinctionEs : current.distinction}
           </span>
         </div>
@@ -91,7 +91,7 @@ export default function MinimalPairDrill({ pairs, lang }: Props) {
           {!isRevealed ? (
             <button
               onClick={handleReveal}
-              className="w-full py-3 rounded-xl border-2 border-dashed border-violet-300 text-violet-600 font-medium hover:bg-violet-50 transition-colors text-sm"
+              className="w-full py-3 rounded-xl border-2 border-dashed border-blue-300 text-blue-600 font-medium hover:bg-blue-50 transition-colors text-sm"
             >
               <Volume2 size={14} className="inline mr-1" />
               {lang === "es"
@@ -99,7 +99,7 @@ export default function MinimalPairDrill({ pairs, lang }: Props) {
                 : "Tap to see the pronunciation tip"}
             </button>
           ) : (
-            <div className="bg-violet-50 border border-violet-200 rounded-xl p-4">
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
               <p className="text-sm text-slate-700 leading-relaxed">
                 {lang === "es" ? current.tipEs : current.tip}
               </p>
@@ -113,7 +113,7 @@ export default function MinimalPairDrill({ pairs, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-500 text-white font-medium hover:bg-violet-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente par" : "Next pair"}
           </button>

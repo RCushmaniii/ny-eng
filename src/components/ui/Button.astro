@@ -5,6 +5,7 @@ export interface Props {
   href?: string;
   variant?:
     | "primary"
+    | "gold"
     | "secondary"
     | "accent"
     | "ghostLight"
@@ -40,12 +41,14 @@ const variants = {
     "brand-btn focus-visible:ring-blue-500",
   accent:
     "brand-btn focus-visible:ring-blue-500",
+  // The one action on a navy band.
+  gold: "bg-amber-500 text-slate-900 hover:bg-amber-400 focus-visible:ring-amber-400",
   ghostLight:
     "text-white ring-2 ring-white focus-visible:ring-white hover:bg-white/10 bg-transparent",
   ghostDark:
     "text-body-base ring-2 ring-text focus-visible:ring-text hover:bg-slate-100",
   whatsapp:
-    "bg-[#25D366] text-white hover:bg-[#1EBE5B] focus-visible:ring-[#25D366]",
+    "bg-[#25D366] text-slate-900 hover:bg-[#1EBE5B] focus-visible:ring-[#25D366]",
 };
 
 const sizes = {

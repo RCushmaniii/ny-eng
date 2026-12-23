@@ -410,3 +410,43 @@
 .bk2 .bks-quiz .bk2-go svg {
   margin-top: 0;
 }
+.bk2 .bks-hero__eyebrow {
+  margin-bottom: 0.9rem;
+}
+.bks-hero__note {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--bk2-slate);
+}
+
+/* ── Coaching cards on the coaching index ─────────────────────────────────── */
+.bks-cards {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+@media (min-width: 720px) {
+  .bks-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.bk2 .bks-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.6rem;
+  height: 100%;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: var(--bk2-radius-l);
+  color: var(--bk2-text-body);
+  text-decoration: none;
+  transition: border-color var(--bk2-duration) var(--bk2-ease);
+}
+.bk2 .bks-card:hover {
+  border-color: var(--bk2-blue-600);
+}
+.bks-card svg {
+  margin-top: 0.35rem;
+  color: var(--bk2-blue-600);
+}

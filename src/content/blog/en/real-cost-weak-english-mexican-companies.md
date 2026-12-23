@@ -201,7 +201,7 @@ This isn't about grammar. This is about profit, risk, and strategic capability.
 
 ---
 
-<a name="section-a"></a>
+<a id="section-a"></a>
 
 ## The Hidden P&L Impact
 
@@ -225,7 +225,7 @@ Here's where the money disappears:
 
 **Scope discussions:** The client adds "one small feature" mid-project. Your account manager senses it's scope creep but doesn't have the language to push back diplomatically. You eat the cost.
 
-<div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eff4ff; border-left: 4px solid #1749d3; padding: 1.5rem; margin: 2rem 0;">
 
 ![Cost Impact Visualization](./images/real-cost/cost-impact-visual.jpg)
 
@@ -265,7 +265,7 @@ Six weeks of high-pressure executive communication training. Simulated board pre
 
 Cost of training: ~$3,000. Cost of losing the deal: $180,000.
 
-<div style="background: #fff7ed; border-left: 4px solid #f97316; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff9ec; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Working with Robert has been one of the most impactful steps I've taken in advancing my professional communication. As a CTO, his coaching gave me the tools to project true executive presence in English. I've learned to structure presentations for impact, handle impromptu speaking under pressure, and lead conversations with clarity and confidence."**
 >
@@ -333,7 +333,7 @@ Negotiation simulations. Role-playing aggressive buyers. Practice defending valu
 
 Training cost: ~$5,000. Cost of the unnecessary discount: $40,000 in year one, plus the long-term anchor effect on pricing.
 
-<div style="background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eefaf6; border-left: 4px solid #119b76; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Being a founder means constantly pitching, persuading, and leading. Robert's coaching gave me the language tools—and the confidence—to do it all in English. It's made a real difference in pitching deals and connecting with my team."**
 >
@@ -362,7 +362,7 @@ Notice what these stories have in common:
 
 ---
 
-<a name="section-b"></a>
+<a id="section-b"></a>
 
 ## Project Delays, Quality Risks, and Coordination Tax
 
@@ -422,7 +422,7 @@ You have two or three people who are truly fluent in English. They become the ga
 
 This creates a two-tier system. The bilingual rise. The rest stay stuck.
 
-<div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff4dc; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 ![Fluent English Required](./images/real-cost/fluent-english-required.jpg)
 
@@ -458,7 +458,7 @@ That's conservative. It doesn't include:
 
 For a 100-person company, the coordination tax can easily reach $500,000 annually.
 
-<div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eff4ff; border-left: 4px solid #1749d3; padding: 1.5rem; margin: 2rem 0;">
 
 ![Training ROI](./images/real-cost/training-roi.jpg)
 
@@ -509,7 +509,7 @@ These aren't guarantees. But they illustrate why treating English as a strategic
 
 ---
 
-<a name="section-c"></a>
+<a id="section-c"></a>
 
 ## Talent Stuck: Promotion Bottlenecks + Retention Risk
 
@@ -540,7 +540,7 @@ Companies end up promoting people who are "good enough technically" and "strong 
 
 This isn't a fair system. But it's the reality.
 
-<div style="background: #fff7ed; border-left: 4px solid #f97316; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff9ec; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 > **"The main challenge I faced when I started working in global environments was the lack of fluency to express my technical ideas effectively. Robert has been coaching me, and we've practiced various scenarios together. Now I feel much more fluent and confident. I've been able to mobilize multinational teams and align them around strategies that make sense for everyone."**
 >
@@ -627,7 +627,7 @@ These are skills. They can be trained — as [one company's 12-month transformat
 
 ---
 
-<a name="section-d"></a>
+<a id="section-d"></a>
 
 ## Why Random Classes Fail (And What Replaces Them)
 
@@ -762,7 +762,7 @@ This isn't a weekly class. It's structured practice integrated into work.
 
 ---
 
-<a name="section-e"></a>
+<a id="section-e"></a>
 
 ## The Methodology That Actually Works
 
@@ -770,7 +770,7 @@ This isn't a weekly class. It's structured practice integrated into work.
 
 Here's the training methodology that produces measurable business results. This isn't theory—it's how you build communication capability that survives pressure.
 
-<div style="background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eefaf6; border-left: 4px solid #119b76; padding: 1.5rem; margin: 2rem 0;">
 
 > **"I am pleased to recommend Robert as an exceptional language teacher and executive-communication coach. Under his guidance, I moved from feeling hesitant in senior-level discussions to speaking with assurance in top-management meetings and presenting complex updates with clarity and persuasion."**
 >
@@ -880,7 +880,7 @@ Your language choices signal your identity. Train to match the persona you want 
 
 The content is similar. The perception is completely different.
 
-<div style="background: #fff7ed; border-left: 4px solid #f97316; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff9ec; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Before working with Robert, I sometimes felt unsure presenting in English during executive-level calls and real-time meetings with international customers. His coaching has helped me build greater confidence in speaking, expand my vocabulary, and give structure to my ideas. Now, I feel more secure and fluent in my communication and I perform better in technical discussions and negotiations."**
 >
@@ -939,7 +939,7 @@ Knowledge is necessary. Performance is what drives business outcomes.
 
 ---
 
-<a name="section-f"></a>
+<a id="section-f"></a>
 
 ## Practical Toolkit
 
@@ -1159,7 +1159,7 @@ These are realistic templates for high-frequency business scenarios. Customize t
 
 ---
 
-<a name="section-g"></a>
+<a id="section-g"></a>
 
 ## Frequently Asked Questions
 
@@ -1477,7 +1477,7 @@ The question isn't whether to fix it. The question is how systematically you're 
 
 Only option 3 produces measurable ROI.
 
-<div style="background: #f0f9ff; border: 2px solid #3b82f6; padding: 2rem; margin: 2rem 0; border-radius: 12px; text-align: center;">
+<div style="background: #eff4ff; border: 2px solid #1749d3; padding: 2rem; margin: 2rem 0; border-radius: 12px; text-align: center;">
 
 ### Ready to Stop Losing Money to Communication Gaps?
 
@@ -1489,7 +1489,7 @@ Only option 3 produces measurable ROI.
 
 **No pitch. No pressure. Just clarity on what systematic English training looks like for your business.**
 
-<a href="https://www.nyenglishteacher.com/en/book/" style="display: inline-block; background: #3b82f6; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1rem;">Book Your Free Strategy Call →</a>
+<a href="https://www.nyenglishteacher.com/en/book/" style="display: inline-block; background: #1749d3; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1rem;">Book Your Free Strategy Call →</a>
 
 </div>
 
@@ -1497,7 +1497,7 @@ Only option 3 produces measurable ROI.
 
 ### What Our Clients Say
 
-<div style="background: #f0fdf4; border-left: 4px solid #22c55e; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #eefaf6; border-left: 4px solid #119b76; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Robert's coaching helped me elevate how I communicate with senior executives across North America. I'm more strategic and persuasive in interviews, presentations, and cross-border meetings—especially in executive-level situations. His approach is practical, focused, and incredibly effective."**
 >
@@ -1505,7 +1505,7 @@ Only option 3 produces measurable ROI.
 
 </div>
 
-<div style="background: #fff7ed; border-left: 4px solid #f97316; padding: 1.5rem; margin: 2rem 0;">
+<div style="background: #fff9ec; border-left: 4px solid #f5a623; padding: 1.5rem; margin: 2rem 0;">
 
 > **"Robert's coaching didn't just improve my English—it boosted my confidence presenting to clients and investors. Our conversations on business, tech, and global topics expanded my real-world vocabulary and sharpened how I communicate. A true game changer!"**
 >
@@ -1550,9 +1550,9 @@ If you're ready to treat English as a capability system—not a class—let's di
 
 <div style="text-align: center; margin: 3rem 0;">
 
-<a href="https://www.nyenglishteacher.com/en/book/" style="display: inline-block; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; padding: 1.25rem 3rem; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1.125rem; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">Book Your Free Strategy Call →</a>
+<a href="https://www.nyenglishteacher.com/en/book/" style="display: inline-block; background: #1749d3; color: white; padding: 1.25rem 3rem; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1.125rem; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);">Book Your Free Strategy Call →</a>
 
-<p style="margin-top: 1rem; color: #64748b; font-size: 0.875rem;">No credit card required. Zero obligation. Just a conversation about what's possible.</p>
+<p style="margin-top: 1rem; color: #5b6781; font-size: 0.875rem;">No credit card required. Zero obligation. Just a conversation about what's possible.</p>
 
 </div>
 

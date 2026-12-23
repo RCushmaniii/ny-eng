@@ -1,0 +1,49 @@
+---
+// Brand Kit 2.1 — client voices (PROPOSED, pilot only).
+//
+// Real testimonials only, taken from src/data/testimonials. This component
+// never invents a quote, a title or a company: it prints what the data holds.
+// A testimonial is one person's words about coaching with Robert. It is not an
+// endorsement by that person's employer, so no company logo is shown.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Voice {
+  author: string;
+  position: string;
+  company: string;
+  content: string;
+  shortContent?: string;
+  avatar: ImageMetadata | string;
+}
+
+interface Props {
+  items: Voice[];
+  /** "row" sets the quotes side by side on a wide screen. */
+  layout?: "stack" | "row";
+}
+
+const { items, layout = "stack" } = Astro.props;
+---
+
+<div class:list={["bk2-voices", layout === "row" && "bk2-voices--row"]}>
+  {
+    items.map((t) => (
+      <figure class="bk2-voice">
+        <blockquote>“{t.shortContent ?? t.content}”</blockquote>
+        <figcaption>
+          {typeof t.avatar === "string" ? (
+            <img src={t.avatar} alt="" width="40" height="40" loading="lazy" />
+          ) : (
+            <Image src={t.avatar} alt="" width={80} height={80} loading="lazy" />
+          )}
+          <span>
+            <strong>{t.author}</strong>
+            <br />
+            {t.position}, {t.company}
+          </span>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>

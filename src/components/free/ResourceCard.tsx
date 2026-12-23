@@ -98,7 +98,7 @@ export default function ResourceCard({ asset, lang }: ResourceCardProps) {
       <div className="flex flex-col md:flex-row md:items-start gap-6">
         {/* Icon */}
         <div className="flex-shrink-0">
-          <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-600/20 group-hover:scale-110 transition-transform duration-300">
+          <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
             <Icon className="w-8 h-8 text-white" />
           </div>
         </div>

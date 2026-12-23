@@ -35,7 +35,7 @@ function renderHighlighted(
   const cls =
     flavor === "weak"
       ? "font-bold text-slate-500 line-through decoration-rose-400 decoration-2"
-      : "font-bold text-amber-700 bg-amber-100 px-1 rounded";
+      : "font-bold text-blue-700 bg-blue-100 px-1 rounded";
   return (
     <>
       {before}
@@ -75,7 +75,7 @@ export default function WordPairLab({ pairs, lang }: Props) {
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -84,7 +84,7 @@ export default function WordPairLab({ pairs, lang }: Props) {
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / pairs.length) * 100}%` }}
         />
       </div>
@@ -122,7 +122,7 @@ export default function WordPairLab({ pairs, lang }: Props) {
 
         {/* Strong version */}
         <div className="px-6 pb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 mb-2 flex items-center gap-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 flex items-center gap-1">
             <TrendingUp size={12} />
             {lang === "es" ? "Lo que dicen los nativos:" : "What native speakers say:"}
           </p>
@@ -130,7 +130,7 @@ export default function WordPairLab({ pairs, lang }: Props) {
           {!isRevealed ? (
             <button
               onClick={handleReveal}
-              className="w-full py-4 rounded-xl border-2 border-dashed border-amber-300 text-amber-600 font-medium hover:bg-amber-50 transition-colors"
+              className="w-full py-4 rounded-xl border-2 border-dashed border-blue-300 text-blue-600 font-medium hover:bg-blue-50 transition-colors"
             >
               {lang === "es"
                 ? "Toca para revelar la versión fuerte"
@@ -138,7 +138,7 @@ export default function WordPairLab({ pairs, lang }: Props) {
             </button>
           ) : (
             <div className="space-y-3">
-              <div className="bg-gradient-to-br from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl p-4">
+              <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-base text-slate-900 font-medium leading-relaxed flex-1">
                     "{renderHighlighted(current.strong, current.strongHighlight, "strong")}"
@@ -148,8 +148,8 @@ export default function WordPairLab({ pairs, lang }: Props) {
                   </div>
                 </div>
                 <p className="text-sm text-slate-500 mt-2">{current.strongEs}</p>
-                <div className="mt-3 pt-3 border-t border-amber-200 flex items-start gap-2">
-                  <Sparkles size={12} className="text-amber-500 shrink-0 mt-0.5" />
+                <div className="mt-3 pt-3 border-t border-blue-200 flex items-start gap-2">
+                  <Sparkles size={12} className="text-blue-600 shrink-0 mt-0.5" />
                   <p className="text-sm text-slate-600 leading-relaxed">
                     {lang === "es" ? current.whyEs : current.why}
                   </p>
@@ -165,7 +165,7 @@ export default function WordPairLab({ pairs, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-white font-medium hover:bg-amber-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente par" : "Next pair"}
           </button>
