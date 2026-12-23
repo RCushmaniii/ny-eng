@@ -212,33 +212,51 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
-- [ ] **Brand Kit 2.1: next build step is the measurement release, then release 1.** All design
-      review material is on `feat/brand-v2-three-page-pilot` (draft PR #359, never merge). Release
-      sequence: `docs/branding/ROADMAP-ASSESSMENT.md` on that branch, section "Current release
-      sequence". Release 1 = shared groundwork, full-width header and footer, homepage, booking,
-      contact, on a fresh branch from `main`. Release 1's booking wizard must check whether a booking
-      exists before offering a retry, send a one-time reference so a retry cannot double-book, and be
-      tested end to end (success, taken slot, validation, network failure, retry, double submit,
-      confirmation email, reminder). **Closes when** release 1 is deployed with Robert's approval and
-      the live check prints PASSED.
-- [ ] **Measurement release, work in progress on `feat/conversion-counter`.** Done and tested
-      (21 tests pass): `POST /event` on the booking Worker (`lib/conversion-events.js`) storing daily
-      counts only, and `public/js/measure.js` (not yet loaded by any page). **Next:** load
-      `measure.js` from `src/layouts/Base.astro`; confirm `connect-src` in `vercel.json` already allows
-      the Worker; send `corporate_inquiry` and `contact_sent` on server acceptance in
-      `LeadMagnetForm.astro` and `Contact.astro`; remove the dead `window.va` call; write the
-      read-out script; open a PR. Deploying the Worker and merging both need Robert's approval.
-      Completed bookings are counted only from the D1 `bookings` table, never from events.
-- [ ] **Six factual questions for Robert block publishing the coaching and corporate pages**
-      (not the build). Listed at the top of `docs/branding/previews/README.md` on the pilot branch:
-      which companies contracted corporate programs directly; "Alberto Escobar USA"; Hugo Lopez's
-      title; client name accents; the 24-hour reply promise; quiz "60 seconds" vs "90 segundos".
-      **Closes when** Robert answers and the answers are in the testimonial data.
+- [ ] **Brand Kit 2.1 is live; small follow-ups remain.** Launched 2026-12-22 (PR #365). Robert to
+      decide: whether Impulsora Agrícola, Ganadera y Comercial may be named; the booking page's Google
+      title (still "Book Your Free Strategy Session"); the Spanish stories heading ("Historias de
+      Éxito" vs the menu's "Experiencias de clientes"). To fix: 108 contrast warnings on 35 pages
+      (some false), unlabelled file and checkbox inputs on 6 pages, scrollable tables without keyboard
+      focus on 17, seven dead contents links in the "real cost of weak English" article and its
+      Spanish twin. Never tested on a real iPhone. **Closes when** the three answers are applied and
+      the fixes are live.
 - [ ] **Hosting eligibility risk, accepted.** Vercel Terms §4 restrict Hobby to non-commercial
       use; Robert chose on 2026-12-21 to stay, with no paid upgrade and no migration. Contingency
       plan (shelved): Cloudflare Workers static assets; redirects (178, 12 dynamic) and headers (25)
       fit the free limits; server functions unmeasured. **Closes when** Vercel raises it (then run the
       contingency's feasibility stage) or Robert revisits it. Not a task to work unprompted.
+## Session: 2026-12-21/22 — Booking retry fix, conversion counter, and Brand Kit 2.1 launched on the whole site
+
+### Accomplished
+
+- **PR #363**: a failed booking keeps the visitor's details, and a retry cannot double-book.
+- **PR #362**: anonymous daily counter for bookings, inquiries and WhatsApp clicks on the existing
+  Worker, at no added cost. How to read it, and the off switch: `docs/MEASUREMENT.md`.
+- **PR #364**: approved client names on both corporate pages; unsupported claims removed.
+- **PR #365**: Brand Kit 2.1 on all 712 public pages (21 page types) through shared parts.
+  Live evidence is in the release table of `docs/MEASUREMENT.md`.
+
+### Decisions (Robert)
+
+- One launch for the whole site, through shared templates; the page-by-page release plan is dropped.
+- Terramar Brands and Alberto Escobar approved to name; Sourceability named in general terms.
+- 2026-12-22: approved the production deployment of PR #365.
+
+### Lessons
+
+- An eight-page first release looked unfinished, because the new menu led to old pages. A redesign
+  launches with every page the menu reaches.
+- Old pages follow the brand through the redefined Tailwind colours (`palette.mjs`), so most needed
+  no edit. See "Brand Kit 2.1 lives in shared parts" in `AGENTS.md`.
+
+### Immediate Next Steps
+
+- [ ] Work the Brand Kit 2.1 Open Item above.
+- [ ] Around 2027-01-21, compare 30 days of bookings and inquiries with `docs/MEASUREMENT.md`.
+- [ ] Repair the corrupt favicon files (Open Item; confirmed still corrupt on 2026-12-22).
+
+---
+
 ## Session: 2026-12-21 — Brand Kit 2.1 execution: inventory, gallery, commercial previews, privacy fix (PR #360), hosting and measurement decisions
 
 **Where the work lives.** Almost everything is review material on the pilot branch
