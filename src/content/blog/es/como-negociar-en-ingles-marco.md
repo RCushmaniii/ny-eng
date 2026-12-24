@@ -26,7 +26,7 @@ Pero en inglés, algo cambia.
 
 Las palabras vienen más lento. Dudas de tu redacción. Te preocupa sonar grosero—o peor, débil. Aceptas términos que nunca aceptarías en español porque encontrar la frase correcta para rechazar se siente imposible en el momento.
 
-He entrenado a cientos de ejecutivos latinoamericanos — a través de mi programa de [coaching de inglés ejecutivo](/es/servicios/ingles-para-ejecutivos/) — en negociaciones de alto riesgo con clientes, inversores y empleadores estadounidenses. El patrón es siempre el mismo: no son sus habilidades de negociación las que fallan—es tener las estructuras correctas en inglés listas cuando llega la presión.
+He trabajado con 120 profesionistas para ayudarles a comunicarse mejor en inglés en su entorno laboral, también en mi [coaching de inglés ejecutivo](/es/servicios/ingles-para-ejecutivos/). Cuando negocian con clientes, inversionistas o empleadores estadounidenses, veo el mismo patrón: no son sus habilidades de negociación las que fallan—es tener las estructuras correctas en inglés listas cuando llega la presión.
 
 Este marco te da esas estructuras.
 

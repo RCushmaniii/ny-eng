@@ -221,7 +221,7 @@
   },
   "/en/book/": {
     "published": "2025-10-18",
-    "modified": "2026-12-21"
+    "modified": "2026-10-06"
   },
   "/en/chat-test/": {
     "published": "2026-01-11",
@@ -237,7 +237,7 @@
   },
   "/en/contact/": {
     "published": "2025-06-12",
-    "modified": "2026-12-21"
+    "modified": "2026-03-30"
   },
   "/en/corporate-english-training-guadalajara/": {
     "published": "2026-09-01",
@@ -425,15 +425,15 @@
   },
   "/en/course/drive-the-decision/all-hands-pivot/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/drive-the-decision/board-meeting-burn-rate/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/drive-the-decision/ceo-technical-debt/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/drive-the-decision/cheat-sheet/": {
     "published": "2026-07-26",
@@ -441,7 +441,7 @@
   },
   "/en/course/drive-the-decision/declining-major-deal/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/drive-the-decision/does-that-make-sense/": {
     "published": "2026-08-13",
@@ -449,7 +449,7 @@
   },
   "/en/course/drive-the-decision/enterprise-outage/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/drive-the-decision/i-think-vs-my-read-is/": {
     "published": "2026-08-13",
@@ -457,11 +457,11 @@
   },
   "/en/course/drive-the-decision/layoff-communication/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/drive-the-decision/missed-quarter/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/drive-the-decision/reflex-drill/": {
     "published": "2026-05-21",
@@ -469,15 +469,15 @@
   },
   "/en/course/drive-the-decision/sales-product-conflict/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/drive-the-decision/series-a-cac-pushback/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/drive-the-decision/series-b-competitor/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/en/course/elementary/": {
     "published": "2026-04-30",
@@ -925,7 +925,7 @@
   },
   "/en/faqs/": {
     "published": "2025-02-19",
-    "modified": "2026-12-22"
+    "modified": "2026-09-07"
   },
   "/en/for-hr-managers/": {
     "published": "2026-04-22",
@@ -973,7 +973,7 @@
   },
   "/en/resources/": {
     "published": "2025-12-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-09"
   },
   "/en/resources/10-common-mistakes-executive-english/": {
     "published": "2025-12-10",
@@ -1113,15 +1113,15 @@
   },
   "/en/site-index/": {
     "published": "2026-01-19",
-    "modified": "2026-12-22"
+    "modified": "2026-11-24"
   },
   "/en/testimonials/": {
     "published": "2025-10-03",
-    "modified": "2026-12-22"
+    "modified": "2026-05-06"
   },
   "/en/thank-you/": {
     "published": "2025-04-11",
-    "modified": "2026-12-21"
+    "modified": "2026-03-14"
   },
   "/es/": {
     "published": "2025-05-12",
@@ -1357,7 +1357,7 @@
   },
   "/es/contact/": {
     "published": "2025-06-12",
-    "modified": "2026-12-21"
+    "modified": "2025-06-12"
   },
   "/es/curso/avanzado/": {
     "published": "2026-04-10",
@@ -1493,19 +1493,19 @@
   },
   "/es/curso/dirige-la-decision/all-hands-pivot/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/dirige-la-decision/ceo-deuda-tecnica/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/dirige-la-decision/comunicacion-recorte/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/dirige-la-decision/conflicto-ventas-producto/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/dirige-la-decision/does-that-make-sense/": {
     "published": "2026-08-13",
@@ -1525,27 +1525,27 @@
   },
   "/es/curso/dirige-la-decision/junta-directiva-burn-rate/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/dirige-la-decision/outage-enterprise/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/dirige-la-decision/pushback-cac-serie-a/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/dirige-la-decision/rechazar-trato-importante/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/dirige-la-decision/serie-b-competidor/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/dirige-la-decision/trimestre-perdido/": {
     "published": "2026-05-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-21"
   },
   "/es/curso/ejecutivo/": {
     "published": "2026-04-16",
@@ -2041,7 +2041,7 @@
   },
   "/es/faqs/": {
     "published": "2025-02-19",
-    "modified": "2026-12-22"
+    "modified": "2026-09-07"
   },
   "/es/guia/auditoria-ingles-corporativo/": {
     "published": "2026-10-12",
@@ -2049,7 +2049,7 @@
   },
   "/es/indice-del-sitio/": {
     "published": "2026-01-19",
-    "modified": "2026-12-22"
+    "modified": "2026-11-24"
   },
   "/es/ingles-para-empresas-guadalajara/": {
     "published": "2026-09-01",
@@ -2097,7 +2097,7 @@
   },
   "/es/recursos/": {
     "published": "2025-12-21",
-    "modified": "2026-12-22"
+    "modified": "2026-05-09"
   },
   "/es/recursos/10-errores-comunes-ingles-ejecutivo/": {
     "published": "2025-12-10",
@@ -2185,7 +2185,7 @@
   },
   "/es/reservar/": {
     "published": "2025-10-18",
-    "modified": "2026-12-21"
+    "modified": "2026-10-06"
   },
   "/es/servicios/": {
     "published": "2025-06-23",
@@ -2245,6 +2245,6 @@
   },
   "/es/thank-you/": {
     "published": "2025-06-12",
-    "modified": "2026-12-21"
+    "modified": "2026-03-14"
   }
 }
