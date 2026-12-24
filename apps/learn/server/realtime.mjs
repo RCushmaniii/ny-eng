@@ -7,10 +7,9 @@ export function streamVoice(env, lifetime, voice) {
   function connect() {
     if (lifetime.aborted) throw Error("closed");
     if (socket && socket.readyState <= 1) return ready;
-    const ws = (socket = new WebSocket(
-      "wss://api.openai.com/v1/realtime?model=" + speechModel,
-      { headers: { Authorization: "Bearer " + env.OPENAI_API_KEY } },
-    ));
+    const ws = (socket = new WebSocket("wss://api.openai.com/v1/realtime?model=" + speechModel, {
+      headers: { Authorization: "Bearer " + env.OPENAI_API_KEY },
+    }));
     ready = new Promise((resolve, reject) => {
       const bad = () => reject(Error("connect"));
       ws.onerror = ws.onclose = bad;
@@ -51,7 +50,14 @@ export function streamVoice(env, lifetime, voice) {
       try {
         timeout.throwIfAborted();
         const ws = await connect();
-        const message = { type: "input_text", text: "Previous dialogue: " + JSON.stringify(history.slice(0,-1)) + "\nYour colleague now says: " + history.at(-1).content };
+        const message = {
+          type: "input_text",
+          text:
+            "Previous dialogue: " +
+            JSON.stringify(history.slice(0, -1)) +
+            "\nYour colleague now says: " +
+            history.at(-1).content,
+        };
         await new Promise((resolve, reject) => {
           const bad = () => reject(Error("generation"));
           ws.onclose = ws.onerror = bad;

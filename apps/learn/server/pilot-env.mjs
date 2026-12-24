@@ -13,11 +13,13 @@ export function settings() {
   return {
     casting: casting(keys),
     speech: { key: keys.AZURE_TTS_KEY, region: keys.AZURE_TTS_REGION },
-    avatars: { ben: profile?.ready === true && configured === profile.faceId ? framing(profile) : null },
+    avatars: {
+      ben: profile?.ready === true && configured === profile.faceId ? framing(profile) : null,
+    },
     EE_BEN_MODE: "live",
     EE_ALLOW_PAID: "yes",
     EE_BEN_ACCESS: randomUUID(),
-    EE_BEN_USD: 0.25,
+    EE_BEN_USD: 1.25,
     OPENAI_API_KEY: keys.OPENAI_API_KEY,
     SIMLI_API_KEY: simli,
   };

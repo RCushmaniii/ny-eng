@@ -4,26 +4,27 @@ import { useVoice } from "../studio/Sound";
 import { task } from "../studio/practice";
 import { usePlayback } from "./usePlayback";
 import { Practice } from "./Prepare";
+import { Coaching, type Advice } from "./Coaching";
 import { listen } from "./natural";
 import { recognitionConstructor } from "../lesson/speech";
 import { replyStream } from "./stream";
 
 // Private artwork may be absent in a public checkout.
-const portrait = Object.values(import.meta.glob<string>("../../../../../docs/executive-english/private/ben/ben-still.webp", {
-  eager: true, query: "?url", import: "default",
-}))[0];
+const portrait = Object.values(
+  import.meta.glob<string>("../../../../../docs/executive-english/private/ben/ben-still.webp", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+)[0];
 
-type Feedback = Record<
-  "category" | "strength" | "evidence" | "focus" | "alternative" | "why" | "retry",
-  string
-> & { limited?: boolean };
 type Turn = { text: string; reply: string };
-async function post(body: object) {
+async function post(body: object, wait = 16000) {
   const res = await fetch("/api/ben", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(16000),
+    signal: AbortSignal.timeout(wait),
     keepalive: true,
   });
   if (!res.ok) {
@@ -44,7 +45,9 @@ function release(id: string) {
 export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
   const media = usePlayback();
 
-  const [natural, setNatural] = useState(() => !document.documentElement.classList.contains("quiet") && !!recognitionConstructor()),
+  const [natural, setNatural] = useState(
+      () => !document.documentElement.classList.contains("quiet") && !!recognitionConstructor(),
+    ),
     [muted, setMuted] = useState(false),
     [micState, setMicState] = useState(""),
     [caption, setCaption] = useState(""),
@@ -61,7 +64,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     [busy, setBusy] = useState(""),
     [error, setError] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]),
-    [feedback, setFeedback] = useState<Feedback>(),
+    [feedback, setFeedback] = useState<Advice>(),
     [dispute, setDispute] = useState(false);
   const [phase, setPhase] = useState<"intro" | "talk" | "review">("intro");
   const [blocked, setBlocked] = useState(false);
@@ -145,15 +148,17 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
   }
   useEffect(() => {
     // A deliberate handoff between tabs. Never broadcast text, audio or session credentials.
-    const tabs = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("ee-ben-local");
+    const tabs =
+      typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("ee-ben-local");
     channel.current = tabs;
-    if (tabs) tabs.onmessage = ({ data }) => {
-      if (data !== "end-other-practice" || !session.current) return;
-      leave();
-      setPhase("review");
-      setBusy("");
-      setError("Conversation ended from another tab. You can review the transcript here.");
-    };
+    if (tabs)
+      tabs.onmessage = ({ data }) => {
+        if (data !== "end-other-practice" || !session.current) return;
+        leave();
+        setPhase("review");
+        setBusy("");
+        setError("Conversation ended from another tab. You can review the transcript here.");
+      };
     const hide = () => {
       if (document.hidden) {
         media.stop();
@@ -182,7 +187,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
       setBusy("Reviewing your English…");
       const version = epoch.current;
       try {
-        const result = await post({ action: "coach", id: session.current });
+        const result = await post({ action: "coach", id: session.current }, 25000);
         if (version === epoch.current) {
           if (result.withheld)
             setError(
@@ -349,11 +354,16 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
   return (
     <section className={media.connected ? "ben-room ben-call" : "ben-room"}>
       <aside>
-        {!media.connected && portrait && <img className="ben-approved" src={portrait} alt="Ben Carter" />}
+        {!media.connected && portrait && (
+          <img className="ben-approved" src={portrait} alt="Ben Carter" />
+        )}
         <video ref={media.video} hidden={!media.connected} autoPlay muted playsInline />
         <audio ref={media.audio} autoPlay />
         <div>
-          <small>Sales · {media.connected ? "Live video" : portrait ? "Ben’s portrait" : "Voice and text"}</small>
+          <small>
+            Sales ·{" "}
+            {media.connected ? "Live video" : portrait ? "Ben’s portrait" : "Voice and text"}
+          </small>
           <h1>Ben Carter</h1>
         </div>
       </aside>
@@ -384,31 +394,41 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                 ? "Use headphones. The mic listens automatically, including while Ben speaks. Pause to think. Your words are sent after a pause. Mute to type or review."
                 : "Speak or type. Check your words before sending."}
             </p>
-            {!videoAvailable && <small>Live video is unavailable. You can still practice with Ben’s voice or text.</small>}
-            {videoAvailable && <label>
-              <input
-                type="checkbox"
-                checked={video}
-                onChange={(e) => setVideo(e.target.checked)}
-                disabled={pending}
-              />{" "}
-              Live video with Ben
-            </label>}
+            {!videoAvailable && (
+              <small>
+                Live video is unavailable. You can still practice with Ben’s voice or text.
+              </small>
+            )}
+            {videoAvailable && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={video}
+                  onChange={(e) => setVideo(e.target.checked)}
+                  disabled={pending}
+                />{" "}
+                Live video with Ben
+              </label>
+            )}
             <small>
               Starting sends {natural ? "automatically transcribed" : "reviewed"} replies to OpenAI
               for AI conversation, generated speech and coaching. Safety logs may last up to 30
-              days. Use fictional details. {video && "Video sends Ben’s generated audio to Simli. "}Your browser
-              may process speech externally. Quiet mode skips audio and video.
+              days. Use fictional details. {video && "Video sends Ben’s generated audio to Simli. "}
+              Your browser may process speech externally. Quiet mode skips audio and video.
             </small>
             <button className="main-cta" onClick={() => act("start")} disabled={pending}>
               Start conversation
             </button>
             {blocked && channel.current && (
-              <button onClick={() => {
-                channel.current?.postMessage("end-other-practice");
-                setBlocked(false);
-                setError("End requested in this browser. Select Start conversation to retry.");
-              }}>End practice in another tab</button>
+              <button
+                onClick={() => {
+                  channel.current?.postMessage("end-other-practice");
+                  setBlocked(false);
+                  setError("End requested in this browser. Select Start conversation to retry.");
+                }}
+              >
+                End practice in another tab
+              </button>
             )}
           </>
         ) : (
@@ -427,12 +447,17 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
               <details>
                 <summary>Camera framing</summary>
                 <div className="ben-actions">
-                  {(["Original", "Medium", "Close"] as const).map(name =>
-                    <button key={name} onClick={() => media.frame(name)}>{name}</button>)}
+                  {(["Original", "Medium", "Close"] as const).map((name) => (
+                    <button key={name} onClick={() => media.frame(name)}>
+                      {name}
+                    </button>
+                  ))}
                 </div>
               </details>
             )}
-            {(!natural || !talking) && turns.length > 0 && <p className="ben-you">You · {turns.at(-1)?.text}</p>}
+            {(!natural || !talking) && turns.length > 0 && (
+              <p className="ben-you">You · {turns.at(-1)?.text}</p>
+            )}
             <h2 aria-live="polite">{latest}</h2>
             <div className="ben-actions">
               {media.status ? (
@@ -482,7 +507,9 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                     >
                       {muted ? "Resume mic" : "Mute mic"}
                     </button>
-                    <span role="status">{muted ? "Mic off" : media.status || busy || micState || "Waiting for Ben"}</span>
+                    <span role="status">
+                      {muted ? "Mic off" : media.status || busy || micState || "Waiting for Ben"}
+                    </span>
                     <button
                       onClick={() => {
                         mute();
@@ -578,38 +605,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                 <h3>English coaching</h3>
                 {feedback && !dispute && (
                   <>
-                    {feedback.strength && <>
-                      <strong>What you did well</strong>
-                      <p>{feedback.strength}</p>
-                    </>}
-                    {!feedback.limited && (
-                      <>
-                        <strong>{feedback.category}</strong>
-                        <p>{feedback.focus}</p>
-                      </>
-                    )}
-                    <strong>
-                      {natural ? "Check your transcript" : "Your original expression"}
-                    </strong>
-                    <blockquote>“{feedback.evidence}”</blockquote>
-                    {!feedback.limited && feedback.alternative !== feedback.evidence && (
-                      <>
-                        <strong>Another way to say it</strong>
-                        <p>{feedback.alternative}</p>
-                      </>
-                    )}
-                    {!feedback.limited && (
-                      <>
-                        <strong>Why it works</strong>
-                        <p>{feedback.why}</p>
-                      </>
-                    )}
-                    <strong>Your next challenge</strong>
-                    <p>
-                      {feedback.limited
-                        ? "Say the same thing in one short sentence. Keep your timing and level of certainty."
-                        : feedback.retry}
-                    </p>
+                    <Coaching advice={feedback} heard={natural} />
                     <button
                       className="main-cta"
                       onClick={() => {

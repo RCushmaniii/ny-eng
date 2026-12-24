@@ -2,6 +2,8 @@
 
 This is an internal experiment. See [launch and privacy notes](BEN-PILOT.md) and [architecture 2.1](ARCHITECTURE-2.1.md). Git checkpoint 75e04e3 contains the live Guided baseline. On a clean checkout of that commit, install the locked app and server dependencies and rebuild the pilot. Preserve the existing ignored usage ledger when comparing versions. Do not reset budgets.
 
+**Historical record of 2026-12-21.** Coaching, its model and the spending split changed on 2026-12-24. See BEN-PILOT.md.
+
 ## What changed
 
 Guided practice remains the default. Browser recognition or typing → reviewed text → GPT-6 Luna Responses → Realtime 2.1 mini, Cedar, PCM16 mono 24 kHz → full transcript validation → browser or 16 kHz Simli client 3.2.0. The prior evaluator session had four model calls averaging 1.27 s and five audio generations averaging 2.00 s including the opening. Paired turn preparation averaged 3.28 s excluding playback and microphone.

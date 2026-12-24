@@ -43,5 +43,14 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
+      # The server holds the spending caps and access checks. It has its own lockfile.
+      # These tests use fake providers and need no keys.
+      - name: Install the pilot server
+        run: npx --yes pnpm@9 install --frozen-lockfile
+        working-directory: apps/learn/server
+      - name: Server tests
+        run: npm run test:server && npm run ben:test
       - name: Build
         run: npm run build
+      - name: Build the Ben pilot
+        run: npm run ben:build

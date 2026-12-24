@@ -41,7 +41,7 @@ export function recordMetrics(events) {
 }
 db.exec(`CREATE TABLE IF NOT EXISTS pilot_media(id INTEGER PRIMARY KEY, kind TEXT, stamp INTEGER, micros INTEGER, ms INTEGER, first INTEGER, input INTEGER, output INTEGER, state TEXT);
 CREATE TABLE IF NOT EXISTS ben_usage (id INTEGER PRIMARY KEY, stamp INTEGER, input INTEGER, output INTEGER, micros INTEGER, ms INTEGER, state TEXT)`);
-// All text calls share $0.25. Other calls can consume at most $4.70, leaving a margin.
+// All text calls share $1.25. Other calls can consume at most $3.70. Together $4.95, as before.
 const faceLimit = 15;
 export function videoAvailable() {
   return db.prepare("SELECT count(*) AS n FROM pilot_media WHERE kind='face'").get().n < faceLimit;
@@ -53,7 +53,7 @@ export function reserveMedia(kind) {
       `INSERT INTO pilot_media(kind,stamp,micros,state)
  SELECT ?,?,?,'pending' WHERE CASE WHEN ?='face' THEN
  (SELECT count(*) FROM pilot_media WHERE kind='face')<${faceLimit} ELSE
- (SELECT coalesce(sum(micros),0) FROM pilot_media)+50000<=4700000 END`,
+ (SELECT coalesce(sum(micros),0) FROM pilot_media)+50000<=3700000 END`,
     )
     .run(kind, started, kind === "face" ? 0 : 50000, kind);
   if (!row.changes) throw Object.assign(Error("Pilot limit"), { status: 429 });

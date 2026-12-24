@@ -114,12 +114,19 @@ export function usePlayback() {
     silence();
     const duration = performance.now() - m.connected;
     performance.measure("ben-connected", { start: m.connected, duration });
-    performance.measure("ben-idle", { start: m.connected, duration: Math.max(0, duration - m.speech) });
+    performance.measure("ben-idle", {
+      start: m.connected,
+      duration: Math.max(0, duration - m.speech),
+    });
     meter.current = null;
   }
   function frame(name: "Original" | "Medium" | "Close") {
-    const camera = name === "Original" ? {} : name === "Medium"
-      ? { zoom: 1.32, pos_y_off: 0.25 } : { zoom: 1.65, pos_y_off: 0.52 };
+    const camera =
+      name === "Original"
+        ? {}
+        : name === "Medium"
+          ? { zoom: 1.32, pos_y_off: 0.25 }
+          : { zoom: 1.65, pos_y_off: 0.52 };
     face.current?.setCamera(camera, { lerpSeconds: 0.35 });
   }
   function disconnect() {

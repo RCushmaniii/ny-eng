@@ -1,4 +1,4 @@
-import { textModel as model, casting } from "./casting.mjs";
+import { textModel as model, textRates, casting } from "./casting.mjs";
 import OpenAI from "openai";
 import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
@@ -91,14 +91,15 @@ export function ledger(file, ceiling) {
     "CREATE TABLE IF NOT EXISTS ben_usage (id INTEGER PRIMARY KEY, stamp INTEGER, input INTEGER, output INTEGER, micros INTEGER, ms INTEGER, state TEXT)",
   );
   const reserve = db.prepare(
-    "INSERT INTO ben_usage(stamp,micros,state) SELECT ?,10000,'pending' WHERE (SELECT COALESCE(SUM(micros),0) FROM ben_usage)+10000<=?",
+    "INSERT INTO ben_usage(stamp,micros,state) SELECT ?,?,'pending' WHERE (SELECT COALESCE(SUM(micros),0) FROM ben_usage)+?<=?",
   );
   const settle = db.prepare(
     "UPDATE ben_usage SET input=?, output=?, micros=?, ms=?, state=? WHERE id=?",
   );
-  return () => {
+  // hold: the most one call can cost, in millionths of a dollar. rates: dollars per million tokens.
+  return (hold = 10000, rates = textRates[model]) => {
     const start = Date.now();
-    const row = reserve.run(start, Math.floor(ceiling * 1e6));
+    const row = reserve.run(start, hold, hold, Math.floor(ceiling * 1e6));
     if (!row.changes) fail(429);
     return (usage) => {
       const i = usage?.input_tokens,
@@ -107,7 +108,7 @@ export function ledger(file, ceiling) {
       settle.run(
         valid ? i : null,
         valid ? o : null,
-        valid ? Math.ceil(0.1 * i + 0.5 * o) : 10000,
+        valid ? Math.ceil(rates.input * i + rates.output * o) : hold,
         Date.now() - start,
         valid ? "complete" : "unknown",
         row.lastInsertRowid,
@@ -125,7 +126,7 @@ export function createPilot(env, deps = {}) {
       env.EE_ALLOW_PAID === "yes" &&
       env.OPENAI_API_KEY &&
       ceiling >= 0.01 &&
-      ceiling <= 0.25 &&
+      ceiling <= 1.25 &&
       env.EE_BEN_ACCESS?.length >= 32
     )
   )
@@ -154,7 +155,13 @@ export function createPilot(env, deps = {}) {
     if (live && b.action === "practice") {
       if (b.consent !== true || b.access !== env.EE_BEN_ACCESS) fail(403);
       if (typeof b.text !== "string" || !b.text.trim() || b.text.length > 800) fail(400);
-      return coach(env, scene, [{role:"user",content:redact(b.text.trim())}], reserve, AbortSignal.timeout(19000));
+      return coach(
+        env,
+        scene,
+        [{ role: "user", content: redact(b.text.trim()) }],
+        reserve,
+        AbortSignal.timeout(23000),
+      );
     }
     if (b.action === "start") {
       if (
@@ -170,8 +177,8 @@ export function createPilot(env, deps = {}) {
         history: [],
         next: 0,
         attempts: 0,
-        delivery: b.quiet === true || !voice ? "text"
-          : b.animated === true && avatar ? "video" : "voice",
+        delivery:
+          b.quiet === true || !voice ? "text" : b.animated === true && avatar ? "video" : "voice",
         lifetime: new AbortController(),
       });
       if (live && b.natural === true && sessions.get(id).delivery !== "text") {

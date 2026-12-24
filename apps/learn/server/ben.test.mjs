@@ -134,14 +134,18 @@ import { framing, usage } from "./avatar.mjs";
 test("Ben uses one server-selected face and never accepts client framing or identity", async () => {
   const face = { faceId: "verified", camera: { zoom: 1.32 } };
   let count = 0;
-  const pilot = createPilot({ ...env, avatars: { ben: face }, SIMLI_API_KEY: "mock" }, {
-    generate: fake, reserve: ledger(":memory:", 1),
-    token: async (_, selected) => {
-      count++;
-      assert.deepEqual(selected, face);
-      return { token: "opaque" };
+  const pilot = createPilot(
+    { ...env, avatars: { ben: face }, SIMLI_API_KEY: "mock" },
+    {
+      generate: fake,
+      reserve: ledger(":memory:", 1),
+      token: async (_, selected) => {
+        count++;
+        assert.deepEqual(selected, face);
+        return { token: "opaque" };
+      },
     },
-  });
+  );
   const { id } = await pilot(actor, { ...start, animated: true });
   const request = { action: "avatar", id, faceId: "other", camera: { zoom: 4 } };
   assert.deepEqual(await pilot(actor, request), { token: "opaque" });
@@ -151,62 +155,209 @@ test("Ben uses one server-selected face and never accepts client framing or iden
   await assert.rejects(pilot(actor, request), { status: 410 });
 });
 test("quiet sessions cannot start voice or video even with conflicting flags", async () => {
-  const pilot = createPilot({ ...env, avatars: { ben: {} }, SIMLI_API_KEY: "mock" }, {
-    generate: fake, reserve: ledger(":memory:", 1), token: () => assert.fail(),
-  });
+  const pilot = createPilot(
+    { ...env, avatars: { ben: {} }, SIMLI_API_KEY: "mock" },
+    {
+      generate: fake,
+      reserve: ledger(":memory:", 1),
+      token: () => assert.fail(),
+    },
+  );
   const { id } = await pilot(actor, { ...start, animated: true, quiet: true, natural: true });
-  for (const action of ["audio","avatar"])
+  for (const action of ["audio", "avatar"])
     await assert.rejects(pilot(actor, { action, id, index: 0 }), { status: 400 });
-  assert.equal((await pilot(actor, { action:"turn", id, index:0, text:"Maybe." })).reply, "What can I say?");
+  assert.equal(
+    (await pilot(actor, { action: "turn", id, index: 0, text: "Maybe." })).reply,
+    "What can I say?",
+  );
 });
 test("reject unsupported framing and untrusted token fields", () => {
-  const p = { faceId:"verified", frame:"square", x:0.5, y:1, camera:{zoom:1.32,pos_y_off:0.25} };
-  assert.equal(framing(p).streaming_width,768);
-  for (const camera of [{zoom:0},{zoom:4.01},{rot_y_off:NaN},{maxSessionLength:1000}])
-    assert.equal(framing({...p,camera}),null);
+  const p = {
+    faceId: "verified",
+    frame: "square",
+    x: 0.5,
+    y: 1,
+    camera: { zoom: 1.32, pos_y_off: 0.25 },
+  };
+  assert.equal(framing(p).streaming_width, 768);
+  for (const camera of [
+    { zoom: 0 },
+    { zoom: 4.01 },
+    { rot_y_off: NaN },
+    { maxSessionLength: 1000 },
+  ])
+    assert.equal(framing({ ...p, camera }), null);
 });
 test("reconcile distinct connections including retries, separate renders and missing bills", () => {
-  const row = { faceId:"verified", id:"a", sessionTotalTime:60, estimatedCost:{simliBilledSeconds:20} };
-  assert.deepEqual(usage([row,row,{...row,id:"retry"},{...row,id:"unknown",estimatedCost:null},
-    {...row,id:"still",kind:"StaticContent"},{...row,id:"other",faceId:"other"}],"verified"),
-    { sessions:3,durationSeconds:180,knownBilledSeconds:40,knownBilledMinutes:40/60,missingBilling:1 });
+  const row = {
+    faceId: "verified",
+    id: "a",
+    sessionTotalTime: 60,
+    estimatedCost: { simliBilledSeconds: 20 },
+  };
+  assert.deepEqual(
+    usage(
+      [
+        row,
+        row,
+        { ...row, id: "retry" },
+        { ...row, id: "unknown", estimatedCost: null },
+        { ...row, id: "still", kind: "StaticContent" },
+        { ...row, id: "other", faceId: "other" },
+      ],
+      "verified",
+    ),
+    {
+      sessions: 3,
+      durationSeconds: 180,
+      knownBilledSeconds: 40,
+      knownBilledMinutes: 40 / 60,
+      missingBilling: 1,
+    },
+  );
 });
 
 import { verifiedFeedback } from "./coach.mjs";
-test("audit can retain a verified correction without praise from a different line", () => {
-  const out = { category:"Grammar", evidence:"Our tests is running.", alternative:"Our tests are running.", strength:"You promised an email." };
-  const verdict = { addressedWrongPerson:false, ignoresCorrection:false, correctionSafe:true, strengthSafe:false };
-  assert.deepEqual(verifiedFeedback(out, verdict), {...out,strength:""});
-  assert.deepEqual(verifiedFeedback(out, {...verdict,correctionSafe:false}), {withheld:true});
-  assert.deepEqual(verifiedFeedback(out, {...verdict,ignoresCorrection:true}), {withheld:true});
-  assert.deepEqual(verifiedFeedback({...out,alternative:"Our test is running."}, verdict), {withheld:true});
+import { coach, keepsFacts } from "./coach.mjs";
+import { coachModel, textRates } from "./casting.mjs";
+const advice = {
+  evidence: "Our tests is running.",
+  category: "Grammar",
+  strength: "You kept it short.",
+  focus: "Match the verb to the plural.",
+  corrected: "Our tests are running.",
+  upgrade: "The tests are running right now.",
+  technique: "Be exact",
+  upgradeWhy: "It gives the status first.",
+  retry: "Say it again.",
+};
+const sound = {
+  strengthSafe: true,
+  correctionSafe: true,
+  upgradeSafe: true,
+  ignoresCorrection: false,
+};
+test("each part of the coaching survives or falls on its own review", () => {
+  assert.deepEqual(verifiedFeedback(advice, sound), advice);
+  const noUpgrade = verifiedFeedback(advice, { ...sound, upgradeSafe: false });
+  assert.equal(noUpgrade.corrected, advice.corrected);
+  assert.equal(noUpgrade.upgrade, undefined);
+  assert.ok(noUpgrade.retry);
+  assert.equal(verifiedFeedback(advice, { ...sound, strengthSafe: false }).strength, undefined);
+  // A polished version never hides an error the review could not confirm.
+  assert.deepEqual(verifiedFeedback(advice, { ...sound, correctionSafe: false }), {
+    evidence: advice.evidence,
+    strength: advice.strength,
+  });
+  assert.deepEqual(verifiedFeedback(advice, { ...sound, ignoresCorrection: true }), {
+    withheld: true,
+  });
+  assert.equal(
+    verifiedFeedback({ ...advice, corrected: "Our test is running." }, sound).corrected,
+    undefined,
+  );
+});
+test("a persuasive version may reorder but never adds facts or certainty", () => {
+  const line = "Monday is tentative. I'll email you Thursday afternoon.";
+  assert(keepsFacts(line, "I'll email you Thursday afternoon. Until then, Monday is tentative."));
+  for (const changed of [
+    "I'll email you Friday.",
+    "Monday is tentative. I'll text you Thursday afternoon.",
+    "I'll email you Thursday afternoon.",
+    "Monday is guaranteed. I'll email you Thursday afternoon.",
+  ])
+    assert(!keepsFacts(line, changed), changed);
+  // Fixing a verb is not a change of number.
+  assert(preserves("I need that everybody stays late", "I need everybody to stay late"));
+});
+test("coaching asks what the learner meant and reserves the full price of the model", async () => {
+  const holds = [];
+  const run = (reply) =>
+    coach(
+      env,
+      { situation: "", question: "" },
+      [{ role: "user", content: "We have a compromise." }],
+      (hold, rates) => {
+        holds.push(hold);
+        assert.deepEqual(rates, textRates[coachModel]);
+        return () => {};
+      },
+      undefined,
+      {
+        client: {
+          responses: {
+            create: async (req) => {
+              assert.equal(req.store, false);
+              assert.equal(req.model, coachModel);
+              const review = req.text.format.name === "audit";
+              return {
+                status: "completed",
+                output_text: JSON.stringify(review ? sound : { ...advice, evidence: 1, ...reply }),
+              };
+            },
+          },
+        },
+      },
+    );
+  assert.deepEqual(await run({ clarification: "A promise, or a settlement?" }), {
+    evidence: "We have a compromise.",
+    clarification: "A promise, or a settlement?",
+  });
+  assert.equal(holds.length, 1);
+  assert.deepEqual(await run({ clarification: "", category: "Check transcript" }), {
+    withheld: true,
+  });
+  assert.deepEqual(await run({ clarification: "", focus: "Your accent is strong." }), {
+    withheld: true,
+  });
+  assert.equal(holds[0], 4000 * textRates[coachModel].input + 1400 * textRates[coachModel].output);
 });
 
 import { replayHints, speechService } from "./drill.mjs";
 import { casting } from "./casting.mjs";
 test("transcripts and ambiguous alignments never become pronunciation feedback", () => {
-  const sample = {Word:"checked",ErrorType:"None",Offset:1000000,Duration:3000000,Phonemes:[{AccuracyScore:95}]};
-  for (const words of [[{Word:"checked"}],[{...sample,ErrorType:"Omission"}],[sample,sample],[{...sample,Offset:-1}],[{...sample,Duration:40000000}]])
-    assert.deepEqual(replayHints({Words:words},1000),[]);
-  assert.deepEqual(replayHints({Words:[sample]},1000),[{word:"checked",start:0.1,end:0.4}]);
+  const sample = {
+    Word: "checked",
+    ErrorType: "None",
+    Offset: 1000000,
+    Duration: 3000000,
+    Phonemes: [{ AccuracyScore: 95 }],
+  };
+  for (const words of [
+    [{ Word: "checked" }],
+    [{ ...sample, ErrorType: "Omission" }],
+    [sample, sample],
+    [{ ...sample, Offset: -1 }],
+    [{ ...sample, Duration: 40000000 }],
+  ])
+    assert.deepEqual(replayHints({ Words: words }, 1000), []);
+  assert.deepEqual(replayHints({ Words: [sample] }, 1000), [
+    { word: "checked", start: 0.1, end: 0.4 },
+  ]);
 });
 test("clip limits precede provider access and failed attempts consume the reservation", async () => {
-  let calls=0;
-  const assess=speechService({key:"mock"},":memory:",async()=>{ calls++; throw Error("offline"); });
-  for (const n of [2,31998,32001,480002]) await assert.rejects(assess(Buffer.alloc(n)),{status:400});
-  assert.equal(calls,0);
-  for(let i=0;i<20;i++)await assert.rejects(assess(Buffer.alloc(32000)),/offline/);
-  await assert.rejects(assess(Buffer.alloc(32000)),{status:429});
-  assert.equal(calls,20);
+  let calls = 0;
+  const assess = speechService({ key: "mock" }, ":memory:", async () => {
+    calls++;
+    throw Error("offline");
+  });
+  for (const n of [2, 31998, 32001, 480002])
+    await assert.rejects(assess(Buffer.alloc(n)), { status: 400 });
+  assert.equal(calls, 0);
+  for (let i = 0; i < 20; i++) await assert.rejects(assess(Buffer.alloc(32000)), /offline/);
+  await assert.rejects(assess(Buffer.alloc(32000)), { status: 429 });
+  assert.equal(calls, 20);
 });
-test("practice needs consent and the local access secret before any spend",async()=>{
-  const api=createPilot(env,{generate:fake,reserve:()=>assert.fail()});
-  for(const data of [{},{consent:true},{access:env.EE_BEN_ACCESS}])
-    await assert.rejects(api(actor,{action:"practice",text:"Launch",...data}),{status:403});
-  await assert.rejects(api(actor,{...start,action:"practice",text:"  "}),{status:400});
+test("practice needs consent and the local access secret before any spend", async () => {
+  const api = createPilot(env, { generate: fake, reserve: () => assert.fail() });
+  for (const data of [{}, { consent: true }, { access: env.EE_BEN_ACCESS }])
+    await assert.rejects(api(actor, { action: "practice", text: "Launch", ...data }), {
+      status: 403,
+    });
+  await assert.rejects(api(actor, { ...start, action: "practice", text: "  " }), { status: 400 });
 });
-test("voice selection is server-owned and unsupported values fail closed",()=>{
-  assert.equal(casting().ben.voice,"cedar");
-  assert.equal(casting({EE_BEN_VOICE:"ash"}).ben.voice,"ash");
-  assert.throws(()=>casting({EE_BEN_VOICE:"https://invalid.example"}));
+test("voice selection is server-owned and unsupported values fail closed", () => {
+  assert.equal(casting().ben.voice, "cedar");
+  assert.equal(casting({ EE_BEN_VOICE: "ash" }).ben.voice, "ash");
+  assert.throws(() => casting({ EE_BEN_VOICE: "https://invalid.example" }));
 });

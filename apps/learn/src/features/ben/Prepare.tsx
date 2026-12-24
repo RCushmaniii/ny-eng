@@ -3,23 +3,13 @@ import { useRecorder } from "../voice-lab/useRecorder";
 import { useVoice } from "../studio/Sound";
 import { task } from "../studio/practice";
 import { LESSON_1 } from "../lesson/lesson1";
+import { Coaching, type Advice } from "./Coaching";
 import example from "../studio/audio/l1-checked-updated.wav";
 
 const exercise = LESSON_1.exercises.find((e) => e.id === "l1-checked-updated");
 if (exercise?.kind !== "say") throw Error("Missing speaking exercise");
 const line = exercise.text;
 type Hint = { word: "checked" | "updated"; start: number; end: number };
-type Advice = {
-  evidence: string;
-  strength?: string;
-  why?: string;
-  category?: string;
-  alternative?: string;
-  focus?: string;
-  retry?: string;
-  withheld?: boolean;
-};
-
 function Drill({ next }: { next: () => void }) {
   const [status, setStatus] = useState("");
   const rec = useRecorder(setStatus);
@@ -197,10 +187,10 @@ export function Practice({ next, previous }: { next?: () => void; previous?: str
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "practice", text: draft, consent: true }),
-        signal: AbortSignal.any([pending.signal, AbortSignal.timeout(21500)]),
+        signal: AbortSignal.any([pending.signal, AbortSignal.timeout(25000)]),
       });
       if (!res.ok) throw Error();
-      const advice: Advice = await res.json();
+      const advice: Advice & { withheld?: boolean } = await res.json();
       if (advice.withheld || !advice.evidence) throw Error();
       setResult(advice);
     } catch {
@@ -269,24 +259,13 @@ export function Practice({ next, previous }: { next?: () => void; previous?: str
         {busy ? "Checking your English…" : error || voice.problem || voice.partial}
       </div>
       {result && (
-        <section aria-label="Reply feedback">
-          <blockquote>“{result.evidence}”</blockquote>
-          {result.strength && <p>{result.strength}</p>}
-          {result.focus && (
-            <p>
-              <strong>{result.category}</strong> · {result.focus}
-            </p>
-          )}
-          {result.alternative && result.alternative !== result.evidence && (
-            <p>Try “{result.alternative}”</p>
-          )}
-          {result.why && result.alternative && <p>{result.why}</p>}
-          {result.retry && <p>{result.retry}</p>}
+        <>
+          <Coaching advice={result} />
           <button onClick={() => setResult(undefined)}>Set aside this suggestion</button>
-        </section>
+        </>
       )}
       {next && (
-        <button className={result ? "main-cta" : ""} onClick={next}>
+        <button className={result && !result.clarification ? "main-cta" : ""} onClick={next}>
           Continue to Ben
         </button>
       )}

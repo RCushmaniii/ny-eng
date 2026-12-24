@@ -437,6 +437,15 @@ production deploys before. Every project on the account shares these limits.
 A second product is being built in this repo. Read `docs/executive-english/STATUS.md` first, then
 `PLAN.md` and `BACKLOG.md` in the same folder. Task IDs (`EE-0nn`) are stable; cite them.
 
+- **Ben Carter pilot (on `main` since 2026-12-24, local only).** Read
+  [the session handover](docs/SESSION_LOG.md#ben-carter-handover) and `apps/learn/BEN-PILOT.md` first.
+  Ben's avatar is finished: never submit, regenerate or replace it. Never reset `ben.sqlite` or raise
+  a spending cap without Robert.
+- **Coaching on open answers teaches influence, not minutiae** (Robert, 2026-12-24). One real
+  correction at most, how a well-built sentence does it, then a version that makes the listener want
+  to act, using only the learner's own facts and certainty. The brief is in
+  `apps/learn/server/coach.mjs`. After changing it or its model, run `scripts/coach-lab.mjs` and read
+  the results; do not judge it by the unit tests.
 - **It is language practice in the Duolingo style, not a business case study** (Robert,
   2026-12-16). Learners speak with voice recognition, listen, and prove comprehension. An exercise
   tests English, never finance or business reasoning, and a right answer never repeats the wording
