@@ -69,7 +69,7 @@ for (const channel of ["chrome", "msedge", "firefox"]) {
     await page.getByText(/No verified suggestion/).waitFor();
     assert.equal(await page.locator("textarea").inputValue(), "I need more time.");
     await click("Continue to Ben");
-    await page.getByText("Start conversation", { exact: true }).waitFor();
+    await page.getByText("Start the call", { exact: true }).waitFor();
     console.log(channel, browser.version(), "PASS");
   } catch (e) {
     console.error(channel, e.message.slice(0, 250));

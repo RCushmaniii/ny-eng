@@ -135,6 +135,7 @@ export async function speak(env, text, signal, voice) {
                   response: {
                     conversation: "none",
                     output_modalities: ["audio"],
+                    reasoning: { effort: "minimal" },
                     max_output_tokens: 720,
                     audio: {
                       output: { format: { type: "audio/pcm", rate: 24000 }, voice },

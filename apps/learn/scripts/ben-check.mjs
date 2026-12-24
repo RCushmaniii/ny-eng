@@ -115,7 +115,7 @@ try {
     return route.fulfill({ json });
   });
   await page.goto("http://127.0.0.1:5193/sample?ben");
-  const start = page.getByRole("button", { name: "Start conversation" });
+  const start = page.getByRole("button", { name: "Start the call" });
   await page.getByText(/Starting sends/).waitFor();
   await page.evaluate(() => document.documentElement.classList.add("quiet"));
   await start.click();

@@ -18,6 +18,24 @@ export function usePlayback() {
     [warning, setWarning] = useState("");
   const last = useRef<AudioReply | null>(null);
   const monitor = useRef<null | (() => void)>(null);
+  // Everything Ben says passes through one meter, so the portrait can react to his real voice.
+  const loudness = useRef<AnalyserNode | null>(null);
+  function speaker(ctx: AudioContext) {
+    if (loudness.current?.context !== ctx) {
+      loudness.current = ctx.createAnalyser();
+      loudness.current.fftSize = 1024;
+      loudness.current.connect(ctx.destination);
+    }
+    return loudness.current;
+  }
+  const samples = useRef(new Float32Array(1024));
+  function level() {
+    if (!loudness.current || (!source.current && !queued.current.size)) return 0;
+    loudness.current.getFloatTimeDomainData(samples.current);
+    let sum = 0;
+    for (const v of samples.current) sum += v * v;
+    return Math.min(1, Math.sqrt(sum / samples.current.length) * 5);
+  }
   const remoteSpeaking = useRef<null | (() => void)>(null);
   function measureSignal(ctx: AudioContext, start: number, avatar: boolean) {
     monitor.current?.();
@@ -245,7 +263,7 @@ export function usePlayback() {
         const player = ctx.createBufferSource();
         player.buffer = buffer;
         player.playbackRate.value = slow ? 0.8 : 1;
-        player.connect(ctx.destination);
+        player.connect(speaker(ctx));
         source.current = player;
         player.onended = () => {
           if (source.current === player) {
@@ -349,7 +367,7 @@ export function usePlayback() {
       const data = buffer.getChannelData(0);
       for (let i = 0; i < raw.length; i++) data[i] = raw[i]! / 32768;
       node.buffer = buffer;
-      node.connect(ctx.destination);
+      node.connect(speaker(ctx));
       monitorNode ??= measureSignal(ctx, start, false);
       if (monitor.current) node.connect(monitorNode);
       queued.current.add(node);
@@ -358,7 +376,8 @@ export function usePlayback() {
         if (complete && !queued.current.size && seq === generation.current) setStatus("");
       };
       if (!next) performance.measure("ben-to-audio-scheduled", { start });
-      next = Math.max(next, ctx.currentTime + 0.025);
+      // A small cushion, so one late packet cannot put a gap in the middle of a word.
+      next = next > ctx.currentTime ? next : ctx.currentTime + 0.12;
       node.start(next);
       next += buffer.duration;
       setStatus("Ben is speaking");
@@ -440,6 +459,7 @@ export function usePlayback() {
   }
   return {
     report,
+    level,
     frame,
     stream,
     video,

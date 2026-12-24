@@ -64,7 +64,9 @@ function Drill({ next }: { next: () => void }) {
   const active = rec.phase === "recording";
   return (
     <>
-      <small>1 of 3 · Past-tense endings</small>
+      <small>
+        Step 1 of 3 · Say one sentence clearly. Next you write a reply, then you call Ben.
+      </small>
       <h1>Read this update aloud</h1>
       <blockquote>{line}</blockquote>
       <p>Listen for one syllable in “checked” and three in “updated.”</p>
@@ -206,7 +208,7 @@ export function Practice({ next, previous }: { next?: () => void; previous?: str
     <>
       {next && (
         <>
-          <small>2 of 3 · Prepare for Ben</small>
+          <small>Step 2 of 3 · Practice your answer before you call Ben</small>
           <h1>{task.question}</h1>
           <p>{task.situation}</p>
         </>

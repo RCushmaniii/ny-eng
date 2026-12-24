@@ -53,6 +53,9 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     [caption, setCaption] = useState(""),
     [practice, setPractice] = useState(false);
   const mic = useRef<null | (() => void)>(null),
+    source = useRef<{ stream: MediaStream; ctx: AudioContext; meter: AnalyserNode } | null>(null),
+    micLevel = useRef(0),
+    room = useRef<HTMLElement>(null),
     waiting = useRef(false),
     micEpoch = useRef(0),
     refText = useRef(task.question),
@@ -88,59 +91,81 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     mic.current = null;
     setMicState("");
   }
-  function mute() {
+  function closeMic() {
     stopMic();
+    source.current?.stream.getTracks().forEach((t) => t.stop());
+    void source.current?.ctx.close();
+    source.current = null;
+  }
+  async function openMic() {
+    if (source.current?.stream.active) return true;
+    const ticket = ++micEpoch.current;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false,
+      });
+      if (ticket !== micEpoch.current || document.hidden) {
+        stream.getTracks().forEach((t) => t.stop());
+        return false;
+      }
+      const ctx = new AudioContext();
+      const meter = ctx.createAnalyser();
+      meter.fftSize = 1024;
+      ctx.createMediaStreamSource(stream).connect(meter);
+      source.current = { stream, ctx, meter };
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function mute() {
+    closeMic();
     setMuted(true);
     voice.cancel();
   }
   async function arm() {
     if (mic.current || document.hidden) return;
-    const ticket = ++micEpoch.current;
-    setMicState("Starting microphone…");
-    try {
-      const track = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-        video: false,
-      });
-      if (ticket !== micEpoch.current) {
-        track.getTracks().forEach((t) => t.stop());
-        return;
-      }
-      try {
-        mic.current = listen(track, {
-          partial: setDraft,
-          state: setMicState,
-          submit: (s, end) => {
-            mic.current = null;
-            setMicState("");
-            autoTurn.current(s, end);
-          },
-          fail: (m) => {
-            mute();
-            setError(m);
-          },
-          reference: () => refText.current,
-          speaking: () => playing.current,
-          interrupt: () => {
-            performance.mark("ben-barge-in");
-            media.stop();
-            playing.current = false;
-          },
-        });
-      } catch {
-        track.getTracks().forEach((t) => t.stop());
-        throw Error("capture");
-      }
-    } catch {
-      if (ticket === micEpoch.current) {
+    if (!(await openMic()) || !source.current) {
+      if (!document.hidden) {
         mute();
-        setError("Automatic listening is unavailable. Type your reply or use the manual mic.");
+        setError("The microphone is not available. Type your reply below.");
       }
+      return;
+    }
+    if (mic.current) return;
+    try {
+      mic.current = listen(source.current.stream, source.current.meter, {
+        partial: setDraft,
+        state: setMicState,
+        level: (value) => {
+          micLevel.current = value;
+        },
+        submit: (s, end) => {
+          mic.current = null;
+          setMicState("");
+          autoTurn.current(s, end);
+        },
+        fail: (m) => {
+          mute();
+          setError(m);
+        },
+        reference: () => refText.current,
+        speaking: () => playing.current,
+        interrupt: () => {
+          performance.mark("ben-barge-in");
+          media.stop();
+          playing.current = false;
+        },
+      });
+    } catch {
+      mute();
+      setError("Automatic listening is not available. Type your reply below.");
     }
   }
   const quiet = () => document.documentElement.classList.contains("quiet");
   function leave() {
-    stopMic();
+    closeMic();
     epoch.current++;
     media.close();
     release(session.current);
@@ -181,7 +206,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
       await media.play(post({ action: "audio", id: session.current, index }));
   }
   async function review(count: number) {
-    stopMic();
+    closeMic();
     setPhase("review");
     if (count) {
       setBusy("Reviewing your English…");
@@ -203,7 +228,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     release(session.current);
     session.current = "";
   }
-  async function act(action: "start" | "turn" | "finish", spoken?: string) {
+  async function act(action: "start" | "turn" | "finish", spoken?: string, byVoice = natural) {
     if (lock.current) return;
     setBlocked(false);
     lock.current = true;
@@ -220,14 +245,25 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
       if (!quiet()) media.unlock();
       if (action === "start") {
         performance.mark("ben-session-start");
-        setBusy("Connecting…");
+        setNatural(byVoice);
+        // Ask for the microphone before Ben speaks, never over the top of him.
+        if (byVoice && !quiet()) {
+          setBusy("Allow the microphone if your browser asks…");
+          const allowed = await openMic();
+          if (version !== epoch.current) return;
+          if (!allowed) {
+            setMuted(true);
+            setError("The microphone is not available. You can type your replies.");
+          }
+        }
+        setBusy("Calling Ben…");
         const { id } = await post({
           action,
           mode: "live",
           consent: true,
           quiet: quiet(),
           animated: video && !quiet(),
-          natural: natural && !quiet(),
+          natural: byVoice && !quiet(),
         });
         if (version !== epoch.current) {
           release(id);
@@ -294,7 +330,9 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
             ? "Session expired. Your transcript is still available. End to restart."
             : e === 409
               ? "Your previous reply was received. Retry the same wording to recover it."
-              : "Connection interrupted. Your reply is safe. Retry the same wording.",
+              : action === "start"
+                ? "The call didn’t connect. Press Start the call to try again."
+                : "Ben’s reply didn’t come through. Your words are saved below. Press Send reply.",
       );
     } finally {
       lock.current = false;
@@ -323,7 +361,17 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     void act("turn", line);
   };
   useEffect(() => {
-    if (!talking || !natural || muted || lock.current || document.hidden || !round || error) return;
+    if (
+      !talking ||
+      !natural ||
+      muted ||
+      lock.current ||
+      document.hidden ||
+      !round ||
+      error ||
+      quiet()
+    )
+      return;
     if (!mic.current && !waiting.current) {
       waiting.current = true;
       const delay = window.setTimeout(() => {
@@ -349,57 +397,64 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
   useEffect(() => {
     if (phase === "review" && !media.status && media.connected) media.disconnect();
   }, [phase, media.status, media.connected]);
+  useEffect(() => {
+    if (!talking || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0,
+      shown = 0;
+    const draw = () => {
+      const now = Math.max(media.level(), playing.current ? 0 : micLevel.current);
+      shown += (now - shown) * (now > shown ? 0.5 : 0.15);
+      room.current?.style.setProperty("--level", shown.toFixed(3));
+      frame = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => cancelAnimationFrame(frame);
+  }, [talking]);
   const pending =
     !!busy || media.status.includes("Connecting") || media.status.includes("Preparing");
+  const typing = !natural || muted || quiet();
+  // One line that always answers "whose turn is it, and what do I do?"
+  const [turn, cue] = busy
+    ? ["wait", busy]
+    : media.status
+      ? media.status === "Ben is speaking"
+        ? ["ben", "Ben is speaking. Listen."]
+        : ["wait", media.status]
+      : typing
+        ? ["you", "Your turn. Type your reply."]
+        : micState
+          ? ["you", "Your turn. Speak now."]
+          : ["wait", "Opening the microphone…"];
   return (
-    <section className={media.connected ? "ben-room ben-call" : "ben-room"}>
-      <aside>
+    <section ref={room} className={media.connected ? "ben-room ben-call" : "ben-room"}>
+      <aside data-turn={talking ? turn : undefined}>
         {!media.connected && portrait && (
           <img className="ben-approved" src={portrait} alt="Ben Carter" />
         )}
         <video ref={media.video} hidden={!media.connected} autoPlay muted playsInline />
         <audio ref={media.audio} autoPlay />
         <div>
-          <small>
-            Sales ·{" "}
-            {media.connected ? "Live video" : portrait ? "Ben’s portrait" : "Voice and text"}
-          </small>
+          <small>Sales{!media.connected && talking && !quiet() ? " · Voice call" : ""}</small>
           <h1>Ben Carter</h1>
         </div>
       </aside>
-      <div className="ben-dialog">
-        <header>
-          <span>Challenge 01 · The delayed launch</span>
-          <strong>AI practice · Unscored</strong>
-        </header>
+      <div className={talking ? "ben-dialog ben-talk" : "ben-dialog"}>
         {intro ? (
           <>
-            {location.hash === "#cycle" && <small>3 of 3 · Live conversation</small>}
-            <h2>What can Ben promise his customer?</h2>
+            <small>
+              {location.hash === "#cycle" ? "Step 3 of 3 · " : ""}Practice call · About 2 minutes
+            </small>
+            <h2>Ben is about to ask you a question</h2>
             <p>{task.situation}</p>
-            <div className="ben-modes" role="group" aria-label="Practice mode">
-              <button disabled={pending} aria-pressed={!natural} onClick={() => setNatural(false)}>
-                Guided practice
-              </button>
-              <button
-                disabled={!voice.available || pending}
-                aria-pressed={natural}
-                onClick={() => setNatural(true)}
-              >
-                Natural conversation
-              </button>
-            </div>
-            <p>
-              {natural
-                ? "Use headphones. The mic listens automatically, including while Ben speaks. Pause to think. Your words are sent after a pause. Mute to type or review."
-                : "Speak or type. Check your words before sending."}
-            </p>
-            {!videoAvailable && (
-              <small>
-                Live video is unavailable. You can still practice with Ben’s voice or text.
-              </small>
-            )}
-            {videoAvailable && (
+            <ol className="ben-steps">
+              <li>Listen to Ben’s question.</li>
+              <li>
+                Answer in your own words. Tell him <b>what is not certain yet</b> and{" "}
+                <b>when he will hear from you</b>.
+              </li>
+              <li>After the call, see how to say it with more influence.</li>
+            </ol>
+            {videoAvailable && voice.available && (
               <label>
                 <input
                   type="checkbox"
@@ -407,202 +462,193 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                   onChange={(e) => setVideo(e.target.checked)}
                   disabled={pending}
                 />{" "}
-                Live video with Ben
+                See Ben on live video
               </label>
             )}
+            <div className="ben-actions">
+              <button
+                className="main-cta"
+                onClick={() => act("start", undefined, voice.available)}
+                disabled={pending}
+              >
+                Start the call
+              </button>
+              {voice.available && (
+                <button
+                  className="ben-quiet"
+                  onClick={() => act("start", undefined, false)}
+                  disabled={pending}
+                >
+                  I’d rather type
+                </button>
+              )}
+            </div>
             <small>
-              Starting sends {natural ? "automatically transcribed" : "reviewed"} replies to OpenAI
-              for AI conversation, generated speech and coaching. Safety logs may last up to 30
-              days. Use fictional details. {video && "Video sends Ben’s generated audio to Simli. "}
-              Your browser may process speech externally. Quiet mode skips audio and video.
+              Headphones work best. Your words go to OpenAI to run the call and the coaching. Use
+              made-up details.
             </small>
-            <button className="main-cta" onClick={() => act("start")} disabled={pending}>
-              Start conversation
-            </button>
+            <details>
+              <summary>Privacy details</summary>
+              <small>
+                OpenAI may keep safety logs for up to 30 days. Your browser may send your speech to
+                its own recognition service.{" "}
+                {video && "Video sends Ben’s generated voice to Simli. "}
+                Quiet mode turns off sound and video.
+              </small>
+            </details>
             {blocked && channel.current && (
               <button
                 onClick={() => {
                   channel.current?.postMessage("end-other-practice");
                   setBlocked(false);
-                  setError("End requested in this browser. Select Start conversation to retry.");
+                  setError("The other call was asked to end. Press Start the call to try again.");
                 }}
               >
-                End practice in another tab
+                End the call in the other tab
               </button>
             )}
           </>
         ) : (
           <>
-            <details>
-              <summary>Conversation transcript</summary>
-              <p>Ben · {task.question}</p>
-              {turns.map((t, i) => (
-                <div key={i}>
-                  <p>You · {t.text}</p>
-                  <p>Ben · {t.reply}</p>
+            {talking && (
+              <>
+                <div className="ben-cue" data-turn={turn} role="status">
+                  <i aria-hidden="true">
+                    <b />
+                    <b />
+                    <b />
+                  </i>
+                  {cue}
                 </div>
-              ))}
-            </details>
-            {media.connected && talking && (
-              <details>
-                <summary>Camera framing</summary>
-                <div className="ben-actions">
-                  {(["Original", "Medium", "Close"] as const).map((name) => (
-                    <button key={name} onClick={() => media.frame(name)}>
-                      {name}
-                    </button>
-                  ))}
+                <div className="ben-line">
+                  <small>Ben</small>
+                  <h2>{latest}</h2>
                 </div>
-              </details>
-            )}
-            {(!natural || !talking) && turns.length > 0 && (
-              <p className="ben-you">You · {turns.at(-1)?.text}</p>
-            )}
-            <h2 aria-live="polite">{latest}</h2>
-            <div className="ben-actions">
-              {media.status ? (
-                <button disabled={media.status.includes("Connecting")} onClick={() => media.stop()}>
-                  Stop playback
-                </button>
-              ) : (
-                media.last.current && (
-                  <>
-                    <button
-                      disabled={voice.busy || pending}
-                      onClick={() => {
-                        media.unlock();
-                        void media.play();
-                      }}
-                    >
-                      Repeat
+                <div className="ben-line ben-mine">
+                  {typing ? (
+                    <label>
+                      Your reply
+                      <textarea
+                        ref={input}
+                        rows={2}
+                        readOnly={voice.busy || pending}
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                      />
+                    </label>
+                  ) : (
+                    <>
+                      <small>You</small>
+                      <p>
+                        {draft ||
+                          (turn === "you"
+                            ? "Your words appear here as you speak. Pause when you finish."
+                            : turns.at(-1)?.text)}
+                      </p>
+                    </>
+                  )}
+                </div>
+                <div className="ben-actions ben-controls">
+                  {typing ? (
+                    <>
+                      <button
+                        className="main-cta"
+                        disabled={pending || voice.busy || !draft.trim() || draft.length > 800}
+                        onClick={() => act("turn")}
+                      >
+                        Send reply
+                      </button>
+                      {voice.available && !quiet() && (
+                        <button
+                          className="ben-quiet"
+                          disabled={pending}
+                          onClick={() => {
+                            setError("");
+                            setDraft("");
+                            setMuted(false);
+                            setNatural(true);
+                            setRound((n) => n + 1);
+                          }}
+                        >
+                          Use my voice
+                        </button>
+                      )}
+                    </>
+                  ) : (
+                    <button className="ben-quiet" onClick={mute}>
+                      Type instead
                     </button>
+                  )}
+                  <button
+                    className="ben-quiet"
+                    disabled={pending || (!media.status && !media.last.current)}
+                    onClick={() => {
+                      if (media.status) return media.stop();
+                      media.unlock();
+                      void media.play();
+                    }}
+                  >
+                    {media.status === "Ben is speaking" ? "Stop Ben" : "Hear Ben again"}
+                  </button>
+                  <button
+                    className="ben-quiet"
+                    onClick={() => {
+                      mute();
+                      media.stop();
+                      if (lock.current) {
+                        leave();
+                        setPhase("review");
+                        setBusy("");
+                        setError("The call ended during a reply. Your transcript is below.");
+                      } else void act("finish");
+                    }}
+                  >
+                    End call
+                  </button>
+                </div>
+                {draft.length > 800 && <p>Shorten your reply to 800 characters.</p>}
+                <details>
+                  <summary>Help</summary>
+                  <p>Is Monday certain? When will you contact Ben?</p>
+                  <p lang="es-MX">
+                    ¿Qué falta por confirmar? ¿Cuándo le puedes dar una actualización a Ben?
+                  </p>
+                  <div className="ben-actions">
                     <button
-                      disabled={voice.busy || pending}
+                      className="ben-quiet"
+                      disabled={pending || !media.last.current}
                       onClick={() => {
                         media.unlock();
                         void media.play(null, true);
                       }}
                     >
-                      Slower · audio only
+                      Hear Ben slower
                     </button>
-                  </>
-                )
-              )}
-            </div>
-            {talking && (
-              <>
-                {natural && (
-                  <div className="ben-actions ben-controls">
-                    <button
-                      className="main-cta"
-                      disabled={muted && !!draft}
-                      onClick={() => {
-                        if (!muted) mute();
-                        else {
-                          setError("");
-                          setMuted(false);
-                          setRound((n) => n + 1);
-                        }
-                      }}
-                    >
-                      {muted ? "Resume mic" : "Mute mic"}
-                    </button>
-                    <span role="status">
-                      {muted ? "Mic off" : media.status || busy || micState || "Waiting for Ben"}
-                    </span>
-                    <button
-                      onClick={() => {
-                        mute();
-                        media.stop();
-                        if (lock.current) {
-                          leave();
-                          setPhase("review");
-                          setBusy("");
-                          setError("Practice ended during a reply. Review your transcript.");
-                        } else void act("finish");
-                      }}
-                    >
-                      End conversation
-                    </button>
-                  </div>
-                )}
-                {natural && !muted && draft && <p aria-live="polite">Heard · {draft}</p>}
-                <label hidden={natural && !muted}>
-                  Your reply
-                  <textarea
-                    ref={input}
-                    rows={2}
-                    readOnly={voice.busy || pending}
-                    placeholder="Speak or type, then review and send"
-                    value={draft}
-                    onChange={(e) => {
-                      if (natural && !muted) mute();
-                      setDraft(e.target.value);
-                    }}
-                  />
-                </label>
-                {draft.length > 800 && <p>Shorten your reply to 800 characters.</p>}
-                {(!natural || muted) && (
-                  <div className="ben-actions">
-                    {voice.busy ? (
-                      <>
-                        <button
-                          disabled={voice.phase !== "live"}
-                          className="main-cta"
-                          onClick={voice.finish}
-                        >
-                          Finish speaking
+                    {media.connected &&
+                      (["Original", "Medium", "Close"] as const).map((name) => (
+                        <button key={name} className="ben-quiet" onClick={() => media.frame(name)}>
+                          {name} camera
                         </button>
-                        <button onClick={voice.cancel}>Cancel</button>
-                      </>
-                    ) : (
-                      <>
-                        {voice.available && (
-                          <button
-                            className={!draft ? "main-cta" : ""}
-                            disabled={pending}
-                            onClick={() => {
-                              media.stop();
-                              voice.start();
-                            }}
-                          >
-                            Use mic
-                          </button>
-                        )}
-                        <button
-                          className={draft || !voice.available ? "main-cta" : ""}
-                          disabled={pending || !draft.trim() || draft.length > 800}
-                          onClick={() => act("turn")}
-                        >
-                          Send reply
-                        </button>
-                      </>
-                    )}
-                    {!natural && (
-                      <button disabled={pending} onClick={() => act("finish")}>
-                        End conversation
-                      </button>
-                    )}
+                      ))}
                   </div>
-                )}
-                {(!natural || muted) && (
-                  <small>
-                    {voice.available
-                      ? "Your browser may send audio to its recognition service. Check what it heard before sending."
-                      : "Microphone recognition unavailable here. Type instead."}
-                  </small>
-                )}
-                <details>
-                  <summary>Need a hint?</summary>What remains uncertain? When can you contact Ben?
-                  <p lang="es-MX">
-                    ¿Qué falta por confirmar? ¿Cuándo le puedes dar una actualización a Ben?
-                  </p>
                 </details>
               </>
             )}
+            {!talking && (
+              <details>
+                <summary>What you and Ben said</summary>
+                <p>Ben · {task.question}</p>
+                {turns.map((t, i) => (
+                  <div key={i}>
+                    <p>You · {t.text}</p>
+                    <p>Ben · {t.reply}</p>
+                  </div>
+                ))}
+              </details>
+            )}
             {phase === "review" && (
               <>
-                <h3>English coaching</h3>
+                <h2>Your coaching</h2>
                 {feedback && !dispute && (
                   <>
                     <Coaching advice={feedback} heard={natural} />
@@ -636,21 +682,20 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
             )}
           </>
         )}
-        <div role="status">
-          {voice.busy
-            ? voice.phase === "live"
-              ? "Listening… " + voice.partial
-              : voice.phase === "starting"
-                ? "Starting microphone…"
-                : "Finishing…"
-            : voice.problem || (talking && natural && !muted ? "" : busy || media.status)}
-        </div>
+        {!talking && busy && <div role="status">{busy}</div>}
+        {talking && quiet() && (
+          <p className="ben-spoken" aria-live="polite">
+            {turns.at(-1)?.reply}
+          </p>
+        )}
         {media.warning && !intro && <small>{media.warning}</small>}
         {error && <p role="alert">{error}</p>}
-        <footer>
-          <Link to="/sample">Original exercise →</Link>
-          <span>Private · 5 minutes · Up to 6 replies</span>
-        </footer>
+        {!talking && (
+          <footer>
+            <Link to="/sample">Original exercise →</Link>
+            <span>Private practice · Unscored</span>
+          </footer>
+        )}
       </div>
     </section>
   );
