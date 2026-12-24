@@ -6,7 +6,8 @@ import { rubric, redact } from "./assessment.mjs";
 import { LESSON_1 } from "../src/features/lesson/lesson1.ts";
 
 import { salesColleague } from "./character.ts";
-import { launchBrief } from "./launch.ts";
+import { launchBrief, nextLine } from "./launch.ts";
+import { gradeResponse } from "../src/features/lesson/grade.ts";
 import { coach } from "./coach.mjs";
 import { streamVoice } from "./realtime.mjs";
 import { journal, speak, avatarToken, videoAvailable, recordMetrics } from "./media.mjs";
@@ -15,6 +16,41 @@ const scene = rubric("l1-can-we-launch");
 const limit = 6;
 const person = salesColleague(LESSON_1.cast.ben);
 const instructions = launchBrief(person, scene);
+const call = LESSON_1.exercises.find((e) => e.id === "l1-can-we-launch");
+export function known(words) {
+  const goals = gradeResponse(words, call.goals, call.avoid, 1).goals;
+  const met = (id) => !!goals.find((g) => g.id === id)?.quote;
+  // Looser than the lesson's grading on purpose: this only steers Ben's next question.
+  const time =
+    "(?:monday|tuesday|wednesday|thursday|friday|today|tonight|tomorrow|noon|morning|afternoon|evening|soon as|when i (?:have|get|know)|after (?:the )?test\\w*)";
+  const contact =
+    "(?:call|message|text|e-?mail|write|send|update|tell|inform|let you know|get back|follow up|contact|confirm|hear from me)";
+  const mine = "(?:i|i'll|i’ll|we|we'll|we’ll|you'll|you’ll|you will|let me)";
+  const contactTime =
+    words
+      .split(/[.!?]+/)
+      .some(
+        (part) =>
+          new RegExp(`\\b${mine}\\b.*\\b${contact}\\b.*\\b${time}`, "i").test(part) ||
+          new RegExp(`\\b${time}\\b.*\\b${mine}\\b.*\\b${contact}\\b`, "i").test(part),
+      ) &&
+    !/\b(?:can|could|do|should|will) (?:i|we) (?:call|message|tell|update)[^.]*\?/i.test(words);
+  const uncertain =
+    met("uncertain") ||
+    /\b(?:tentative|goal|target|maybe|might|possibl[ey]|still testing|depends?|(?:not|n't|n’t) (?:\w+ ){0,2}(?:sure|certain|confirmed|guaranteed?|promise|ready|know))\b/i.test(
+      words,
+    );
+  return {
+    uncertain,
+    when: met("when") || contactTime,
+    sure:
+      !uncertain &&
+      /\b(?:yes|sure|absolutely|definitely|guaranteed?|confirmed|certain|fine|ready|no problem|of course|go ahead)\b/i.test(
+        words,
+      ) &&
+      !/\b(?:not|no)\b|n['’]t\b/i.test(words),
+  };
+}
 const samples = [
   ["It should be fine.", "What’s still up in the air for Monday?"],
   [
@@ -58,7 +94,10 @@ export function provider(env, client) {
       {
         model,
         store: false,
-        instructions,
+        instructions:
+          instructions +
+          nextLine(input, known) +
+          "\nSet done true only when you thank them, repeat the plan and stop. Otherwise set done false.",
         input,
         max_output_tokens: 160,
         reasoning: { effort: "none" },
@@ -248,11 +287,8 @@ export function createPilot(env, deps = {}) {
       let result;
       try {
         if (live && emit && s.voice) {
-          const brief = instructions
-            .replace("and close with done true", "and close naturally")
-            .replace("and set done false", "");
           const response = await s.voice.respond(
-            brief,
+            instructions + nextLine(input, known),
             input,
             (packet) => {
               packets.push(packet);

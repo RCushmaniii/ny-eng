@@ -434,3 +434,19 @@
 .sim .ben-dialog .ben-actions {
   justify-content: start;
 }
+
+.ben-goals {
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #133640;
+  font-size: 1.1rem;
+}
+.ben-goals .ben-steps {
+  margin-top: 8px;
+}
+.ben-dialog .ben-goal {
+  color: white;
+}
+.ben-dialog .main-cta {
+  align-self: start;
+}

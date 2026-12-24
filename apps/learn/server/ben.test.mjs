@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createPilot, ledger, provider } from "./ben.mjs";
+import { createPilot, ledger, provider, known } from "./ben.mjs";
+import { nextLine } from "./launch.ts";
 
 const env = {
   EE_BEN_MODE: "live",
@@ -360,4 +361,28 @@ test("voice selection is server-owned and unsupported values fail closed", () =>
   assert.equal(casting().ben.voice, "cedar");
   assert.equal(casting({ EE_BEN_VOICE: "ash" }).ben.voice, "ash");
   assert.throws(() => casting({ EE_BEN_VOICE: "https://invalid.example" }));
+});
+
+test("Ben is told what he already knows, so he never asks for it twice", () => {
+  for (const line of [
+    "Monday is not sure. I will message you Thursday.",
+    "It depends on the tests, I'll call you Thursday afternoon.",
+    "Monday is tentative. On Thursday I will send you an email.",
+  ]) {
+    const { uncertain, when, sure } = known(line);
+    assert.deepEqual({ uncertain, when, sure }, { uncertain: true, when: true, sure: false }, line);
+  }
+  assert.equal(known("The results arrive on Thursday.").when, false);
+  assert.equal(known("Monday is fine.").sure, true);
+  assert.equal(known("I can't confirm Monday.").sure, false);
+  const opening = {
+    role: "assistant",
+    content: "So can I tell the customer we’re launching on Monday?",
+  };
+  const both = { role: "user", content: "Monday is not sure. I will message you Thursday." };
+  const asked = { role: "assistant", content: "Okay. What should I tell the customer for now?" };
+  const answer = { role: "user", content: "Tell them Monday is our goal." };
+  assert.match(nextLine([opening, both], known), /Ask only what you should tell the customer/);
+  assert.match(nextLine([opening, both, asked, answer], known), /last line/);
+  assert.equal(nextLine([opening, { role: "user", content: "Hello Ben." }], known), "");
 });

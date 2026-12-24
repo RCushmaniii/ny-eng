@@ -71,6 +71,8 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     [dispute, setDispute] = useState(false);
   const [phase, setPhase] = useState<"intro" | "talk" | "review">("intro");
   const [blocked, setBlocked] = useState(false);
+  // The improved wording from the last call, kept in view so the learner can use it on Ben.
+  const [stronger, setStronger] = useState("");
   const channel = useRef<BroadcastChannel | null>(null);
   const session = useRef(""),
     lock = useRef(false),
@@ -353,6 +355,11 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     heard.current = 0;
     setPhase("intro");
   }
+  function callAgain() {
+    setStronger(feedback?.upgrade ?? feedback?.corrected ?? "");
+    retry();
+    void act("start", undefined, natural);
+  }
   const talking = phase === "talk",
     intro = phase === "intro";
   autoTurn.current = (line, end) => {
@@ -444,16 +451,15 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
             <small>
               {location.hash === "#cycle" ? "Step 3 of 3 · " : ""}Practice call · About 2 minutes
             </small>
-            <h2>Ben is about to ask you a question</h2>
-            <p>{task.situation}</p>
-            <ol className="ben-steps">
-              <li>Listen to Ben’s question.</li>
-              <li>
-                Answer in your own words. Tell him <b>what is not certain yet</b> and{" "}
-                <b>when he will hear from you</b>.
-              </li>
-              <li>After the call, see how to say it with more influence.</li>
-            </ol>
+            <h2>Ben wants to promise a Monday launch</h2>
+            <p>You run the tests. They end Thursday, so Monday isn’t certain yet.</p>
+            <div className="ben-goals">
+              <strong>Tell Ben two things:</strong>
+              <ol className="ben-steps">
+                <li>Is Monday certain?</li>
+                <li>When will he hear from you?</li>
+              </ol>
+            </div>
             {videoAvailable && voice.available && (
               <label>
                 <input
@@ -488,6 +494,13 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
               made-up details.
             </small>
             <details>
+              <summary lang="es-MX">En español</summary>
+              <p lang="es-MX">
+                Ben quiere prometerle al cliente que lanzan el lunes. Tú llevas las pruebas y
+                terminan el jueves. Dile si el lunes es seguro y cuándo le vas a avisar.
+              </p>
+            </details>
+            <details>
               <summary>Privacy details</summary>
               <small>
                 OpenAI may keep safety logs for up to 30 days. Your browser may send your speech to
@@ -520,6 +533,17 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                   </i>
                   {cue}
                 </div>
+                <p className="ben-goal">
+                  {stronger ? (
+                    <>
+                      <b>Your stronger line:</b> “{stronger}”
+                    </>
+                  ) : (
+                    <>
+                      <b>Tell Ben:</b> Is Monday certain? When will he hear from you?
+                    </>
+                  )}
+                </p>
                 <div className="ben-line">
                   <small>Ben</small>
                   <h2>{latest}</h2>
@@ -609,7 +633,6 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                 {draft.length > 800 && <p>Shorten your reply to 800 characters.</p>}
                 <details>
                   <summary>Help</summary>
-                  <p>Is Monday certain? When will you contact Ben?</p>
                   <p lang="es-MX">
                     ¿Qué falta por confirmar? ¿Cuándo le puedes dar una actualización a Ben?
                   </p>
@@ -648,25 +671,31 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
             )}
             {phase === "review" && (
               <>
-                <h2>Your coaching</h2>
+                <h2>{busy ? "Ben has your answer" : "Your coaching"}</h2>
                 {feedback && !dispute && (
                   <>
                     <Coaching advice={feedback} heard={natural} />
                     <button
-                      className="main-cta"
+                      className="ben-quiet"
                       onClick={() => {
                         media.stop();
                         setDraft("");
                         setPractice(!practice);
                       }}
                     >
-                      {practice ? "Close practice" : "Practice this reply"}
+                      {practice ? "Close practice" : "Practice it in writing"}
                     </button>
                     {practice && <Practice previous={feedback.evidence} />}
                   </>
                 )}
+                {!busy && (
+                  <button disabled={pending} className="main-cta" onClick={callAgain}>
+                    Call Ben again
+                  </button>
+                )}
                 {feedback && (
                   <button
+                    className="ben-quiet"
                     onClick={() => {
                       voice.cancel();
                       setDispute(!dispute);
@@ -675,9 +704,6 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                     {dispute ? "Restore feedback" : "Set aside inaccurate feedback"}
                   </button>
                 )}
-                <button disabled={pending} className="main-cta" onClick={retry}>
-                  Try again
-                </button>
               </>
             )}
           </>

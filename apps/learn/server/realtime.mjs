@@ -109,7 +109,7 @@ export function streamVoice(env, lifetime, voice) {
                 audio: { output: { voice, format: { type: "audio/pcm", rate: 24000 } } },
                 instructions:
                   brief +
-                  " The input is chronological dialogue. The assistant is you. The user is your coworker. Answer only the latest coworker message in spoken English, no labels or metadata, never mention completion flags. Say one or two short everyday sentences, 20 words in total at most, the way a friendly colleague talks in a hallway. React to what they said first. Ask at most one simple question. Never use corporate jargon such as gate, criteria, commit, viable, stakeholders or align. Never guess a time zone, change a channel, or assume results are available in the morning.",
+                  " The input is chronological dialogue. The assistant is you. The user is your coworker. Answer only the latest coworker message in spoken English, with no labels or metadata.",
                 input: [
                   {
                     type: "message",

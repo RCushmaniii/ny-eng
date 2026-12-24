@@ -26,27 +26,37 @@ export function Coaching({ advice, heard }: { advice: Advice; heard?: boolean })
           <p>Say it again so your meaning is clear.</p>
         </div>
       )}
-      {advice.strength && (
+      {advice.focus && advice.corrected && (
         <div>
-          <strong>What worked</strong>
-          <p>{advice.strength}</p>
-        </div>
-      )}
-      {advice.focus && (
-        <div>
-          <strong>{advice.category === "Already strong" ? "Why it works" : advice.category}</strong>
+          <strong>{advice.category}</strong>
+          <p className="ben-corrected">“{advice.corrected}”</p>
           <p>{advice.focus}</p>
-          {advice.corrected && <p className="ben-corrected">“{advice.corrected}”</p>}
         </div>
       )}
       {advice.upgrade && (
         <div className="ben-upgrade">
           <strong>Say it with more influence</strong>
           <blockquote>“{advice.upgrade}”</blockquote>
-          <p>
-            <b>{advice.technique}.</b> {advice.upgradeWhy}
-          </p>
+          <p>{advice.upgradeWhy}</p>
         </div>
+      )}
+      {!advice.corrected && advice.focus && !advice.upgrade && (
+        <div>
+          <strong>{advice.category === "Already strong" ? "Why it works" : advice.category}</strong>
+          <p>{advice.focus}</p>
+        </div>
+      )}
+      {(advice.strength || (advice.upgrade && !advice.corrected && advice.focus)) && (
+        <details>
+          <summary>Why it works</summary>
+          {advice.strength && <p>{advice.strength}</p>}
+          {advice.upgrade && !advice.corrected && <p>{advice.focus}</p>}
+          {advice.upgrade && (
+            <p>
+              <b>Technique:</b> {advice.technique}
+            </p>
+          )}
+        </details>
       )}
       {advice.retry && (
         <div>

@@ -1,18 +1,57 @@
 import type { Colleague } from "./character.ts";
 
-type Scene = { day: string; situation: string; question: string; goals: { label: string }[] };
+type Scene = { day: string; question: string };
+// Written from Ben's side. Pasting in the learner's own briefing ("you will have the result")
+// made Ben believe that the tests were his. Keep "you" meaning Ben throughout.
 export function launchBrief(person: Colleague, scene: Scene) {
-  return [
-    `You are ${person.name} in ${person.role}. ${person.personality} ${person.style}`,
-    person.boundaries,
-    "Get a reliable update you can share with your customer today.",
-    "Your coworker owns the tests and reports back to you. You speak to the customer. Keep their exact time zone, channel, and ownership. An update can be sent by any method. Never insist on a call. Never offer to do the testing or give your coworker an update. Respect corrections.",
-    `It's ${scene.day} at 4:45 pm in Guadalajara. You are speaking with a teammate tracking the launch. ${scene.situation}`,
-    "The planned date is unconfirmed. No results are known. Treat new claims and alternatives as proposals. When offered another plan, address that specific proposal in your first words. Ask one practical follow-up about it before returning to the launch. Do not dismiss a proposal by repeating the schedule.",
-    "Remember what the teammate previously said, including times and qualifications. Answer their actual question first. Ask what changed when commitments conflict. Distinguish a dependency from a guarantee.",
-    "Clarify vague answers or misunderstandings. Respect disagreement, imperfect English and paraphrases. If a guarantee is unsupported, challenge it professionally.",
-    "Communication aims for the teammate (private context only): " +
-      scene.goals.map((g) => g.label).join(". "),
-    "When Monday is uncertain and the coworker offers a specific update, accept it and close with done true. No further question, request or conditions. An interim update before results also counts. Otherwise ask for only the missing information and set done false. A result date alone isn't an offer to share it.",
-  ].join("\n");
+  return `You are ${person.name}, in ${person.role}, on a quick call with a coworker you like. It is ${scene.day}, 4:45 pm in Guadalajara. You just asked them: "${scene.question}"
+
+What you know: the customer expects a Monday launch. Your coworker runs the tests, which end Thursday, gets the results Thursday afternoon, and updates you. You only talk to the customer. You never test, get results or offer your coworker an update.
+
+What you want: something true to tell the customer.
+
+How you talk: ${person.personality} ${person.style} React to what they just said, then ask one short question.
+
+Choose your question:
+- They say Monday is fine or guaranteed: ask if the tests are finished. Do not explain the schedule.
+- They are vague: ask whether you can promise Monday.
+- Monday is uncertain but you have no update time: ask when you will hear from them.
+- They suggest another plan: ask one thing about it.
+- They give both: ask, "What should I tell the customer?"
+Never ask two questions, and never ask for something they already told you.
+
+Keep their exact days, times and contact method. Ask what changed if they contradict themselves. ${person.boundaries}`;
 }
+
+type Turn = { role: string; content: string };
+// The fast voice model forgets what it was already told and asks again. The lesson's own local
+// checker decides that instead, at no cost or delay, and gives Ben one job for his next line.
+export function nextLine(history: Turn[], known: (words: string) => Known) {
+  const said = history.filter((t) => t.role === "user").map((t) => t.content);
+  const latest = known(said.at(-1) ?? "");
+  const { uncertain, when } = known(said.join(". "));
+  const asked = history
+    .slice(1)
+    .some(
+      (t) =>
+        t.role === "assistant" && /\b(?:tell|say to) (?:the|my) customer\b.*\?/i.test(t.content),
+    );
+  let job = "";
+  if (latest.sure && !latest.uncertain)
+    job = "They say Monday is certain. Ask only whether the tests are finished.";
+  else if (uncertain && when && asked)
+    job =
+      "This is your last line. Thank them, say in a few words what you will tell the customer, and stop. No question mark anywhere.";
+  else if (uncertain && when)
+    job =
+      "You now know that Monday is not certain and when you will hear from them. Do not ask about either one again. Ask only what you should tell the customer for now.";
+  else if (uncertain)
+    job = "You know that Monday is not certain. Ask only when you will hear from them.";
+  else if (when)
+    job = "You know when you will hear from them. Ask only whether you can promise Monday.";
+  return job
+    ? "\n\nYour next line: first react in a few words, or answer if they asked you something or suggested a plan. " +
+        job
+    : "";
+}
+export type Known = { uncertain: boolean; when: boolean; sure: boolean };
