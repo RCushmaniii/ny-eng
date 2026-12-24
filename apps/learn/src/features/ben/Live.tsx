@@ -66,7 +66,8 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
   const mic = useRef<null | (() => void)>(null),
     source = useRef<{ stream: MediaStream; ctx: AudioContext; meter: AnalyserNode } | null>(null),
     micLevel = useRef(0),
-    room = useRef<HTMLElement>(null),
+    bars = useRef<HTMLSpanElement>(null),
+    ring = useRef<HTMLSpanElement>(null),
     waiting = useRef(false),
     micEpoch = useRef(0),
     refText = useRef(task.question),
@@ -452,7 +453,10 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     const draw = () => {
       const now = Math.max(media.level(), playing.current ? 0 : micLevel.current);
       shown += (now - shown) * (now > shown ? 0.5 : 0.15);
-      room.current?.style.setProperty("--level", shown.toFixed(3));
+      // Only the bars and the ring react. Set on the whole call, this restyled every element in it
+      // on every frame.
+      for (const part of [bars.current, ring.current])
+        part?.style.setProperty("--level", shown.toFixed(2));
       frame = requestAnimationFrame(draw);
     };
     draw();
@@ -485,8 +489,9 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
           <p>{copy.promise}</p>
         </header>
       )}
-      <section ref={room} className={media.connected ? "ben-room ben-call" : "ben-room"}>
+      <section className={media.connected ? "ben-room ben-call" : "ben-room"}>
         <aside data-turn={talking ? turn : undefined}>
+          <span ref={ring} className="ben-ring" aria-hidden="true" />
           {!media.connected && portrait && (
             <img className="ben-approved" src={portrait} alt="Ben Carter" />
           )}
@@ -628,7 +633,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                     />
                     <span>{cue}</span>
                     {turn !== "wait" && !typing && !(turn === "ben" && media.connected) && (
-                      <span className="ben-level" aria-hidden="true">
+                      <span ref={bars} className="ben-level" aria-hidden="true">
                         <span />
                         <span />
                         <span />
@@ -768,7 +773,16 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
               )}
               {phase === "review" && (
                 <>
-                  <h2>{busy ? "Ben has your answer" : "Your coaching"}</h2>
+                  <h2>
+                    {busy
+                      ? "Ben has your answer"
+                      : turns.length
+                        ? "Your coaching"
+                        : "The call ended"}
+                  </h2>
+                  {!turns.length && (
+                    <p>Answer Ben at least once to get coaching on your English.</p>
+                  )}
                   {feedback && !dispute && (
                     <>
                       <Coaching advice={feedback} heard={natural} />

@@ -28,6 +28,10 @@ export default defineConfig(({ mode }) => {
                 find: /^\.\/(dana|marco|priya|ben)\.webp$/,
                 replacement: studio + "portraits/$1.webp",
               },
+              {
+                find: /^\.\/(?:phone|thumb)\/(dana|marco|priya|ben)\.webp$/,
+                replacement: studio + "portraits/$1.webp",
+              },
               { find: "./features/studio/studio.css", replacement: studio + "character-pilot.css" },
             ]
           : [],

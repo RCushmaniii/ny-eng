@@ -7,12 +7,6 @@ import { gradeReply, checkWord } from "../lesson/evaluate";
 import { Build, Fill, ListenType } from "../lesson/exercises";
 import { LESSON_1 } from "../lesson/lesson1";
 import { task } from "./practice";
-import ben from "./ben.webp";
-import dana from "./dana.webp";
-import priya from "./priya.webp";
-import marco from "./marco.webp";
-import office from "./office.webp";
-export const photos: Record<string, string> = { ben, dana, priya, marco, office };
 const scenes = [
   ["8:15 AM", "Voice studio", "office"],
   ["8:40 AM", "Voicemail", "dana"],

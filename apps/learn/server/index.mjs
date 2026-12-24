@@ -2,6 +2,8 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { extname, resolve, sep } from "node:path";
+import { promisify } from "node:util";
+import { brotliCompress, constants, gzip } from "node:zlib";
 import { createService, identity } from "./assessment.mjs";
 
 const pilotMode = process.argv.includes("--ben-demo")
@@ -30,6 +32,24 @@ const types = {
   ".mp4": "video/mp4",
   ".svg": "image/svg+xml",
 };
+// Text files travel compressed. Built files never change under one name, so each is packed once.
+const packers = {
+  br: (data) =>
+    promisify(brotliCompress)(data, { params: { [constants.BROTLI_PARAM_QUALITY]: 9 } }),
+  gzip: (data) => promisify(gzip)(data),
+};
+const packed = new Map();
+function pack(path, data, accepted = "") {
+  const encoding = ["br", "gzip"].find((name) => new RegExp("\\b" + name + "\\b").test(accepted));
+  if (!encoding) return null;
+  const key = encoding + path;
+  let body = packed.get(key);
+  if (!body) {
+    body = packers[encoding](data);
+    if (path.startsWith("/assets/")) packed.set(key, body);
+  }
+  return body.then((bytes) => ({ encoding, bytes }));
+}
 const limits = new Map();
 createServer(async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -59,20 +79,27 @@ createServer(async (req, res) => {
       if (++bucket.n > (actor.signed ? 60 : 30) || limits.size > 5000) return json({}, 429);
       limits.set(actor.key, bucket);
       if (drill && path === "/api/ben/speech") {
-        if (req.method !== "POST" || req.headers.origin !== origin ||
-            !req.headers.cookie?.split("; ").includes("ben_local=" + localLive.EE_BEN_ACCESS) ||
-            req.headers["content-type"] !== "application/octet-stream" ||
-            req.headers["x-assess-clip"] !== "yes") return json({},403);
+        if (
+          req.method !== "POST" ||
+          req.headers.origin !== origin ||
+          !req.headers.cookie?.split("; ").includes("ben_local=" + localLive.EE_BEN_ACCESS) ||
+          req.headers["content-type"] !== "application/octet-stream" ||
+          req.headers["x-assess-clip"] !== "yes"
+        )
+          return json({}, 403);
         const chunks = [];
         let bytes = 0;
         for await (const chunk of req) {
-          if ((bytes += chunk.length) > 480000) return json({},413);
+          if ((bytes += chunk.length) > 480000) return json({}, 413);
           chunks.push(chunk);
         }
         const cancel = new AbortController();
         res.once("close", () => cancel.abort());
-        try { return json(await drill(Buffer.concat(chunks), cancel.signal)); }
-        catch (e) { return json({}, [400,429].includes(e.status) ? e.status : 502); }
+        try {
+          return json(await drill(Buffer.concat(chunks), cancel.signal));
+        } catch (e) {
+          return json({}, [400, 429].includes(e.status) ? e.status : 502);
+        }
       }
       if (req.method === "GET" && path === "/api/mode")
         return json({
@@ -97,7 +124,8 @@ createServer(async (req, res) => {
           if (localLive) {
             if (!req.headers.cookie?.split("; ").includes("ben_local=" + localLive.EE_BEN_ACCESS))
               return json({}, 403);
-            if (["start","practice"].includes(payload.action)) payload.access = localLive.EE_BEN_ACCESS;
+            if (["start", "practice"].includes(payload.action))
+              payload.access = localLive.EE_BEN_ACCESS;
           }
           if (localLive && payload.action === "turn" && payload.stream === true) {
             res.writeHead(200, { "Content-Type": "application/x-ndjson" });
@@ -144,6 +172,15 @@ createServer(async (req, res) => {
     res.setHeader("Content-Type", mime);
     if (path.startsWith("/assets/"))
       res.setHeader("Cache-Control", "public,max-age=31536000,immutable");
+    if (path.startsWith("/fonts/")) res.setHeader("Cache-Control", "public,max-age=2592000");
+    if (/^(?:text\/|image\/svg)/.test(mime)) {
+      res.setHeader("Vary", "Accept-Encoding");
+      const small = await pack(path, data, req.headers["accept-encoding"]);
+      if (small) {
+        res.setHeader("Content-Encoding", small.encoding);
+        return res.end(small.bytes);
+      }
+    }
     res.end(data);
   } catch {
     json({ mode: "local" }, 400);

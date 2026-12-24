@@ -4,7 +4,7 @@ import { LESSON_1 as lesson } from "../lesson/lesson1";
 import { readDraft } from "../lesson/session";
 import { dayStreak, load, localDay, reviewQueue, summarize } from "../progress/store";
 import { Icon, Player } from "../studio/Sound";
-import { photos } from "../studio/Studio";
+import { scene } from "../studio/photos";
 import { drills, preference, remember } from "./drills";
 
 export function Training({
@@ -86,7 +86,7 @@ export function Training({
     );
   if (section === "simulate")
     return (
-      <section className="cinema intro" style={{ backgroundImage: "url(" + photos.dana + ")" }}>
+      <section className="cinema intro" style={scene("dana")}>
         <div className="story">
           <div className="kicker">Simulate · Operations & sales</div>
           <h1 tabIndex={-1}>Two questions. One deadline.</h1>

@@ -1,14 +1,14 @@
 import { LESSON_1 } from "../lesson/lesson1";
 import { Link } from "../../router";
 import { Icon, Player } from "../studio/Sound";
-import { photos } from "../studio/Studio";
+import { scene, thumbs } from "../studio/photos";
 import { task } from "../studio/practice";
 import { readDraft } from "../lesson/session";
 export function Landing() {
   const pending = Object.keys(readDraft()).length;
   return (
     <>
-      <section className="cinema landing" style={{ backgroundImage: "url(" + photos.ben + ")" }}>
+      <section className="cinema landing" style={scene("ben")}>
         <div className="story">
           <div className="kicker">Business English · B2–C1</div>
           <h1 tabIndex={-1}>
@@ -55,7 +55,7 @@ export function Landing() {
             ["ben", "4:45 PM", "Push back diplomatically"],
           ].map(([key, time, text]) => (
             <div key={time}>
-              <img alt="" src={photos[key!]} />
+              <img alt="" width="65" height="65" loading="lazy" src={thumbs[key!]} />
               <div>
                 <small>{time}</small>
                 <b>{text}</b>
@@ -72,7 +72,7 @@ export function Landing() {
 }
 export function Membership() {
   return (
-    <div className="cinema intro" style={{ backgroundImage: "url(" + photos.office + ")" }}>
+    <div className="cinema intro" style={scene("office")}>
       <section className="story">
         <div className="kicker">Membership · Private pilot</div>
         <h1 tabIndex={-1}>Make practice a habit.</h1>

@@ -365,15 +365,15 @@
   gap: 8px;
   line-height: 1.5;
 }
-.ben-room aside::after {
-  content: "";
+.ben-ring {
+  z-index: 1;
   position: absolute;
   inset: 0;
   pointer-events: none;
   box-shadow: inset 0 0 0 4px var(--mint);
   opacity: 0;
 }
-.ben-room aside[data-turn="ben"]::after {
+.ben-room aside[data-turn="ben"] .ben-ring {
   opacity: calc(0.25 + var(--level, 0) * 0.75);
 }
 .ben-spoken {

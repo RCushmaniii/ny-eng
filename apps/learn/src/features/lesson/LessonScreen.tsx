@@ -5,7 +5,8 @@ import { reward } from "../home/drills";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "../../router";
 import { Icon, Player, stopAudio } from "../studio/Sound";
-import { ExerciseView, environment, photos } from "../studio/Studio";
+import { ExerciseView, environment } from "../studio/Studio";
+import { phone, scene } from "../studio/photos";
 import { task } from "../studio/practice";
 import { LESSON_1 as lesson } from "./lesson1";
 import { load, localDay, recordSession, reviewQueue, save, summarize } from "../progress/store";
@@ -41,7 +42,7 @@ function Intro({ start, draft }: { start: (resume: boolean) => void; draft: numb
   }, [confirming]);
   if (brief)
     return (
-      <section className="cinema intro" style={{ backgroundImage: "url(" + photos.office + ")" }}>
+      <section className="cinema intro" style={scene("office")}>
         <div className="story">
           <div className="kicker">Wednesday · Guadalajara · 8:15 AM</div>
           <h1 tabIndex={-1}>The delayed launch</h1>
@@ -80,7 +81,7 @@ function Intro({ start, draft }: { start: (resume: boolean) => void; draft: numb
       <div className="team-grid">
         {cast.map(([id, member]) => (
           <figure key={id}>
-            <img src={photos[id]} alt="" />
+            <img src={phone[id]} alt="" />
             <figcaption>
               <CastVoice person={id} name={member.name} />
               {member.name}
@@ -825,7 +826,7 @@ function Session({
           track={track}
           exercise={e}
           name={lesson.cast[e.speaker]!.name}
-          portrait={photos[e.speaker]!}
+          portrait={phone[e.speaker]!}
           result={result}
           submit={submit}
           next={next}
@@ -850,7 +851,7 @@ function Session({
     <div
       ref={screen}
       className={"cinema session " + e.kind + " " + person + (result ? " scored" : "")}
-      style={{ backgroundImage: "url(" + photos[person] + ")" }}
+      style={scene(person)}
     >
       {track}
       <div className="story" key={e.id}>
