@@ -43,6 +43,22 @@ const cases = [
     "fix: explain to you, discuss",
     "Let me explain you the situation. We need to discuss about the price with the customer.",
   ],
+  [
+    "whole call: good English, never told Ben when",
+    "I'm not sure about Monday, because the tests are still running.",
+    "Okay. When will I hear from you?",
+    "It depends on the results.",
+    "Got it. What should I tell the customer?",
+    "Tell them that we are working hard and Monday is our goal.",
+  ],
+  [
+    "whole call: errors in the English, good engagement",
+    "Hi Ben, I understand that you need an answer. We have still two test and I don't can confirm Monday.",
+    "Okay, thanks. When will I hear from you?",
+    "I call you on Thursday afternoon when I will have the results.",
+    "What should I tell the customer for now?",
+    "You can to say them that Monday is the plan but is not confirmed.",
+  ],
 ];
 const env = settings(),
   reserve = ledger(journal, env.EE_BEN_USD);
@@ -72,7 +88,7 @@ for (const [i, [aim, ...lines]] of cases.entries()) {
   }
   report += `\n## ${i + 1}. ${aim} (${Date.now() - start} ms)\nLearner: ${lines.join(" / ")}\n`;
   report += JSON.stringify(r, null, 1) + "\n";
-  if (raw && !r.upgrade)
+  if (raw && !(r.upgrade && r.english))
     report += "raw: " + JSON.stringify({ ...raw.out, verdict: raw.verdict }) + "\n";
   if (r.error === 429) break;
 }

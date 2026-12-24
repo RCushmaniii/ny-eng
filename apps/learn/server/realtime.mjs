@@ -1,4 +1,4 @@
-import { speechModel } from "./casting.mjs";
+import { speechModel, voiceStyle } from "./casting.mjs";
 import { reserveMedia } from "./media.mjs";
 export function streamVoice(env, lifetime, voice) {
   let socket,
@@ -109,6 +109,8 @@ export function streamVoice(env, lifetime, voice) {
                 audio: { output: { voice, format: { type: "audio/pcm", rate: 24000 } } },
                 instructions:
                   brief +
+                  "\n\n" +
+                  voiceStyle +
                   " The input is chronological dialogue. The assistant is you. The user is your coworker. Answer only the latest coworker message in spoken English, with no labels or metadata.",
                 input: [
                   {

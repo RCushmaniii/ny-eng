@@ -27,6 +27,8 @@ const types = {
   ".webp": "image/webp",
   ".wav": "audio/wav",
   ".mp3": "audio/mpeg",
+  ".mp4": "video/mp4",
+  ".svg": "image/svg+xml",
 };
 const limits = new Map();
 createServer(async (req, res) => {

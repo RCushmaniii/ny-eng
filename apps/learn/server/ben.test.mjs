@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createPilot, ledger, provider, known } from "./ben.mjs";
-import { nextLine } from "./launch.ts";
+import { nextLine, wrapsUp } from "./launch.ts";
 
 const env = {
   EE_BEN_MODE: "live",
@@ -223,6 +223,8 @@ import { coach, keepsFacts } from "./coach.mjs";
 import { coachModel, textRates } from "./casting.mjs";
 const advice = {
   evidence: "Our tests is running.",
+  english: "Your sentence is short and clear. Match the verb to the plural.",
+  engagement: "You answered Ben’s question.",
   category: "Grammar",
   strength: "You kept it short.",
   focus: "Match the verb to the plural.",
@@ -233,6 +235,8 @@ const advice = {
   retry: "Say it again.",
 };
 const sound = {
+  englishSafe: true,
+  engagementSafe: true,
   strengthSafe: true,
   correctionSafe: true,
   upgradeSafe: true,
@@ -245,9 +249,13 @@ test("each part of the coaching survives or falls on its own review", () => {
   assert.equal(noUpgrade.upgrade, undefined);
   assert.ok(noUpgrade.retry);
   assert.equal(verifiedFeedback(advice, { ...sound, strengthSafe: false }).strength, undefined);
+  assert.equal(verifiedFeedback(advice, { ...sound, englishSafe: false }).english, undefined);
+  assert.equal(verifiedFeedback(advice, { ...sound, engagementSafe: false }).engagement, undefined);
   // A polished version never hides an error the review could not confirm.
   assert.deepEqual(verifiedFeedback(advice, { ...sound, correctionSafe: false }), {
     evidence: advice.evidence,
+    english: advice.english,
+    engagement: advice.engagement,
     strength: advice.strength,
   });
   assert.deepEqual(verifiedFeedback(advice, { ...sound, ignoresCorrection: true }), {
@@ -268,6 +276,10 @@ test("a persuasive version may reorder but never adds facts or certainty", () =>
     "Monday is guaranteed. I'll email you Thursday afternoon.",
   ])
     assert(!keepsFacts(line, changed), changed);
+  // A fact from another of their replies may be used. A new one may not.
+  const reply = "It depends on the results.";
+  assert(keepsFacts(reply, "Monday depends on the results.", "I'm not sure about Monday."));
+  assert(!keepsFacts(reply, "Friday depends on the results.", "I'm not sure about Monday."));
   // Fixing a verb is not a change of number.
   assert(preserves("I need that everybody stays late", "I need everybody to stay late"));
 });
@@ -311,7 +323,7 @@ test("coaching asks what the learner meant and reserves the full price of the mo
   assert.deepEqual(await run({ clarification: "", focus: "Your accent is strong." }), {
     withheld: true,
   });
-  assert.equal(holds[0], 4000 * textRates[coachModel].input + 1400 * textRates[coachModel].output);
+  assert.equal(holds[0], 4000 * textRates[coachModel].input + 1700 * textRates[coachModel].output);
 });
 
 import { replayHints, speechService } from "./drill.mjs";
@@ -358,7 +370,7 @@ test("practice needs consent and the local access secret before any spend", asyn
   await assert.rejects(api(actor, { ...start, action: "practice", text: "  " }), { status: 400 });
 });
 test("voice selection is server-owned and unsupported values fail closed", () => {
-  assert.equal(casting().ben.voice, "cedar");
+  assert.equal(casting().ben.voice, "ash");
   assert.equal(casting({ EE_BEN_VOICE: "ash" }).ben.voice, "ash");
   assert.throws(() => casting({ EE_BEN_VOICE: "https://invalid.example" }));
 });
@@ -384,5 +396,10 @@ test("Ben is told what he already knows, so he never asks for it twice", () => {
   const answer = { role: "user", content: "Tell them Monday is our goal." };
   assert.match(nextLine([opening, both], known), /Ask only what you should tell the customer/);
   assert.match(nextLine([opening, both, asked, answer], known), /last line/);
+  assert(wrapsUp([opening, both, asked, answer], known));
+  assert(!wrapsUp([opening, both], known));
+  assert(
+    !wrapsUp([opening, both, asked, { role: "user", content: "Yes, Monday is confirmed." }], known),
+  );
   assert.equal(nextLine([opening, { role: "user", content: "Hello Ben." }], known), "");
 });

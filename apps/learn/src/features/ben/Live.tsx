@@ -257,25 +257,31 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
       if (action === "start") {
         performance.mark("ben-session-start");
         setNatural(byVoice);
+        const animated = video && !quiet();
+        const opened = post({
+          action,
+          mode: "live",
+          consent: true,
+          quiet: quiet(),
+          animated,
+          natural: byVoice && !quiet(),
+        });
+        void opened.catch(() => {});
+        // The video starts connecting while the browser asks about the microphone.
+        const face = animated
+          ? media.connect(opened.then(({ id }) => post({ action: "avatar", id })))
+          : Promise.resolve();
         // Ask for the microphone before Ben speaks, never over the top of him.
         if (byVoice && !quiet()) {
           setBusy("Allow the microphone if your browser asks…");
           const allowed = await openMic();
-          if (version !== epoch.current) return;
-          if (!allowed) {
+          if (version === epoch.current && !allowed) {
             setMuted(true);
             setError("The microphone is not available. You can type your replies.");
           }
         }
         setBusy("Calling Ben…");
-        const { id } = await post({
-          action,
-          mode: "live",
-          consent: true,
-          quiet: quiet(),
-          animated: video && !quiet(),
-          natural: byVoice && !quiet(),
-        });
+        const { id } = await opened;
         if (version !== epoch.current) {
           release(id);
           return;
@@ -283,14 +289,11 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         session.current = id;
         setPhase("talk");
         setBusy("");
-        if (video && !quiet()) {
+        if (animated) {
           const opening = post({ action: "audio", id, index: 0 });
           void opening.catch(() => {});
-          // Give the video a moment. If it is late, Ben starts by voice and appears when ready.
-          await Promise.race([
-            media.connect(post({ action: "avatar", id })),
-            new Promise((resolve) => setTimeout(resolve, 2500)),
-          ]);
+          // Let it ring until his face is ready. If that takes too long, he starts by voice.
+          await Promise.race([face, new Promise((resolve) => setTimeout(resolve, 7000))]);
           if (version === epoch.current && !document.hidden) await media.play(opening);
         } else if (version === epoch.current) await read(0);
       } else {
@@ -452,7 +455,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     : media.status
       ? media.status === "Ben is speaking"
         ? ["ben", "Ben is speaking. Listen."]
-        : ["wait", media.status]
+        : ["wait", media.status.includes("Connecting") ? "Calling Ben…" : media.status]
       : typing
         ? ["you", "Your turn. Type your reply."]
         : micState
@@ -583,7 +586,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                     size={24}
                   />
                   <span>{cue}</span>
-                  {turn !== "wait" && !typing && (
+                  {turn !== "wait" && !typing && !(turn === "ben" && media.connected) && (
                     <span className="ben-level" aria-hidden="true">
                       <span />
                       <span />

@@ -80,7 +80,12 @@ export function listen(
     if (!active || !current) return;
     const now = performance.now();
     const end = lastSound && Math.abs(lastSound - changed) < 4000 ? lastSound : changed;
-    const remaining = Math.max(pauseFor(current) - (now - end), 350 - (now - changed));
+    const pause = pauseFor(current);
+    // Background noise can look like speech. Once the words stop arriving, stop waiting.
+    const remaining = Math.min(
+      Math.max(pause - (now - end), 350 - (now - changed)),
+      pause + 700 - (now - changed),
+    );
     if (remaining > 0) {
       timer = window.setTimeout(check, Math.min(remaining, 200));
       return;

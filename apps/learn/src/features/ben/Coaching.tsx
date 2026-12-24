@@ -2,6 +2,8 @@
 export type Advice = {
   evidence: string;
   clarification?: string;
+  english?: string;
+  engagement?: string;
   strength?: string;
   category?: string;
   focus?: string;
@@ -15,8 +17,14 @@ export type Advice = {
 export function Coaching({ advice, heard }: { advice: Advice; heard?: boolean }) {
   return (
     <section className="ben-coaching" aria-label="English coaching">
+      {!advice.clarification && (
+        <div>
+          <h3>Your English</h3>
+          {advice.english && <p>{advice.english}</p>}
+        </div>
+      )}
       <div>
-        <strong>{heard ? "What the mic heard" : "Your words"}</strong>
+        <strong>{heard ? "You said (as the mic heard it)" : "You said"}</strong>
         <blockquote>“{advice.evidence}”</blockquote>
       </div>
       {advice.clarification && (
@@ -28,14 +36,20 @@ export function Coaching({ advice, heard }: { advice: Advice; heard?: boolean })
       )}
       {advice.focus && advice.corrected && (
         <div>
-          <strong>{advice.category}</strong>
-          <p className="ben-corrected">“{advice.corrected}”</p>
+          <strong>Correct sentence</strong>
+          <blockquote>“{advice.corrected}”</blockquote>
           <p>{advice.focus}</p>
+        </div>
+      )}
+      {advice.engagement && (
+        <div>
+          <h3>How you worked with Ben</h3>
+          <p>{advice.engagement}</p>
         </div>
       )}
       {advice.upgrade && (
         <div className="ben-upgrade">
-          <strong>Say it with more influence</strong>
+          <h3>Say it with more influence</h3>
           <blockquote>“{advice.upgrade}”</blockquote>
           <p>{advice.upgradeWhy}</p>
         </div>
@@ -48,7 +62,7 @@ export function Coaching({ advice, heard }: { advice: Advice; heard?: boolean })
       )}
       {(advice.strength || (advice.upgrade && !advice.corrected && advice.focus)) && (
         <details>
-          <summary>Why it works</summary>
+          <summary>{advice.upgrade ? "Why it works" : "What worked"}</summary>
           {advice.strength && <p>{advice.strength}</p>}
           {advice.upgrade && !advice.corrected && <p>{advice.focus}</p>}
           {advice.upgrade && (

@@ -483,3 +483,12 @@
 .sim .ben-dialog details {
   margin: 0;
 }
+
+.sim .ben-coaching h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--mint);
+}
+.ben-coaching > div > p {
+  color: #dcebea;
+}

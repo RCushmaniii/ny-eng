@@ -6,7 +6,7 @@ import { rubric, redact } from "./assessment.mjs";
 import { LESSON_1 } from "../src/features/lesson/lesson1.ts";
 
 import { salesColleague } from "./character.ts";
-import { launchBrief, nextLine } from "./launch.ts";
+import { launchBrief, nextLine, wrapsUp } from "./launch.ts";
 import { gradeResponse } from "../src/features/lesson/grade.ts";
 import { coach } from "./coach.mjs";
 import { streamVoice } from "./realtime.mjs";
@@ -296,12 +296,16 @@ export function createPilot(env, deps = {}) {
             },
             s.abort.signal,
           );
-          const closed = await checkClose(
-            env,
-            [...input, { role: "assistant", content: response.reply }],
-            reserve,
-            s.abort.signal,
-          ).catch(() => false);
+          // His goodbye ends the call. Otherwise ask, and never hold up the conversation on an error.
+          const goodbye = wrapsUp(input, known) && !response.reply.includes("?");
+          const closed =
+            goodbye ||
+            (await checkClose(
+              env,
+              [...input, { role: "assistant", content: response.reply }],
+              reserve,
+              s.abort.signal,
+            ).catch(() => false));
           result = { reply: response.reply, done: closed, first: response.first };
         } else if (live) {
           finish = reserve();
