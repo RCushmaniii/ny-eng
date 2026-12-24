@@ -119,11 +119,14 @@ describe("M19 voice test screen", () => {
 describe("chrome", () => {
   // Robert opened the old recording rig from the navigation and met a simulated transcript.
   // Nothing in the header may lead there again.
-  it("links to home and training, with accessibility and storage details", () => {
+  it("offers every main page in the menu, with settings and storage details", () => {
     const html = renderToStaticMarkup(createElement(SiteHeader));
-    expect(count(html, /<a /g)).toBe(2);
-    expect(html).toContain('href="/dashboard"');
-    expect(html).toContain('href="/dashboard"');
+    for (const path of ["/dashboard", "/learn", "/practice", "/simulate", "/progress", "/lesson"])
+      expect(html).toContain(`href="${path}"`);
+    expect(html).toContain('aria-label="Close menu"');
+    expect(html).toContain("Larger text");
+    // The private call is offered only in its own build.
+    expect(html).not.toContain("/sample?ben");
     expect(html).not.toContain("/lab/m19");
     expect(html).toContain("Progress is saved only in this browser. Clearing site data erases it.");
     // The first build said "nothing is saved". Results are now kept in this browser.

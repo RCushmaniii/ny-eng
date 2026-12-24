@@ -1,0 +1,76 @@
+/*
+ * Phone layout fixes outside the menu. Import last, after menu.css.
+ * Ben rules carry an extra class because ben.css loads later, with the call.
+ */
+
+/* The page behind the app is cream. iOS shows it when a page is pulled past its end. */
+html:has(.sim),
+body:has(.sim) {
+  background: #07191f;
+}
+
+/* Small words need a full-size target. The text itself does not move. */
+.sim .track a {
+  justify-content: center;
+  min-width: 44px;
+  margin-right: -0.6rem;
+  padding-inline: 0.6rem;
+}
+.sim .assist button {
+  justify-content: flex-start;
+  min-width: 44px;
+}
+.sim .teaser a {
+  min-height: 44px;
+}
+.sim .quests label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+/* "Go to Home" touched the sentence above it on the empty review page. */
+.sim .wrap > p + .main-cta {
+  margin-top: 1.25rem;
+}
+
+/* Challenge opening: the start button sat below the first screen, under four portraits. */
+@media (max-width: 580px) and (min-height: 600px) {
+  .sim .team > .row {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 1.5rem var(--edge) max(0.75rem, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, #07191f 1.25rem);
+  }
+  html:has(.team) {
+    scroll-padding-bottom: 130px;
+  }
+}
+
+/* Ben: coaching buttons line up on the left like every other action. */
+.sim .ben-room .ben-dialog > button {
+  align-self: flex-start;
+}
+/* Ben on a short phone: keep "Type instead" and "End call" on the first screen. */
+@media (max-width: 850px) and (max-height: 720px) {
+  .sim .ben-room:has(.ben-talk):not(.ben-call) aside {
+    min-height: 68px;
+    padding-block: 8px;
+  }
+  .sim .ben-room:has(.ben-talk):not(.ben-call) aside img.ben-approved {
+    width: 52px;
+    height: 52px;
+  }
+  .sim .ben-talk .ben-cue {
+    min-height: 48px;
+  }
+  .sim .ben-talk .ben-line {
+    height: 6.6rem;
+  }
+  .sim .ben-talk .ben-line.ben-mine:not(:has(textarea)) {
+    height: 5.6rem;
+  }
+}

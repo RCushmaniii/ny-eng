@@ -5,7 +5,6 @@ import { Player, stopAudio, useVoice } from "../studio/Sound";
 import { task } from "../studio/practice";
 import ben from "../studio/ben.webp";
 import "./ben.css";
-import { Prepare } from "./Prepare";
 import Live from "./Live";
 
 type Mode = "demo" | "live";
@@ -26,7 +25,6 @@ function release(id: string) {
 }
 export default function BenPilot() {
   const [videoAvailable, setVideoAvailable] = useState(false);
-  const [preparing, setPreparing] = useState(location.hash === "#cycle");
   const [mode, setMode] = useState<Mode>();
   const [access, setAccess] = useState("");
   const [consent, setConsent] = useState(false);
@@ -169,7 +167,7 @@ export default function BenPilot() {
     setError("");
     setConsent(false);
   }
-  if (mode === "live" && preparing) return <Prepare finish={() => setPreparing(false)} />;
+  if (!mode && !error) return <p role="status">Opening practice…</p>;
   if (mode === "live") return <Live videoAvailable={videoAvailable} />;
   return (
     <section className="ben-room">

@@ -173,21 +173,21 @@
     min-height: 44px;
   }
 }
-.ben-room video {
+.ben-room .ben-live {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.ben-room aside:has(video:not([hidden])) div {
+.ben-room aside:has(.ben-live:not(.ben-off)) div {
   pointer-events: none;
 }
 @media (max-width: 850px) {
-  .ben-room aside:has(video:not([hidden])) {
+  .ben-room aside:has(.ben-live:not(.ben-off)) {
     min-height: 230px;
   }
-  .ben-room aside:has(video:not([hidden])) div {
+  .ben-room aside:has(.ben-live:not(.ben-off)) div {
     position: absolute;
     justify-content: end;
     padding: 10px;
@@ -250,7 +250,7 @@
   color: var(--mint);
 }
 @media (max-width: 850px) {
-  .ben-room.ben-call aside:has(video:not([hidden])) {
+  .ben-room.ben-call aside:has(.ben-live:not(.ben-off)) {
     min-height: min(90vw, 39svh);
   }
   .ben-call .ben-dialog {
@@ -275,24 +275,6 @@
   .sim .ben-call h2 {
     font-size: 1.21rem;
   }
-}
-.ben-room.ben-prepare {
-  display: block;
-  max-width: 660px;
-}
-.ben-prepare audio {
-  width: 100%;
-  max-width: 100%;
-}
-.ben-prepare blockquote {
-  font-size: 1.25rem;
-  line-height: 1.45;
-}
-.ben-prepare [tabindex="-1"]:focus {
-  outline: none;
-}
-.ben-prepare button {
-  min-height: 44px;
 }
 .ben-coaching {
   display: grid;
@@ -349,22 +331,6 @@
 .ben-cue[data-turn="you"] {
   background: var(--mint);
   color: #06252b;
-}
-.ben-cue i {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  height: 26px;
-}
-.ben-cue i b {
-  width: 4px;
-  height: 26px;
-  border-radius: 2px;
-  background: currentColor;
-  transform: scaleY(calc(0.22 + var(--level, 0) * 0.55));
-}
-.ben-cue i b:nth-child(2) {
-  transform: scaleY(calc(0.22 + var(--level, 0) * 0.78));
 }
 .ben-line {
   height: 8.6rem;
@@ -449,4 +415,71 @@
 }
 .ben-dialog .main-cta {
   align-self: start;
+}
+
+.ben-room .ben-off {
+  opacity: 0;
+  pointer-events: none;
+}
+.ben-room aside .ben-idle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+@media (max-width: 850px) {
+  .ben-room aside .ben-idle {
+    inset: 12px auto auto 20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+  }
+}
+
+.ben-level {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  margin-left: auto;
+}
+.ben-level span {
+  width: 5px;
+  height: 28px;
+  border-radius: 3px;
+  background: currentColor;
+  transform: scaleY(calc(0.2 + var(--level, 0) * var(--reach, 0.4)));
+}
+.ben-level span:nth-child(2),
+.ben-level span:nth-child(4) {
+  --reach: 0.6;
+}
+.ben-level span:nth-child(3) {
+  --reach: 0.8;
+}
+.ben-more {
+  display: grid;
+  gap: 4px;
+}
+.sim .ben-dialog summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+@media (min-width: 851px) {
+  /* A steady portrait: its size does not follow the length of the text beside it. */
+  .ben-room:not(.ben-call) aside img.ben-approved,
+  .ben-room:not(.ben-call) aside .ben-idle {
+    height: 640px;
+    bottom: auto;
+  }
+  .ben-room:not(.ben-call) {
+    min-height: 600px;
+  }
+}
+
+.sim .ben-dialog details {
+  margin: 0;
 }

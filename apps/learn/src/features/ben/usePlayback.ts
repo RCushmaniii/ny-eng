@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import type { SimliClient } from "simli-client";
+import { downsampler } from "./resample";
 
 type AudioReply = { pcm: string; first: number; ms: number };
 export function usePlayback() {
@@ -7,6 +8,8 @@ export function usePlayback() {
     audio = useRef<HTMLAudioElement>(null);
   const face = useRef<SimliClient | null>(null),
     context = useRef<AudioContext | null>(null);
+  // The client object exists before its video does. Send it nothing until it is ready.
+  const ready = useRef(false);
   const source = useRef<AudioBufferSourceNode | null>(null),
     generation = useRef(0),
     connection = useRef(0);
@@ -111,7 +114,7 @@ export function usePlayback() {
       source.current = null;
     }
     try {
-      face.current?.ClearBuffer();
+      if (ready.current) face.current?.ClearBuffer();
     } catch {
       disconnect();
     }
@@ -153,6 +156,7 @@ export function usePlayback() {
     connection.current++;
     const old = face.current;
     face.current = null;
+    ready.current = false;
     setConnected(false);
     if (audio.current) audio.current.muted = true;
     if (old) void old.stop().catch(() => {});
@@ -203,6 +207,12 @@ export function usePlayback() {
         avatarStarted.current = true;
         silent.current = false;
         clearTimeout(timer.current);
+        // iPhones can move the picture and block the sound. Fall back to his voice alone.
+        const sound = audio.current;
+        if (sound?.paused)
+          void sound.play().catch(() => {
+            if (face.current === avatar) dropped();
+          });
         setStatus("Ben is speaking");
         performance.measure("ben-avatar-delay", { start: sent.current });
         timer.current = window.setTimeout(
@@ -229,7 +239,27 @@ export function usePlayback() {
       await Promise.race([avatar.start(), new Promise((_, reject) => setTimeout(reject, 11000))]);
       if (face.current !== avatar) return;
       meter.current = { connected: performance.now(), speech: 0, speaking: 0 };
+      ready.current = true;
       setConnected(true);
+      // The video service says nothing when the connection drops: the last frame just stays up.
+      // Watch for new frames and carry on by voice when they stop.
+      const picture = video.current;
+      if (picture && "requestVideoFrameCallback" in picture) {
+        let seen = performance.now();
+        const frame = () => {
+          seen = performance.now();
+          if (face.current === avatar) picture.requestVideoFrameCallback(frame);
+        };
+        picture.requestVideoFrameCallback(frame);
+        const watch = window.setInterval(() => {
+          if (face.current !== avatar) return clearInterval(watch);
+          if (document.hidden) seen = performance.now();
+          else if (performance.now() - seen > 2500) {
+            clearInterval(watch);
+            dropped();
+          }
+        }, 500);
+      }
       performance.measure("ben-video-start", { start });
     } catch {
       if (ticket === connection.current) {
@@ -237,12 +267,13 @@ export function usePlayback() {
         setWarning("Video unavailable. Continuing with voice.");
       }
     } finally {
-      setStatus("");
+      // Ben may already be speaking by voice while the video connects.
+      setStatus((now) => (now === "Connecting video…" ? "" : now));
     }
   }
   async function play(request: Promise<AudioReply> | null = null, slow = false) {
     stop();
-    if (face.current || !request) setWarning("");
+    if (ready.current || !request) setWarning("");
     const seq = generation.current;
     if (request) last.current = null;
     setStatus("Preparing Ben’s voice…");
@@ -279,27 +310,13 @@ export function usePlayback() {
         player.start();
         setStatus("Ben is speaking");
       };
-      const avatar = face.current;
+      const avatar = ready.current ? face.current : null;
       if (!avatar || slow) {
         if (slow && avatar) disconnect();
         direct();
         return;
       }
-      // Anti-alias before sending the provider's 16 kHz PCM16 mono stream.
-      const offline = new OfflineAudioContext(1, Math.ceil((raw.length * 2) / 3), 16000);
-      const input = offline.createBufferSource();
-      input.buffer = buffer;
-      input.connect(offline.destination);
-      input.start();
-      const down = (await offline.startRendering()).getChannelData(0);
-      if (seq !== generation.current) return;
-      if (face.current !== avatar) {
-        direct();
-        return;
-      }
-      const data = new Uint8Array(
-        Int16Array.from(down, (x) => Math.round(Math.min(1, Math.max(-1, x)) * 32767)).buffer,
-      );
+      const data = downsampler()(raw, true);
       avatarStarted.current = false;
       fallback.current = direct;
       sent.current = performance.now();
@@ -346,11 +363,12 @@ export function usePlayback() {
     if (!ctx) throw Error("Audio unavailable");
     let next = 0,
       all = "",
-      using = face.current,
+      using = ready.current ? face.current : null,
       chain = Promise.resolve(),
       sentAny = false,
       complete = false;
     streaming.current = true;
+    const convert = downsampler();
     let monitorNode: AnalyserNode | undefined;
     avatarStarted.current = false;
     silent.current = false;
@@ -407,17 +425,7 @@ export function usePlayback() {
       chain = chain
         .then(async () => {
           if (!using || seq !== generation.current) return;
-          const offline = new OfflineAudioContext(1, Math.ceil((raw.length * 2) / 3), 16000);
-          const input = offline.createBufferSource();
-          input.buffer = offline.createBuffer(1, raw.length, 24000);
-          input.buffer.getChannelData(0).set(Float32Array.from(raw, (x) => x / 32768));
-          input.connect(offline.destination);
-          input.start();
-          const down = (await offline.startRendering()).getChannelData(0);
-          if (!using || seq !== generation.current) return;
-          const bytes = new Uint8Array(
-            Int16Array.from(down, (x) => Math.round(Math.min(1, Math.max(-1, x)) * 32767)).buffer,
-          );
+          const bytes = convert(raw);
           if (!sentAny) {
             sentAny = true;
             sent.current = performance.now();
@@ -436,6 +444,14 @@ export function usePlayback() {
       async finish() {
         await chain;
         if (seq !== generation.current) return;
+        if (using && sentAny) {
+          const tail = convert(new Int16Array(0), true);
+          try {
+            if (tail.length) using.sendAudioData(tail);
+          } catch {
+            fallback();
+          }
+        }
         complete = true;
         streaming.current = false;
         if (all) last.current = { pcm: btoa(all), ms: 0, first: 0 };

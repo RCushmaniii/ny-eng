@@ -776,7 +776,7 @@ function Session({
   const guided = e.kind === "say-better" && !!e.repair && !freeRewrite && !practice;
   const open = e.kind === "respond" || (e.kind === "say-better" && !guided);
   const track = (
-    <div className="track">
+    <div className="track" data-saved={full && canSave}>
       <span>
         {full
           ? "Challenge 01"

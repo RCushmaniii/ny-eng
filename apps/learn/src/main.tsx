@@ -10,6 +10,8 @@ if (!container) throw new Error("Missing #root element");
 
 import "./features/studio/studio.css";
 import "./features/lesson/listening-focus.css";
+import "./components/menu.css";
+import "./styles/phone-fixes.css";
 for (const key of ["quiet", "large", "calm"])
   document.documentElement.classList.toggle(key, preference(key));
 createRoot(container).render(

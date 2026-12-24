@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "../../router";
-import { useVoice } from "../studio/Sound";
+import { Icon, useVoice } from "../studio/Sound";
 import { task } from "../studio/practice";
 import { usePlayback } from "./usePlayback";
-import { Practice } from "./Prepare";
 import { Coaching, type Advice } from "./Coaching";
 import { listen } from "./natural";
 import { recognitionConstructor } from "../lesson/speech";
@@ -17,6 +15,18 @@ const portrait = Object.values(
     import: "default",
   }),
 )[0];
+
+// Silent footage of the same approved face, blinking and shifting. Private, and free to play.
+const idle = Object.values(
+  import.meta.glob<string>("../../../../../docs/executive-english/private/ben/ben-idle.mp4", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+)[0];
+const still = () =>
+  document.documentElement.classList.contains("calm") ||
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 type Turn = { text: string; reply: string };
 async function post(body: object, wait = 16000) {
@@ -50,8 +60,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     ),
     [muted, setMuted] = useState(false),
     [micState, setMicState] = useState(""),
-    [caption, setCaption] = useState(""),
-    [practice, setPractice] = useState(false);
+    [caption, setCaption] = useState("");
   const mic = useRef<null | (() => void)>(null),
     source = useRef<{ stream: MediaStream; ctx: AudioContext; meter: AnalyserNode } | null>(null),
     micLevel = useRef(0),
@@ -277,7 +286,11 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         if (video && !quiet()) {
           const opening = post({ action: "audio", id, index: 0 });
           void opening.catch(() => {});
-          await media.connect(post({ action: "avatar", id }));
+          // Give the video a moment. If it is late, Ben starts by voice and appears when ready.
+          await Promise.race([
+            media.connect(post({ action: "avatar", id })),
+            new Promise((resolve) => setTimeout(resolve, 2500)),
+          ]);
           if (version === epoch.current && !document.hidden) await media.play(opening);
         } else if (version === epoch.current) await read(0);
       } else {
@@ -349,7 +362,6 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     setError("");
     setDraft("");
     setDispute(false);
-    setPractice(false);
     setMuted(false);
     setCaption("");
     heard.current = 0;
@@ -402,6 +414,20 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     return () => clearTimeout(deadline);
   }, [talking]);
   useEffect(() => {
+    // Fetch the video code while the learner reads the introduction, not after they press Start.
+    if (intro && videoAvailable) void import("simli-client").catch(() => {});
+  }, [intro, videoAvailable]);
+  useEffect(() => {
+    // "Hide rewards" in the menu also silences the call. Never leave the microphone open then.
+    const watch = new MutationObserver(() => {
+      if (!quiet() || !source.current) return;
+      mute();
+      media.stop();
+    });
+    watch.observe(document.documentElement, { attributeFilter: ["class"] });
+    return () => watch.disconnect();
+  }, []);
+  useEffect(() => {
     if (phase === "review" && !media.status && media.connected) media.disconnect();
   }, [phase, media.status, media.connected]);
   useEffect(() => {
@@ -438,7 +464,25 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         {!media.connected && portrait && (
           <img className="ben-approved" src={portrait} alt="Ben Carter" />
         )}
-        <video ref={media.video} hidden={!media.connected} autoPlay muted playsInline />
+        {!media.connected && idle && !still() && (
+          <video
+            className="ben-idle"
+            src={idle}
+            aria-hidden="true"
+            tabIndex={-1}
+            autoPlay
+            loop
+            muted
+            playsInline
+          />
+        )}
+        <video
+          ref={media.video}
+          className={media.connected ? "ben-live" : "ben-live ben-off"}
+          autoPlay
+          muted
+          playsInline
+        />
         <audio ref={media.audio} autoPlay />
         <div>
           <small>Sales{!media.connected && talking && !quiet() ? " · Voice call" : ""}</small>
@@ -448,9 +492,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
       <div className={talking ? "ben-dialog ben-talk" : "ben-dialog"}>
         {intro ? (
           <>
-            <small>
-              {location.hash === "#cycle" ? "Step 3 of 3 · " : ""}Practice call · About 2 minutes
-            </small>
+            <small>Practice call · About 2 minutes</small>
             <h2>Ben wants to promise a Monday launch</h2>
             <p>You run the tests. They end Thursday, so Monday isn’t certain yet.</p>
             <div className="ben-goals">
@@ -493,22 +535,24 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
               Headphones work best. Your words go to OpenAI to run the call and the coaching. Use
               made-up details.
             </small>
-            <details>
-              <summary lang="es-MX">En español</summary>
-              <p lang="es-MX">
-                Ben quiere prometerle al cliente que lanzan el lunes. Tú llevas las pruebas y
-                terminan el jueves. Dile si el lunes es seguro y cuándo le vas a avisar.
-              </p>
-            </details>
-            <details>
-              <summary>Privacy details</summary>
-              <small>
-                OpenAI may keep safety logs for up to 30 days. Your browser may send your speech to
-                its own recognition service.{" "}
-                {video && "Video sends Ben’s generated voice to Simli. "}
-                Quiet mode turns off sound and video.
-              </small>
-            </details>
+            <div className="ben-more">
+              <details>
+                <summary lang="es-MX">En español</summary>
+                <p lang="es-MX">
+                  Ben quiere prometerle al cliente que lanzan el lunes. Tú llevas las pruebas y
+                  terminan el jueves. Dile si el lunes es seguro y cuándo le vas a avisar.
+                </p>
+              </details>
+              <details>
+                <summary>Privacy details</summary>
+                <small>
+                  OpenAI may keep safety logs for up to 30 days. Your browser may send your speech
+                  to its own recognition service.{" "}
+                  {video && "Video sends Ben’s generated voice to Simli. "}
+                  Quiet mode turns off sound and video.
+                </small>
+              </details>
+            </div>
             {blocked && channel.current && (
               <button
                 onClick={() => {
@@ -526,12 +570,28 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
             {talking && (
               <>
                 <div className="ben-cue" data-turn={turn} role="status">
-                  <i aria-hidden="true">
-                    <b />
-                    <b />
-                    <b />
-                  </i>
-                  {cue}
+                  <Icon
+                    name={
+                      turn === "ben"
+                        ? "sound"
+                        : turn === "you" && !typing
+                          ? "mic"
+                          : typing && turn === "you"
+                            ? "keyboard"
+                            : "time"
+                    }
+                    size={24}
+                  />
+                  <span>{cue}</span>
+                  {turn !== "wait" && !typing && (
+                    <span className="ben-level" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </span>
+                  )}
                 </div>
                 <p className="ben-goal">
                   {stronger ? (
@@ -657,35 +717,12 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                 </details>
               </>
             )}
-            {!talking && (
-              <details>
-                <summary>What you and Ben said</summary>
-                <p>Ben · {task.question}</p>
-                {turns.map((t, i) => (
-                  <div key={i}>
-                    <p>You · {t.text}</p>
-                    <p>Ben · {t.reply}</p>
-                  </div>
-                ))}
-              </details>
-            )}
             {phase === "review" && (
               <>
                 <h2>{busy ? "Ben has your answer" : "Your coaching"}</h2>
                 {feedback && !dispute && (
                   <>
                     <Coaching advice={feedback} heard={natural} />
-                    <button
-                      className="ben-quiet"
-                      onClick={() => {
-                        media.stop();
-                        setDraft("");
-                        setPractice(!practice);
-                      }}
-                    >
-                      {practice ? "Close practice" : "Practice it in writing"}
-                    </button>
-                    {practice && <Practice previous={feedback.evidence} />}
                   </>
                 )}
                 {!busy && (
@@ -701,10 +738,22 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                       setDispute(!dispute);
                     }}
                   >
-                    {dispute ? "Restore feedback" : "Set aside inaccurate feedback"}
+                    {dispute ? "Show the coaching again" : "This isn’t what I meant"}
                   </button>
                 )}
               </>
+            )}
+            {!talking && (
+              <details>
+                <summary>What you and Ben said</summary>
+                <p>Ben · {task.question}</p>
+                {turns.map((t, i) => (
+                  <div key={i}>
+                    <p>You · {t.text}</p>
+                    <p>Ben · {t.reply}</p>
+                  </div>
+                ))}
+              </details>
             )}
           </>
         )}
@@ -716,12 +765,6 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         )}
         {media.warning && !intro && <small>{media.warning}</small>}
         {error && <p role="alert">{error}</p>}
-        {!talking && (
-          <footer>
-            <Link to="/sample">Original exercise →</Link>
-            <span>Private practice · Unscored</span>
-          </footer>
-        )}
       </div>
     </section>
   );

@@ -25,21 +25,25 @@ const SITE_TITLE = "New York English Executive Learning Course";
 export function App() {
   const location = useLocation();
   const route = matchRoute(location.pathname);
-  const previousRoute = useRef(route);
+  const place = location.pathname + location.search;
+  const previousPlace = useRef(place);
 
   // After in-app navigation, name the new page and move focus to its heading.
   useEffect(() => {
     const pageTitle = route === null ? "Page not found" : ROUTES[route].title;
     document.title = `${pageTitle} · ${SITE_TITLE}`;
 
-    // Comparing with the previous route (not a first-render flag) keeps this correct
+    // Comparing with the previous address (not a first-render flag) keeps this correct
     // when React StrictMode runs effects twice in development.
-    if (previousRoute.current === route) return;
-    previousRoute.current = route;
+    if (previousPlace.current === place) return;
+    previousPlace.current = place;
     stopAudio();
     window.scrollTo(0, 0);
-    document.querySelector<HTMLElement>("main h1")?.focus();
-  }, [route]);
+    // Ben's screen loads late and swaps its heading, so focus the page itself there.
+    document
+      .querySelector<HTMLElement>(place === "/sample?ben" ? "main" : "main h1")
+      ?.focus({ preventScroll: true });
+  }, [route, place]);
 
   return (
     <LiveRegionProvider>
@@ -47,7 +51,7 @@ export function App() {
         Skip to main content
       </a>
       <div className={route === "voiceLab" ? "lab" : "sim route-" + route}>
-        <SiteHeader key={location.pathname + location.search} route={route} />
+        <SiteHeader route={route} place={place} />
         <main id="main" className={route === "voiceLab" ? "page" : "sim-main"} tabIndex={-1}>
           {route === "home" && <Landing />}
           {route === "membership" && <Membership />}
