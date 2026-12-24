@@ -1,4 +1,5 @@
 import basicSsl from "@vitejs/plugin-basic-ssl";
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
@@ -11,8 +12,26 @@ import { defineConfig } from "vitest/config";
  */
 export default defineConfig(({ mode }) => {
   const phone = mode === "phone";
+  // Opt in with --mode character-pilot. Keep the existing photos map, voices and
+  // office scene. Neither the portrait files nor their CSS ship in normal builds.
+  const studio = fileURLToPath(new URL("./src/features/studio/", import.meta.url)).replaceAll(
+    "\\",
+    "/",
+  );
 
   return {
+    resolve: {
+      alias:
+        mode === "character-pilot"
+          ? [
+              {
+                find: /^\.\/(dana|marco|priya|ben)\.webp$/,
+                replacement: studio + "portraits/$1.webp",
+              },
+              { find: "./features/studio/studio.css", replacement: studio + "character-pilot.css" },
+            ]
+          : [],
+    },
     plugins: [react(), ...(phone ? [basicSsl()] : [])],
     css: {
       // An inline (empty) PostCSS config stops Vite from walking up the tree and

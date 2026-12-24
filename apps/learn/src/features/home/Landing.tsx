@@ -35,7 +35,7 @@ export function Landing() {
             Ben Carter <span>Sales · 4:45 PM</span>
           </div>
           <Player text={task.question} label="Hear Ben’s question" />
-          <Link to="/sample">
+          <Link to={import.meta.env.MODE === "ben-pilot" ? "/sample?ben" : "/sample"}>
             Try this conversation <Icon name="arrow" />
           </Link>
         </div>

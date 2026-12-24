@@ -49,6 +49,11 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
   fault, and fetches have no timeout, so a job that times out opens no issue at all. Nothing
   was changed, by instruction. **Next:** on Robert's word ("fix the live check"), add a fetch
   timeout and separate "checker failed" from "site failed".
+- [ ] **The Ben conversation has never been tried by a person speaking.** All evidence uses
+  synthetic or simulated speech in desktop browsers. Lip movement, turn-taking and the new coaching
+  need Robert's ear. **Closes when** Robert has held a full conversation with a real microphone and
+  judged the coaching, and at least one phone has been tried. The blockers for inviting students
+  are in the private readiness review of 2026-12-23.
 - [ ] **Executive English needs a spoken pilot of the selected Simulator.** On
   2026-12-16 Robert rejected the CEO challenge as not being language practice. The four public
   pages (`/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and the challenge) stay unpublished
@@ -230,6 +235,33 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
       plan (shelved): Cloudflare Workers static assets; redirects (178, 12 dynamic) and headers (25)
       fit the free limits; server functions unmeasured. **Closes when** Vercel raises it (then run the
       contingency's feasibility stage) or Robert revisits it. Not a task to work unprompted.
+
+## Session: 2026-12-24 — Executive English: the Ben conversation reached `main`, with a stronger coach
+
+### Ben Carter handover
+
+- **What merged.** The private Ben conversation (live voice, optional video, interruption, coaching),
+  a two-step practice before it, and new coaching. It is still only on Robert's computer: nothing is
+  deployed and there is no public address. How to run it: `apps/learn/BEN-PILOT.md`.
+- **Ben's video is finished.** The avatar was generated, verified and run live on 2026-12-23. Never
+  submit another. All 15 allowed video starts are used, so he runs as voice until Robert approves more.
+- **Coaching was rewritten (EE-072).** Each review now gives what worked, one real correction if there
+  is one, and "Say it with more influence": the learner's own facts in more persuasive wording, with
+  the technique named. If two meanings are possible it asks. Each part is checked separately, so a
+  rejected rewrite no longer removes a sound correction.
+- **Model decision.** Coaching moved from `gpt-6-luna` to `gpt-6.2-sol`. On 12 fictional lines Luna
+  found the errors but its persuasive versions were mostly rejected; Terra 6.1 was accurate and
+  plain; Sol was the best writer and quicker than Terra. About US$0.006 a review against US$0.0004.
+  Ben's own replies stay on the cheaper models.
+- **Spending guard.** The US$4.95 total did not change. US$1 moved from speech to coaching: text and
+  coaching US$1.25, speech US$3.70.
+- **GitHub now runs the server tests** (spending caps, access, coaching). It never had.
+- **Lessons.** Playwright 1.55 makes audio worklets hang in Chrome 159, which looks like a broken
+  microphone; use 1.65 or later. An inherited check rejected correct fixes such as "stays" to "stay".
+- **Not in the repo.** 33 design-comparison files from before the brand launch moved to the ignored
+  folder `docs/executive-english/private/design-comparison-2026-12-20/`.
+
+---
 
 ## 2026-12-23: honest quiz pages, encouraging results, Guadalajara online only
 

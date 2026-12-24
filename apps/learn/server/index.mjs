@@ -4,10 +4,21 @@ import { fileURLToPath } from "node:url";
 import { extname, resolve, sep } from "node:path";
 import { createService, identity } from "./assessment.mjs";
 
-const root = fileURLToPath(new URL("../dist/", import.meta.url));
-const service = createService();
-const port = Number(process.env.EE_PORT || 5182);
-const origin = process.env.EE_ORIGIN || "http://localhost:" + port;
+const pilotMode = process.argv.includes("--ben-demo")
+  ? "demo"
+  : process.argv.includes("--ben-live")
+    ? "live"
+    : null;
+const localLive = pilotMode === "live" ? (await import("./pilot-env.mjs")).settings() : null;
+const drill = localLive && (await import("./drill.mjs")).speechService(localLive.speech);
+const pilot =
+  pilotMode && (await import("./ben.mjs")).createPilot(localLive ?? { EE_BEN_MODE: pilotMode });
+const root = fileURLToPath(new URL(pilot ? "../dist-ben/" : "../dist/", import.meta.url));
+const service = createService(pilot ? {} : process.env);
+const port = Number(process.env.EE_PORT || (localLive ? 5194 : 5182));
+const origin = pilot
+  ? "http://127.0.0.1:" + port
+  : process.env.EE_ORIGIN || "http://localhost:" + port;
 const types = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -25,13 +36,17 @@ createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'",
+    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none';" +
+      (localLive
+        ? " connect-src 'self' wss://api.simli.ai wss://*.simli.ai wss://*.livekit.cloud https://*.livekit.cloud https://*.simli.ai; worker-src 'self' blob:;"
+        : ""),
   );
   const json = (obj, status = 200) => {
     res.writeHead(status, { "Content-Type": "application/json" });
     res.end(JSON.stringify(obj));
   };
   try {
+    if (localLive && req.headers.host !== "127.0.0.1:" + port) return json({}, 403);
     const path = new URL(req.url, "http://localhost").pathname;
     if (path.startsWith("/api/")) {
       if (req.headers.origin && req.headers.origin !== origin) return json({}, 403);
@@ -41,13 +56,29 @@ createServer(async (req, res) => {
       const bucket = limits.get(actor.key) ?? { n: 0, until: now + 60000 };
       if (++bucket.n > (actor.signed ? 60 : 30) || limits.size > 5000) return json({}, 429);
       limits.set(actor.key, bucket);
+      if (drill && path === "/api/ben/speech") {
+        if (req.method !== "POST" || req.headers.origin !== origin ||
+            !req.headers.cookie?.split("; ").includes("ben_local=" + localLive.EE_BEN_ACCESS) ||
+            req.headers["content-type"] !== "application/octet-stream" ||
+            req.headers["x-assess-clip"] !== "yes") return json({},403);
+        const chunks = [];
+        let bytes = 0;
+        for await (const chunk of req) {
+          if ((bytes += chunk.length) > 480000) return json({},413);
+          chunks.push(chunk);
+        }
+        const cancel = new AbortController();
+        res.once("close", () => cancel.abort());
+        try { return json(await drill(Buffer.concat(chunks), cancel.signal)); }
+        catch (e) { return json({}, [400,429].includes(e.status) ? e.status : 502); }
+      }
       if (req.method === "GET" && path === "/api/mode")
         return json({
           mode: service.mode === "live" && !service.allowed(actor) ? "local" : service.mode,
         });
       if (
         req.method !== "POST" ||
-        path !== "/api/assess" ||
+        (path !== "/api/assess" && !(pilot && path === "/api/ben")) ||
         req.headers.origin !== origin ||
         req.headers["content-type"] !== "application/json"
       )
@@ -57,6 +88,34 @@ createServer(async (req, res) => {
       for await (const chunk of req) {
         body += chunk;
         if (body.length > 4500) return json({}, 413);
+      }
+      if (pilot && path === "/api/ben") {
+        try {
+          const payload = JSON.parse(body);
+          if (localLive) {
+            if (!req.headers.cookie?.split("; ").includes("ben_local=" + localLive.EE_BEN_ACCESS))
+              return json({}, 403);
+            if (["start","practice"].includes(payload.action)) payload.access = localLive.EE_BEN_ACCESS;
+          }
+          if (localLive && payload.action === "turn" && payload.stream === true) {
+            res.writeHead(200, { "Content-Type": "application/x-ndjson" });
+            const emit = (data) => {
+              if (!res.destroyed) res.write(JSON.stringify(data) + "\n");
+            };
+            try {
+              emit({ result: await pilot(actor, payload, emit) });
+            } catch (err) {
+              emit({ failure: [400, 403, 409, 410, 429].includes(err.status) ? err.status : 502 });
+            }
+            return res.end();
+          }
+          return json(await pilot(actor, payload));
+        } catch (error) {
+          return json(
+            { stage: error.stage === "validation" ? "validation" : "provider" },
+            [400, 403, 409, 410, 422, 429].includes(error.status) ? error.status : 502,
+          );
+        }
       }
       const { exerciseId, answer, consent } = JSON.parse(body);
       if (consent !== true) return json({}, 403);
@@ -75,6 +134,11 @@ createServer(async (req, res) => {
     if (req.method !== "GET" || !file.startsWith(resolve(root) + sep) || !mime)
       return json({}, 404);
     const data = await readFile(file);
+    if (localLive && mime === "text/html")
+      res.setHeader(
+        "Set-Cookie",
+        "ben_local=" + localLive.EE_BEN_ACCESS + "; HttpOnly; SameSite=Strict; Path=/api/ben",
+      );
     res.setHeader("Content-Type", mime);
     if (path.startsWith("/assets/"))
       res.setHeader("Cache-Control", "public,max-age=31536000,immutable");

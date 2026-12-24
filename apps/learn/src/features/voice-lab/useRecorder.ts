@@ -6,7 +6,7 @@
  *   from a button press. Nothing is requested on load.
  * - Audio lives in this tab's memory only: Float32 chunks while recording,
  *   then one WAV Blob behind an object URL. Nothing is written to storage and
- *   nothing is sent anywhere.
+ *   the recorder itself never uploads. The Ben drill separately requests consent before sending PCM.
  * - The microphone is always released: on stop, discard, any error, an
  *   interrupted track, unmount (route change), `pagehide` and whenever the
  *   page becomes hidden (phone locked, app switched, tab changed).
@@ -45,6 +45,7 @@ export type RecorderPhase = "idle" | "requesting" | "recording" | "processing" |
 
 export interface ReadyRecording {
   /** Object URL for the in-memory WAV. Revoked on discard and unmount. */
+  blob: Blob;
   url: string;
   durationSeconds: number;
   wavBytes: number;
@@ -296,9 +297,11 @@ export function useRecorder(announce: (message: string) => void): Recorder {
         return;
       }
 
-      const url = URL.createObjectURL(new Blob([wav], { type: "audio/wav" }));
+      const blob = new Blob([wav], { type: "audio/wav" });
+      const url = URL.createObjectURL(blob);
       urlRef.current = url;
       setRecording({
+        blob,
         url,
         durationSeconds,
         wavBytes: wav.byteLength,

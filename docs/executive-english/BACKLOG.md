@@ -75,6 +75,8 @@ The single task register. One row per task, stable IDs, never renumbered. The pl
 | EE-026 | P0 | Effective microphone policy on both origins (AT14) | blocked: needs a staging deployment | EE-024 | Public site still sends `microphone=()`; learning origin allows it for itself only; allow, decline, revoke, interruption and retry exercised on devices | §7, AT14 | Proposed headers written, unverified |
 | EE-068 | P0 | Access gate on the pilot address | open: Robert decided 2026-12-20 to gate before going live; which gate is still his to choose | EE-024 | Only invited email addresses reach the app on its public address; a forwarded link opens a sign-in prompt and never the lesson; checked from a browser with no session. `noindex` keeps the app out of search and stops nobody who has the link, and the lesson content ships inside the page's script | Review of 2026-12-19 | none |
 | EE-069 | P0 | Hosting terms before a learner pays | open: needs Robert's decision | — | The plan hosting the learning app permits commercial use, confirmed against the provider's current terms; the same question answered for the main site, which already sells coaching | Vercel Terms of Service, section 4, read 2026-12-19: the free plan is for personal or non-commercial use | none |
+| EE-071 | P1 | Practice steps before the Ben conversation | built 2026-12-23, internal only | — | Robert completes both steps and the call with a real microphone | — | none |
+| EE-072 | P0 | Coaching that corrects reliably and teaches influence | built 2026-12-24, internal only; needs a teacher's judgment | EE-071 | 30 fixed examples run four times: 80% of real problems corrected, no wrong correction, and Robert approves the persuasive versions | — | about US$1 of AI use |
 
 ## S3 · Private MVP
 

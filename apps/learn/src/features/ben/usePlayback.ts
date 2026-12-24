@@ -1,0 +1,458 @@
+import { useRef, useState } from "react";
+import type { SimliClient } from "simli-client";
+
+type AudioReply = { pcm: string; first: number; ms: number };
+export function usePlayback() {
+  const video = useRef<HTMLVideoElement>(null),
+    audio = useRef<HTMLAudioElement>(null);
+  const face = useRef<SimliClient | null>(null),
+    context = useRef<AudioContext | null>(null);
+  const source = useRef<AudioBufferSourceNode | null>(null),
+    generation = useRef(0),
+    connection = useRef(0);
+  const timer = useRef(0),
+    fallback = useRef<null | (() => void)>(null),
+    sent = useRef(0);
+  const [connected, setConnected] = useState(false),
+    [status, setStatus] = useState(""),
+    [warning, setWarning] = useState("");
+  const last = useRef<AudioReply | null>(null);
+  const monitor = useRef<null | (() => void)>(null);
+  const remoteSpeaking = useRef<null | (() => void)>(null);
+  function measureSignal(ctx: AudioContext, start: number, avatar: boolean) {
+    monitor.current?.();
+    const analyser = ctx.createAnalyser(),
+      data = new Float32Array(analyser.fftSize);
+    let remote: MediaStreamAudioSourceNode | undefined;
+    const since = performance.now();
+    const clear = () => {
+      clearInterval(interval);
+      remote?.disconnect();
+      monitor.current = null;
+    };
+    const interval = window.setInterval(() => {
+      if (performance.now() - since > 8000) {
+        performance.mark("ben-no-signal");
+        clear();
+        return;
+      }
+      if (avatar) {
+        const a = audio.current;
+        if (
+          !a ||
+          a.muted ||
+          a.paused ||
+          !(a.srcObject instanceof MediaStream) ||
+          !a.srcObject.getAudioTracks().length
+        )
+          return;
+        if (!remote) {
+          remote = ctx.createMediaStreamSource(a.srcObject);
+          remote.connect(analyser);
+        }
+      }
+      analyser.getFloatTimeDomainData(data);
+      if (data.some((x) => Math.abs(x) > 0.025)) {
+        performance.measure("ben-audio-signal", { start });
+        // Live media can arrive without Simli's separate SPEAK notification.
+        // Do not replay an answer the learner is already hearing.
+        if (avatar && !avatarStarted.current && fallback.current) remoteSpeaking.current?.();
+        clear();
+      }
+    }, 20);
+    monitor.current = clear;
+    return analyser;
+  }
+  const queued = useRef(new Set<AudioBufferSourceNode>());
+  const streaming = useRef(false);
+  const avatarStarted = useRef(false),
+    silent = useRef(false);
+  function unlock() {
+    context.current ??= new AudioContext();
+    void context.current
+      .resume()
+      .catch(() => setWarning("Enable sound in your browser to listen."));
+  }
+  function stop() {
+    silence();
+    monitor.current?.();
+    if (fallback.current || queued.current.size || source.current)
+      performance.mark("ben-playback-cut");
+    streaming.current = false;
+    for (const player of queued.current) {
+      player.onended = null;
+      player.stop();
+    }
+    queued.current.clear();
+    generation.current++;
+    clearTimeout(timer.current);
+    fallback.current = null;
+    if (source.current) {
+      source.current.onended = null;
+      source.current.stop();
+      source.current = null;
+    }
+    try {
+      face.current?.ClearBuffer();
+    } catch {
+      disconnect();
+    }
+    setStatus("");
+  }
+  // Local wall time is diagnostic only. Simli history owns billed seconds.
+  const meter = useRef<{ connected: number; speech: number; speaking: number } | null>(null);
+  function silence() {
+    const m = meter.current;
+    if (m?.speaking) {
+      m.speech += performance.now() - m.speaking;
+      m.speaking = 0;
+    }
+  }
+  function report() {
+    const m = meter.current;
+    if (!m) return;
+    silence();
+    const duration = performance.now() - m.connected;
+    performance.measure("ben-connected", { start: m.connected, duration });
+    performance.measure("ben-idle", {
+      start: m.connected,
+      duration: Math.max(0, duration - m.speech),
+    });
+    meter.current = null;
+  }
+  function frame(name: "Original" | "Medium" | "Close") {
+    const camera =
+      name === "Original"
+        ? {}
+        : name === "Medium"
+          ? { zoom: 1.32, pos_y_off: 0.25 }
+          : { zoom: 1.65, pos_y_off: 0.52 };
+    face.current?.setCamera(camera, { lerpSeconds: 0.35 });
+  }
+  function disconnect() {
+    report();
+    remoteSpeaking.current = null;
+    connection.current++;
+    const old = face.current;
+    face.current = null;
+    setConnected(false);
+    if (audio.current) audio.current.muted = true;
+    if (old) void old.stop().catch(() => {});
+  }
+  function close() {
+    stop();
+    disconnect();
+    last.current = null;
+    if (context.current) void context.current.close().catch(() => {});
+    context.current = null;
+  }
+  async function connect(token: Promise<{ token: string }>) {
+    const ticket = ++connection.current;
+    const start = performance.now();
+    setStatus("Connecting video…");
+    setWarning("");
+    try {
+      const [{ SimliClient, LogLevel }, credentials] = await Promise.all([
+        import("simli-client"),
+        token,
+      ]);
+      if (ticket !== connection.current || !video.current || !audio.current) return;
+      audio.current.muted = false;
+      const avatar = new SimliClient(
+        credentials.token,
+        video.current,
+        audio.current,
+        null,
+        LogLevel.CRITICAL,
+      );
+      face.current = avatar;
+      function dropped() {
+        if (face.current !== avatar) return;
+        performance.mark("ben-avatar-transport-failure");
+        disconnect();
+        setWarning("Video unavailable. Continuing with voice.");
+        fallback.current?.();
+      }
+      avatar.on("startup_error", () => {
+        if (face.current === avatar) performance.mark("ben-startup-error");
+      });
+      avatar.on("stop", dropped);
+      avatar.on("error", dropped);
+      const speaking = () => {
+        if (face.current !== avatar || !fallback.current) return;
+        const m = meter.current;
+        if (m && !m.speaking) m.speaking = performance.now();
+        avatarStarted.current = true;
+        silent.current = false;
+        clearTimeout(timer.current);
+        setStatus("Ben is speaking");
+        performance.measure("ben-avatar-delay", { start: sent.current });
+        timer.current = window.setTimeout(
+          () => {
+            fallback.current = null;
+            setStatus("");
+          },
+          streaming.current ? 32000 : (last.current?.pcm.length ?? 0) / 64 + 2500,
+        );
+      };
+      remoteSpeaking.current = speaking;
+      avatar.on("speaking", speaking);
+      avatar.on("silent", () => {
+        if (face.current === avatar) silence();
+        if (face.current !== avatar || !fallback.current) return;
+        if (streaming.current) {
+          silent.current = true;
+          return;
+        }
+        clearTimeout(timer.current);
+        fallback.current = null;
+        setStatus("");
+      });
+      await Promise.race([avatar.start(), new Promise((_, reject) => setTimeout(reject, 11000))]);
+      if (face.current !== avatar) return;
+      meter.current = { connected: performance.now(), speech: 0, speaking: 0 };
+      setConnected(true);
+      performance.measure("ben-video-start", { start });
+    } catch {
+      if (ticket === connection.current) {
+        disconnect();
+        setWarning("Video unavailable. Continuing with voice.");
+      }
+    } finally {
+      setStatus("");
+    }
+  }
+  async function play(request: Promise<AudioReply> | null = null, slow = false) {
+    stop();
+    if (face.current || !request) setWarning("");
+    const seq = generation.current;
+    if (request) last.current = null;
+    setStatus("Preparing Ben’s voice…");
+    try {
+      const clip = request ? await request : last.current;
+      if (seq !== generation.current || !clip || !context.current) return;
+      last.current = clip;
+      const bytes = Uint8Array.from(atob(clip.pcm), (s) => s.charCodeAt(0));
+      const raw = new Int16Array(bytes.buffer);
+      const ctx = context.current;
+      const buffer = ctx.createBuffer(1, raw.length, 24000);
+      const samples = buffer.getChannelData(0);
+      for (let i = 0; i < raw.length; i++) samples[i] = raw[i]! / 32768;
+      const direct = () => {
+        if (seq !== generation.current) return;
+        fallback.current = null;
+        clearTimeout(timer.current);
+        const player = ctx.createBufferSource();
+        player.buffer = buffer;
+        player.playbackRate.value = slow ? 0.8 : 1;
+        player.connect(ctx.destination);
+        source.current = player;
+        player.onended = () => {
+          if (source.current === player) {
+            source.current = null;
+            setStatus("");
+          }
+        };
+        if (ctx.state !== "running") {
+          setStatus("");
+          setWarning("Press Repeat to enable sound.");
+          return;
+        }
+        player.start();
+        setStatus("Ben is speaking");
+      };
+      const avatar = face.current;
+      if (!avatar || slow) {
+        if (slow && avatar) disconnect();
+        direct();
+        return;
+      }
+      // Anti-alias before sending the provider's 16 kHz PCM16 mono stream.
+      const offline = new OfflineAudioContext(1, Math.ceil((raw.length * 2) / 3), 16000);
+      const input = offline.createBufferSource();
+      input.buffer = buffer;
+      input.connect(offline.destination);
+      input.start();
+      const down = (await offline.startRendering()).getChannelData(0);
+      if (seq !== generation.current) return;
+      if (face.current !== avatar) {
+        direct();
+        return;
+      }
+      const data = new Uint8Array(
+        Int16Array.from(down, (x) => Math.round(Math.min(1, Math.max(-1, x)) * 32767)).buffer,
+      );
+      avatarStarted.current = false;
+      fallback.current = direct;
+      sent.current = performance.now();
+      measureSignal(ctx, sent.current, true);
+      const recover = () => {
+        if (seq !== generation.current || !fallback.current) return;
+        disconnect();
+        setWarning("Video interrupted. Replaying with voice.");
+        direct();
+      };
+      timer.current = window.setTimeout(recover, 4500);
+      try {
+        for (let i = 0; i < data.length; i += 6000) avatar.sendAudioData(data.slice(i, i + 6000));
+      } catch {
+        recover();
+      }
+    } catch (err) {
+      if (seq === generation.current) {
+        performance.mark(
+          err === "validation"
+            ? "ben-validation-failure"
+            : err === "provider"
+              ? "ben-generation-failure"
+              : "ben-decode-failure",
+        );
+        setStatus("");
+        setWarning(
+          err === "validation"
+            ? "Audio didn’t match the text, so it was withheld. Read Ben’s message."
+            : err === "provider"
+              ? "Speech generation failed. Read Ben’s message."
+              : "Audio could not be played. Continue with text.",
+        );
+      }
+    }
+  }
+  const avatarFallback = fallback;
+  function stream(start: number) {
+    stop();
+    setWarning("");
+    last.current = null;
+    const seq = generation.current,
+      ctx = context.current;
+    if (!ctx) throw Error("Audio unavailable");
+    let next = 0,
+      all = "",
+      using = face.current,
+      chain = Promise.resolve(),
+      sentAny = false,
+      complete = false;
+    streaming.current = true;
+    let monitorNode: AnalyserNode | undefined;
+    avatarStarted.current = false;
+    silent.current = false;
+    function schedule(raw: Int16Array) {
+      if (!ctx || seq !== generation.current) return;
+      if (ctx.state !== "running") {
+        performance.mark("ben-browser-blocked");
+        setStatus("");
+        setWarning("Sound blocked. Use Repeat to enable playback.");
+        return;
+      }
+      const node = ctx.createBufferSource();
+      const buffer = ctx.createBuffer(1, raw.length, 24000);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < raw.length; i++) data[i] = raw[i]! / 32768;
+      node.buffer = buffer;
+      node.connect(ctx.destination);
+      monitorNode ??= measureSignal(ctx, start, false);
+      if (monitor.current) node.connect(monitorNode);
+      queued.current.add(node);
+      node.onended = () => {
+        queued.current.delete(node);
+        if (complete && !queued.current.size && seq === generation.current) setStatus("");
+      };
+      if (!next) performance.measure("ben-to-audio-scheduled", { start });
+      next = Math.max(next, ctx.currentTime + 0.025);
+      node.start(next);
+      next += buffer.duration;
+      setStatus("Ben is speaking");
+    }
+    function fallback() {
+      if (!using || seq !== generation.current) return;
+      disconnect();
+      using = null;
+      fallbackTimer();
+      setWarning("Video interrupted. Continuing with audio.");
+      schedule(new Int16Array(Uint8Array.from(all, (c) => c.charCodeAt(0)).buffer));
+    }
+    function fallbackTimer() {
+      clearTimeout(timer.current);
+      fallbackRef.current = null;
+    }
+    const fallbackRef = avatarFallback;
+    function push(encoded: string) {
+      if (seq !== generation.current) return;
+      const decoded = atob(encoded);
+      all += decoded;
+      const raw = new Int16Array(Uint8Array.from(decoded, (c) => c.charCodeAt(0)).buffer);
+      if (!using) {
+        schedule(raw);
+        return;
+      }
+      chain = chain
+        .then(async () => {
+          if (!using || seq !== generation.current) return;
+          const offline = new OfflineAudioContext(1, Math.ceil((raw.length * 2) / 3), 16000);
+          const input = offline.createBufferSource();
+          input.buffer = offline.createBuffer(1, raw.length, 24000);
+          input.buffer.getChannelData(0).set(Float32Array.from(raw, (x) => x / 32768));
+          input.connect(offline.destination);
+          input.start();
+          const down = (await offline.startRendering()).getChannelData(0);
+          if (!using || seq !== generation.current) return;
+          const bytes = new Uint8Array(
+            Int16Array.from(down, (x) => Math.round(Math.min(1, Math.max(-1, x)) * 32767)).buffer,
+          );
+          if (!sentAny) {
+            sentAny = true;
+            sent.current = performance.now();
+            if (ctx) measureSignal(ctx, start, true);
+            fallbackRef.current = fallback;
+            timer.current = window.setTimeout(fallback, 4500);
+            setStatus("Preparing video…");
+          }
+          for (let i = 0; i < bytes.length; i += 6000)
+            using.sendAudioData(bytes.slice(i, i + 6000));
+        })
+        .catch(fallback);
+    }
+    return {
+      push,
+      async finish() {
+        await chain;
+        if (seq !== generation.current) return;
+        complete = true;
+        streaming.current = false;
+        if (all) last.current = { pcm: btoa(all), ms: 0, first: 0 };
+        if (!using && !queued.current.size) setStatus("");
+        if (using && sentAny && avatarStarted.current) {
+          clearTimeout(timer.current);
+          if (silent.current) {
+            fallbackRef.current = null;
+            setStatus("");
+          } else
+            timer.current = window.setTimeout(
+              () => {
+                fallbackRef.current = null;
+                setStatus("");
+              },
+              all.length / 48 + 1700,
+            );
+        }
+      },
+    };
+  }
+  return {
+    report,
+    frame,
+    stream,
+    video,
+    audio,
+    connected,
+    status,
+    warning,
+    unlock,
+    connect,
+    close,
+    stop,
+    play,
+    disconnect,
+    last,
+  };
+}
