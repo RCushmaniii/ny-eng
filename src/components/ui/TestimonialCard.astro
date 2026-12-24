@@ -23,12 +23,12 @@ const avatarSizeClass = {
 const stars = "★".repeat(testimonial.stars || 5);
 ---
 
-<div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow border border-gray-200 dark:bg-gray-900 dark:border-gray-800">
+<div class="bg-white rounded-2xl p-6 border border-gray-200 dark:bg-gray-900 dark:border-gray-800">
   {showHeadline && testimonial.headline && (
     <h3 class="text-lg font-bold mb-3 text-gray-900 dark:text-white">{testimonial.headline}</h3>
   )}
   
-  <div class="mb-4 text-yellow-500 text-xl">{stars}</div>
+  <div class="mb-4 text-blue-600 text-xl" role="img" aria-label={`${stars.length}/5`}>{stars}</div>
 
   <blockquote class="mb-6 italic text-gray-700 dark:text-gray-300">
     "{testimonial.content}"

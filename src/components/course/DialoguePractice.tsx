@@ -49,7 +49,7 @@ export default function DialoguePractice({ dialogues, lang }: Props) {
               }}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 activeDialogue === i
-                  ? "bg-amber-500 text-white"
+                  ? "bg-blue-600 text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -128,7 +128,7 @@ export default function DialoguePractice({ dialogues, lang }: Props) {
                                 <span key={pi}>
                                   {part}
                                   {pi < arr.length - 1 && (
-                                    <strong className="text-amber-600">
+                                    <strong className="text-blue-600">
                                       {line.highlight}
                                     </strong>
                                   )}
@@ -162,8 +162,8 @@ export default function DialoguePractice({ dialogues, lang }: Props) {
 
       {/* Key phrases */}
       {dialogue.keyPhrases.length > 0 && (
-        <div className="bg-amber-50 rounded-xl border border-amber-200 p-5">
-          <h4 className="text-sm font-bold text-amber-800 mb-3">
+        <div className="bg-blue-50 rounded-xl border border-blue-200 p-5">
+          <h4 className="text-sm font-bold text-blue-800 mb-3">
             {lang === "es" ? "Frases Clave" : "Key Phrases"}
           </h4>
           <div className="space-y-2">
@@ -176,7 +176,7 @@ export default function DialoguePractice({ dialogues, lang }: Props) {
                   </p>
                   <p className="text-sm text-slate-500">{kp.spanish}</p>
                   {kp.note && (
-                    <p className="text-sm text-amber-600 mt-0.5 italic">
+                    <p className="text-sm text-blue-600 mt-0.5 italic">
                       {lang === "es" ? kp.noteEs : kp.note}
                     </p>
                   )}

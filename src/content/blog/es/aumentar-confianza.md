@@ -23,7 +23,7 @@ seo:
 
 La buena noticia: la confianza no es solo algo que _tienes_, ¡es algo que _puedes construir_! Los ejecutivos exitosos lo saben — por eso aplican [4 secretos clave para sonar seguros en inglés](/es/blog/4-secretos-que-usan-los-ejecutivos/). Puedes empezar a fortalecer tu seguridad en inglés de negocios hoy mismo con pasos prácticos y aplicables.
 
-En New York English, he trabajado con cientos de profesionales de industrias como logística, tecnología, finanzas y [liderazgo ejecutivo](/es/servicios/ingles-para-ejecutivos/). Juntos, desarrollamos la claridad, fluidez y seguridad necesarias para destacar. Basado en esa experiencia, aquí tienes cinco estrategias efectivas que puedes implementar desde hoy:
+En New York English, he trabajado con 120 profesionistas de industrias como logística, tecnología, finanzas y [liderazgo ejecutivo](/es/servicios/ingles-para-ejecutivos/). Juntos, desarrollamos la claridad, fluidez y seguridad necesarias para destacar. Basado en esa experiencia, aquí tienes cinco estrategias efectivas que puedes implementar desde hoy:
 
 ## 1. Practica "frases clave" para reuniones
 

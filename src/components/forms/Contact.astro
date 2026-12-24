@@ -1,259 +1,242 @@
 ---
-// src/components/forms/Contact.astro
-import Button from "@components/ui/Button.astro";
-import Input from "@components/ui/form/Input.astro";
-import Textarea from "@components/ui/form/Textarea.astro";
-import Checkbox from "@components/ui/form/Checkbox.astro";
+// Contact form, sent to Formspree. Used by src/components/contact/ContactPage.astro.
+import Icon from "@components/brand-v2/Icon.astro";
 
 export interface Props {
-    lang?: 'en' | 'es';
+  lang: "en" | "es";
 }
-const { lang = 'en' } = Astro.props;
 
-const formBackground = "light"; // Or "dark" depending on your design
+const { lang } = Astro.props;
 
-const localizedContent = {
-    en: {
-        labels: {
-            name: "Name",
-            email: "Email",
-            phone: "Phone",
-            message: "Message",
-            terms: "I agree to the Terms of Use and Privacy Policy",
-        },
-        placeholders: {
-            phone: "Optional, include country code for WhatsApp",
-            message: "Tell me about your communication goals and needs",
-        },
-        submitButton: "Submit",
-        jsMessages: {
-            validationName: "Please enter a valid name (minimum 2 characters)",
-            validationEmail: "Please enter a valid email address",
-            validationMessage: "Please enter a message (minimum 10 characters)",
-            validationTerms: "Please agree to the terms of use and privacy policy",
-            submittingButton: "Submitting...",
-            sendingMessage: "Sending your message...",
-            success: "Form sent successfully! Redirecting...",
-            serverErrorFallback: "Please try again.",
-            networkError: "Submission failed due to a network error. Please check connection.",
-            // resetButtonOnError is the same as submitButton, will use initialSubmitText
-        }
+const C = {
+  en: {
+    form: "Contact form",
+    name: "Name",
+    email: "Email",
+    phone: "Phone",
+    phoneHelp: "Optional, include country code for WhatsApp",
+    message: "Message",
+    messageHelp: "Tell me about your communication goals and needs",
+    agree: "I agree to the",
+    terms: "Terms of Use",
+    and: "and",
+    privacy: "Privacy Policy",
+    submit: "Submit",
+    subject: "New Contact Message from New York English Teacher Website (English)",
+    js: {
+      errors: {
+        name: "Please enter a valid name (minimum 2 characters)",
+        email: "Please enter a valid email address",
+        message: "Please enter a message (minimum 10 characters)",
+        terms: "Please agree to the terms of use and privacy policy",
+      },
+      problem: "There is 1 problem with your message.",
+      problems: "There are {n} problems with your message.",
+      submitting: "Submitting...",
+      sending: "Sending your message...",
+      refused: "Your message could not be sent.",
+      network: "Submission failed due to a network error. Please check connection.",
+      kept: "Your message is still here.",
+      retry: "Try again",
     },
-    es: {
-        labels: {
-            name: "Nombre",
-            email: "Correo electrónico",
-            phone: "Teléfono",
-            message: "Mensaje",
-            terms: "Acepto los Términos de Uso y la Política de Privacidad",
-        },
-        placeholders: {
-            phone: "Opcional, incluye código de país para WhatsApp",
-            message: "Cuéntame sobre tus objetivos y necesidades de comunicación",
-        },
-        submitButton: "Enviar",
-        jsMessages: {
-            validationName: "Ingresa un nombre válido (mínimo 2 caracteres)",
-            validationEmail: "Ingresa una dirección de correo válida",
-            validationMessage: "Ingresa un mensaje (mínimo 10 caracteres)",
-            validationTerms: "Acepta los términos de uso y la política de privacidad",
-            submittingButton: "Enviando...",
-            sendingMessage: "Enviando tu mensaje...",
-            success: "¡Formulario enviado con éxito! Redirigiendo...",
-            serverErrorFallback: "Por favor, inténtalo de nuevo.",
-            networkError: "Error de red al enviar. Verifica tu conexión.",
-            // resetButtonOnError is the same as submitButton, will use initialSubmitText
-        }
-    }
-};
+  },
+  es: {
+    form: "Formulario de contacto",
+    name: "Nombre",
+    email: "Correo electrónico",
+    phone: "Teléfono",
+    phoneHelp: "Opcional, incluye código de país para WhatsApp",
+    message: "Mensaje",
+    messageHelp: "Cuéntame sobre tus objetivos y necesidades de comunicación",
+    agree: "Acepto los",
+    terms: "Términos de Uso",
+    and: "y la",
+    privacy: "Política de Privacidad",
+    submit: "Enviar",
+    subject: "New Contact Message from New York English Teacher Website (Spanish)",
+    js: {
+      errors: {
+        name: "Ingresa un nombre válido (mínimo 2 caracteres)",
+        email: "Ingresa una dirección de correo válida",
+        message: "Ingresa un mensaje (mínimo 10 caracteres)",
+        terms: "Acepta los términos de uso y la política de privacidad",
+      },
+      problem: "Hay 1 problema con tu mensaje.",
+      problems: "Hay {n} problemas con tu mensaje.",
+      submitting: "Enviando...",
+      sending: "Enviando tu mensaje...",
+      refused: "No pudimos enviar tu mensaje.",
+      network: "Error de red al enviar. Verifica tu conexión.",
+      kept: "Tu mensaje sigue aquí.",
+      retry: "Intentar de nuevo",
+    },
+  },
+}[lang];
 
-const C = localizedContent[lang] || localizedContent.en;
-const thankYouRedirect = lang === 'es' ? '/es/thank-you' : '/en/thank-you';
-const jsStrings = C.jsMessages;
-const initialSubmitText = C.submitButton;
+const thankYou = `/${lang}/thank-you/`;
 ---
 
 <form
-    id="contact-form"
-    action="https://formspree.io/f/xldjandr"
-    method="POST"
-    class="space-y-6 bg-white p-6 md:p-8 rounded-lg shadow-md"
-    style="font-family: 'Noto Sans KR', sans-serif;"
-    novalidate
+  id="contact-form"
+  action="https://formspree.io/f/xldjandr"
+  method="POST"
+  class="bk2-form"
+  aria-label={C.form}
+  novalidate
 >
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Input
-            label={C.labels.name}
-            id="name"
-            name="name"
-            required
-            minlength="2"
-            background={formBackground}
-        />
-        <Input
-            label={C.labels.email}
-            type="email"
-            id="email"
-            name="email"
-            required
-            background={formBackground}
-        />
+  <div id="form-error" class="bk2-callout" data-tone="error" role="alert" hidden>
+    <Icon name="error" />
+    <p></p>
+  </div>
+
+  <div class="cp-two">
+    <div class="bk2-field">
+      <label for="name">{C.name}</label>
+      <input id="name" name="name" type="text" autocomplete="name" required minlength="2" />
     </div>
-
-    <Input
-        label={C.labels.phone}
-        type="tel"
-        id="phone"
-        name="phone"
-        background={formBackground}
-        placeholder={C.placeholders.phone}
-    />
-
-    <Textarea
-        label={C.labels.message}
-        id="message"
-        name="message"
-        required
-        minlength="10"
-        background={formBackground}
-        placeholder={C.placeholders.message}
-    />
-
-    <!-- Honeypot field for spam prevention -->
-    <input type="text" name="_gotcha" style="display: none" />
-
-    <!-- Fallback redirect if JS fails -->
-    <input
-        type="hidden"
-        name="_next"
-        value={thankYouRedirect} 
-    />
-
-    <!-- Email subject line based on language -->
-    <input 
-        type="hidden" 
-        name="_subject" 
-        value={lang === 'es' ? "New Contact Message from New York English Teacher Website (Spanish)" : "New Contact Message from New York English Teacher Website (English)"} 
-    />
-    
-    <!-- Force redirect to our thank you page and disable Formspree's default thank you page -->
-    <input type="hidden" name="_redirect" value={thankYouRedirect} />
-    <input type="hidden" name="_template" value="table" />
-
-    <Checkbox
-        label={C.labels.terms}
-        id="terms"
-        name="terms"
-        required
-        background={formBackground}
-    />
-
-    <div class="mt-8">
-        <Button type="submit" variant="primary" size="lg">{C.submitButton}</Button>
+    <div class="bk2-field">
+      <label for="email">{C.email}</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
     </div>
+  </div>
+  <div class="bk2-field">
+    <label for="phone">{C.phone}</label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-help" />
+    <p class="bk2-field__help" id="phone-help">{C.phoneHelp}</p>
+  </div>
+  <div class="bk2-field">
+    <label for="message">{C.message}</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      required
+      minlength="10"
+      aria-describedby="message-help"></textarea>
+    <p class="bk2-field__help" id="message-help">{C.messageHelp}</p>
+  </div>
 
-    <div id="form-status" class="mt-4 text-center"></div>
+  <!-- Honeypot field for spam prevention -->
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+  <!-- Used only when the script does not run -->
+  <input type="hidden" name="_next" value={thankYou} />
+  <input type="hidden" name="_redirect" value={thankYou} />
+  <input type="hidden" name="_subject" value={C.subject} />
+  <input type="hidden" name="_template" value="table" />
+
+  <div>
+    <div class="bk2-check">
+      <input type="checkbox" id="terms" name="terms" required />
+      <label for="terms">
+        {C.agree}
+        <a href={`/${lang}/legal/terms-of-service/`}>{C.terms}</a>
+        {C.and}
+        <a href={`/${lang}/legal/privacy-policy/`}>{C.privacy}</a>
+      </label>
+    </div>
+  </div>
+
+  <div class="cp-send">
+    <button type="submit" class="bk2-btn bk2-btn--primary">{C.submit}</button>
+    <p id="form-status" role="status"></p>
+  </div>
 </form>
 
-<script is:inline define:vars={{ jsStrings, thankYouRedirect, initialSubmitText }}>
+<script is:inline define:vars={{ text: C.js, thankYou }}>
+  (function () {
     const form = document.getElementById("contact-form");
-    const statusDiv = document.getElementById("form-status");
+    const alertBox = document.getElementById("form-error");
+    const status = document.getElementById("form-status");
+    const button = form.querySelector("button[type='submit']");
 
-    if (form instanceof HTMLFormElement && statusDiv) {
-        form.addEventListener("submit", async (e) => {
-            e.preventDefault(); 
+    // Local part, domain and a top-level domain of two letters or more.
+    const EMAIL =
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
+    const fields = ["name", "email", "message", "terms"].map((id) => document.getElementById(id));
+    const isValid = (el) => {
+      if (el.id === "terms") return el.checked;
+      const value = el.value.trim();
+      if (el.id === "email") return EMAIL.test(value);
+      return value.length >= (el.id === "name" ? 2 : 10);
+    };
 
-            const name = form.querySelector("#name");
-            const email = form.querySelector("#email");
-            const message = form.querySelector("#message");
-            const terms = form.querySelector("#terms");
-            const submitButton = form.querySelector("button[type='submit']");
-
-            statusDiv.textContent = "";
-            statusDiv.className = "mt-4 text-center";
-
-            // Type guard for form elements
-            if (!(name instanceof HTMLInputElement)) return;
-            if (!(email instanceof HTMLInputElement)) return;
-            if (!(message instanceof HTMLTextAreaElement)) return;
-            if (!(terms instanceof HTMLInputElement)) return;
-            
-            if (!name.value || name.value.length < 2) {
-                statusDiv.textContent = jsStrings.validationName;
-                statusDiv.classList.add("text-red-600");
-                name.focus();
-                return;
-            }
-
-            // Email validation - accepts any valid TLD (2+ chars)
-            // Validates: local-part@domain.tld format
-            // - Local part: letters, numbers, dots, hyphens, underscores, plus signs
-            // - Domain: letters, numbers, dots, hyphens (no leading/trailing hyphens)
-            // - TLD: 2+ characters
-            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
-            if (!email.value || !emailRegex.test(email.value)) {
-                statusDiv.textContent = jsStrings.validationEmail;
-                statusDiv.classList.add("text-red-600");
-                email.focus();
-                return;
-            }
-
-            if (!message.value || message.value.length < 10) {
-                statusDiv.textContent = jsStrings.validationMessage;
-                statusDiv.classList.add("text-red-600");
-                message.focus();
-                return;
-            }
-
-            if (!terms.checked) {
-                statusDiv.textContent = jsStrings.validationTerms;
-                statusDiv.classList.add("text-red-600");
-                terms.focus();
-                return;
-            }
-
-            const formData = new FormData(form);
-            const formAction = form.action;
-
-            // Type guard for submit button
-            if (submitButton instanceof HTMLButtonElement) {
-                submitButton.disabled = true;
-                submitButton.textContent = jsStrings.submittingButton;
-            }
-            statusDiv.textContent = jsStrings.sendingMessage;
-            statusDiv.classList.add("text-blue-600");
-
-            try {
-                const response = await fetch(formAction, {
-                    method: "POST",
-                    body: formData,
-                    headers: { Accept: "application/json" },
-                });
-
-                if (response.ok) {
-                    statusDiv.textContent = jsStrings.success;
-                    statusDiv.className = "mt-4 text-center text-green-600";
-                    window.location.href = thankYouRedirect; 
-                } else {
-                    const errorData = await response.json().catch(() => ({}));
-                    statusDiv.textContent = `Submission failed: ${errorData.error || jsStrings.serverErrorFallback}`;
-                    statusDiv.className = "mt-4 text-center text-red-600";
-                    if (submitButton instanceof HTMLButtonElement) {
-                        submitButton.disabled = false;
-                        submitButton.textContent = initialSubmitText;
-                    }
-                }
-            } catch (error) {
-                statusDiv.textContent = jsStrings.networkError;
-                statusDiv.className = "mt-4 text-center text-red-600";
-                if (submitButton instanceof HTMLButtonElement) {
-                    submitButton.disabled = false;
-                    submitButton.textContent = initialSubmitText;
-                }
-            }
-        });
-    } else {
-        if (!form) console.error("Form with id='contact-form' not found.");
-        if (!statusDiv) console.error("Element with id='form-status' not found.");
+    // The message sits under its field and is read out with it.
+    function mark(el, message) {
+      const id = el.id + "-error";
+      document.getElementById(id)?.remove();
+      const help = el.id === "message" ? "message-help" : "";
+      el.closest(".bk2-field")?.classList.toggle("bk2-field--error", !!message);
+      if (message) {
+        const p = document.createElement("p");
+        p.className = "bk2-field__msg";
+        p.id = id;
+        p.textContent = message;
+        (el.closest(".bk2-check") || el).after(p);
+        el.setAttribute("aria-invalid", "true");
+      } else {
+        el.removeAttribute("aria-invalid");
+      }
+      const described = [message ? id : "", help].filter(Boolean).join(" ");
+      if (described) el.setAttribute("aria-describedby", described);
+      else el.removeAttribute("aria-describedby");
     }
+
+    function showAlert(message) {
+      alertBox.querySelector("p").textContent = message;
+      alertBox.hidden = false;
+    }
+
+    // A corrected field stops complaining at once; nothing complains before the first attempt.
+    fields.forEach((el) =>
+      el.addEventListener("input", () => {
+        if (el.getAttribute("aria-invalid") && isValid(el)) mark(el, null);
+      }),
+    );
+
+    function failed(reason) {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      button.textContent = text.retry;
+      status.textContent = "";
+      showAlert(`${reason} ${text.kept}`);
+      alertBox.scrollIntoView({ block: "nearest" });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alertBox.hidden = true;
+
+      const wrong = fields.filter((el) => {
+        const bad = !isValid(el);
+        mark(el, bad ? text.errors[el.id] : null);
+        return bad;
+      });
+      if (wrong.length) {
+        showAlert(
+          wrong.length === 1 ? text.problem : text.problems.replace("{n}", String(wrong.length)),
+        );
+        wrong[0].focus();
+        return;
+      }
+
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.innerHTML = '<span class="bk2-spin" aria-hidden="true"></span>';
+      button.append(text.submitting);
+      status.textContent = text.sending;
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        if (!response.ok) return failed(text.refused);
+        window.nyetCount?.("contact_sent");
+        window.location.href = thankYou;
+      } catch {
+        failed(text.network);
+      }
+    });
+  })();
 </script>

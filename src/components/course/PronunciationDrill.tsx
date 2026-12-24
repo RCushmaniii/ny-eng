@@ -41,7 +41,7 @@ export default function PronunciationDrill({ drills, lang }: Props) {
       {/* Active drill card */}
       <div className="bg-white rounded-2xl border-2 border-slate-200 overflow-hidden">
         {/* Word display */}
-        <div className="bg-gradient-to-r from-slate-900 to-slate-800 p-8 text-center">
+        <div className="bg-slate-900 p-8 text-center">
           <p className="text-5xl font-bold text-white tracking-wide mb-4">
             {drill.word}
           </p>
@@ -123,7 +123,7 @@ export default function PronunciationDrill({ drills, lang }: Props) {
             setShowAnswer(false);
           }}
           disabled={activeDrill === drills.length - 1}
-          className="px-4 py-2 rounded-lg text-sm font-medium bg-amber-500 text-white hover:bg-amber-400 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           {lang === "es" ? "Siguiente" : "Next"} →
         </button>

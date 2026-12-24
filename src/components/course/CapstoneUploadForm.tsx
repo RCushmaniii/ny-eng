@@ -162,57 +162,60 @@ export default function CapstoneUploadForm({ lang }: Props) {
       {/* Name */}
       <div>
         <label className="block text-sm font-semibold text-slate-700 mb-1.5">
-          {copy.nameLabel} <span className="text-amber-500">*</span>
+          {copy.nameLabel} <span className="text-blue-600">*</span>
         </label>
         <input
           type="text"
+          aria-label={copy.nameLabel}
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={copy.namePlaceholder}
-          className="w-full px-4 py-3 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+          className="w-full px-4 py-3 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
         />
       </div>
 
       {/* Email */}
       <div>
         <label className="block text-sm font-semibold text-slate-700 mb-1.5">
-          {copy.emailLabel} <span className="text-amber-500">*</span>
+          {copy.emailLabel} <span className="text-blue-600">*</span>
         </label>
         <input
           type="email"
+          aria-label={copy.emailLabel}
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={copy.emailPlaceholder}
-          className="w-full px-4 py-3 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+          className="w-full px-4 py-3 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
         />
       </div>
 
       {/* File picker */}
       <div>
         <label className="block text-sm font-semibold text-slate-700 mb-1.5">
-          {copy.fileLabel} <span className="text-amber-500">*</span>
+          {copy.fileLabel} <span className="text-blue-600">*</span>
         </label>
 
         <div
           onClick={() => fileInputRef.current?.click()}
           className={`relative cursor-pointer border-2 border-dashed rounded-xl p-6 transition-colors text-center ${
             file
-              ? "border-amber-400 bg-amber-50"
-              : "border-slate-300 hover:border-amber-300 hover:bg-slate-50"
+              ? "border-blue-500 bg-blue-50"
+              : "border-slate-300 hover:border-blue-300 hover:bg-slate-50"
           }`}
         >
           <input
             ref={fileInputRef}
             type="file"
+            aria-label={copy.fileLabel}
             accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac"
             onChange={handleFileChange}
             className="sr-only"
           />
           {file ? (
             <div className="flex items-center justify-center gap-3">
-              <Mic className="w-5 h-5 text-amber-500 shrink-0" />
+              <Mic className="w-5 h-5 text-blue-600 shrink-0" />
               <div className="text-left">
                 <p className="text-sm font-semibold text-slate-800">{copy.fileSelected}</p>
                 <p className="text-xs text-slate-500 truncate max-w-xs">{file.name}</p>
@@ -224,7 +227,7 @@ export default function CapstoneUploadForm({ lang }: Props) {
           ) : (
             <div className="flex flex-col items-center gap-2">
               <Upload className="w-6 h-6 text-slate-400" />
-              <span className="text-sm font-medium text-amber-600">{copy.fileCta}</span>
+              <span className="text-sm font-medium text-blue-600">{copy.fileCta}</span>
             </div>
           )}
         </div>
@@ -243,12 +246,12 @@ export default function CapstoneUploadForm({ lang }: Props) {
       {status === "uploading" && (
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-sm text-slate-500">
-            <Loader2 className="w-4 h-4 animate-spin text-amber-500" />
+            <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
             <span>{copy.uploading} {progress > 0 ? `${progress}%` : ""}</span>
           </div>
           <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
             <div
-              className="bg-amber-500 h-1.5 rounded-full transition-all duration-300"
+              className="bg-blue-600 h-1.5 rounded-full transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -267,7 +270,7 @@ export default function CapstoneUploadForm({ lang }: Props) {
       <button
         type="submit"
         disabled={status === "uploading" || !file || !name.trim() || !email.trim()}
-        className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold text-base rounded-xl transition-colors"
+        className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold text-base rounded-xl transition-colors"
       >
         {status === "uploading" ? (
           <>

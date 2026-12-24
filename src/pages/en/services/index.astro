@@ -3,7 +3,7 @@ export const prerender = true;
 
 // src/pages/en/services/index.astro
 import Base from "@layouts/Base.astro";
-import Hero from "@components/sections/Hero.astro";
+import InnerHero from "@components/sections/InnerHero.astro";
 import ServicesGrid from "@components/sections/ServicesGrid.astro";
 import ProfessionalProfiles from "@components/sections/ProfessionalProfiles.astro";
 import CtaBanner from "@components/sections/CtaBanner.astro";
@@ -26,7 +26,7 @@ const heroContent = {
     "Private coaching for the specific moments where your English matters most.",
   buttons: [
     {
-      text: "Book Your Free Consultation",
+      text: "Book your free 30-minute call",
       link: "/en/book/",
       variant: "primary" as const,
     },
@@ -49,9 +49,9 @@ const ctaContent = {
   eyebrow: "",
   title: "You already lead. Now sound like it — in English.",
   description:
-    "Book a private strategy session. 30 minutes: I'll spot the gaps between your English and the executive presence your role demands.",
+    "Book your free 30-minute call: I'll spot the gaps between your English and the executive presence your role demands.",
   button: {
-    text: "Book My Strategy Session",
+    text: "Book your free 30-minute call",
     link: "/en/book/",
     variant: "primary" as const,
   },
@@ -64,11 +64,10 @@ const ctaContent = {
   lang={lang}
   tkey={tkey}
   ogImage={{ src: "/images/logos/new-york-english-sq-og.jpg" }}
-  heroImage={servicesHeroImage}
   hideCta={true}
 >
   <!-- Hero Section - Reused from homepage for consistency -->
-  <Hero content={heroContent} />
+  <InnerHero content={heroContent} />
 
   <!-- Individual Coaching Services Grid -->
   <ServicesGrid
@@ -106,13 +105,13 @@ const ctaContent = {
           <div class="flex flex-col sm:flex-row gap-4">
             <a
               href="/en/services/corporate-package/"
-              class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-lg transition-colors text-center"
+              class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold px-8 py-4 rounded-full transition-colors text-center"
             >
               See the Full Program
             </a>
             <a
               href="https://wa.me/523315590572"
-              class="inline-block border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white font-semibold px-8 py-4 rounded-lg transition-colors text-center"
+              class="inline-block border border-gray-400 hover:border-white text-white font-semibold px-8 py-4 rounded-full transition-colors text-center"
             >
               Contact Robert on WhatsApp
             </a>

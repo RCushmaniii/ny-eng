@@ -1,5 +1,6 @@
 // tailwind.config.mjs
 import defaultTheme from "tailwindcss/defaultTheme";
+import { brandPalette } from "./src/styles/brand-v2/palette.mjs";
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -15,11 +16,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["NotoSansKR", ...defaultTheme.fontFamily.sans],
-        heading: ["BrunoAceSC", "sans-serif"],
-        display: ["BrunoAceSC", "sans-serif"],
+        sans: ['"Plus Jakarta Sans"', "NotoSansKR", ...defaultTheme.fontFamily.sans],
+        heading: ['"Plus Jakarta Sans"', "NotoSansKR", "sans-serif"],
+        display: ['"Plus Jakarta Sans"', "NotoSansKR", "sans-serif"],
+      },
+      borderRadius: {
+        md: "0.5rem",
+        lg: "0.75rem",
+        xl: "0.875rem",
+        "2xl": "1.375rem",
       },
       colors: {
+        ...brandPalette,
         // Primary colors
         primary: {
           DEFAULT: "var(--color-primary)",
@@ -74,6 +82,16 @@ export default {
             h3: { color: "var(--color-headline)" },
             h4: { color: "var(--color-headline)" },
             strong: { color: "var(--color-headline)" },
+            // Brand navy and slate in place of the plugin's greys.
+            "--tw-prose-bullets": "#1749d3",
+            "--tw-prose-counters": "#46536d",
+            "--tw-prose-hr": "#dbe3f4",
+            "--tw-prose-quotes": "#101c38",
+            "--tw-prose-quote-borders": "#1749d3",
+            "--tw-prose-captions": "#5b6781",
+            "--tw-prose-code": "#101c38",
+            "--tw-prose-th-borders": "#b9c6e3",
+            "--tw-prose-td-borders": "#dbe3f4",
           },
         },
       }),

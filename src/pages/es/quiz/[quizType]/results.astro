@@ -36,10 +36,10 @@ const title = `Resultados | ${config.title}`;
 
 // Quiz-specific descriptions for SEO uniqueness (Spanish)
 const quizDescriptions: Record<string, string> = {
-  "executives": "Obtén tu Puntaje de Comunicación Ejecutiva y hoja de ruta personalizada. Descubre cómo tu inglés de liderazgo se compara con estándares Fortune 500.",
-  "it-services": "Obtén tu Puntaje de Comunicación Técnica y plan de acción. Mide qué tan efectivamente traduces conceptos complejos para clientes globales.",
-  "professional-services": "Obtén tu Puntaje de Comunicación para Servicios Profesionales. Mide qué tan bien construyes confianza con clientes y pacientes internacionales.",
-  "high-stakes": "Obtén tu Puntaje de Presentaciones de Alto Impacto y hoja de ruta de preparación. Evalúa tu nivel para entrevistas, pitches y momentos críticos.",
+  "executives": "Los resultados de tu autoevaluación de inglés ejecutivo: un puntaje de 0 a 100, tus dos áreas prioritarias y una sugerencia para cada una.",
+  "it-services": "Los resultados de tu autoevaluación de inglés técnico: un puntaje de 0 a 100, tus dos áreas prioritarias y una sugerencia para cada una.",
+  "professional-services": "Los resultados de tu autoevaluación de inglés profesional: un puntaje de 0 a 100, tus dos áreas prioritarias y una sugerencia para cada una.",
+  "high-stakes": "Los resultados de tu autoevaluación de inglés bajo presión: un puntaje de 0 a 100, tus dos áreas prioritarias y una sugerencia para cada una.",
 };
 const description = quizDescriptions[quizType] || `Obtén tus resultados de ${config.title} y hoja de ruta de comunicación personalizada.`;
 
@@ -86,17 +86,17 @@ const customHreflangs = [
                 width="50"
                 height="60"
                 rx="4"
-                stroke="#94a3b8"
+                stroke="#8794b0"
                 stroke-width="2"
                 stroke-dasharray="4 4"
                 fill="none"></rect>
-              <rect x="30" y="5" width="20" height="8" rx="2" fill="#cbd5e1"
+              <rect x="30" y="5" width="20" height="8" rx="2" fill="#b9c6e3"
               ></rect>
               <text
                 x="40"
                 y="50"
                 font-size="28"
-                fill="#64748b"
+                fill="#5b6781"
                 text-anchor="middle"
                 font-weight="600">?</text
               >
@@ -107,7 +107,7 @@ const customHreflangs = [
             No podemos calcular tu puntaje... todavía.
           </h2>
           <p class="empty-state-text">
-            Parece que nos faltan tus respuestas. Solo toma 90 segundos.
+            Parece que nos faltan tus respuestas. Son solo unas cuantas preguntas.
           </p>
 
           <Button
@@ -139,7 +139,7 @@ const customHreflangs = [
           </p>
           <button
             onclick="location.reload()"
-            class="retry-button px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200 text-lg"
+            class="retry-button px-8 py-4 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 transition-all duration-200 text-lg"
           >
             Intentar de Nuevo
           </button>
@@ -151,8 +151,7 @@ const customHreflangs = [
         <div class="capture-header">
           <h2>¡Ya Casi Estás!</h2>
           <p class="capture-subtext">
-            Desbloquea tu Puntaje de Confianza en Comunicación y descubre
-            exactamente qué áreas necesitas mejorar hoy.
+            Dime a dónde enviar tu resumen y ve tu puntaje y tus dos áreas prioritarias.
           </p>
         </div>
 
@@ -221,7 +220,7 @@ const customHreflangs = [
   }
 
   .quiz-results {
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+    background: #eff4ff;
     min-height: calc(100vh - 80px);
   }
 
@@ -252,14 +251,14 @@ const customHreflangs = [
   .empty-state-headline {
     font-size: 2.25rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #101c38;
     margin-bottom: 1.5rem;
     line-height: 1.2;
   }
 
   .empty-state-text {
     font-size: 1.125rem;
-    color: #475569;
+    color: #46536d;
     margin-bottom: 3rem;
     line-height: 1.6;
   }
@@ -290,20 +289,20 @@ const customHreflangs = [
   .submission-error h2 {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #101c38;
     margin-bottom: 1rem;
   }
 
   .error-text {
     font-size: 1.25rem;
-    color: #475569;
+    color: #46536d;
     margin-bottom: 1rem;
     line-height: 1.6;
   }
 
   .error-subtext {
     font-size: 1rem;
-    color: #64748b;
+    color: #5b6781;
     margin-bottom: 2rem;
     line-height: 1.6;
   }
@@ -374,13 +373,13 @@ const customHreflangs = [
   .capture-header h2 {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #101c38;
     margin-bottom: 1rem;
   }
 
   .capture-subtext {
     font-size: 1.125rem;
-    color: #64748b;
+    color: #5b6781;
     line-height: 1.6;
   }
 
@@ -399,12 +398,12 @@ const customHreflangs = [
   .form-label {
     font-size: 0.875rem;
     font-weight: 600;
-    color: #334155;
+    color: #33405a;
   }
 
   .form-input {
     padding: 0.875rem 1rem;
-    border: 2px solid #e2e8f0;
+    border: 2px solid #dbe3f4;
     border-radius: 8px;
     font-size: 1rem;
     transition: all 0.2s;
@@ -412,14 +411,14 @@ const customHreflangs = [
 
   .form-input:focus {
     outline: none;
-    border-color: #3b82f6;
+    border-color: #3064f5;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
   }
 
   .privacy-text {
     text-align: center;
     font-size: 0.75rem;
-    color: #94a3b8;
+    color: #8794b0;
     line-height: 1.5;
   }
 

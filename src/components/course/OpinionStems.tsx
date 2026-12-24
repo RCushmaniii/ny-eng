@@ -32,12 +32,12 @@ interface Props {
 }
 
 const intentColors: Record<OpinionCategory["intent"], string> = {
-  state: "from-blue-500 to-blue-600",
-  soften: "from-violet-500 to-violet-600",
-  agree: "from-emerald-500 to-emerald-600",
-  disagree: "from-rose-500 to-rose-600",
-  concede: "from-amber-500 to-amber-600",
-  challenge: "from-slate-600 to-slate-700",
+  state: "bg-blue-600",
+  soften: "bg-violet-600",
+  agree: "bg-emerald-700",
+  disagree: "bg-rose-600",
+  concede: "bg-amber-700",
+  challenge: "bg-slate-700",
 };
 
 const registerLabels: Record<OpinionStem["register"], { en: string; es: string }> = {
@@ -78,9 +78,9 @@ export default function OpinionStems({ categories, lang }: Props) {
           <button
             key={i}
             onClick={() => setActiveCategory(i)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
               i === activeCategory
-                ? `bg-gradient-to-r ${intentColors[cat.intent]} text-white shadow-sm`
+                ? `${intentColors[cat.intent]} text-white shadow-sm`
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
@@ -91,7 +91,7 @@ export default function OpinionStems({ categories, lang }: Props) {
 
       {/* Category description */}
       <div
-        className={`bg-gradient-to-br ${intentColors[current.intent]} rounded-2xl p-5 text-white`}
+        className={`${intentColors[current.intent]} rounded-2xl p-5 text-white`}
       >
         <div className="flex items-start gap-3">
           <MessageSquareQuote className="w-5 h-5 shrink-0 mt-0.5 opacity-80" />
@@ -99,7 +99,7 @@ export default function OpinionStems({ categories, lang }: Props) {
             <h3 className="font-bold mb-1">
               {lang === "es" ? current.labelEs : current.label}
             </h3>
-            <p className="text-sm opacity-90 leading-relaxed">
+            <p className="text-sm leading-relaxed">
               {lang === "es" ? current.descriptionEs : current.description}
             </p>
           </div>
@@ -114,7 +114,7 @@ export default function OpinionStems({ categories, lang }: Props) {
           return (
             <div
               key={key}
-              className="bg-white border-2 border-slate-200 rounded-xl overflow-hidden hover:border-amber-300 transition-colors"
+              className="bg-white border-2 border-slate-200 rounded-xl overflow-hidden hover:border-blue-300 transition-colors"
             >
               <button
                 onClick={() => toggleExample(key)}

@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { Calendar, TrendingUp, AlertCircle, Download } from "lucide-react"; // Use lucide-react inside a .tsx file
+import { Calendar, TrendingUp, Lightbulb, Download } from "lucide-react"; // Use lucide-react inside a .tsx file
 import { getQuizConfig } from "@data/quiz/configs";
 import { calculateQuizScore } from "@data/quiz/scoring";
-import type { QuizType, ScoreBreakdown, ScoreTier } from "@data/quiz/types";
+import type { QuizType, ScoreBreakdown } from "@data/quiz/types";
+import { SELF_ASSESSMENT_NOTE, TIER_COPY } from "../../api/_lib/quiz-copy";
 import "@styles/report.css";
 
 // --- Helper Types & Functions ---
@@ -30,12 +31,60 @@ interface CtaInfo {
 }
 
 interface TierInfo {
-  tier: ScoreTier;
+  tier: string;
   description: string;
   color: string;
 }
 
 // --- Main Component ---
+
+// The score bands are green, gold and blue. As text on pale blue they need the darker step.
+const TIER_TEXT: Record<string, string> = {
+  "#119b76": "#0b7559",
+  "#f5a623": "#7a4d00",
+};
+
+type Lang = "en" | "es";
+
+const pageLang = (): Lang =>
+  typeof window !== "undefined" && window.location.pathname.startsWith("/es/") ? "es" : "en";
+
+const COPY = {
+  en: {
+    locale: "en-US",
+    guest: "Guest",
+    loading: "Loading Report...",
+    title: "Your English Communication Report",
+    pdfTitle: "English Communication Report",
+    assessment: "Assessment:",
+    preparedFor: "Prepared for:",
+    generated: "Report Generated:",
+    outOf: "out of 100",
+    personalized: "A Note on Your Answers",
+    areas: "Where to Focus First",
+    priority: "Area",
+    impact: "Why it matters:",
+    fix: "Try this:",
+    bookUrl: "/en/book/",
+  },
+  es: {
+    locale: "es-MX",
+    guest: "Invitado",
+    loading: "Cargando informe...",
+    title: "Tu informe de comunicación en inglés",
+    pdfTitle: "Informe de comunicación en inglés",
+    assessment: "Evaluación:",
+    preparedFor: "Preparado para:",
+    generated: "Fecha del informe:",
+    outOf: "de 100",
+    personalized: "Una nota sobre tus respuestas",
+    areas: "En qué enfocarte primero",
+    priority: "Área",
+    impact: "Por qué importa:",
+    fix: "Qué hacer:",
+    bookUrl: "/es/reservar/",
+  },
+} as const;
 
 export default function QuizReport() {
   // --- State ---
@@ -56,12 +105,15 @@ export default function QuizReport() {
 
   // --- Effect to load data from sessionStorage on mount ---
   useEffect(() => {
+    const lang = pageLang();
+    const copy = COPY[lang];
+    const assessmentsUrl = `/${lang}/assessments/`;
     const answersJson = sessionStorage.getItem("quizAnswers");
     const leadDataJson = sessionStorage.getItem("leadData");
 
     if (!answersJson) {
       // Fallback redirect if no data
-      window.location.href = "/en/assessments/";
+      window.location.href = assessmentsUrl;
       return;
     }
 
@@ -75,31 +127,29 @@ export default function QuizReport() {
       console.error("Failed to parse quiz answers:", e);
       // Clear corrupted data and redirect
       sessionStorage.removeItem("quizAnswers");
-      window.location.href = "/en/assessments/";
+      window.location.href = assessmentsUrl;
       return;
     }
 
     try {
-      lead = leadDataJson
-        ? JSON.parse(leadDataJson)
-        : { name: "Valued Client" };
+      lead = leadDataJson ? JSON.parse(leadDataJson) : { name: copy.guest };
     } catch (e) {
       console.error("Failed to parse lead data:", e);
       // Use fallback for lead data, don't block the report
-      lead = { name: "Valued Client" };
+      lead = { name: copy.guest };
     }
 
     // Determine quiz type (fallback to 'it-services' for legacy)
     const quizType = lead.quizType || "it-services";
 
     // Get proper config
-    const config = getQuizConfig(quizType as QuizType, "en");
+    const config = getQuizConfig(quizType as QuizType, lang);
 
     // Calculate Score properly using the engine
     const scoreBreakdown = calculateQuizScore(answers, config);
 
     // Format date
-    const date = new Date().toLocaleDateString("en-US", {
+    const date = new Date().toLocaleDateString(copy.locale, {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -109,103 +159,33 @@ export default function QuizReport() {
     lead.quizType = quizType;
 
     // Determine Tier Info
-    let currentTierInfo = {
-      tier: scoreBreakdown.scoreTier,
-      description: "",
-      color: "",
+    const colors = {
+      "Executive Presence": "#119b76",
+      "Passive Proficiency": "#f5a623",
+      "Credibility Gap": "#1749d3",
     };
-    if (scoreBreakdown.scoreTier === "Executive Presence") {
-      currentTierInfo = {
-        tier: scoreBreakdown.scoreTier,
-        color: "#10b981",
-        description:
-          "You demonstrate strong communication skills in high-stakes situations. Small refinements could help you command even greater influence.",
-      };
-    } else if (scoreBreakdown.scoreTier === "Passive Proficiency") {
-      currentTierInfo = {
-        tier: scoreBreakdown.scoreTier,
-        color: "#f59e0b",
-        description:
-          "You understand almost everything, but you struggle to be heard. Great ideas are landing softer than they should. The good news? This is fixable.",
-      };
-    } else {
-      currentTierInfo = {
-        tier: scoreBreakdown.scoreTier,
-        color: "#ef4444",
-        description:
-          "Communication challenges are holding you back more than you realize. Colleagues interpret hesitation as lack of expertise—even when your skills are world-class.",
-      };
-    }
-
-    // Determine Impact Info based on config + score
-    const impact = { sectionTitle: "The Real Cost", title: "", text: "" };
-    const { totalScore, scoreTier } = scoreBreakdown;
-
-    if (config.results) {
-      if (config.results.impactTitle) {
-        impact.sectionTitle = config.results.impactTitle;
-      }
-      if (config.results.tiers[scoreTier]) {
-        const tierResult = config.results.tiers[scoreTier];
-        impact.title = tierResult.title;
-        impact.text = tierResult.description;
-      }
-    }
-
-    // Fallback if title is still empty (legacy or not in config)
-    if (!impact.title) {
-      // Fallback to legacy hardcoded defaults
-      if (totalScore < 40) {
-        impact.title =
-          "Deals are falling through due to communication breakdowns.";
-        impact.text =
-          "Your team's hesitation and unclear communication are directly costing you contracts. Clients sense the uncertainty and choose competitors who sound more confident—even if they're less qualified.";
-      } else if (totalScore < 70) {
-        impact.title = "You're leaving money on the table in negotiations.";
-        impact.text =
-          "Your team can close deals, but they're conceding too quickly on price and scope. The inability to defend value in real-time is costing you 15-20% on every contract.";
-      } else {
-        impact.title = "You're close—but small gaps are limiting your ceiling.";
-        impact.text =
-          "Your team communicates well, but elite firms command 30-40% higher rates by mastering the subtle art of executive presence and strategic positioning.";
-      }
-    }
-
-    // Determine Elite Comparison Info
-    let currentEliteInfo: EliteInfo = {
-      title: "What Elite Firms Do Differently",
-      items: [
-        "They answer client questions confidently in real-time, never deferring to email",
-        "They defend pricing and push back on unfavorable terms without hesitation",
-        "Junior team members can lead client meetings independently",
-        "They build rapport through natural small talk and relationship-building",
-        "They explain complex solutions clearly, making clients feel confident in their expertise",
-      ],
+    const currentTierInfo: TierInfo = {
+      tier: TIER_COPY[scoreBreakdown.scoreTier][lang].name,
+      description: TIER_COPY[scoreBreakdown.scoreTier][lang].text,
+      color: colors[scoreBreakdown.scoreTier],
     };
 
-    if (config.results && config.results.eliteComparison) {
-      currentEliteInfo = config.results.eliteComparison;
-    }
-
-    // Determine CTA Info
-    let currentCtaInfo: CtaInfo = {
-      title: "Let's See If This Applies to Your Team",
-      subtext:
-        "This assessment reveals patterns. A 30-minute conversation reveals solutions.",
-      buttonText: "Book Your Free Discovery Call",
-      footerText:
-        "No pitch. No pressure. Just a conversation about what's possible for your team.",
+    // Every config carries results in both languages (tests/quiz-copy.test.mjs),
+    // so there is no English fallback that could reach a Spanish report.
+    const { results } = config;
+    const impact = {
+      sectionTitle: results.impactTitle,
+      title: results.tiers[scoreBreakdown.scoreTier].title,
+      text: results.tiers[scoreBreakdown.scoreTier].description,
     };
-
-    if (config.results && config.results.cta) {
-      currentCtaInfo = config.results.cta;
-    }
 
     // Load AI assessment from sessionStorage (set by results page after API response)
     let assessment: string | null = null;
     try {
       assessment = sessionStorage.getItem("aiAssessment");
-    } catch { /* Silent fail */ }
+    } catch {
+      /* Silent fail */
+    }
 
     // --- Set State ---
     setLeadData(lead);
@@ -214,35 +194,19 @@ export default function QuizReport() {
     setScoreData(scoreBreakdown);
     setTierInfo(currentTierInfo);
     setImpactInfo(impact);
-    setEliteInfo(currentEliteInfo);
-    setCtaInfo(currentCtaInfo);
+    setEliteInfo(results.eliteComparison);
+    setCtaInfo(results.cta);
     if (assessment) setAiAssessment(assessment);
     setIsLoading(false);
   }, []);
 
   // --- Render ---
-  if (
-    isLoading ||
-    !scoreData ||
-    !leadData ||
-    !tierInfo ||
-    !impactInfo ||
-    !eliteInfo ||
-    !ctaInfo
-  ) {
-    // Detect language from URL
-    const lang =
-      typeof window !== "undefined" && window.location.pathname.includes("/es/")
-        ? "es"
-        : "en";
-    const loadingText =
-      lang === "es" ? "Cargando Informe..." : "Loading Report...";
-
+  if (isLoading || !scoreData || !leadData || !tierInfo || !impactInfo || !eliteInfo || !ctaInfo) {
     return (
       <div className="report-container">
         <div className="loading-state">
           <div className="spinner"></div>
-          <p className="loading-text">{loadingText}</p>
+          <p className="loading-text">{COPY[pageLang()].loading}</p>
         </div>
       </div>
     );
@@ -250,6 +214,7 @@ export default function QuizReport() {
 
   // Extract values for display
   const { totalScore, primaryGap, secondaryGap } = scoreData;
+  const copy = COPY[pageLang()];
 
   return (
     <div className="report-container">
@@ -258,20 +223,18 @@ export default function QuizReport() {
         <header className="report-header">
           <div className="header-grid">
             <div className="header-content">
-              <h1 className="report-title">
-                Your Communication Confidence Report
-              </h1>
+              <h1 className="report-title">{copy.title}</h1>
               {quizTitle && (
                 <div className="quiz-type-info">
-                  <strong>Assessment:</strong> {quizTitle}
+                  <strong>{copy.assessment}</strong> {quizTitle}
                 </div>
               )}
               <div className="recipient-info">
-                <strong>Prepared for:</strong> {leadData.name}
+                <strong>{copy.preparedFor}</strong> {leadData.name}
                 {leadData.company ? ` | ${leadData.company}` : ""}
               </div>
               <div className="report-meta">
-                <strong>Report Generated:</strong> {generatedDate}
+                <strong>{copy.generated}</strong> {generatedDate}
               </div>
             </div>
             <div className="header-right">
@@ -286,11 +249,16 @@ export default function QuizReport() {
                 className="download-pdf-button no-print"
                 onClick={() => {
                   const originalTitle = document.title;
-                  const monthYear = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
-                  document.title = `Communication Confidence Report - ${monthYear}`;
+                  const monthYear = new Date().toLocaleDateString(copy.locale, {
+                    month: "long",
+                    year: "numeric",
+                  });
+                  document.title = `${copy.pdfTitle} - ${monthYear}`;
                   window.print();
                   // Restore title after print dialog closes
-                  setTimeout(() => { document.title = originalTitle; }, 1000);
+                  setTimeout(() => {
+                    document.title = originalTitle;
+                  }, 1000);
                 }}
                 type="button"
               >
@@ -306,16 +274,17 @@ export default function QuizReport() {
           <div className="score-display">
             <div className="score-circle">
               <div className="score-number">{totalScore}</div>
-              <div className="score-label">out of 100</div>
+              <div className="score-label">{copy.outOf}</div>
             </div>
             <div className="score-content">
               <div
                 className="score-tier"
-                style={{ color: tierInfo.color, margin: 0 }}
+                style={{ color: TIER_TEXT[tierInfo.color] ?? tierInfo.color, margin: 0 }}
               >
                 {tierInfo.tier}
               </div>
               <p className="score-description">{tierInfo.description}</p>
+              <p className="score-description">{SELF_ASSESSMENT_NOTE[pageLang()]}</p>
             </div>
           </div>
         </section>
@@ -323,10 +292,12 @@ export default function QuizReport() {
         {/* AI Personalized Assessment Section */}
         {aiAssessment && (
           <section className="ai-assessment-section">
-            <h2 className="section-heading">Your Personalized Assessment</h2>
+            <h2 className="section-heading">{copy.personalized}</h2>
             <div className="ai-assessment-content">
               {aiAssessment.split("\n\n").map((paragraph, i) => (
-                <p key={i} className="ai-assessment-paragraph">{paragraph}</p>
+                <p key={i} className="ai-assessment-paragraph">
+                  {paragraph}
+                </p>
               ))}
             </div>
           </section>
@@ -334,36 +305,30 @@ export default function QuizReport() {
 
         {/* Insights Cards Section */}
         <section className="insights-section">
-          <h2 className="section-heading">Your Top Improvement Areas</h2>
+          <h2 className="section-heading">{copy.areas}</h2>
           <div className="insights-grid">
             {/* Primary Gap */}
-            <div
-              className="insight-card"
-              style={{ borderLeftColor: tierInfo.color }}
-            >
+            <div className="insight-card" style={{ borderLeftColor: tierInfo.color }}>
               <div className="insight-card-q">
-                Priority #1: {primaryGap.categoryName}
+                {copy.priority} 1: {primaryGap.categoryName}
               </div>
               <div className="insight-card-text">
-                <strong>Impact:</strong> {primaryGap.impact}
+                <strong>{copy.impact}</strong> {primaryGap.impact}
                 <br />
                 <br />
-                <strong>Fix:</strong> {primaryGap.recommendation}
+                <strong>{copy.fix}</strong> {primaryGap.recommendation}
               </div>
             </div>
             {/* Secondary Gap */}
-            <div
-              className="insight-card"
-              style={{ borderLeftColor: tierInfo.color }}
-            >
+            <div className="insight-card" style={{ borderLeftColor: tierInfo.color }}>
               <div className="insight-card-q">
-                Priority #2: {secondaryGap.categoryName}
+                {copy.priority} 2: {secondaryGap.categoryName}
               </div>
               <div className="insight-card-text">
-                <strong>Impact:</strong> {secondaryGap.impact}
+                <strong>{copy.impact}</strong> {secondaryGap.impact}
                 <br />
                 <br />
-                <strong>Fix:</strong> {secondaryGap.recommendation}
+                <strong>{copy.fix}</strong> {secondaryGap.recommendation}
               </div>
             </div>
           </div>
@@ -372,7 +337,7 @@ export default function QuizReport() {
         {/* Business Impact Section */}
         <section className="impact-section">
           <div className="impact-header">
-            <AlertCircle className="impact-icon" size={40} />
+            <Lightbulb className="impact-icon" size={40} />
             <h2 className="section-heading" style={{ marginBottom: 0 }}>
               {impactInfo.sectionTitle}
             </h2>
@@ -408,19 +373,12 @@ export default function QuizReport() {
           <div className="cta-container">
             <h2 className="cta-heading">{ctaInfo.title}</h2>
             <p className="cta-subtext">{ctaInfo.subtext}</p>
-            <a
-              href="https://www.nyenglishteacher.com/en/book/"
-              className="cta-button"
-            >
+            <a href={copy.bookUrl} className="cta-button">
               <Calendar className="cta-button-icon" size={24} />
-              <span className="cta-button-text-desktop">
-                {ctaInfo.buttonText}
-              </span>
-              <span className="cta-button-text-mobile">
-                {ctaInfo.buttonText}
-              </span>
+              <span className="cta-button-text-desktop">{ctaInfo.buttonText}</span>
+              <span className="cta-button-text-mobile">{ctaInfo.buttonText}</span>
             </a>
-            <p className="cta-note">{ctaInfo.footerText}</p>
+            {ctaInfo.footerText && <p className="cta-note">{ctaInfo.footerText}</p>}
           </div>
         </section>
       </div>

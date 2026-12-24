@@ -65,10 +65,10 @@ export default function SentenceBuilder({
                 onClick={() => handleBlockChange(i)}
                 className={`w-full flex items-center justify-between px-5 py-3 rounded-xl text-left transition-all duration-200 ${
                   isActive
-                    ? "bg-amber-500 text-white shadow-md"
+                    ? "bg-blue-600 text-white shadow-md"
                     : isPast
-                      ? "bg-amber-50 text-amber-800 border border-amber-200"
-                      : "bg-slate-50 text-slate-600 border border-slate-200 hover:border-amber-200"
+                      ? "bg-blue-50 text-blue-800 border border-blue-200"
+                      : "bg-slate-50 text-slate-600 border border-slate-200 hover:border-blue-200"
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -77,7 +77,7 @@ export default function SentenceBuilder({
                       isActive
                         ? "bg-white/20 text-white"
                         : isPast
-                          ? "bg-amber-200 text-amber-800"
+                          ? "bg-blue-200 text-blue-800"
                           : "bg-slate-200 text-slate-500"
                     }`}
                   >
@@ -110,7 +110,7 @@ export default function SentenceBuilder({
                   <div className="flex items-center justify-between mb-3">
                     <button
                       onClick={() => setShowTranslation(!showTranslation)}
-                      className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-amber-600 transition-colors"
+                      className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-blue-700 transition-colors"
                     >
                       <Languages size={14} />
                       {showTranslation
@@ -124,7 +124,7 @@ export default function SentenceBuilder({
                     {!allRevealed && (
                       <button
                         onClick={revealAll}
-                        className="text-sm text-amber-600 hover:text-amber-700 font-medium"
+                        className="text-sm text-blue-600 hover:text-blue-700 font-medium"
                       >
                         {lang === "es" ? "Mostrar todo" : "Show all"}
                       </button>
@@ -144,7 +144,7 @@ export default function SentenceBuilder({
                             : "opacity-0 translate-y-2 pointer-events-none h-0 overflow-hidden"
                         }`}
                       >
-                        <div className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-200 transition-colors">
+                        <div className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-200 transition-colors">
                           <AudioButton
                             text={sentence.english}
                             size="md"
@@ -160,7 +160,7 @@ export default function SentenceBuilder({
                                       <span key={pi}>
                                         {part}
                                         {pi < arr.length - 1 && (
-                                          <span className="font-bold text-amber-600 bg-amber-50 px-1 rounded">
+                                          <span className="font-bold text-blue-600 bg-blue-50 px-1 rounded">
                                             {sentence.highlight}
                                           </span>
                                         )}
@@ -194,7 +194,7 @@ export default function SentenceBuilder({
                   {!allRevealed && (
                     <button
                       onClick={revealNext}
-                      className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-dashed border-amber-300 text-amber-600 font-medium hover:bg-amber-50 transition-colors"
+                      className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-dashed border-blue-300 text-blue-600 font-medium hover:bg-blue-50 transition-colors"
                     >
                       <Zap size={16} />
                       {lang === "es"
@@ -207,7 +207,7 @@ export default function SentenceBuilder({
                   {allRevealed && i < blocks.length - 1 && (
                     <button
                       onClick={() => handleBlockChange(i + 1)}
-                      className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors shadow-md"
+                      className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-md"
                     >
                       {lang === "es" ? "Continuar" : "Continue"} →
                     </button>

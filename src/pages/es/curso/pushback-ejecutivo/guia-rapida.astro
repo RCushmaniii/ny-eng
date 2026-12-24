@@ -149,34 +149,34 @@ const faqs = [
   description="Pushback Ejecutivo en una página imprimible: los seis impulsores ocultos, la pausa diagnóstica y el banco de frases Reconoce-Clarifica-Redirige."
 >
   <!-- Hero -->
-  <section class="bg-gradient-to-b from-slate-900 to-indigo-950 pt-28 pb-12 md:pt-32 md:pb-16 print:hidden">
-    <div class="site-container mx-auto px-4 text-white">
+  <section class="bk-opener pt-28 pb-12 md:pt-32 md:pb-16 print:hidden">
+    <div class="site-container mx-auto px-4 text-slate-700">
       <div class="max-w-3xl">
-        <div class="flex items-center gap-2 text-indigo-300 text-sm font-semibold mb-3">
+        <div class="flex items-center gap-2 text-blue-600 text-sm font-semibold mb-3">
           <FileText class="w-4 h-4" />
           Bonus · Guía Rápida de la Master Class
         </div>
         <h1
-          class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight"
-          style="font-family: 'Noto Sans KR', sans-serif;"
+          class="text-3xl md:text-5xl font-bold text-slate-900 mb-4 leading-tight"
+          style="font-family: inherit;"
         >
           La Guía Rápida de Pushback en Una Página
         </h1>
-        <p class="text-lg text-slate-300 max-w-2xl leading-relaxed mb-6">
+        <p class="text-lg text-slate-700 max-w-2xl leading-relaxed mb-6">
           Seis impulsores. Tres pasos. Una página. Tenla abierta en otra pestaña
           antes de una conversación difícil — o imprímela y ponla donde la veas.
         </p>
         <div class="flex flex-wrap gap-3">
           <button
             onclick="window.print()"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold text-sm transition-colors"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors"
           >
             <Printer class="w-4 h-4" />
             Imprimir esta página
           </button>
           <a
             href="/es/curso/pushback-ejecutivo/"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition-colors text-sm font-medium"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-300 text-blue-700 hover:text-blue-800 hover:border-blue-600 transition-colors text-sm font-medium"
           >
             <ArrowLeft class="w-4 h-4" />
             Volver a la master class
@@ -208,7 +208,7 @@ const faqs = [
           pregunta equivocada es peor que no responder.
         </p>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Tabla">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-100 print:bg-white">
@@ -333,9 +333,9 @@ const faqs = [
           ))}
         </div>
 
-        <div class="mt-6 rounded-xl border-2 border-amber-300 bg-amber-50 p-5 print:break-inside-avoid">
+        <div class="mt-6 rounded-xl border-2 border-blue-300 bg-blue-50 p-5 print:break-inside-avoid">
           <div class="flex items-center gap-2 mb-2">
-            <AlertTriangle class="w-5 h-5 text-amber-700" />
+            <AlertTriangle class="w-5 h-5 text-blue-700" />
             <h3 class="font-bold text-slate-900">Las tres trampas</h3>
           </div>
           <ul class="space-y-1.5 text-sm text-slate-800">
@@ -374,7 +374,7 @@ const faqs = [
           fugas que te cuestan la sala antes de que siquiera escuchen tu
           argumento.
         </p>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Tabla">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-100 print:bg-white">
@@ -419,13 +419,13 @@ const faqs = [
   </section>
 
   <!-- CTA -->
-  <section class="py-12 md:py-16 bg-indigo-950 text-white print:hidden">
+  <section class="bk-band py-12 md:py-16 print:hidden">
     <div class="site-container mx-auto px-4">
       <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-2xl md:text-3xl font-bold mb-3" style="font-family: 'Noto Sans KR', sans-serif;">
+        <h2 class="text-2xl md:text-3xl font-bold mb-3" style="font-family: inherit;">
           El razonamiento detrás de cada línea
         </h2>
-        <p class="text-slate-300 mb-6 leading-relaxed">
+        <p class="text-slate-700 mb-6 leading-relaxed">
           Esta página es la versión comprimida. La master class recorre cada
           impulsor con ejemplos trabajados, audio para la cadencia y el guion de
           recuperación para cuando la compostura ya se perdió.
@@ -433,14 +433,14 @@ const faqs = [
         <div class="flex flex-wrap gap-3 justify-center">
           <a
             href="/es/curso/pushback-ejecutivo/"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold transition-colors"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors"
           >
             Toma la master class gratis
             <ArrowRight class="w-4 h-4" />
           </a>
           <a
             href="/es/curso/dirige-la-decision/guia-rapida/"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition-colors font-medium"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-300 text-blue-700 hover:text-blue-800 hover:border-blue-600 transition-colors font-medium"
           >
             Guía rápida de Dirige la Decisión
           </a>
@@ -453,7 +453,7 @@ const faqs = [
     @media print {
       @page { margin: 1cm; }
       body { background: white !important; color: black !important; }
-      a { text-decoration: none !important; color: #312e81 !important; }
+      a { text-decoration: none !important; color: #0f2666 !important; }
       details { border: none !important; padding: 0.25rem 0 !important; }
       summary { font-size: 0.9rem; }
     }

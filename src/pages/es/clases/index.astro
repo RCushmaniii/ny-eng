@@ -108,16 +108,16 @@ const faqs = [
   hideCta={true}
 >
   <!-- Hero -->
-  <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 pt-32 pb-16 md:pt-40 md:pb-24">
+  <section class="bk-opener pt-32 pb-16 md:pt-40 md:pb-24">
     <div class="site-container mx-auto px-4">
-      <div class="max-w-3xl mx-auto text-center text-white">
+      <div class="max-w-3xl mx-auto text-center text-slate-700">
         <h1
-          class="text-4xl md:text-6xl font-bold leading-tight mb-6 text-white"
-          style="font-family: 'Noto Sans KR', sans-serif;"
+          class="text-4xl md:text-6xl font-bold leading-tight mb-6 text-slate-900"
+          style="font-family: inherit;"
         >
           Que tu inglés esté a la altura de tus ideas
         </h1>
-        <p class="text-lg md:text-xl text-slate-200 leading-relaxed mb-8 max-w-2xl mx-auto">
+        <p class="text-lg md:text-xl text-slate-700 leading-relaxed mb-8 max-w-2xl mx-auto">
           Clases individuales para profesionales que ya hablan inglés y quieren expresarse con
           claridad y confianza en el trabajo.
         </p>
@@ -125,8 +125,8 @@ const faqs = [
           <CalendarDays class="w-5 h-5" />
           Agenda una llamada gratuita de 30 minutos
         </Button>
-        <p class="mt-5 text-slate-300 text-base">
-          <span class="font-semibold text-white">$500 MXN por hora</span> ·
+        <p class="mt-5 text-slate-700 text-base">
+          <span class="font-semibold text-slate-700">$500 MXN por hora</span> ·
           <span class="whitespace-nowrap">Clase individual</span>
         </p>
       </div>
@@ -148,7 +148,7 @@ const faqs = [
           {
             situations.map(({ icon: Icon, title, body }) => (
               <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-100 text-amber-600 mb-4">
+                <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-blue-100 text-blue-600 mb-4">
                   <Icon class="w-5 h-5" />
                 </div>
                 <h3 class="text-lg font-bold text-slate-900 mb-2">{title}</h3>
@@ -173,15 +173,15 @@ const faqs = [
         </p>
         <ul class="grid gap-4 sm:grid-cols-3">
           <li class="flex items-start gap-3 rounded-xl bg-white border border-slate-200 p-4">
-            <Clock class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <Clock class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
             <span class="text-slate-700">60 minutos, solo tú y yo</span>
           </li>
           <li class="flex items-start gap-3 rounded-xl bg-white border border-slate-200 p-4">
-            <Video class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <Video class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
             <span class="text-slate-700">En línea, por Google Meet</span>
           </li>
           <li class="flex items-start gap-3 rounded-xl bg-white border border-slate-200 p-4">
-            <FileText class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <FileText class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
             <span class="text-slate-700">Notas en PDF después de cada clase</span>
           </li>
         </ul>
@@ -260,7 +260,7 @@ const faqs = [
           </div>
         </dl>
         <p class="mt-6 text-slate-600">
-          <a href={teamHref} target="_blank" rel="noopener" class="font-semibold text-amber-700 underline hover:text-amber-600">
+          <a href={teamHref} target="_blank" rel="noopener" class="font-semibold text-blue-700 underline hover:text-blue-700">
             ¿Buscas clases para tu equipo?
           </a>
           Escríbeme por WhatsApp y te cuento cómo funciona.
@@ -280,11 +280,11 @@ const faqs = [
               <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-5 open:bg-white">
                 <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-slate-900 text-lg">
                   {f.q}
-                  <span class="text-amber-600 transition-transform group-open:rotate-90" aria-hidden="true">▸</span>
+                  <span class="text-blue-600 transition-transform group-open:rotate-90" aria-hidden="true">▸</span>
                 </summary>
                 <p class="mt-3 text-slate-700 leading-relaxed">{f.a}</p>
                 {f.link && (
-                  <a href={f.link.href} class="mt-3 inline-flex items-center gap-1 font-semibold text-amber-700 hover:text-amber-600">
+                  <a href={f.link.href} class="mt-3 inline-flex items-center gap-1 font-semibold text-blue-700 hover:text-blue-700">
                     {f.link.text} <ArrowRight class="w-4 h-4" />
                   </a>
                 )}
@@ -297,11 +297,11 @@ const faqs = [
   </section>
 
   <!-- Final CTA -->
-  <section class="py-16 md:py-20 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800">
+  <section class="bk-band py-16 md:py-20">
     <div class="site-container mx-auto px-4">
-      <div class="max-w-2xl mx-auto text-center text-white">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Platiquemos 30 minutos</h2>
-        <p class="text-lg text-slate-300 leading-relaxed mb-8">
+      <div class="max-w-2xl mx-auto text-center text-slate-700">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900">Platiquemos 30 minutos</h2>
+        <p class="text-lg text-slate-700 leading-relaxed mb-8">
           Me cuentas qué quieres lograr en inglés, resuelvo tus dudas y decides con calma si las clases
           son para ti.
         </p>
@@ -309,9 +309,9 @@ const faqs = [
           <CalendarDays class="w-5 h-5" />
           Agenda una llamada gratuita de 30 minutos
         </Button>
-        <p class="mt-6 text-slate-400">
+        <p class="mt-6 text-slate-600">
           ¿Prefieres escribir?
-          <a href={questionHref} target="_blank" rel="noopener" class="text-amber-300 underline hover:text-amber-200">
+          <a href={questionHref} target="_blank" rel="noopener" class="text-blue-600 underline hover:text-blue-800">
             Mándame un WhatsApp
           </a>
         </p>

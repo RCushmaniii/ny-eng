@@ -32,7 +32,7 @@ const pronounColors: Record<SpecifierExample["relativePronoun"], string> = {
   who: "bg-emerald-100 text-emerald-700 border-emerald-200",
   whose: "bg-violet-100 text-violet-700 border-violet-200",
   where: "bg-rose-100 text-rose-700 border-rose-200",
-  when: "bg-teal-100 text-teal-700 border-teal-200",
+  when: "bg-slate-100 text-slate-700 border-slate-300",
 };
 
 // Helper to highlight the relative clause portion in a sentence
@@ -44,7 +44,7 @@ function renderHighlighted(sentence: string, highlight: string): React.ReactNode
   return (
     <>
       {parts[0]}
-      <span className="font-bold text-amber-700 bg-amber-100 px-1 rounded">
+      <span className="font-bold text-blue-700 bg-blue-100 px-1 rounded">
         {highlight}
       </span>
       {parts[1]}
@@ -82,7 +82,7 @@ export default function SpecifierBuilder({ examples, lang }: Props) {
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -91,7 +91,7 @@ export default function SpecifierBuilder({ examples, lang }: Props) {
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / examples.length) * 100}%` }}
         />
       </div>
@@ -131,7 +131,7 @@ export default function SpecifierBuilder({ examples, lang }: Props) {
 
         {/* Specific (hidden until reveal) */}
         <div className="px-6 pb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 mb-2 flex items-center gap-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 flex items-center gap-1">
             <Sparkles size={12} />
             {lang === "es" ? "Específico (con cláusula relativa):" : "Specific (with relative clause):"}
           </p>
@@ -139,7 +139,7 @@ export default function SpecifierBuilder({ examples, lang }: Props) {
           {!isRevealed ? (
             <button
               onClick={handleReveal}
-              className="w-full py-4 rounded-xl border-2 border-dashed border-amber-300 text-amber-600 font-medium hover:bg-amber-50 transition-colors"
+              className="w-full py-4 rounded-xl border-2 border-dashed border-blue-300 text-blue-600 font-medium hover:bg-blue-50 transition-colors"
             >
               {lang === "es"
                 ? "Toca para revelar la versión específica"
@@ -147,7 +147,7 @@ export default function SpecifierBuilder({ examples, lang }: Props) {
             </button>
           ) : (
             <div className="space-y-3">
-              <div className="bg-gradient-to-br from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl p-4">
+              <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1">
                     <p className="text-base text-slate-900 leading-relaxed">
@@ -159,7 +159,7 @@ export default function SpecifierBuilder({ examples, lang }: Props) {
                     <AudioButton text={current.specific} size="sm" />
                   </div>
                 </div>
-                <div className="mt-3 pt-3 border-t border-amber-200 flex items-start gap-2">
+                <div className="mt-3 pt-3 border-t border-blue-200 flex items-start gap-2">
                   <span
                     className={`text-xs font-mono px-2 py-0.5 rounded-full border shrink-0 ${pronounColors[current.relativePronoun]}`}
                   >
@@ -180,7 +180,7 @@ export default function SpecifierBuilder({ examples, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-white font-medium hover:bg-amber-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente" : "Next"}
           </button>

@@ -3,7 +3,7 @@ export const prerender = true;
 
 // src/pages/es/servicios/index.astro
 import Base from "@layouts/Base.astro";
-import Hero from "@components/sections/Hero.astro";
+import InnerHero from "@components/sections/InnerHero.astro";
 import ServicesGrid from "@components/sections/ServicesGrid.astro";
 import ProfessionalProfiles from "@components/sections/ProfessionalProfiles.astro";
 import CtaBanner from "@components/sections/CtaBanner.astro";
@@ -26,7 +26,7 @@ const heroContent = {
     "Coaching privado para los momentos específicos donde tu inglés importa más.",
   buttons: [
     {
-      text: "Reserva Tu Consulta Gratuita",
+      text: "Agenda tu llamada sin costo",
       link: "/es/reservar/",
       variant: "primary" as const,
     },
@@ -43,9 +43,9 @@ const ctaContent = {
   eyebrow: "",
   title: "Ya lideras. Ahora suena así — en inglés.",
   description:
-    "Reserva una sesión estratégica privada. 30 minutos: identificaré las brechas entre tu inglés y la presencia ejecutiva que tu rol exige.",
+    "Agenda tu llamada de 30 minutos sin costo: identificaré las brechas entre tu inglés y la presencia ejecutiva que tu rol exige.",
   button: {
-    text: "Reservar Mi Sesión Estratégica",
+    text: "Agenda tu llamada sin costo",
     link: "/es/reservar/",
     variant: "primary" as const,
   },
@@ -65,11 +65,10 @@ const professionalProfilesContent = {
   lang={lang}
   tkey={tkey}
   ogImage={{ src: "/images/logos/new-york-english-sq-og.jpg" }}
-  heroImage={servicesHeroImage}
   hideCta={true}
 >
   <!-- Hero Section -->
-  <Hero content={heroContent} />
+  <InnerHero content={heroContent} />
 
   <!-- Servicios de Coaching Individual -->
   <ServicesGrid
@@ -107,13 +106,13 @@ const professionalProfilesContent = {
           <div class="flex flex-col sm:flex-row gap-4">
             <a
               href="/es/servicios/paquete-corporativo/"
-              class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-lg transition-colors text-center"
+              class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold px-8 py-4 rounded-full transition-colors text-center"
             >
               Ver el Programa Completo
             </a>
             <a
               href="https://wa.me/523315590572"
-              class="inline-block border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white font-semibold px-8 py-4 rounded-lg transition-colors text-center"
+              class="inline-block border border-gray-400 hover:border-white text-white font-semibold px-8 py-4 rounded-full transition-colors text-center"
             >
               Contactar a Robert por WhatsApp
             </a>

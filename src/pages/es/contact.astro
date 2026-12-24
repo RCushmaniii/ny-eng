@@ -1,30 +1,9 @@
 ---
 export const prerender = true;
 
-import Base from "@layouts/Base.astro";
-import InnerHero from "@components/sections/InnerHero.astro";
-import ContactInfo from "@components/sections/ContactInfo.astro";
-import nycStatueOfLiberty from "@assets/images/contact/nyc-statue-of-liberty.jpg";
+import BrandLayout from "@layouts/BrandLayout.astro";
+import ContactPage from "@components/contact/ContactPage.astro";
 
-const heroContent = {
-  title: "Contáctame",
-  description: "Si tu inglés pudiera hablar… ¿sería merecedor de un ascenso?",
-};
-
-const footerCta = {
-  eyebrow: "",
-  title: "Transforma tu inglés profesional hoy",
-  description:
-    "Reserva tu consulta gratuita para obtener la claridad, la confianza y el impacto que tu puesto exige.",
-  hideCta: false,
-  button: {
-    text: "Reservar mi consulta gratuita",
-    link: "/es/reservar/",
-    variant: "primary",
-  },
-};
-
-// Page-specific metadata
 const metadata = {
   title: "Contacto | New York English Teacher, Coaching Empresarial",
   description:
@@ -32,7 +11,7 @@ const metadata = {
 };
 ---
 
-<Base
+<BrandLayout
   lang="es"
   tkey="contact"
   title={metadata.title}
@@ -44,12 +23,5 @@ const metadata = {
     height: 630,
   }}
 >
-  <InnerHero
-    content={{
-      ...heroContent,
-      backgroundImage: nycStatueOfLiberty,
-      overlayOpacity: 0.3,
-    }}
-  />
-  <ContactInfo background="base" padding="base" lang="es" />
-</Base>
+  <ContactPage lang="es" />
+</BrandLayout>

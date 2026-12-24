@@ -61,6 +61,9 @@ import {
   sendDueConfirmations,
 } from "./lib/booking-confirm.js";
 
+// Conversion counter for the marketing site: counts only, nothing about a person.
+import { handleConversionEvent } from "./lib/conversion-events.js";
+
 // Client address, best header first. Kept here because three surfaces need it.
 function clientIpOf(request) {
   return (
@@ -277,6 +280,14 @@ export default {
         return json({ ok: true, slots: result.slots, cached: false }, 200, request, env);
       }
 
+      // Conversion counter: counts only, nothing about a person. See lib/conversion-events.js.
+      if (request.method === "POST" && path === "/event") {
+        return handleConversionEvent(request, env, {
+          clientIp: clientIpOf(request),
+          respond: (status) => new Response(null, { status, headers: corsHeaders(request, env) }),
+        });
+      }
+
       // Book: POST /book (with rate limiting)
       if (request.method === "POST" && path === "/book") {
         // Rate limiting configuration
@@ -312,6 +323,11 @@ export default {
           const fresh = await getAvailableSlots(payload.date, env, tz);
           if (!fresh.slots.includes(payload?.time)) {
             slotsCache.delete(payload.date);
+            // The time may be busy because this same visitor's earlier attempt went
+            // through and the reply never reached them. That is their booking, not
+            // someone else's: say so instead of sending them to book a second one.
+            const { event: mine } = await findBookingByRef(payload?.ref, env);
+            if (mine) return existingBooking(mine, payload, env, lang, request);
             return json(
               { ok: false, code: "slot_taken", error: t(lang, "slot_taken") },
               409,
@@ -321,12 +337,36 @@ export default {
           }
         }
 
-        const { startsAt, ...result } = await createBooking(
-          { ...payload, viaWhatsApp: internal },
-          env,
-          tz,
-          lang,
-        );
+        // Look for an earlier attempt before booking: Google does not promise to
+        // notice a repeated id every time, so its 409 is only the second line of defence.
+        const earlier = await findBookingByRef(payload?.ref, env);
+        if (earlier.event) return existingBooking(earlier.event, payload, env, lang, request);
+        let created;
+        try {
+          if (earlier.spent) throw Object.assign(new Error("booking reference used up"), { status: 409 });
+          created = await createBooking(
+            { ...payload, eventId: earlier.id, viaWhatsApp: internal },
+            env,
+            tz,
+            lang,
+          );
+        } catch (err) {
+          // 409 = Google already has an event with this id.
+          if (err?.status !== 409 || !eventIdFor(payload?.ref)) throw err;
+          const { event: mine } = await findBookingByRef(payload.ref, env);
+          if (mine) return existingBooking(mine, payload, env, lang, request);
+          // The id is taken but no live event can be read. That does not prove a
+          // cancellation, so never book again here: the form tells the visitor to
+          // check their email and offers WhatsApp.
+          console.error("booking uncertain: event id refused, no live event found");
+          return json(
+            { ok: false, code: "booking_uncertain", error: "Booking could not be confirmed" },
+            503,
+            request,
+            env,
+          );
+        }
+        const { startsAt, ...result } = created;
         slotsCache.delete(payload.date);
         await recordBooking(env, {
           eventId: result.eventId,
@@ -519,6 +559,85 @@ function sanitizeInput(str) {
     .replace(/[\x00-\x1F\x7F]/g, ""); // Remove control characters
 }
 
+/**
+ * A visitor's one-time booking reference as a Google Calendar event id, or null.
+ * Google refuses a second event with the same id, which is what makes a retry safe
+ * even when two requests arrive together. Ids allow only a-v and 0-9.
+ */
+function eventIdFor(ref) {
+  return typeof ref === "string" && /^[0-9a-f]{32}$/.test(ref) ? `book${ref}` : null;
+}
+
+/**
+ * What earlier attempts with this reference left on the calendar.
+ *   event  the live appointment, or null
+ *   id     the event id a new appointment must use (null without a valid reference)
+ *   spent  true when both ids belong to cancelled appointments
+ * A cancelled event's id cannot be used again, so booking after a cancellation moves
+ * to a second id made from the same reference. That keeps the new booking as safe to
+ * retry as the first. Only an event Google reports as cancelled counts as cancelled.
+ */
+async function findBookingByRef(ref, env) {
+  const first = eventIdFor(ref);
+  if (!first) return { event: null, id: null };
+  const calendarId = env.GOOGLE_CALENDAR_ID || env.CALENDAR_ID;
+  for (const id of [first, `${first}r`]) {
+    let event;
+    try {
+      event = await fetchJSON(
+        `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${id}`,
+        { headers: { Authorization: `Bearer ${await getAccessToken(env)}` } },
+      );
+    } catch (err) {
+      if (err?.status === 404 || err?.status === 410) return { event: null, id };
+      throw err;
+    }
+    if (event?.status !== "cancelled") return { event, id };
+  }
+  return { event: null, id: null, spent: true };
+}
+
+/** Answer a repeated attempt with the appointment that already exists. */
+async function existingBooking(event, payload, env, lang, request) {
+  const startsAt = event.start?.dateTime;
+  const meetLink = event.hangoutLink || null;
+  // The first attempt normally wrote the reminder record. If it died before that,
+  // write it now; the age check leaves a first attempt still in flight to do its own.
+  try {
+    const row = await env.DB?.prepare("SELECT 1 AS found FROM bookings WHERE event_id = ?").bind(event.id).first();
+    if (!row && Date.now() - Date.parse(event.created) > 60000) {
+      await recordBooking(env, {
+        eventId: event.id,
+        startsAt,
+        name: sanitizeInput(payload.name),
+        email: sanitizeInput(payload.email).toLowerCase(),
+        lang,
+        meetLink,
+        phone: sanitizeInput(payload.phone || ""),
+        whatsappOptIn: payload.whatsappOptIn === true,
+      });
+    }
+  } catch (err) {
+    console.error(`booking record check failed: ${err?.message || err}`);
+  }
+  // Mexico City is UTC-6 all year; the page wants its wall-clock date and time.
+  const local = new Date(Date.parse(startsAt) - 6 * 3600000).toISOString();
+  return json(
+    {
+      ok: true,
+      existing: true,
+      eventId: event.id,
+      meetLink,
+      date: local.slice(0, 10),
+      time: local.slice(11, 16),
+      message: t(lang, "book_success"),
+    },
+    200,
+    request,
+    env,
+  );
+}
+
 async function createBooking(data, env, timeZone, lang) {
   const { name: rawName, email: rawEmail, date, time, notes: rawNotes, viaWhatsApp } = data || {};
   // Email is optional only for WhatsApp bookings: the person is already reachable
@@ -587,6 +706,7 @@ async function createBooking(data, env, timeZone, lang) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
+        ...(data?.eventId ? { id: data.eventId } : {}),
         summary,
         description,
         start: { dateTime: startDateTime, timeZone },
@@ -737,7 +857,8 @@ function overlaps(aStart, aEnd, bStart, bEnd) {
 
 async function fetchJSON(url, init) {
   const res = await fetch(url, init);
-  if (!res.ok) throw new Error(`${url} → ${res.status} ${await res.text()}`);
+  if (!res.ok)
+    throw Object.assign(new Error(`${url} → ${res.status} ${await res.text()}`), { status: res.status });
   return await res.json();
 }
 

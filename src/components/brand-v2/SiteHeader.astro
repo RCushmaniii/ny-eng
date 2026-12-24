@@ -1,0 +1,196 @@
+---
+// The site header, on every page (src/layouts/Base.astro).
+import { Image } from "astro:assets";
+import logo from "@assets/images/logos/ny-english-logo-150.webp";
+import Icon from "./Icon.astro";
+import { bookingCta, brandNav, brandUi, type NavItem } from "@data/brandChrome";
+
+interface Props {
+  lang: "en" | "es";
+  /** The same page in the other language. Left out where switching would lose the visitor's work. */
+  otherLangHref?: string;
+  /** The booking page asks for one thing, so it carries no second booking button. */
+  hideCta?: boolean;
+  /** Quiz questions: the logo only, so nothing leads away from a half-finished quiz. */
+  bare?: boolean;
+}
+
+const { lang, otherLangHref, hideCta = false, bare = false } = Astro.props;
+const t = brandUi[lang];
+const cta = bookingCta[lang];
+const other = lang === "en" ? "es" : "en";
+const path = Astro.url.pathname;
+const nav = brandNav[lang];
+
+// The longest match wins, so "Coaching" is not marked on the corporate page.
+const current = nav
+  .flatMap((n) => ("items" in n ? n.items : [n]))
+  .flatMap((n) => [n.href, ...(n.section ?? [])].map((prefix) => ({ href: n.href, prefix })))
+  .filter((n) => path.startsWith(n.prefix))
+  .sort((a, b) => b.prefix.length - a.prefix.length)[0]?.href;
+// "page" is this very page; "true" is a page inside the section.
+const mark = (n: NavItem) =>
+  n.href !== current ? undefined : n.href === path ? ("page" as const) : ("true" as const);
+const quizFlow = /\/quiz\/(.+\/)?(question|results|report)\//.test(path);
+---
+
+<header class="bk2 bk2-head" id="site-header">
+  <div class="bk2-head__in">
+    <a class="bk2-head__logo" href={`/${lang}/`} aria-label={t.home}>
+      <Image src={logo} alt="" loading="eager" />
+    </a>
+    {
+      !bare && (
+        <nav class="bk2-head__nav" aria-label={t.primary}>
+          {nav.map((n) =>
+            "items" in n ? (
+              <div class="bk2-drop">
+                <button
+                  type="button"
+                  class="bk2-drop__btn"
+                  aria-expanded="false"
+                  aria-controls="nav-learning"
+                  data-current={n.items.some((i) => i.href === current) ? "" : undefined}
+                >
+                  {n.name}
+                  <Icon name="down" size={16} />
+                </button>
+                <ul class="bk2-drop__list" id="nav-learning" hidden>
+                  {n.items.map((i) => (
+                    <li>
+                      <a href={i.href} aria-current={mark(i)}>
+                        {i.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <a href={n.href} aria-current={mark(n)}>
+                {n.name}
+              </a>
+            )
+          )}
+        </nav>
+      )
+    }
+    <div class="bk2-head__right">
+      {
+        otherLangHref && (
+          <a
+            class="bk2-lang"
+            href={otherLangHref}
+            lang={other}
+            hreflang={other}
+            aria-label={t.language}
+            data-quiz-switch={quizFlow ? t.quizSwitch : undefined}
+          >
+            <span class="bk2-lang__long">{t.language}</span>
+            <span class="bk2-lang__short" aria-hidden="true">
+              {t.languageShort}
+            </span>
+          </a>
+        )
+      }
+      {
+        !hideCta && !bare && (
+          <a class="bk2-btn bk2-btn--primary bk2-btn--small bk2-head__cta" href={cta.href}>
+            {cta.short}
+          </a>
+        )
+      }
+      {
+        !bare && (
+          <button
+            class="bk2-menu-btn"
+            id="mobile-menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu-panel"
+            aria-label={t.menu}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        )
+      }
+    </div>
+  </div>
+  {
+    !bare && (
+      <nav class="bk2-menu" id="mobile-menu-panel" aria-label={t.menu} hidden>
+        {nav.map((n) =>
+          "items" in n ? (
+            <div class="bk2-menu__group">
+              <p id="menu-learning">{n.name}</p>
+              <ul aria-labelledby="menu-learning">
+                {n.items.map((i) => (
+                  <li>
+                    <a href={i.href} aria-current={mark(i)}>
+                      {i.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <a href={n.href} aria-current={mark(n)}>
+              {n.name}
+              <Icon name="arrow" size={18} />
+            </a>
+          )
+        )}
+        {!hideCta && (
+          <a class="bk2-btn bk2-btn--primary" href={cta.href}>
+            {cta.long}
+          </a>
+        )}
+      </nav>
+    )
+  }
+</header>
+
+<script>
+  const header = document.getElementById("site-header");
+
+  // One behavior for the phone menu and the "Free learning" list: the button opens and closes it;
+  // Escape, a click elsewhere or leaving it with the keyboard closes it.
+  const disclose = (button: Element | null | undefined) => {
+    const panel = button && document.getElementById(button.getAttribute("aria-controls") ?? "");
+    if (!(button instanceof HTMLElement) || !panel) return;
+    const set = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+    };
+    button.addEventListener("click", () => set(panel.hidden));
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || panel.hidden) return;
+      set(false);
+      button.focus();
+    });
+    document.addEventListener("click", (event) => {
+      const at = event.target as Node;
+      if (!button.contains(at) && !panel.contains(at)) set(false);
+    });
+    panel.addEventListener("focusout", (event) => {
+      const to = event.relatedTarget as Node | null;
+      if (to && to !== button && !panel.contains(to)) set(false);
+    });
+    // Each belongs to one layout; do not leave it open behind the other.
+    window.matchMedia("(min-width: 1240px)").addEventListener("change", () => set(false));
+  };
+  disclose(header?.querySelector(".bk2-drop__btn"));
+  disclose(header?.querySelector(".bk2-menu-btn"));
+
+  // Changing language in the middle of a quiz starts it again, so ask first.
+  const lang = header?.querySelector<HTMLAnchorElement>("[data-quiz-switch]");
+  lang?.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (!confirm(lang.dataset.quizSwitch)) return;
+    for (const name of ["quizAnswers", "quizScore", "submissionId", "leadData"]) {
+      sessionStorage.removeItem(name);
+    }
+    location.href = `/${lang.hreflang}/quiz/it-services/`;
+  });
+</script>

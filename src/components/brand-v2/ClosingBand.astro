@@ -1,0 +1,40 @@
+---
+// The navy invitation that closes a page. Spanish keeps a WhatsApp route beside the booking button:
+// Spanish visitors book on WhatsApp (Robert, 2026-10-06).
+import Icon from "./Icon.astro";
+import { bookingCta } from "@data/brandChrome";
+import { whatsappBookingHref } from "@data/whatsappBooking";
+
+interface Props {
+  lang: "en" | "es";
+  title: string;
+  text: string;
+}
+
+const { lang, title, text } = Astro.props;
+---
+
+<section class="bk2-band bk2-band--inverse bk2-closing" data-place="closing">
+  <div class="bk2-page">
+    <h2 class="bk2-h2">{title}</h2>
+    <p class="bk2-lead">{text}</p>
+    <a class="bk2-btn bk2-btn--gold" href={bookingCta[lang].href}>
+      {bookingCta[lang].long}
+      <Icon name="arrow" size={18} />
+    </a>
+    {
+      lang === "es" && (
+        <p class="bk2-closing__alt">
+          <a
+            href={whatsappBookingHref("es")}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics-event="whatsapp_booking_clicked"
+          >
+            Agendar por WhatsApp
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>

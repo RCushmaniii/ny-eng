@@ -1,53 +1,84 @@
 ---
-import { Image } from 'astro:assets';
-import Button from '@components/ui/Button.astro';
+// The top of every coaching, corporate, legal and blog-category page. Coaching and corporate pages
+// show Robert and the booking button; the others show the title and introduction only.
+import { Image } from "astro:assets";
+import Icon from "@components/brand-v2/Icon.astro";
+import robertPhoto from "@assets/images/about/me-blue-shirt.jpg";
+import { bookingCta } from "@data/brandChrome";
+import "../../styles/brand-v2/sections.css";
 
 interface HeroContent {
-    title: string;
-    description: string;
-    backgroundImage?: any;
-    overlayOpacity?: number;
-    imageAlt?: string;
-    /** Optional single primary action. Pages that set it get one dominant next step above the fold. */
-    cta?: { text: string; link: string };
+  /** Small label above the title. */
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  /** One line under the introduction. */
+  note?: string;
+  /** Overrides the booking button. */
+  cta?: { text: string; link: string };
+  // Accepted from existing pages; the design no longer uses a background photograph.
+  backgroundImage?: unknown;
+  overlayOpacity?: number;
+  imageAlt?: string;
 }
 
 interface Props {
-    content: HeroContent;
+  content: HeroContent;
 }
 
 const { content } = Astro.props;
-const opacity = content.overlayOpacity ?? 1;
+const path = Astro.url.pathname;
+const lang = path.startsWith("/es") ? "es" : "en";
+const commercial = /^\/(en|es)\/(services|servicios|for-hr-managers|para-rh)\//.test(path);
+const cta =
+  content.cta ??
+  (commercial ? { text: bookingCta[lang].long, link: bookingCta[lang].href } : undefined);
+// A second sentence, where there is one, carries the blue.
+const [, first, second] = /^(.+?[.?!])\s+(.+)$/.exec(content.title) ?? [null, content.title, ""];
+const who =
+  lang === "es"
+    ? { alt: "Robert Cushman, coach de inglés", role: "Tu coach · Guadalajara" }
+    : { alt: "Robert Cushman, English coach", role: "Your coach · Guadalajara" };
 ---
 
-<section class="w-full border-b pt-32 pb-16 md:pt-32 md:pb-24 relative">
-    <div class="absolute inset-0 left-0 top-0 w-full h-full overflow-hidden">
-            {content.backgroundImage && typeof content.backgroundImage === 'object' && (
-                <Image 
-                    src={content.backgroundImage}
-                    alt={content.imageAlt ?? "Background image"}
-                    width={1920}
-                    height={1080}
-                    class="w-full h-full object-cover"
-                    quality={70}
-                    format="webp"
-                />
-            )}
-            <div 
-                class="hero-background absolute inset-0 left-0 top-0 w-full h-full overflow-hidden" 
-                style={`opacity: ${opacity};`}
-            ></div>
-        </div>
-
-    <div class="site-container mx-auto px-4 relative z-10">
-        <div>
-            <h1 class="text-white text-4xl md:text-5xl lg:text-6xl font-bold mb-6" style="font-family: 'Noto Sans KR', sans-serif; font-size: 2.25rem;" data-aos="fade-up">{content.title}</h1>
-            {content.description && <p class="subtitle text-white text-xl md:text-2xl max-w-2xl" style="font-family: 'Noto Sans KR', sans-serif;" data-aos="fade-up" data-aos-delay="100">{content.description}</p>}
-            {content.cta && (
-                <div class="mt-8" data-aos="fade-up" data-aos-delay="200">
-                    <Button href={content.cta.link} variant="primary" size="lg">{content.cta.text}</Button>
-                </div>
-            )}
-        </div>
+<div class="bk2 bks">
+  <section class:list={["bks-hero", !commercial && "bks-hero--plain"]}>
+    <div class:list={["bk2-page", commercial && "bks-hero__grid"]}>
+      <div>
+        {content.eyebrow && <p class="bk2-eyebrow bks-hero__eyebrow">{content.eyebrow}</p>}
+        <h1 class="bks-h1"><span>{first}</span>{second && <span> {second}</span>}</h1>
+        {content.description && <p class="bk2-lead">{content.description}</p>}
+        {content.note && <p class="bks-hero__note">{content.note}</p>}
+        {
+          cta && (
+            <p class="bks-hero__cta">
+              <a class="bk2-btn bk2-btn--primary" href={cta.link}>
+                {cta.text}
+                <Icon name="arrow" size={18} />
+              </a>
+            </p>
+          )
+        }
+      </div>
+      {
+        commercial && (
+          <figure class="bks-photo">
+            <Image
+              src={robertPhoto}
+              alt={who.alt}
+              widths={[360, 540, 864]}
+              sizes="(min-width: 480px) 432px, 90vw"
+              loading="eager"
+              fetchpriority="high"
+              quality={75}
+            />
+            <figcaption>
+              <b>Robert Cushman</b>
+              {who.role}
+            </figcaption>
+          </figure>
+        )
+      }
     </div>
-</section>
+  </section>
+</div>

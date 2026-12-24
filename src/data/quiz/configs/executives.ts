@@ -6,7 +6,7 @@ export const executivesConfig: QuizConfig = {
   en: {
     title: "Executive Communication Confidence Assessment",
     subtitle:
-      "Find out how your communication style impacts boardroom trust, deal velocity, and your ability to lead at the highest level.",
+      "Six questions about leading meetings, presenting and negotiating in English. Get your score, your two focus areas and practical advice to start with.",
 
     questions: [
       {
@@ -23,20 +23,17 @@ export const executivesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              "Occasionally—there are minor clarifications but no confusion",
+            label: "Occasionally—there are minor clarifications but no confusion",
           },
           {
             index: 2,
             score: 3,
-            label:
-              "Regularly—people ask follow-up questions because they didn't fully get it",
+            label: "Regularly—people ask follow-up questions because they didn't fully get it",
           },
           {
             index: 3,
             score: 0,
-            label:
-              "Frequently—people leave with different interpretations of the same message",
+            label: "Frequently—people leave with different interpretations of the same message",
           },
         ],
       },
@@ -55,14 +52,12 @@ export const executivesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              "People generally understand me, but they rarely reuse my language or framing.",
+            label: "People generally understand me, but they rarely reuse my language or framing.",
           },
           {
             index: 2,
             score: 3,
-            label:
-              "Some audiences follow, while others get lost in the details or stop tracking.",
+            label: "Some audiences follow, while others get lost in the details or stop tracking.",
           },
           {
             index: 3,
@@ -206,7 +201,7 @@ export const executivesConfig: QuizConfig = {
       clarity: {
         name: "Strategic Clarity",
         lowScoreImpact:
-          "If your message is hard to follow, people don't just miss details—they lose confidence in your judgment. Confused stakeholders delay decisions, ask for more decks, and quietly downgrade your influence.",
+          "A clear structure helps people find your recommendation and focus on the decision.",
         recommendation:
           "Build a simple narrative spine for every high‑stakes conversation: context → core recommendation → 2–3 reasons → clear next step. Practice saying it out loud in under 60 seconds.",
         urgency: "high",
@@ -214,15 +209,15 @@ export const executivesConfig: QuizConfig = {
       confidence: {
         name: "Executive Presence & Confidence",
         lowScoreImpact:
-          "Hesitation, over‑explaining, or shrinking under pressure makes strong ideas look weak. People buy your conviction before they buy your strategy.",
+          "Under pressure, it's easy to over-explain. Short, prepared answers help your ideas come through the way you intend.",
         recommendation:
-          "Rehearse short, confident responses to the 5–7 hardest questions you fear most. Record yourself, refine your posture and tone, and focus on sounding decisive even when you're still thinking.",
+          "Rehearse short, confident responses to the five questions you find hardest. Record yourself, listen once and shorten each answer.",
         urgency: "high",
       },
       "real-time": {
         name: "Real‑Time Fluency",
         lowScoreImpact:
-          "If you can't think and speak at the same time in English, you end up reacting instead of leading. Critical moments pass while you search for words instead of shaping the direction.",
+          "Many important exchanges aren't scripted. Practicing out loud helps you respond while you're still thinking.",
         recommendation:
           "Run short daily drills where you explain a decision, risk, or trade‑off out loud with no notes for 60–90 seconds. The goal is flow, not perfection.",
         urgency: "medium",
@@ -230,7 +225,7 @@ export const executivesConfig: QuizConfig = {
       negotiation: {
         name: "Strategic Negotiation",
         lowScoreImpact:
-          "Weak language in negotiation turns “small concessions” into expensive precedents. Over time, this erodes margins, burns out teams, and trains partners to keep pushing.",
+          "Holding a position politely takes specific phrases, and those can be practiced.",
         recommendation:
           "Prepare 2–3 strong boundary phrases in English (for scope, price, and timeline) and practice saying them until they feel natural, not aggressive.",
         urgency: "medium",
@@ -238,46 +233,46 @@ export const executivesConfig: QuizConfig = {
       cultural: {
         name: "Cultural Fluency & Executive Rapport",
         lowScoreImpact:
-          "If conversations never move beyond the agenda, you stay as “the operator,” not the strategic peer. That limits trust, referrals, and long‑term deals.",
+          "The moments before and after the agenda help people get to know you. A few natural openers make them easier.",
         recommendation:
-          "Study how senior North American leaders open and close meetings, handle small talk, and use humor. Pick 1–2 behaviors to intentionally mirror in your next few calls.",
+          "Notice how colleagues you admire open and close meetings in English. Choose one phrase and use it in your next few calls.",
         urgency: "low",
       },
     },
 
     results: {
-      impactTitle: "The Cost to Your Leadership",
+      impactTitle: "What Your Answers Suggest",
       tiers: {
         "Credibility Gap": {
-          title: "The Authority Gap",
+          title: "Start With the Meetings That Matter Most",
           description:
-            "You command respect in your native language, but in English, you shrink. Colleagues sense hesitation. Senior stakeholders talk over you. The gap between your actual capability and how you're perceived is costing you deals, influence, and the respect you've earned.",
+            "Your answers suggest that leading in English still takes a lot of effort. Choose one recurring meeting, prepare your opening and your main recommendation, and build from there.",
         },
         "Passive Proficiency": {
-          title: "The Influence Ceiling",
+          title: "You Have a Good Base to Build On",
           description:
-            "You can run the meeting, but you're not owning the room. You get your point across, but you're conceding ground you shouldn't—in negotiations and boardroom debates. Your ideas are solid, but they're landing softer than they should because your delivery lacks the executive edge.",
+            "Your answers suggest you can run a meeting in English and that some moments are harder than others. Practicing objections and open questions is a good next step.",
         },
         "Executive Presence": {
-          title: "Global Command",
+          title: "Refine the Details",
           description:
-            "You have the communication foundation to lead globally. The opportunity now is refinement—mastering the subtle art of executive presence that separates respected leaders from legendary ones. Small adjustments in how you handle pressure can unlock significantly higher influence.",
+            "Your answers suggest you're comfortable leading in English. The next step is precision: shorter updates, firmer wording and more of your own personality.",
         },
       },
       eliteComparison: {
-        title: "The 5 Habits I See in the Top 1% of Leaders",
+        title: "Five Habits of Strong Communicators",
         items: [
-          "They think in English under pressure—no translation delay, no buffering, just immediate, authoritative responses that command respect.",
-          "They control the room's energy. When challenged, they don't defend—they redirect. Their calm confidence makes aggressive stakeholders back down.",
-          "They negotiate without losing warmth. They can be firm on the numbers while keeping the relationship intact, never sacrificing either.",
-          "They turn small talk into strategic advantage. The five minutes before the meeting starts is where trust is built and deals are won.",
-          "They sound like themselves in any language. Their personality, humor, and charisma translate fully—they're not a 'muted version' in English.",
+          "They open with the recommendation, then give the reasons.",
+          "They stay calm when challenged and ask a question before they respond.",
+          "They stay firm on the numbers and friendly with the person.",
+          "They use the minutes before a meeting to connect with people.",
+          "They let their own personality and humor come through.",
         ],
       },
       cta: {
-        title: "Ready to Improve Your English Fast?",
-        subtext: "Quick discussion. Personal. No pressure.",
-        buttonText: "👉 Book a Session with Me",
+        title: "Want to Talk Through Your Results?",
+        subtext: "A free 30-minute call with me. We'll look at your two focus areas. No pressure.",
+        buttonText: "Book a Free Call",
         footerText: "",
       },
     },
@@ -286,7 +281,7 @@ export const executivesConfig: QuizConfig = {
   es: {
     title: "Evaluación de Confianza para Ejecutivos",
     subtitle:
-      "Descubre cómo tu estilo de comunicación impacta la confianza del consejo, la velocidad de los acuerdos y tu capacidad de liderar al más alto nivel.",
+      "Seis preguntas sobre cómo diriges juntas, presentas y negocias en inglés. Recibe tu puntaje, tus dos áreas prioritarias y consejos prácticos.",
 
     questions: [
       {
@@ -328,8 +323,7 @@ export const executivesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Muy bien—las personas repiten mi marco cuando se lo explican a otros",
+            label: "Muy bien—las personas repiten mi marco cuando se lo explican a otros",
           },
           {
             index: 1,
@@ -346,8 +340,7 @@ export const executivesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              "Mal—piden una “versión más simple” o alguien más tiene que volver a enmarcarlo",
+            label: "Mal—piden una “versión más simple” o alguien más tiene que volver a enmarcarlo",
           },
         ],
       },
@@ -392,14 +385,12 @@ export const executivesConfig: QuizConfig = {
           {
             index: 0,
             score: 10,
-            label:
-              "Muy efectivamente—puedo mantenerme firme sin dañar la relación",
+            label: "Muy efectivamente—puedo mantenerme firme sin dañar la relación",
           },
           {
             index: 1,
             score: 6,
-            label:
-              "Razonablemente bien—protejo los temas clave pero cedo más de lo que quisiera",
+            label: "Razonablemente bien—protejo los temas clave pero cedo más de lo que quisiera",
           },
           {
             index: 2,
@@ -410,8 +401,7 @@ export const executivesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              "Mal—evito la confrontación directa o dependo de que otra persona intervenga",
+            label: "Mal—evito la confrontación directa o dependo de que otra persona intervenga",
           },
         ],
       },
@@ -436,14 +426,12 @@ export const executivesConfig: QuizConfig = {
           {
             index: 2,
             score: 3,
-            label:
-              "Inseguro—trato de volver a las diapositivas, documentos o puntos preparados",
+            label: "Inseguro—trato de volver a las diapositivas, documentos o puntos preparados",
           },
           {
             index: 3,
             score: 0,
-            label:
-              "Incómodo—evito situaciones donde puedan ponerme en el spotlight en inglés",
+            label: "Incómodo—evito situaciones donde puedan ponerme en el spotlight en inglés",
           },
         ],
       },
@@ -462,8 +450,7 @@ export const executivesConfig: QuizConfig = {
           {
             index: 1,
             score: 6,
-            label:
-              "Algo naturalmente—se genera rapport, pero sigo pensando en “decirlo bien”",
+            label: "Algo naturalmente—se genera rapport, pero sigo pensando en “decirlo bien”",
           },
           {
             index: 2,
@@ -474,8 +461,7 @@ export const executivesConfig: QuizConfig = {
           {
             index: 3,
             score: 0,
-            label:
-              "Rara vez—las conversaciones se sienten rígidas o puramente transaccionales",
+            label: "Rara vez—las conversaciones se sienten rígidas o puramente transaccionales",
           },
         ],
       },
@@ -485,78 +471,79 @@ export const executivesConfig: QuizConfig = {
       clarity: {
         name: "Claridad Estratégica",
         lowScoreImpact:
-          "Si tu mensaje es difícil de seguir, las personas no solo pierden detalles—pierden confianza en tu criterio. Los stakeholders demoran decisiones, piden más presentaciones y reducen silenciosamente tu influencia.",
+          "Una estructura clara ayuda a que los demás identifiquen tu recomendación y se concentren en la decisión.",
         recommendation:
-          "Mi Consejo: Construye una columna vertebral narrativa simple: contexto → recomendación → razones → siguiente paso. Practica decirlo en menos de 60 segundos.",
+          "Prepara una estructura sencilla: contexto → recomendación → razones → siguiente paso. Practica decirlo en menos de 60 segundos.",
         urgency: "high",
       },
       confidence: {
         name: "Presencia Ejecutiva y Confianza",
         lowScoreImpact:
-          "La vacilación, las explicaciones demasiado largas o reducirte bajo presión hacen que ideas fuertes parezcan débiles. Las personas compran tu convicción antes de comprar tu estrategia.",
+          "Bajo presión es fácil explicar de más. Las respuestas breves y preparadas ayudan a que tus ideas se entiendan como quieres.",
         recommendation:
-          "Mi Consejo: Ensaya respuestas cortas y seguras para las preguntas difíciles. Enfócate en sonar decisivo incluso mientras sigues pensando.",
+          "Ensaya respuestas cortas y seguras para las cinco preguntas que más te cuestan. Grábate, escúchate una vez y acorta cada respuesta.",
         urgency: "high",
       },
       "real-time": {
         name: "Fluidez en Tiempo Real",
         lowScoreImpact:
-          "Si no puedes pensar y hablar al mismo tiempo en inglés, terminas reaccionando en lugar de liderar. Los momentos críticos pasan mientras buscas palabras en lugar de marcar la dirección.",
+          "Muchos intercambios importantes no tienen guion. Practicar en voz alta te ayuda a responder mientras sigues pensando.",
         recommendation:
-          "Mi Consejo: Haz ejercicios diarios donde expliques una decisión difícil en voz alta sin notas durante 90 segundos.",
+          "Haz ejercicios diarios donde expliques una decisión difícil en voz alta sin notas durante 90 segundos.",
         urgency: "medium",
       },
       negotiation: {
         name: "Negociación Estratégica",
         lowScoreImpact:
-          "Un lenguaje débil en negociación convierte “pequeñas concesiones” en precedentes costosos. Con el tiempo, erosiona márgenes, desgasta equipos y entrena a los socios a seguir presionando.",
+          "Mantener tu postura con cortesía requiere frases específicas, y esas se pueden practicar.",
         recommendation:
-          "Mi Consejo: Prepara frases fuertes de límites en inglés (para alcance y precio) y practícalas hasta que se sientan naturales.",
+          "Prepara frases fuertes de límites en inglés (para alcance y precio) y practícalas hasta que se sientan naturales.",
         urgency: "medium",
       },
       cultural: {
         name: "Fluidez Cultural y Rapport Ejecutivo",
         lowScoreImpact:
-          "Si las conversaciones nunca van más allá de la agenda, te quedas como “el operador”, no como par estratégico. Eso limita la confianza, las referencias y los acuerdos a largo plazo.",
+          "Los momentos antes y después de la agenda ayudan a que te conozcan. Unas cuantas frases naturales para romper el hielo los hacen más fáciles.",
         recommendation:
-          "Mi Consejo: Observa cómo líderes norteamericanos abren reuniones y usan el humor. Elige 1–2 comportamientos para replicar en tus próximas llamadas.",
+          "Fíjate en cómo abren y cierran las juntas en inglés los colegas que admiras. Elige una frase y úsala en tus próximas llamadas.",
         urgency: "low",
       },
     },
 
     results: {
-      impactTitle: "El Costo para Tu Liderazgo",
+      impactTitle: "Lo que sugieren tus respuestas",
       tiers: {
         "Credibility Gap": {
-          title: "La Brecha de Autoridad",
+          title: "Empieza por las juntas más importantes",
           description:
-            "Dominas el respeto en tu idioma, pero en inglés te haces pequeño. Los colegas notan la duda. Los stakeholders senior te interrumpen. Esta brecha entre tu capacidad real y cómo eres percibido te está costando acuerdos, influencia y el respeto que mereces.",
+            "Tus respuestas sugieren que liderar en inglés todavía te exige mucho esfuerzo. Elige una junta recurrente, prepara tu apertura y tu recomendación principal, y avanza desde ahí.",
         },
         "Passive Proficiency": {
-          title: "El Techo de Influencia",
+          title: "Tienes una buena base para avanzar",
           description:
-            "Puedes llevar la reunión, pero no dominas la sala. Transmites tu punto, pero cedes terreno que no deberías. Tus ideas son sólidas, pero aterrizan más suaves de lo que deberían porque a tu entrega le falta el filo ejecutivo.",
+            "Tus respuestas sugieren que puedes dirigir una junta en inglés y que algunos momentos te cuestan más que otros. Practicar objeciones y preguntas abiertas es un buen siguiente paso.",
         },
         "Executive Presence": {
-          title: "Mando Global",
+          title: "Afina los detalles",
           description:
-            "Tienes la base para liderar globalmente. La oportunidad ahora es el refinamiento: dominar el arte sutil de la presencia ejecutiva. Pequeños ajustes en cómo manejas la presión pueden desbloquear una influencia significativamente mayor.",
+            "Tus respuestas sugieren que lideras en inglés con comodidad. El siguiente paso es la precisión: reportes más cortos, frases más firmes y más de tu propia personalidad.",
         },
       },
       eliteComparison: {
-        title: "Los 5 Hábitos que veo en el Top 1% de Líderes",
+        title: "Cinco hábitos de quienes se comunican bien",
         items: [
-          "Piensan en inglés bajo presión—sin retraso de traducción, respuestas inmediatas y con autoridad.",
-          "Controlan la energía de la sala. Cuando son desafiados, no se defienden: redirigen con calma.",
-          "Negocian sin perder la calidez. Pueden ser firmes con los números manteniendo la relación intacta.",
-          "Convierten el 'Small Talk' en ventaja estratégica. Los cinco minutos antes de la reunión es donde se gana la confianza.",
-          "Suenan como ellos mismos. Su personalidad y humor se traducen completamente; no son una 'versión aburrida' en inglés.",
+          "Empiezan con la recomendación y luego dan las razones.",
+          "Mantienen la calma cuando los cuestionan y hacen una pregunta antes de responder.",
+          "Son firmes con los números y cordiales con la persona.",
+          "Aprovechan los minutos antes de una junta para conectar con los demás.",
+          "Dejan que se note su personalidad y su sentido del humor.",
         ],
       },
       cta: {
-        title: "¿Listo para mejorar tu inglés rápido?",
-        subtext: "Plática breve. Personal. Sin presión.",
-        buttonText: "👉 Agendar una sesión conmigo",
+        title: "¿Quieres platicar sobre tus resultados?",
+        subtext:
+          "Una llamada gratuita de 30 minutos conmigo. Revisamos tus dos áreas prioritarias. Sin presión.",
+        buttonText: "Agendar llamada gratuita",
         footerText: "",
       },
     },

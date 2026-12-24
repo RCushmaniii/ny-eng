@@ -1,0 +1,436 @@
+/*
+ * Brand Kit 2.1: page width, header, footer and closing band.
+ */
+.bk2-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.bk2.bk2-skip {
+  position: absolute;
+  left: 1rem;
+  top: -6rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  background: var(--bk2-navy-900);
+  color: #fff;
+  border-radius: 0 0 0.75rem 0.75rem;
+  font-weight: 700;
+}
+.bk2.bk2-skip:focus {
+  top: 0;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.bk2.bk2-head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--bk2-line);
+}
+.bk2-head__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  min-height: 4rem;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+/* Lessons keep their own progress bar at the top of the screen, so the header scrolls away there. */
+body:has(main .sticky.top-0) .bk2-head {
+  position: relative;
+}
+body:has(main .sticky.top-0) .bk2-under-head {
+  margin-top: 0;
+}
+/* Pages not yet on Brand Kit 2.1 were built for a header floating over them: they leave room for it
+   at the top, or run a dark band behind it. */
+.bk2-under-head {
+  margin-top: -4rem;
+}
+.bk2-head__logo {
+  flex: none;
+}
+.bk2-head .bk2-head__logo img {
+  height: 2rem;
+  width: auto;
+}
+.bk2-head__nav {
+  display: none;
+}
+.bk2-head .bk2-head__nav > a,
+.bk2 .bk2-drop__btn {
+  color: var(--bk2-navy-900);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.6rem 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.bk2-head .bk2-head__nav > a:hover,
+.bk2 .bk2-drop__btn:hover {
+  color: var(--bk2-blue-600);
+}
+.bk2-drop {
+  position: relative;
+}
+.bk2 .bk2-drop__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border-width: 0 0 2px;
+  line-height: inherit;
+  cursor: pointer;
+}
+.bk2-head .bk2-head__nav > a[aria-current],
+.bk2 .bk2-drop__btn[data-current] {
+  border-bottom-color: var(--bk2-gold-500);
+}
+.bk2-drop__btn svg {
+  transition: transform var(--bk2-duration) var(--bk2-ease);
+}
+.bk2-drop__btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.bk2 .bk2-drop__list {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: -1rem;
+  min-width: 14rem;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: var(--bk2-radius-m);
+  box-shadow: var(--bk2-shadow-2);
+}
+.bk2 .bk2-drop__list a {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--bk2-radius-s);
+  color: var(--bk2-navy-900);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.bk2 .bk2-drop__list a:hover {
+  background: var(--bk2-ice);
+  color: var(--bk2-blue-600);
+}
+.bk2 .bk2-drop__list a[aria-current] {
+  box-shadow: inset 3px 0 var(--bk2-gold-500);
+}
+.bk2-head__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: none;
+}
+.bk2 .bk2-lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--bk2-line-strong);
+  border-radius: 999px;
+  color: var(--bk2-navy-900);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.bk2 .bk2-lang:hover {
+  border-color: var(--bk2-blue-600);
+}
+.bk2-lang__short,
+.bk2 .bk2-head__cta {
+  display: none;
+}
+.bk2 .bk2-head__cta {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .bk2-lang__long {
+    display: none;
+  }
+  .bk2-lang__short {
+    display: inline;
+  }
+}
+.bk2 .bk2-menu-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  background: #fff;
+  border: 1px solid var(--bk2-line-strong);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+.bk2-menu-btn span {
+  width: 1.15rem;
+  height: 2px;
+  background: var(--bk2-navy-900);
+  border-radius: 2px;
+}
+.bk2-menu-btn[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.bk2-menu-btn[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.bk2-menu-btn[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+.bk2-menu {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  max-height: calc(100dvh - 4rem);
+  overflow-y: auto;
+  padding: 0.5rem clamp(1rem, 4vw, 3rem) 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid var(--bk2-line);
+  box-shadow: var(--bk2-shadow-2);
+}
+.bk2-menu[hidden] {
+  display: none;
+}
+.bk2-menu__group {
+  padding: 0.9rem 0 0.4rem;
+  border-bottom: 1px solid var(--bk2-line);
+}
+.bk2-menu__group p {
+  color: var(--bk2-slate);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.bk2-menu__group ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+.bk2 .bk2-menu__group a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--bk2-navy-900);
+  font-weight: 700;
+  text-decoration: none;
+}
+.bk2 .bk2-menu a[aria-current] {
+  color: var(--bk2-blue-600);
+}
+.bk2 .bk2-menu > a:not(.bk2-btn) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  color: var(--bk2-navy-900);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--bk2-line);
+}
+.bk2-menu > a:not(.bk2-btn) svg {
+  color: var(--bk2-blue-600);
+}
+.bk2 .bk2-menu .bk2-btn {
+  margin-top: 1.25rem;
+}
+@media (min-width: 720px) {
+  .bk2 .bk2-head__cta {
+    display: inline-flex;
+  }
+}
+/* The Spanish labels are long: below this width the menu button is easier to read. */
+@media (min-width: 1240px) {
+  .bk2-under-head {
+    margin-top: -4.5rem;
+  }
+  .bk2-head__in {
+    min-height: 4.5rem;
+  }
+  .bk2-head .bk2-head__logo img {
+    height: 2.5rem;
+  }
+  .bk2-head__nav {
+    display: flex;
+    gap: clamp(1rem, 1.6vw, 1.5rem);
+  }
+  .bk2 .bk2-menu-btn {
+    display: none;
+  }
+}
+
+/* A sticky header must not cover what a link or an error message scrolls to. */
+.bk2-main :is([id], [tabindex="-1"]) {
+  scroll-margin-top: 6rem;
+}
+
+/* ── Closing band ─────────────────────────────────────────────────────────── */
+.bk2-closing {
+  text-align: center;
+}
+.bk2 .bk2-closing .bk2-h2 {
+  max-width: 20ch;
+  margin: 0 auto;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+}
+.bk2-closing .bk2-lead {
+  max-width: 36rem;
+  margin: 1.1rem auto 0;
+  color: var(--bk2-text-on-inverse-secondary);
+}
+.bk2 .bk2-closing .bk2-btn {
+  margin-top: 2rem;
+}
+.bk2-closing .bk2-closing__alt {
+  margin-top: 1.1rem;
+}
+.bk2 .bk2-closing__alt a {
+  display: inline-block;
+  padding: 0.4rem 0;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+.bk2.bk2-foot {
+  background: var(--bk2-navy-900);
+  color: var(--bk2-text-on-inverse-secondary);
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  font-size: 0.9375rem;
+}
+.bk2-foot__in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.25rem, 4vw, 3rem) 2rem;
+  display: grid;
+  gap: 2.25rem 2rem;
+}
+.bk2-foot__brand img {
+  height: 2.5rem;
+  width: auto;
+}
+.bk2-foot__brand p {
+  margin-top: 1rem;
+  max-width: 20rem;
+}
+.bk2.bk2-foot h2 {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.bk2-foot ul {
+  margin-top: 0.75rem;
+}
+.bk2.bk2-foot :is(li a, .bk2-foot__legal a) {
+  display: inline-block;
+  padding: 0.3rem 0;
+  color: var(--bk2-text-on-inverse-secondary);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.bk2.bk2-foot :is(li a, .bk2-foot__legal a):hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.bk2.bk2-foot a:focus-visible {
+  outline-color: var(--bk2-gold-500);
+}
+.bk2-foot__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  font-size: 0.8125rem;
+}
+.bk2-foot__legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+@media (min-width: 560px) {
+  .bk2-foot__in {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bk2-foot__brand,
+  .bk2-foot__legal {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .bk2-foot__in {
+    grid-template-columns: 1.1fr repeat(4, minmax(0, 1fr));
+  }
+  .bk2-foot__brand {
+    grid-column: auto;
+  }
+}
+
+.bk2.bk2-minfoot {
+  border-top: 1px solid var(--bk2-line);
+  font-size: 0.8125rem;
+  color: var(--bk2-slate);
+}
+.bk2-minfoot__in {
+  max-width: 1240px;
+  margin: 0 auto;
+  /* Room on the right for the chat button. */
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem) 5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+}
+.bk2-minfoot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.bk2-minfoot a {
+  padding: 0.3rem 0;
+}
+
+/* ── Older page bodies ────────────────────────────────────────────────────────
+   Pages written before Brand Kit 2.1 use Tailwind classes. These rules give their opener and
+   section headings the kit's look in one place. A dark opener is not part of the kit: use
+   `bk-opener` (page top, holds the h1) or `bk-band` (any later section). */
+.bk-opener {
+  background: linear-gradient(180deg, #fff 0%, #eff4ff 100%);
+}
+.bk-band {
+  background: #eff4ff;
+}
+#main-content :is(h1, h2):not(.bk2 *) {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+#main-content h1:not(.bk2 *) {
+  letter-spacing: -0.035em;
+}
+
+/* Lesson text. Nothing a learner reads is under 15px; short labels in capitals stay smaller.
+   Limited to course pages so no other layout moves. */
+.bk-lesson :is(.text-sm, .text-xs:not(.uppercase)) {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.bk-lesson :is(.text-xs.uppercase, .text-\[10px\], .text-\[11px\]) {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+/* Fixed-size number chips keep their figure inside the circle. */
+.bk-lesson :is(.w-5, .w-6).rounded-full {
+  font-size: 0.75rem;
+  line-height: 1;
+}

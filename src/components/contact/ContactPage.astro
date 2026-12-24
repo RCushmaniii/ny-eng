@@ -1,0 +1,75 @@
+---
+// Contact page body, shared by /en/contact/ and /es/contact/.
+import { Image } from "astro:assets";
+import ContactForm from "@components/forms/Contact.astro";
+import ClosingBand from "@components/brand-v2/ClosingBand.astro";
+import Icon from "@components/brand-v2/Icon.astro";
+import { bookingCta } from "@data/brandChrome";
+import robertPhoto from "@assets/images/about/me-blue-shirt.jpg";
+import "../../styles/brand-v2/forms.css";
+import "./contact.css";
+
+interface Props {
+  lang: "en" | "es";
+}
+
+const { lang } = Astro.props;
+
+const S = {
+  en: {
+    title: "Let’s Talk About Your English Goals",
+    lead: "Whether you have a question or you’re ready to start, I’ll reply personally as soon as I can.",
+    infoTitle: "Contact Information",
+    info: "Reach me via this form or WhatsApp.",
+    whatsapp: "WhatsApp Me",
+    zone: "Time Zone: Guadalajara, Mexico (UTC–6)",
+    finalTitle: "Let’s find the right next step for you.",
+    finalText: "Tell me what you’d like to achieve, and we’ll explore how I can help.",
+  },
+  es: {
+    title: "Contáctame",
+    lead: "Si tienes una pregunta o ya quieres empezar, te respondo personalmente lo antes posible.",
+    infoTitle: "Información de contacto",
+    info: "Contáctame mediante este formulario o por WhatsApp.",
+    whatsapp: "Contáctame por WhatsApp",
+    zone: "Zona horaria: Guadalajara, México (UTC–6)",
+    finalTitle: "Encontremos el siguiente paso para ti.",
+    finalText: "Cuéntame qué quieres lograr y platiquemos sobre cómo puedo ayudarte.",
+  },
+}[lang];
+---
+
+<section class="cp">
+  <div class="bk2-page cp__grid">
+    <div>
+      <div class="cp-who">
+        <Image src={robertPhoto} alt="" width={112} height={112} loading="eager" />
+        <p><b>Robert Cushman</b>New York English</p>
+      </div>
+      <h1 class="bk2-h1">{S.title}</h1>
+      <p class="bk2-lead">{S.lead}</p>
+      <div class="cp-info">
+        <h2 class="bk2-h3">{S.infoTitle}</h2>
+        <p>{S.info}</p>
+        <a
+          class="bk2-btn bk2-btn--secondary"
+          href="https://wa.me/523315590572"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="chat" />
+          {S.whatsapp}
+        </a>
+        <ul>
+          <li><Icon name="pin" /><span>{S.zone}</span></li>
+          <li>
+            <Icon name="calendar" /><a href={bookingCta[lang].href}>{bookingCta[lang].long}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="cp-card"><ContactForm lang={lang} /></div>
+  </div>
+</section>
+
+<ClosingBand lang={lang} title={S.finalTitle} text={S.finalText} />

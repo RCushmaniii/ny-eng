@@ -330,7 +330,7 @@ Entender estos 7 pilares es el primer paso. Pero leer sobre comunicación ejecut
 
 ### Evalúa Dónde Estás
 
-¿No estás seguro de cuáles pilares son tus fortalezas y cuáles necesitan trabajo? [Toma el Quiz de Confianza en Comunicación Ejecutiva](/es/quiz/executives/) — toma 5 minutos y te da un desglose personalizado de tu perfil de comunicación en las 7 áreas.
+¿No estás seguro de cuáles pilares son tus fortalezas y cuáles necesitan trabajo? [Toma el Quiz de Confianza en Comunicación Ejecutiva](/es/quiz/executives/): es una autoevaluación de seis preguntas que te sugiere dos áreas en las que conviene enfocarte primero.
 
 ## Sigue Leyendo
 

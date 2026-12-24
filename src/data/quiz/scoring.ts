@@ -45,6 +45,15 @@ import type {
 // UNIVERSAL SCORING FUNCTION
 // =============================================================================
 
+/** Quiz category -> key in the stored category scores */
+const CATEGORY_KEYS: [QuizCategory, keyof CategoryScores][] = [
+  ["clarity", "clarity"],
+  ["confidence", "confidence"],
+  ["real-time", "realTime"],
+  ["negotiation", "negotiation"],
+  ["cultural", "cultural"],
+];
+
 /**
  * Calculate quiz score from user answers and quiz configuration
  *
@@ -52,21 +61,17 @@ import type {
  * @param config - Language-specific quiz configuration
  * @returns Complete score breakdown with gaps and tier
  */
-export function calculateQuizScore(
-  answers: QuizAnswers,
-  config: LanguageConfig,
-): ScoreBreakdown {
+export function calculateQuizScore(answers: QuizAnswers, config: LanguageConfig): ScoreBreakdown {
   let rawScore = 0;
 
   // Track points by category
-  const categoryPoints: Record<QuizCategory, { earned: number; max: number }> =
-    {
-      clarity: { earned: 0, max: 0 },
-      confidence: { earned: 0, max: 0 },
-      "real-time": { earned: 0, max: 0 },
-      negotiation: { earned: 0, max: 0 },
-      cultural: { earned: 0, max: 0 },
-    };
+  const categoryPoints: Record<QuizCategory, { earned: number; max: number }> = {
+    clarity: { earned: 0, max: 0 },
+    confidence: { earned: 0, max: 0 },
+    "real-time": { earned: 0, max: 0 },
+    negotiation: { earned: 0, max: 0 },
+    cultural: { earned: 0, max: 0 },
+  };
 
   // Calculate raw score and category breakdowns
   Object.entries(answers).forEach(([questionId, answerIndex]) => {
@@ -80,9 +85,7 @@ export function calculateQuizScore(
 
     const answer = question.answers[answerIndex];
     if (!answer) {
-      console.warn(
-        `Answer index ${answerIndex} not found for question ${questionNum}`,
-      );
+      console.warn(`Answer index ${answerIndex} not found for question ${questionNum}`);
       return;
     }
 
@@ -98,45 +101,14 @@ export function calculateQuizScore(
   // Normalize to 0-100
   const totalScore = Math.round((rawScore / MAX_POSSIBLE_SCORE) * 100);
 
-  // Calculate category scores (0-100 for each)
-  const categoryScores: CategoryScores = {
-    clarity:
-      categoryPoints.clarity.max > 0
-        ? Math.round(
-            (categoryPoints.clarity.earned / categoryPoints.clarity.max) * 100,
-          )
-        : 0,
-    confidence:
-      categoryPoints.confidence.max > 0
-        ? Math.round(
-            (categoryPoints.confidence.earned / categoryPoints.confidence.max) *
-              100,
-          )
-        : 0,
-    realTime:
-      categoryPoints["real-time"].max > 0
-        ? Math.round(
-            (categoryPoints["real-time"].earned /
-              categoryPoints["real-time"].max) *
-              100,
-          )
-        : 0,
-    negotiation:
-      categoryPoints.negotiation.max > 0
-        ? Math.round(
-            (categoryPoints.negotiation.earned /
-              categoryPoints.negotiation.max) *
-              100,
-          )
-        : 0,
-    cultural:
-      categoryPoints.cultural.max > 0
-        ? Math.round(
-            (categoryPoints.cultural.earned / categoryPoints.cultural.max) *
-              100,
-          )
-        : 0,
-  };
+  // A category gets a score only when the quiz asks about it. High-Stakes has no
+  // negotiation question; until 2026-12-23 that counted as 0, so every report
+  // named "Persuasion & Defense" as the weakest area whatever the answers were.
+  const categoryScores: CategoryScores = {};
+  for (const [category, key] of CATEGORY_KEYS) {
+    const { earned, max } = categoryPoints[category];
+    if (max > 0) categoryScores[key] = Math.round((earned / max) * 100);
+  }
 
   // Determine score tier
   const scoreTier = getScoreTier(totalScore);
@@ -171,51 +143,6 @@ export function getScoreTier(score: number): ScoreTier {
   return "Credibility Gap";
 }
 
-/**
- * Tier information for display purposes
- * Contains colors, icons, and messaging for each tier
- */
-export const SCORE_TIER_INFO = {
-  "Executive Presence": {
-    range: "70-100",
-    color: "#10b981", // Green
-    icon: "✅",
-    headline: "You Have Executive Presence",
-    summary:
-      "You demonstrate strong communication skills in high-stakes situations. Small refinements in specific areas could help you command even higher rates and senior roles.",
-    businessImpact:
-      "You're competitive for leadership positions. Focus areas: advanced negotiation tactics, executive presence, and industry-specific influence.",
-    nextStep:
-      "Book a strategy call to discuss executive-level communication refinement.",
-    urgency: "low" as const,
-  },
-  "Passive Proficiency": {
-    range: "40-69",
-    color: "#f59e0b", // Orange
-    icon: "⚠️",
-    headline: "The Invisible Ceiling",
-    summary:
-      "You understand almost everything, but you struggle to be heard. You have great ideas, but in meetings, you stay quiet because you can't find the words fast enough. You are reliable, but not 'visible' enough for leadership.",
-    businessImpact:
-      "At this level, you avoid certain opportunities, take longer to advance, or stay in execution roles because communication gaps hold you back. The good news? This is fixable with focused practice.",
-    nextStep:
-      "Schedule a 30-minute assessment call to identify your fastest path to improvement.",
-    urgency: "high" as const,
-  },
-  "Credibility Gap": {
-    range: "0-39",
-    color: "#ef4444", // Red
-    icon: "🚫",
-    headline: "English Gaps Are Limiting Your Growth",
-    summary:
-      "Communication challenges are likely holding you back more than you realize. Colleagues interpret hesitation as lack of expertise—even when your technical skills are world-class.",
-    businessImpact:
-      "At this level, you're probably stuck in execution roles, or you avoid speaking up in meetings. The good news? This is fixable faster than you think with focused practice.",
-    nextStep: "Let's talk about a focused program to close these gaps.",
-    urgency: "high" as const,
-  },
-} as const;
-
 // =============================================================================
 // GAP ANALYSIS
 // =============================================================================
@@ -231,20 +158,10 @@ function analyzeGaps(
   categoryScores: CategoryScores,
   gapDefinitions: Record<QuizCategory, GapDefinition>,
 ): { primary: GapAnalysis; secondary: GapAnalysis } {
-  // Convert category scores to sortable array
-  const categoryArray = [
-    { category: "clarity" as QuizCategory, score: categoryScores.clarity },
-    {
-      category: "confidence" as QuizCategory,
-      score: categoryScores.confidence,
-    },
-    { category: "real-time" as QuizCategory, score: categoryScores.realTime },
-    {
-      category: "negotiation" as QuizCategory,
-      score: categoryScores.negotiation,
-    },
-    { category: "cultural" as QuizCategory, score: categoryScores.cultural },
-  ];
+  const categoryArray = CATEGORY_KEYS.flatMap(([category, key]) => {
+    const score = categoryScores[key];
+    return score === undefined ? [] : [{ category, score }];
+  });
 
   // Sort by score (lowest first = biggest gaps)
   categoryArray.sort((a, b) => a.score - b.score);
@@ -253,16 +170,8 @@ function analyzeGaps(
   const secondaryCategory = categoryArray[1].category;
 
   return {
-    primary: createGapAnalysis(
-      primaryCategory,
-      categoryArray[0].score,
-      gapDefinitions,
-    ),
-    secondary: createGapAnalysis(
-      secondaryCategory,
-      categoryArray[1].score,
-      gapDefinitions,
-    ),
+    primary: createGapAnalysis(primaryCategory, categoryArray[0].score, gapDefinitions),
+    secondary: createGapAnalysis(secondaryCategory, categoryArray[1].score, gapDefinitions),
   };
 }
 
@@ -289,58 +198,4 @@ function createGapAnalysis(
     recommendation: definition.recommendation,
     urgency: definition.urgency,
   };
-}
-
-// =============================================================================
-// UTILITY FUNCTIONS
-// =============================================================================
-
-/**
- * Get color for score visualization
- *
- * @param score - Total score (0-100)
- * @returns Hex color code
- */
-export function getScoreColor(score: number): string {
-  if (score >= 70) return "#10b981"; // Green
-  if (score >= 40) return "#f59e0b"; // Orange
-  return "#ef4444"; // Red
-}
-
-/**
- * Get emoji for score visualization
- *
- * @param score - Total score (0-100)
- * @returns Emoji string
- */
-export function getScoreEmoji(score: number): string {
-  if (score >= 70) return "🎉";
-  if (score >= 40) return "💡";
-  return "⚠️";
-}
-
-/**
- * Calculate percentile compared to all quiz takers
- *
- * NOTE: This uses estimated distribution for now.
- * Replace with actual Supabase data in production.
- *
- * @param score - Total score (0-100)
- * @returns Percentile (0-100)
- */
-export function calculatePercentile(score: number): number {
-  // Assumed distribution based on typical quiz results
-  const distribution = [
-    { maxScore: 25, percentile: 10 },
-    { maxScore: 35, percentile: 20 },
-    { maxScore: 45, percentile: 35 },
-    { maxScore: 55, percentile: 50 },
-    { maxScore: 65, percentile: 65 },
-    { maxScore: 75, percentile: 80 },
-    { maxScore: 85, percentile: 90 },
-    { maxScore: 100, percentile: 95 },
-  ];
-
-  const bracket = distribution.find((d) => score <= d.maxScore);
-  return bracket?.percentile || 95;
 }

@@ -51,7 +51,7 @@ export default function WeakStrongElite({ items, lang }: Props) {
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -60,7 +60,7 @@ export default function WeakStrongElite({ items, lang }: Props) {
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / items.length) * 100}%` }}
         />
       </div>
@@ -89,7 +89,7 @@ export default function WeakStrongElite({ items, lang }: Props) {
           <div className="flex justify-center py-2">
             <ArrowDown className="w-5 h-5 text-slate-300" />
           </div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 mb-2 flex items-center gap-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 flex items-center gap-1">
             <Zap size={12} />
             {lang === "es" ? "Fuerte (C1)" : "Strong (C1)"}
           </p>
@@ -97,14 +97,14 @@ export default function WeakStrongElite({ items, lang }: Props) {
           {!strongRevealed ? (
             <button
               onClick={handleReveal}
-              className="w-full py-4 rounded-xl border-2 border-dashed border-amber-300 text-amber-600 font-medium hover:bg-amber-50 transition-colors"
+              className="w-full py-4 rounded-xl border-2 border-dashed border-blue-300 text-blue-600 font-medium hover:bg-blue-50 transition-colors"
             >
               {lang === "es"
                 ? "Toca para revelar la versión C1"
                 : "Tap to reveal the C1 version"}
             </button>
           ) : (
-            <div className="bg-gradient-to-br from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl p-4">
+            <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
               <div className="flex items-start justify-between gap-3">
                 <p className="text-base text-slate-900 font-medium leading-relaxed flex-1">
                   "{current.strong}"
@@ -115,7 +115,7 @@ export default function WeakStrongElite({ items, lang }: Props) {
               </div>
               <p className="text-sm text-slate-500 mt-2">{current.strongEs}</p>
               {note && (
-                <p className="text-sm text-slate-600 mt-3 pt-3 border-t border-amber-200 leading-relaxed">
+                <p className="text-sm text-slate-600 mt-3 pt-3 border-t border-blue-200 leading-relaxed">
                   {note}
                 </p>
               )}
@@ -136,7 +136,7 @@ export default function WeakStrongElite({ items, lang }: Props) {
                   {lang === "es" ? "Revelar el nivel C2 Elite" : "Reveal the C2 Elite tier"}
                 </button>
               ) : (
-                <div className="mt-3 bg-gradient-to-br from-violet-50 to-violet-100 border-2 border-violet-300 rounded-xl p-4">
+                <div className="mt-3 bg-violet-50 border-2 border-violet-300 rounded-xl p-4">
                   <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-200 text-violet-800 mb-2">
                     C2 Elite
                   </span>
@@ -162,7 +162,7 @@ export default function WeakStrongElite({ items, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-white font-medium hover:bg-amber-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente" : "Next"}
           </button>

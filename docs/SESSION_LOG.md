@@ -43,15 +43,6 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
   that the app falls back cleanly to self-review. Blocks: any learner outside this machine
   using the app. **Next:** Robert picks the gate; then load the `pre-mortem` skill, check the
   static fallback locally with `vite preview`, and only then create the project and the record.
-- [ ] **Three PNG favicons on the live site are corrupt.** `public/favicon-16x16.png`,
-  `favicon-32x32.png` and `apple-touch-icon.png` begin with the bytes `EF BF BD` where a PNG
-  begins with `89`: a text-encoding pass damaged them, so browsers cannot read them and fall
-  back to `favicon.ico`, which is intact. iPhones get no home-screen icon. Found 2026-12-20;
-  Robert chose to keep the original Statue of Liberty image, so the fix is to regenerate the
-  three files from it, not to change the design. **Next:** on his word ("repair the main site
-  favicon files"), rebuild them from `favicon.ico` and
-  `public/images/logos/new-york-english-sq-og-transparent.png`, and add a live-check rule that
-  every icon a page names is a readable image.
 - [ ] **The live site check can cry wolf and can stay silent.** The feature team's trial run on
   2026-12-19 (code-auditor, verdict accept) found two faults in `scripts/seo/live-check.mjs` and
   `.github/workflows/live-check.yml`: a crash of the checker opens the same alarm as a site
@@ -212,6 +203,142 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
 
 ---
 
+- [ ] **Brand Kit 2.1: next build step is the measurement release, then release 1.** All design
+      review material is on `feat/brand-v2-three-page-pilot` (draft PR #359, never merge). Release
+      sequence: `docs/branding/ROADMAP-ASSESSMENT.md` on that branch, section "Current release
+      sequence". Release 1 = shared groundwork, full-width header and footer, homepage, booking,
+      contact, on a fresh branch from `main`. Release 1's booking wizard must check whether a booking
+      exists before offering a retry, send a one-time reference so a retry cannot double-book, and be
+      tested end to end (success, taken slot, validation, network failure, retry, double submit,
+      confirmation email, reminder). **Closes when** release 1 is deployed with Robert's approval and
+      the live check prints PASSED.
+- [ ] **Measurement release, work in progress on `feat/conversion-counter`.** Done and tested
+      (21 tests pass): `POST /event` on the booking Worker (`lib/conversion-events.js`) storing daily
+      counts only, and `public/js/measure.js` (not yet loaded by any page). **Next:** load
+      `measure.js` from `src/layouts/Base.astro`; confirm `connect-src` in `vercel.json` already allows
+      the Worker; send `corporate_inquiry` and `contact_sent` on server acceptance in
+      `LeadMagnetForm.astro` and `Contact.astro`; remove the dead `window.va` call; write the
+      read-out script; open a PR. Deploying the Worker and merging both need Robert's approval.
+      Completed bookings are counted only from the D1 `bookings` table, never from events.
+- [ ] **Six factual questions for Robert block publishing the coaching and corporate pages**
+      (not the build). Listed at the top of `docs/branding/previews/README.md` on the pilot branch:
+      which companies contracted corporate programs directly; "Alberto Escobar USA"; Hugo Lopez's
+      title; client name accents; the 24-hour reply promise; quiz "60 seconds" vs "90 segundos".
+      **Closes when** Robert answers and the answers are in the testimonial data.
+- [ ] **Hosting eligibility risk, accepted.** Vercel Terms §4 restrict Hobby to non-commercial
+      use; Robert chose on 2026-12-21 to stay, with no paid upgrade and no migration. Contingency
+      plan (shelved): Cloudflare Workers static assets; redirects (178, 12 dynamic) and headers (25)
+      fit the free limits; server functions unmeasured. **Closes when** Vercel raises it (then run the
+      contingency's feasibility stage) or Robert revisits it. Not a task to work unprompted.
+
+## 2026-12-23: honest quiz pages, encouraging results, Guadalajara online only
+
+- The four quizzes (EN and ES) are now described as what they are: a six-question
+  self-assessment. Removed every statistic, money figure and promise that had no source,
+  including a "30-day roadmap" the report never contained.
+- Results labels are encouraging in the report and in the email. The internal tier names stay
+  in the database only. Labels, results email and AI instructions live in one file,
+  `api/_lib/quiz-copy.ts`; `tests/quiz-copy.test.mjs` fails if an old claim returns.
+- The email used to print the raw English label to Spanish speakers, and the AI paragraph was
+  not told the score is a self-assessment. Both fixed; the AI is asked for Mexican
+  Professional Spanish with "tú".
+- Scoring fault fixed: High-Stakes has no negotiation question, and that counted as 0, so every
+  report named "Persuasion & Defense" as the weakest area. Skills a quiz does not ask about are
+  now left out. Total scores and score bands did not change. Stored High-Stakes rows from before
+  this date still carry the wrong first focus area.
+- The Guadalajara corporate pages say sessions are online by Google Meet.
+- `/en/quiz/` and `/es/quiz/` still hold old copy and old sample images, but nobody can reach
+  them: `vercel.json` redirects both.
+
+## Session: 2026-12-22 — Brand Kit 2.1 completed across the site (approved 2026-12-23)
+
+- **Done:** all 712 pages measured before and after with one rule set: Complete 284 to 710,
+  Partial 81 to 2, Legacy 347 to 0. The first audit's figures (196 / 322 / 194) used an earlier,
+  partly hand-labelled rule set and are not comparable. The approved pilot pages (course library,
+  Drive the Decision, scenarios) are on the branch in both languages. Rules, exceptions and
+  rollback: `docs/BRAND-COMPLETION.md`.
+- **Also fixed:** three corrupt icon files plus a live-check rule for them, unlabelled inputs,
+  scrollable tables without keyboard focus, the contents links in the "real cost" article, and the
+  Spanish quiz report redirect that went to the English assessments page.
+- **2026-12-23, on approval:** the "In development" Executive English section came off both course
+  libraries (component kept). The Spanish quiz report was in English because `QuizReport.tsx`
+  loaded the English configuration on every page; it now reads the existing Spanish one and its
+  button goes to `/es/reservar/`.
+- **Lessons:** a bulk colour change merged two of the four tense colours; a check for "two colours
+  became one" caught it. The first exercise comparison passed only because the exercises had not
+  loaded; count distinct states before trusting a match.
+- **Launched 2026-12-23:** pull request 368 merged as 61dfedb. On production: `live-check.mjs`
+  PASSED (588 sitemap pages, icons included), 176 of 176 redirects, 48 page views with no fault, and
+  54 of 54 conversion checks with every submission intercepted. Rollback: promote the Vercel
+  deployment `ny-a4src4a0q` (d233500), or revert 61dfedb.
+- **Still untested:** Safari, physical phones, a real booking and a real form submission.
+
+---
+
+## Session: 2026-12-21 — Brand Kit 2.1 execution: inventory, gallery, commercial previews, privacy fix (PR #360), hosting and measurement decisions
+
+**Where the work lives.** Almost everything is review material on the pilot branch
+`feat/brand-v2-three-page-pilot` (draft PR #359, https://github.com/RCushmaniii/ny-eng/pull/359),
+which is **never merged**: each release is cut fresh from `main`. Read
+`docs/branding/ROADMAP-ASSESSMENT.md` ("Current release sequence") on that branch first. Only
+PR #360 reached `main`.
+
+### Accomplished
+
+- **PR #360 merged and verified on production** (Robert approved). The booking wizard wrote 15
+  debug lines to the browser console, one of them the full booking request (name, email, phone,
+  notes). All removed; deletions only. Live `/en/book/` and `/es/reservar/` contain no
+  `console.log`; `node scripts/seo/live-check.mjs` printed PASSED.
+- **Template inventory**: 728 built pages in 21 families, every page assigned, EN = ES in every
+  family (`docs/branding/TEMPLATE-INVENTORY.md`, check script `docs/branding/tools/inventory-check.mjs`).
+- **Component gallery** in EN and es-MX (`docs/branding/gallery/`): buttons, full-width header,
+  phone header and menu, cards, forms, booking states, learning controls, footer.
+- **Homepage concept (Direction A) approved** in positioning, structure and copy direction; final
+  wording applied, including Robert's CTA benefit line and client-company wording. Testimonials
+  checked against `src/data/testimonials/`; one restored to its published opening words.
+- **Commercial previews approved in visual direction**, EN and es-MX, with live captures:
+  booking (page plus nine states), private coaching, corporate program, contact
+  (`docs/branding/previews/`). Robert's coaching headline and contact closing applied; the accent
+  line and the unsupported "3-5 sessions" claim removed.
+- **Automated review-page check** (one h1, heading order, labels, error wiring, keyboard reach,
+  focus, overflow at six widths 320–1440): all eleven review pages pass. It caught overflow at
+  320 px that a 390 px check had missed on three pages.
+- **Hosting finding** (`docs/branding/HOSTING-ELIGIBILITY.md`): Vercel's Terms §4 limit Hobby to
+  non-commercial use. Robert's decision: stay on Hobby, risk accepted, no Pro, no migration;
+  Cloudflare kept as a shelved contingency.
+- **Measurement decision**: required, zero recurring cost, as a counter on the existing booking
+  Worker. Started on branch `feat/conversion-counter` (WIP; see Open Items).
+- **Photography inventory** (`docs/branding/PHOTOGRAPHY-INVENTORY.md`).
+
+### Decisions (Robert, 2026-12-21)
+
+- No new recurring platform cost is a firm rule (no Vercel Pro, no Google Analytics, no paid tool).
+- Stay on Vercel Hobby until Vercel raises eligibility or needs change.
+- Five releases, each from `main`; full-width header site-wide; pilot branch never merged.
+- The free first call has one name: "Book your free 30-minute call" / "Agenda tu llamada sin costo".
+- Coaching is for professionals with a base in English; beginners go to the free courses.
+  Industries: logistics, manufacturing, technology (startups, IT), agriculture, finance, medicine.
+- No aggregate career-year count anywhere ("17 years" stays out).
+
+### Technical debt / findings
+
+- The live coaching and corporate pages carry copy that breaks the agreed tone or claims policy
+  ("Your English isn't keeping up", "for over a decade", the accent line, unsupported timelines).
+  Listed in `docs/branding/previews/README.md` on the pilot branch; fixed when each page migrates.
+- `LeadMagnetForm.astro` calls `window.va("event")`, which Vercel Hobby discards; the
+  `data-analytics-event` attribute on the WhatsApp button has no listener. Both removed by the
+  measurement release.
+- `FeaturedTestimonial.astro` hard-codes the English label "Client Success Story" on Spanish pages.
+
+### Lessons
+
+- Check narrow phones at 320 px, not only 390 px.
+- Read counts from `git diff --numstat` before writing them into a commit message (26 was written
+  for 15, then corrected).
+- The secrets hook matches words in command text (`h.key`, the word "secrets" in an echo label);
+  put multi-line checks in a script file.
+
+---
 ## Session: 2026-12-19/20 — The Executive English app reached `main` without its rejected pages, the address was chosen, and the app got its own skyline mark
 
 ### Accomplished

@@ -58,7 +58,7 @@ const challengeContent = {
   icon: "😰",
   image: highStakesService?.squareImage,
   quizCta: {
-    text: "Discover your Presentation Readiness Score in 60 seconds.",
+    text: "Discover your Presentation Readiness Score.",
     link: "/en/quiz/high-stakes/question/1/",
     linkLabel: "Start the Assessment →",
   },
@@ -69,10 +69,10 @@ const ctaContent = {
   eyebrow: "",
   title: "You already lead. Now sound like it — in English.",
   description:
-    "Book a private strategy session. 30 minutes: I'll spot the gaps between your English and the impact your next presentation demands.",
-  buttonText: "Book My Presentation Strategy Session",
+    "Book your free 30-minute call: I'll spot the gaps between your English and the impact your next presentation demands.",
+  buttonText: "Book your free 30-minute call",
   buttonLink: "/en/book/",
-  whatToExpectTitle: "In Your Free Session, We Will:",
+  whatToExpectTitle: "On your free 30-minute call, we will:",
   whatToExpectList: [
     "Assess how your English impacts your delivery under pressure",
     "Identify the specific moments where your confidence drops",
@@ -85,6 +85,7 @@ const faqs = serviceFaqs["high-stakes-english"]?.en || [];
 ---
 
 <Base
+  hideCta={true}
   title={title}
   description={seoDescription}
   lang="en"
@@ -124,17 +125,17 @@ const faqs = serviceFaqs["high-stakes-english"]?.en || [];
   }
 
   <!-- Related coaching -->
-  <div class="py-5 -mt-8 bg-slate-900 border-t border-slate-800">
+  <div class="pb-16 bg-white">
     <div class="max-w-3xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm">
-      <a href="/en/services/public-speaking-english/" class="text-blue-400 hover:text-blue-300 font-medium transition-colors">
+      <a href="/en/services/public-speaking-english/" class="text-primary hover:underline font-medium transition-colors">
         Public Speaking English &rarr;
       </a>
       <span class="text-slate-700 hidden sm:inline">|</span>
-      <a href="/en/services/technical-sales-english/" class="text-blue-400 hover:text-blue-300 font-medium transition-colors">
+      <a href="/en/services/technical-sales-english/" class="text-primary hover:underline font-medium transition-colors">
         Technical Sales English &rarr;
       </a>
       <span class="text-slate-700 hidden sm:inline">|</span>
-      <a href="/en/services/medical-english/" class="text-blue-400 hover:text-blue-300 font-medium transition-colors">
+      <a href="/en/services/medical-english/" class="text-primary hover:underline font-medium transition-colors">
         Medical English &rarr;
       </a>
     </div>

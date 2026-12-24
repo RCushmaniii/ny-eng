@@ -83,7 +83,7 @@ const challengeContent = {
   icon: "😰",
   image: professionalService?.squareImage,
   quizCta: {
-    text: "Obtén tu Puntuación de Comunicación Profesional en 60 segundos.",
+    text: "Obtén tu Puntuación de Comunicación Profesional.",
     link: "/es/quiz/professional-services/question/1/",
     linkLabel: "Iniciar la Evaluación →",
   },
@@ -94,10 +94,10 @@ const ctaContent = {
   eyebrow: "",
   title: "Ya lideras. Ahora suena así — en inglés.",
   description:
-    "Reserva una sesión estratégica privada. 30 minutos: identificaré las brechas entre tu inglés y la precisión que tu rol profesional exige.",
-  buttonText: "Reservar Mi Sesión Estratégica",
+    "Agenda tu llamada de 30 minutos sin costo: identificaré las brechas entre tu inglés y la precisión que tu rol profesional exige.",
+  buttonText: "Agenda tu llamada sin costo",
   buttonLink: "/es/reservar/",
-  whatToExpectTitle: "En Tu Sesión Gratuita, Haremos:",
+  whatToExpectTitle: "En tu llamada de 30 minutos sin costo vamos a:",
   whatToExpectList: [
     "Evaluar cómo tu inglés impacta la confianza de tus pacientes o clientes",
     "Identificar las interacciones específicas donde la precisión importa más",
@@ -109,6 +109,7 @@ const faqs = serviceFaqs["professional-english"]?.es || [];
 ---
 
 <Base
+  hideCta={true}
   title={title}
   description={seoDescription}
   lang="es"

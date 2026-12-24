@@ -4,13 +4,12 @@
  */
 
 import "../styles/global.css";
-import Header from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
-import { headerContent as headerContentEn } from "@data/header/en.ts";
-import { headerContent as headerContentEs } from "@data/header/es.ts";
-import { footerContentEn } from "@data/footer/en.ts";
-import { footerContentEs } from "@data/footer/es.ts";
-import { siteConfig } from "@data/config.ts";
+import "../styles/brand-v2/core.css";
+import "../styles/brand-v2/site.css";
+import SiteHeader from "@components/brand-v2/SiteHeader.astro";
+import SiteFooter from "@components/brand-v2/SiteFooter.astro";
+import ClosingBand from "@components/brand-v2/ClosingBand.astro";
+import { brandUi, closing } from "@data/brandChrome";
 import OrgSchema from "@components/seo/OrgSchema.astro";
 import WebsiteSchema from "@components/seo/WebsiteSchema.astro";
 import ProfessionalServiceSchema from "@components/seo/ProfessionalServiceSchema.astro";
@@ -31,12 +30,19 @@ export interface Props {
   articleAuthor?: string;
   heroImage?: string | { src: string; width?: number; height?: number };
   heroImageMobile?: string | { src: string; width?: number; height?: number };
+  /** No invitation above the footer: the page writes its own, or should not have one. */
   hideCta?: boolean;
+  /** Quiz questions: a header with the logo and no menu. */
   hideNav?: boolean;
+  /** Content that leaves no room for the header at the top, so it starts below it. */
+  belowHeader?: boolean;
+  /** Set by BrandLayout.astro: the page content is on Brand Kit 2.1. */
+  brand?: boolean;
+  /** The booking page: no second booking button and a one-line footer. */
+  focused?: boolean;
   hideLanguageSwitcher?: boolean;
   customHreflangs?: Array<{ lang: string; href: string }>;
   customCanonical?: string;
-  transparentHeader?: boolean;
   noindex?: boolean;
 }
 
@@ -53,13 +59,18 @@ const {
   heroImage,
   heroImageMobile,
   hideCta,
-  hideNav,
+  hideNav = false,
+  belowHeader = false,
+  brand = false,
+  focused = false,
   hideLanguageSwitcher,
   customHreflangs,
   customCanonical,
-  transparentHeader = false,
   noindex = false,
 } = Astro.props;
+
+// Course pages get the lesson text sizes in brand-v2/site.css.
+const isLesson = /^\/(en\/course|es\/curso)\//.test(Astro.url.pathname);
 
 // Fail fast if required props are missing
 if (!lang) {
@@ -190,20 +201,6 @@ const modifiedTimeISO = formatToISO8601WithTimezone(articleModifiedTime);
 // Additional variables for compatibility
 const localeCode = i18n.getLocaleCode(lang);
 
-// Header/Footer content
-const headerData = lang === "en" ? headerContentEn : headerContentEs;
-const rawFooterData =
-  lang === "en" ? footerContentEn(siteConfig) : footerContentEs(siteConfig);
-
-// Align prop name with Footer.astro expectation
-const footerData = {
-  ...rawFooterData,
-  footerCta: {
-    ...rawFooterData.defaultFooterCta,
-    hideCta: hideCta ?? false,
-  },
-};
-
 // Slugs for language switcher using i18n system (fallback for custom pages)
 let translationSlugEn = customHreflangs
   ? ensureSlash(
@@ -228,6 +225,7 @@ if (translationSlugEn.includes("/en/blog/en/")) {
 if (translationSlugEs.includes("/es/blog/es/")) {
   translationSlugEs = translationSlugEs.replace("/es/blog/es/", "/es/blog/");
 }
+const otherLangHref = lang === "en" ? translationSlugEs : translationSlugEn;
 ---
 
 <!doctype html>
@@ -284,17 +282,10 @@ if (translationSlugEs.includes("/es/blog/es/")) {
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Preload the body and headline weights declared in global.css, so text does not shift -->
+    <!-- Preloaded so text does not shift -->
     <link
       rel="preload"
-      href="/fonts/noto-sans-v42-latin-regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/noto-sans-v42-latin-700.woff2"
+      href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -358,7 +349,7 @@ if (translationSlugEs.includes("/es/blog/es/")) {
     <meta name="twitter:image:alt" content={ogAlt} />
 
     <!-- Theme color for browser UI -->
-    <meta name="theme-color" content="#3557c1" />
+    <meta name="theme-color" content="#1749d3" />
 
     <!-- Icons & Sitemap -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -430,30 +421,32 @@ if (translationSlugEs.includes("/es/blog/es/")) {
     class="antialiased font-sans bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100"
   >
     <!-- Skip to main content link -->
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded focus:shadow-lg"
-      >Skip to content</a
-    >
+    <a href="#main-content" class="bk2 bk2-skip">{brandUi[lang].skip}</a>
 
     <div id="page-wrapper" class="flex flex-col min-h-screen">
-      {
-        !hideNav && (
-          <Header
-            content={headerData}
-            translationSlugEn={translationSlugEn}
-            translationSlugEs={translationSlugEs}
-            hideLanguageSwitcher={hideLanguageSwitcher}
-            transparentOnLoad={transparentHeader}
-          />
-        )
-      }
+      <SiteHeader
+        lang={lang}
+        otherLangHref={hideLanguageSwitcher ? undefined : otherLangHref}
+        hideCta={focused}
+        bare={hideNav}
+      />
 
-      <main id="main-content" role="main" class="flex-grow">
+      <main
+        id="main-content"
+        role="main"
+        class:list={["flex-grow", !brand && !hideNav && !belowHeader && "bk2-under-head", isLesson && "bk-lesson"]}
+      >
         <slot />
       </main>
 
-      <Footer content={footerData} />
+      {
+        !brand && !hideCta && (
+          <div class="bk2">
+            <ClosingBand lang={lang} title={closing[lang].title} text={closing[lang].text} />
+          </div>
+        )
+      }
+      <SiteFooter lang={lang} minimal={focused} />
     </div>
 
     {tkey !== "chat" && <ChatLauncher lang={lang} />}
@@ -484,6 +477,8 @@ if (translationSlugEs.includes("/es/blog/es/")) {
       });
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
+    <!-- Conversion counter: counts only, no cookie, no visitor id (lib/conversion-events.js) -->
+    <script is:inline defer src="/js/measure.js"></script>
   </body>
 </html>
 

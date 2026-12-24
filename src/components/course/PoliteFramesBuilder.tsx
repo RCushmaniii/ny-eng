@@ -65,7 +65,7 @@ export default function PoliteFramesBuilder({ frames, lang }: Props) {
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -74,7 +74,7 @@ export default function PoliteFramesBuilder({ frames, lang }: Props) {
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / frames.length) * 100}%` }}
         />
       </div>
@@ -111,7 +111,7 @@ export default function PoliteFramesBuilder({ frames, lang }: Props) {
 
         {/* Polite version (hidden until reveal) */}
         <div className="px-6 pb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 mb-2 flex items-center gap-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 flex items-center gap-1">
             <Sparkles size={12} />
             {lang === "es" ? "La mejora B2:" : "The B2 upgrade:"}
           </p>
@@ -119,7 +119,7 @@ export default function PoliteFramesBuilder({ frames, lang }: Props) {
           {!isRevealed ? (
             <button
               onClick={handleReveal}
-              className="w-full py-4 rounded-xl border-2 border-dashed border-amber-300 text-amber-600 font-medium hover:bg-amber-50 transition-colors"
+              className="w-full py-4 rounded-xl border-2 border-dashed border-blue-300 text-blue-600 font-medium hover:bg-blue-50 transition-colors"
             >
               {lang === "es"
                 ? "Toca para revelar la versión cortés"
@@ -127,7 +127,7 @@ export default function PoliteFramesBuilder({ frames, lang }: Props) {
             </button>
           ) : (
             <div className="space-y-3">
-              <div className="bg-gradient-to-br from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl p-4">
+              <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1">
                     <p className="text-lg text-slate-900 font-medium">
@@ -169,7 +169,7 @@ export default function PoliteFramesBuilder({ frames, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-white font-medium hover:bg-amber-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente" : "Next"}
             <ArrowRight size={16} />

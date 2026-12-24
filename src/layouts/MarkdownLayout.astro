@@ -50,32 +50,32 @@ const icon = frontmatter?.icon || "📄";
 
       /* Dark Theme (Default) */
       body {
-        --bg-primary: #0f172a;
-        --bg-secondary: #1e293b;
-        --bg-tertiary: #334155;
-        --bg-nav: linear-gradient(135deg, #1e3a8a, #1e40af, #1e3a8a);
+        --bg-primary: #101c38;
+        --bg-secondary: #1a2a52;
+        --bg-tertiary: #33405a;
+        --bg-nav: linear-gradient(135deg, #0f2666, #0f2f8c, #0f2666);
         --text-primary: #ffffff;
-        --text-secondary: #f1f5f9;
-        --text-muted: #cbd5e1;
-        --border-color: #475569;
-        --code-bg: #1e293b;
-        --card-bg: #334155;
-        --card-border: #475569;
+        --text-secondary: #eef2fb;
+        --text-muted: #b9c6e3;
+        --border-color: #46536d;
+        --code-bg: #1a2a52;
+        --card-bg: #33405a;
+        --card-border: #46536d;
       }
 
       /* Light Theme */
       body.light-theme {
         --bg-primary: #ffffff;
-        --bg-secondary: #f8fafc;
-        --bg-tertiary: #e2e8f0;
-        --bg-nav: linear-gradient(135deg, #dbeafe, #bfdbfe, #dbeafe);
-        --text-primary: #0f172a;
-        --text-secondary: #1e293b;
-        --text-muted: #475569;
-        --border-color: #cbd5e1;
-        --code-bg: #f1f5f9;
+        --bg-secondary: #f6f8fd;
+        --bg-tertiary: #dbe3f4;
+        --bg-nav: linear-gradient(135deg, #dfe8ff, #c9d8ff, #dfe8ff);
+        --text-primary: #101c38;
+        --text-secondary: #1a2a52;
+        --text-muted: #46536d;
+        --border-color: #b9c6e3;
+        --code-bg: #eef2fb;
         --card-bg: #ffffff;
-        --card-border: #e2e8f0;
+        --card-border: #dbe3f4;
       }
 
       /* Use project fonts and colors */
@@ -103,14 +103,14 @@ const icon = frontmatter?.icon || "📄";
         padding: 1.5rem 1rem;
         box-shadow: var(--shadow-lg);
         margin-bottom: 0;
-        border-bottom: 2px solid #2563eb;
+        border-bottom: 2px solid #1749d3;
         transition:
           background var(--transition-speed) ease,
           border-color var(--transition-speed) ease;
       }
 
       body.light-theme .docs-nav {
-        border-bottom-color: #93c5fd !important;
+        border-bottom-color: #8fb0ff !important;
       }
 
       nav {
@@ -119,7 +119,7 @@ const icon = frontmatter?.icon || "📄";
       }
 
       body.light-theme nav {
-        border-bottom-color: #93c5fd !important;
+        border-bottom-color: #8fb0ff !important;
       }
 
       /* Tailwind text color overrides for nav */
@@ -128,15 +128,15 @@ const icon = frontmatter?.icon || "📄";
       }
 
       .text-slate-300 {
-        color: #cbd5e1 !important;
+        color: #b9c6e3 !important;
       }
 
       body.light-theme .text-white {
-        color: #1e293b !important;
+        color: #1a2a52 !important;
       }
 
       body.light-theme .text-slate-300 {
-        color: #475569 !important;
+        color: #46536d !important;
       }
 
       .docs-nav h1 {
@@ -155,8 +155,8 @@ const icon = frontmatter?.icon || "📄";
 
       /* Development warning */
       .dev-warning {
-        background-color: #fef3c7;
-        border-left: 4px solid #f59e0b;
+        background-color: #fff4dc;
+        border-left: 4px solid #f5a623;
         padding: 1rem;
         margin-bottom: 2rem;
         border-radius: 8px;
@@ -429,7 +429,7 @@ const icon = frontmatter?.icon || "📄";
       }
 
       .theme-icon {
-        color: #1e293b !important;
+        color: #1a2a52 !important;
         transition:
           opacity var(--transition-speed) ease,
           transform var(--transition-speed) ease;
@@ -476,11 +476,11 @@ const icon = frontmatter?.icon || "📄";
 
       /* Light theme nav text fix */
       body.light-theme nav .text-white {
-        color: #1e293b !important;
+        color: #1a2a52 !important;
       }
 
       body.light-theme nav .text-slate-300 {
-        color: #475569 !important;
+        color: #46536d !important;
       }
     </style>
   </head>

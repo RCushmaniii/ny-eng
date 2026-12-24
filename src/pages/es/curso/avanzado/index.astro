@@ -43,27 +43,24 @@ const iconMap: Record<string, any> = {
   title="Curso Avanzado de Inglés Gratis (B2-C1)"
   description="Curso avanzado gratis de 10 unidades para hispanohablantes B2-C1. Corrige frases débiles, trampas de palabras, artículos y pronunciación. Solo precisión."
 >
-  <section class="relative w-full overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-32 pb-20 md:pt-40 md:pb-28">
-    <div class="absolute inset-0 opacity-10">
-      <div class="absolute top-20 left-10 w-72 h-72 bg-violet-500 rounded-full blur-3xl"></div>
-      <div class="absolute bottom-10 right-10 w-96 h-96 bg-amber-500 rounded-full blur-3xl"></div>
-    </div>
-    <div class="site-container mx-auto px-4 relative z-10 text-white">
+  <section class="bk-opener relative w-full overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
+
+    <div class="site-container mx-auto px-4 relative z-10 text-slate-700">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-violet-500/20 text-violet-300 text-sm font-semibold mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100 text-blue-600 text-sm font-semibold mb-6">
           <GraduationCap class="w-4 h-4" />
           Curso Gratis · B2 → C1
         </div>
         <h1
-          class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
-          style="font-family: 'Noto Sans KR', sans-serif;"
+          class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight"
+          style="font-family: inherit;"
         >
           Tu Inglés Es Bueno.<br />
-          <span class="text-amber-400">Vamos a Hacerlo Increíble.</span>
+          <span class="text-blue-600">Vamos a Hacerlo Increíble.</span>
         </h1>
-        <p class="text-xl text-slate-200 mb-8 max-w-2xl leading-relaxed">
+        <p class="text-xl text-slate-700 mb-8 max-w-2xl leading-relaxed">
           Puedes tener conversaciones. Puedes escribir correos. Puedes presentar.
-          Pero algo todavía suena <strong class="text-white">mal</strong> — y no
+          Pero algo todavía suena <strong class="text-slate-900">mal</strong> — y no
           logras descifrar qué es. Este curso corrige los errores específicos y granulares
           que delatan a un hablante avanzado como no nativo.
         </p>
@@ -74,7 +71,7 @@ const iconMap: Record<string, any> = {
           </Button>
           <a
             href="#units"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-white/80 hover:text-white hover:border-white/40 transition-colors text-sm font-medium"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-300 text-blue-700 hover:text-blue-800 hover:border-blue-600 transition-colors text-sm font-medium"
           >
             Ver las 10 Unidades
           </a>
@@ -87,7 +84,7 @@ const iconMap: Record<string, any> = {
     <div class="site-container mx-auto px-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="text-center space-y-3 p-6">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-violet-100 text-violet-600">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 text-blue-600">
             <Target class="w-7 h-7" />
           </div>
           <h3 class="text-xl font-bold text-slate-900">Precisión, No Volumen</h3>
@@ -97,7 +94,7 @@ const iconMap: Record<string, any> = {
           </p>
         </div>
         <div class="text-center space-y-3 p-6">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-violet-100 text-violet-600">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 text-blue-600">
             <Zap class="w-7 h-7" />
           </div>
           <h3 class="text-xl font-bold text-slate-900">Frases Fuertes</h3>
@@ -107,7 +104,7 @@ const iconMap: Record<string, any> = {
           </p>
         </div>
         <div class="text-center space-y-3 p-6">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-violet-100 text-violet-600">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-100 text-blue-600">
             <Mic class="w-7 h-7" />
           </div>
           <h3 class="text-xl font-bold text-slate-900">Detalles de Pronunciación</h3>
@@ -123,7 +120,7 @@ const iconMap: Record<string, any> = {
   <section class="py-16 md:py-20 bg-slate-50" id="units">
     <div class="site-container mx-auto px-4">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4" style="font-family: 'Noto Sans KR', sans-serif;">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4" style="font-family: inherit;">
           10 Unidades. 3 Secciones Cada Una.
         </h2>
         <p class="text-slate-600 leading-relaxed">
@@ -142,14 +139,14 @@ const iconMap: Record<string, any> = {
               class:list={[
                 "group flex items-start gap-4 p-5 rounded-xl border transition-all duration-200",
                 isAvailable
-                  ? "bg-violet-50 border-violet-300 hover:shadow-md hover:border-violet-400 cursor-pointer"
+                  ? "bg-blue-50 border-blue-300 hover:shadow-md hover:border-blue-500 cursor-pointer"
                   : "bg-white border-slate-200 opacity-75",
               ]}
             >
               <div
                 class:list={[
                   "flex items-center justify-center w-12 h-12 rounded-xl shrink-0",
-                  isAvailable ? "bg-violet-500 text-white" : "bg-slate-100 text-slate-400",
+                  isAvailable ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-400",
                 ]}
               >
                 {Icon && <Icon class="w-6 h-6" />}
@@ -159,7 +156,7 @@ const iconMap: Record<string, any> = {
                   <span
                     class:list={[
                       "text-xs font-bold uppercase tracking-wider",
-                      isAvailable ? "text-violet-600" : "text-slate-400",
+                      isAvailable ? "text-blue-600" : "text-slate-400",
                     ]}
                   >
                     Unidad {unit.id}
@@ -190,7 +187,7 @@ const iconMap: Record<string, any> = {
   <section class="py-16 md:py-20 bg-white">
     <div class="site-container mx-auto px-4">
       <div class="max-w-3xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6" style="font-family: 'Noto Sans KR', sans-serif;">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6" style="font-family: inherit;">
           ¿Es este curso para ti?
         </h2>
         <div class="space-y-4 text-slate-600 leading-relaxed">
@@ -205,9 +202,9 @@ const iconMap: Record<string, any> = {
             fuerte tendría más impacto. Dudas con los artículos. Usas "and" de más para conectar ideas.
           </p>
           <p>
-            Si completaste el <a href="/es/curso/intermedio/" class="text-amber-600 hover:text-amber-500 underline">curso intermedio</a> o
+            Si completaste el <a href="/es/curso/intermedio/" class="text-blue-600 hover:text-blue-700 underline">curso intermedio</a> o
             ya estás en B2+, este es tu siguiente paso. Si el inglés todavía es nuevo para ti,
-            empieza con el <a href="/es/curso/principiantes/" class="text-amber-600 hover:text-amber-500 underline">curso principiante</a>.
+            empieza con el <a href="/es/curso/principiantes/" class="text-blue-600 hover:text-blue-700 underline">curso principiante</a>.
           </p>
         </div>
         <div class="mt-8">
@@ -226,18 +223,18 @@ const iconMap: Record<string, any> = {
       <div class="max-w-4xl mx-auto">
         <a
           href="/es/curso/tiempos-del-pasado/"
-          class="group block bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 rounded-2xl border border-emerald-700/40 overflow-hidden hover:shadow-xl hover:border-emerald-500 transition-all duration-200"
+          class="group block bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden hover:shadow-xl hover:border-slate-700 transition-all duration-200"
         >
           <div class="grid md:grid-cols-3 gap-0">
             <div class="md:col-span-2 p-7 md:p-8 text-white">
-              <div class="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+              <div class="flex items-center gap-2 text-blue-300 text-xs font-bold uppercase tracking-wider mb-3">
                 <Sparkles class="w-3.5 h-3.5" />
                 Clase Magistral Gratis · Refina la Precisión del Pasado
               </div>
-              <h3 class="text-xl md:text-2xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
+              <h3 class="text-xl md:text-2xl font-bold mb-2" style="font-family: inherit;">
                 "I went" vs "I have gone" — ¿todavía adivinando?
               </h3>
-              <p class="text-emerald-100 text-sm md:text-base leading-relaxed mb-4">
+              <p class="text-blue-300 text-sm md:text-base leading-relaxed mb-4">
                 Incluso en C1, el tiempo pasado equivocado te delata en los primeros treinta segundos.
                 La <strong class="text-white">Clase Magistral de Tiempos del Pasado</strong> de 5 lecciones reemplaza
                 el correr reglas con visualizar la historia — el tiempo correcto surge solo, a mitad de frase.
@@ -247,10 +244,10 @@ const iconMap: Record<string, any> = {
                 <ArrowRight class="w-4 h-4" />
               </span>
             </div>
-            <div class="bg-emerald-950/40 p-7 md:p-8 flex items-center justify-center border-t md:border-t-0 md:border-l border-emerald-700/30">
+            <div class="bg-slate-900 p-7 md:p-8 flex items-center justify-center border-t md:border-t-0 md:border-l border-slate-700">
               <div class="text-center">
-                <div class="text-4xl font-bold text-emerald-300 mb-1">5</div>
-                <div class="text-emerald-100 text-sm">lecciones<br />4 tiempos + mapa</div>
+                <div class="text-4xl font-bold text-blue-300 mb-1">5</div>
+                <div class="text-blue-300 text-sm">lecciones<br />4 tiempos + mapa</div>
               </div>
             </div>
           </div>

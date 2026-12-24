@@ -1,14 +1,26 @@
 ---
+// Brand Kit 2.1. English and Spanish share one design; the parts are in src/components/brand-v2.
 export const prerender = true;
 
 import Base from "@layouts/Base.astro";
-import Button from "@components/ui/Button.astro";
+import { closing } from "@data/brandChrome";
+import { Image } from "astro:assets";
+import ClosingBand from "@components/brand-v2/ClosingBand.astro";
+import BrandScope from "@components/brand-v2/BrandScope.astro";
+import ClassCard from "@components/brand-v2/ClassCard.astro";
+import CourseRow from "@components/brand-v2/CourseRow.astro";
+import Facts from "@components/brand-v2/Facts.astro";
+import Faq from "@components/brand-v2/Faq.astro";
+import Outcomes from "@components/brand-v2/Outcomes.astro";
+import Persona from "@components/brand-v2/Persona.astro";
+import Voices from "@components/brand-v2/Voices.astro";
+import robert from "../../../assets/images/about/me-blue-shirt.jpg";
 import { courseInfo, units } from "@data/course/units";
 import { elementaryInfo, elementaryUnits } from "@data/elementary/units";
 import { intermediateInfo, intermediateUnits } from "@data/intermediate/units";
 import { advancedInfo, advancedUnits } from "@data/advanced/units";
 import { executiveInfo, executiveUnits } from "@data/executive/units";
-import { driveInfo, scenarioMeta } from "@data/drive-the-decision/scenarios";
+import { driveInfo, scenarioMeta, scenarios } from "@data/drive-the-decision/scenarios";
 import { pushbackInfo, pushbackLessons } from "@data/executive-pushback/lessons";
 import { conversationUi, topics as conversationTopics } from "@data/conversation/index";
 import {
@@ -16,24 +28,8 @@ import {
   courseRoute as mcRoute,
   pick as mcPick,
 } from "@data/masterclass/index";
-import TestimonialCard from "@components/ui/TestimonialCard.astro";
 import { testimonials } from "@data/testimonials/en";
-import {
-  Sparkles,
-  BookOpen,
-  Puzzle,
-  Crown,
-  ArrowRight,
-  CheckCircle2,
-  GraduationCap,
-  Target,
-  Zap,
-  Search,
-  MessagesSquare,
-  Mic,
-  Scale,
-  PenLine,
-} from "lucide-astro";
+import { ArrowRight } from "lucide-astro";
 
 const lang = "en";
 const tkey = "courses" as const;
@@ -50,14 +46,22 @@ const pushbackLessonsAvailable = pushbackLessons.filter((l) => l.available).leng
 // Hero quick-start level selector — fast path into each leveled track
 const levelSelector = [
   { label: "A1 · Beginner", sub: "English still feels brand new", href: "/en/course/beginners/" },
-  { label: "A2 · Elementary", sub: "Talk about yesterday and your plans", href: "/en/course/elementary/" },
-  { label: "B1–B2 · Intermediate", sub: "Stop translating in your head", href: "/en/course/intermediate/" },
+  {
+    label: "A2 · Elementary",
+    sub: "Talk about yesterday and your plans",
+    href: "/en/course/elementary/",
+  },
+  {
+    label: "B1–B2 · Intermediate",
+    sub: "Stop translating in your head",
+    href: "/en/course/intermediate/",
+  },
   { label: "B2–C1 · Advanced", sub: "Fluent — now get polished", href: "/en/course/advanced/" },
   { label: "C1–C2 · Executive", sub: "Lead the room in English", href: "/en/course/executive/" },
 ];
 
 // Real client proof, pulled from the coaching testimonials (no invented numbers)
-const featuredAuthors = ["Julio Aldana", "Hugo Blum", "Andres Guzman Rubio"];
+const featuredAuthors = ["Julio Aldana", "Hugo Blum", "Andrés Guzmán Rubio"];
 const featuredTestimonials = featuredAuthors
   .map((name) => testimonials.find((t) => t.author === name))
   .filter((t): t is (typeof testimonials)[number] => Boolean(t));
@@ -232,718 +236,553 @@ const faqSchema = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
+// ── View data ───────────────────────────────────
+// Everything below feeds the page layout only. The structured data above is
+// unchanged. Hours come from the same `workload` values the Course schema
+// already publishes, so the page and the schema cannot disagree.
+const hours = (url: string) => {
+  const entry = courseList.find((c) => c.url.endsWith(url));
+  const match = entry?.workload.match(/^PT(\d+)H$/);
+  return match ? `About ${match[1]} hours` : undefined;
+};
+const meta = (...parts: (string | undefined)[]) => parts.filter((p): p is string => Boolean(p));
+
+const leveled = [
+  {
+    level: 1 as const,
+    code: "A1",
+    levelName: "Beginner",
+    sub: levelSelector[0].sub,
+    title: courseInfo.title,
+    tagline: courseInfo.tagline,
+    href: "/en/course/beginners/",
+    body: "Most courses make Spanish speakers start from zero. This one doesn't. You already know 1,500+ English words — they're hiding in your Spanish. By Unit 10, you're holding a real conversation.",
+    outcomes: [
+      "10 interactive units + final exam",
+      "1,500+ English/Spanish cognates",
+      "Audio for every word and phrase",
+    ],
+    meta: meta(`${beginnerAvailable} units + final exam`, hours("/en/course/beginners/"), "Free"),
+    cta: "Start course",
+  },
+  {
+    level: 2 as const,
+    code: "A2",
+    levelName: "Elementary",
+    sub: levelSelector[1].sub,
+    title: elementaryInfo.title,
+    tagline: "From fragments to full stories — past, present, and future of your real life.",
+    href: "/en/course/elementary/",
+    body: 'The bridge from beginner to intermediate. Past tense, future plans, comparing things, and the questions that turn "yes/no" answers into real conversation. By Unit 10, you tell your own story.',
+    outcomes: [
+      "Past simple — regular and irregular verbs",
+      "Going to + will, comparatives, quantifiers",
+      "Capstone: a 60-second story about your life",
+    ],
+    meta: meta(
+      elementaryAvailable > 0
+        ? `${elementaryAvailable} of ${elementaryTotal} units available`
+        : "Coming soon · building now",
+      hours("/en/course/elementary/"),
+      "Free",
+    ),
+    cta: elementaryAvailable > 0 ? "Start course" : "Preview",
+  },
+  {
+    level: 3 as const,
+    code: "B1–B2",
+    levelName: "Intermediate",
+    sub: levelSelector[2].sub,
+    title: intermediateInfo.title,
+    tagline: intermediateInfo.tagline,
+    href: "/en/course/intermediate/",
+    body: "You can hold a conversation — but every sentence still goes through Spanish first. This course rewires that. Phrasal verbs, conditionals, and the natural patterns natives actually use, drilled until English comes out without translating.",
+    outcomes: [
+      "Modals, conditionals & sentence construction",
+      "Office, travel, and social English",
+      "Fixes the exact mistakes Spanish speakers make",
+    ],
+    meta: meta(
+      `${intermediateAvailable} units + final exam`,
+      hours("/en/course/intermediate/"),
+      "Free",
+    ),
+    cta: "Start course",
+  },
+  {
+    level: 4 as const,
+    code: "B2–C1",
+    levelName: "Advanced",
+    sub: levelSelector[3].sub,
+    title: advancedInfo.title,
+    tagline: advancedInfo.tagline,
+    href: "/en/course/advanced/",
+    body: 'Your English is fluent. It\'s not polished. Even at C1, the wrong article, the missed "fewer", and the soft TH give you away in the first thirty seconds. Drills that fix the exact errors haunting advanced Spanish speakers — no themes, no memorization.',
+    outcomes: [
+      "Strong phrasing & precision vocabulary",
+      "Articles, pronouns, word traps — the lifelong errors",
+      "Pronunciation tells that give you away",
+    ],
+    meta: meta(`${advancedAvailable} units + final exam`, hours("/en/course/advanced/"), "Free"),
+    cta: "Start course",
+  },
+  {
+    level: 5 as const,
+    code: "C1–C2",
+    levelName: "Executive",
+    sub: levelSelector[4].sub,
+    title: executiveInfo.title,
+    tagline: executiveInfo.tagline,
+    href: "/en/course/executive/",
+    body: "When the room expects a leader, fluent isn't enough. The productized version of Robert's 1-on-1 executive coaching — speaking-first drills, named frameworks, and the precision language that signals command under pressure.",
+    outcomes: [
+      "Word precision, structured responses & named frameworks",
+      "C1 core with optional C2 Elite tier per drill",
+      "Capstone: recorded exec presentation + personal feedback",
+    ],
+    meta: meta(`${executiveAvailable} units + final exam`, hours("/en/course/executive/"), "Free"),
+    cta: "Start course",
+  },
+];
+
+const masterclassCount = 5 + masterclasses.length;
+const courseCount = leveled.length + masterclassCount;
+
+const facts = [
+  { value: String(courseCount), label: "free courses" },
+  { value: "A1–C2", label: "five levels" },
+  { value: "Audio", label: "on every phrase" },
+  { value: "Free", label: "no sign-up, no paywall" },
+];
+
+// "If this is you, take this", for the master classes. The five levels are
+// chosen in the ladder at the top of the page, so they are not repeated here.
+const chooser = [
+  {
+    when: "You want applied boardroom scenarios to pair with Executive.",
+    take: "Drive the Decision",
+    href: "/en/course/drive-the-decision/",
+  },
+  {
+    when: "You're a director or sales pro who freezes under pushback. It's the diagnostic layer the others assume.",
+    take: "Executive Pushback & Objection Handling",
+    href: "/en/course/executive-pushback/",
+  },
+  {
+    when: "The wrong preposition or verb form keeps giving you away — depend on, explain to, enjoy doing.",
+    take: "Verb Pattern Mastery",
+    href: "/en/course/verb-patterns/",
+  },
+  {
+    when: "The small talk before the meeting is harder than the meeting.",
+    take: "Conversation Briefings",
+    href: "/en/course/conversation/",
+  },
+  {
+    when: "Presenting in English is what you dread.",
+    take: mcPick(masterclasses[0].name, "en"),
+    href: mcRoute(masterclasses[0], "en"),
+  },
+  {
+    when: "A disagreement in English leaves you either silent or too blunt.",
+    take: mcPick(masterclasses[1].name, "en"),
+    href: mcRoute(masterclasses[1], "en"),
+  },
+  {
+    when: "Your emails are correct but long and stiff.",
+    take: mcPick(masterclasses[2].name, "en"),
+    href: mcRoute(masterclasses[2], "en"),
+  },
+  {
+    when: "Past tenses are your specific freeze point. It fits beside any of the others.",
+    take: "Master English Past Tenses",
+    href: "/en/course/past-tenses/",
+  },
+];
+
+// The featured panel shows a real question from the class, word for word, and
+// not the reply: the scenario page asks the learner to answer first.
+const sample = scenarios.find((sc) => sc.slug === "board-meeting-burn-rate")!;
+const sampleMoves = sample.modelMoves?.length ?? 4;
+
+const mcHours = (workload: string) => {
+  const match = workload.match(/^PT(\d+)H$/);
+  return match ? `About ${match[1]} hours` : undefined;
+};
 ---
 
 <Base
   lang={lang}
   tkey={tkey}
+  brand
   title="Free Online English Classes for Spanish Speakers"
   description="Free online English classes for Spanish speakers — interactive lessons from A1 beginner to C2 executive, with audio on every phrase. No sign-up, no paywall."
 >
-  <!-- Hero -->
-  <section class="bg-gradient-to-b from-slate-900 to-slate-800 pt-24 pb-20 md:pt-32 md:pb-24">
-    <div class="site-container mx-auto px-4 text-white">
-      <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-       <div class="max-w-2xl">
-        <div class="flex items-center gap-2 text-amber-400 text-sm font-semibold mb-3">
-          <GraduationCap class="w-4 h-4" />
-          Free Courses
+  <BrandScope>
+    <!-- Introduction -->
+    <header class="bk2-intro bk2-intro--levels">
+      <div class="bk2-wrap bk2-intro__grid">
+        <div class="bk2-intro__body">
+          <p class="bk2-eyebrow">Free courses · A1 to C2</p>
+          <h1 class="bk2-h1">
+            Free Online English Classes That Work for <span class="bk2-mark">Spanish Speakers</span>
+          </h1>
+          <p class="bk2-lead">
+            Free, interactive English courses you take entirely online<span class="bk2-more">
+              — five leveled tracks from A1 beginner through C2 executive, plus focused master
+              classes in verb patterns, past tenses, executive decisions, pushback, everyday
+              American conversation, public speaking, conflict and writing</span
+            >. Every lesson runs in your browser.<span class="bk2-more">
+              No textbook drudgery. Just real progress from the first lesson.</span
+            >
+          </p>
+          <div class="bk2-actions">
+            <a class="bk2-btn bk2-btn--primary" href="#levels">
+              Find your level
+              <ArrowRight aria-hidden="true" />
+            </a>
+            <a class="bk2-btn bk2-btn--secondary" href="#master-classes"
+              >Professional master classes</a
+            >
+          </div>
+          <Facts items={facts} />
         </div>
-        <h1
-          class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight"
-          style="font-family: 'Noto Sans KR', sans-serif;"
-        >
-          Free Online English Classes That Work for Spanish Speakers
-        </h1>
-        <p class="text-lg text-slate-300 max-w-2xl leading-relaxed">
-          Thirteen free, interactive English courses you take entirely online —
-          five leveled tracks from A1 beginner through C2 executive, plus eight
-          focused master classes: verb patterns, past tenses, executive
-          decisions, pushback, everyday American conversation, public
-          speaking, conflict and writing. Every lesson runs in your browser. No sign-up. No
-          paywall. No textbook drudgery. Just real progress from the first
-          lesson.
-        </p>
-       </div>
-       <div class="w-full">
-         <div class="rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-6 backdrop-blur-sm">
-           <p class="text-amber-300 text-sm font-semibold mb-1">Start where you are</p>
-           <p class="text-slate-400 text-sm mb-4">Pick your level and jump straight in — no sign-up.</p>
-           <div class="flex flex-col gap-2">
-             {levelSelector.map((lvl) => (
-               <a
-                 href={lvl.href}
-                 class="group/lvl flex items-center justify-between gap-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-300/50 px-4 py-3 transition-all"
-               >
-                 <span class="min-w-0">
-                   <span class="block text-white font-semibold text-sm">{lvl.label}</span>
-                   <span class="block text-slate-400 text-xs">{lvl.sub}</span>
-                 </span>
-                 <ArrowRight class="w-4 h-4 text-amber-300 shrink-0 transition-transform group-hover/lvl:translate-x-0.5" />
-               </a>
-             ))}
-           </div>
-         </div>
-       </div>
+
+        <nav class="bk2-levels" aria-labelledby="start-here">
+          <div class="bk2-levels__title">
+            <h2 class="bk2-h3" id="start-here">Start where you are</h2>
+            <p class="bk2-small">No sign-up. Jump straight in.</p>
+          </div>
+          <div class="bk2-levels__list">
+            {
+              leveled.map((c) => (
+                <a class="bk2-level" href={c.href} data-level={c.level}>
+                  <span class="bk2-level__code">{c.code}</span>
+                  <span>
+                    <span class="bk2-level__name">{c.levelName}</span>
+                    <span class="bk2-level__sub">{c.sub}</span>
+                  </span>
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              ))
+            }
+          </div>
+        </nav>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- Course cards -->
-  <section class="py-16 md:py-20 bg-slate-50">
-    <div class="site-container mx-auto px-4">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- Beginner -->
-        <a
-          href="/en/course/beginners/"
-          class="group block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-amber-300 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-emerald-100 text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles class="w-3.5 h-3.5" />
-              Level A1 — Beginner
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {courseInfo.title}
+    <!-- Leveled courses -->
+    <section class="bk2-band" id="levels" aria-labelledby="levels-title">
+      <div class="bk2-wrap">
+        <div class="bk2-opener bk2-opener--split">
+          <div>
+            <p class="bk2-eyebrow" style="margin-bottom: var(--bk2-space-3)">General English</p>
+            <h2 class="bk2-h2" id="levels-title">
+              Five levels. One path from first words to the boardroom.
             </h2>
-            <p class="text-emerald-50 text-sm leading-relaxed">
-              {courseInfo.tagline}
-            </p>
           </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              Most courses make Spanish speakers start from zero. We don't.
-              You already know 1,500+ English words — they're hiding in your
-              Spanish. By Unit 10, you're holding a real conversation.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span>10 interactive units + final exam</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span>1,500+ English/Spanish cognates</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span>Audio for every word and phrase</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">
-                {beginnerAvailable} units available
-              </span>
-              <span class="inline-flex items-center gap-1 text-amber-600 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start course
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
+          <p class="bk2-lead">
+            Each level is ten short units and a final exam. Start at the one that describes you
+            today. Your progress is saved on your device, separately for each course.
+          </p>
+        </div>
 
-        <!-- Elementary -->
-        <a
-          href="/en/course/elementary/"
-          class="group block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-sky-300 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-sky-500 to-sky-600 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-sky-100 text-xs font-bold uppercase tracking-wider mb-2">
-              <BookOpen class="w-3.5 h-3.5" />
-              Level A2 — Elementary
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {elementaryInfo.title}
-            </h2>
-            <p class="text-sky-50 text-sm leading-relaxed">
-              From fragments to full stories — past, present, and future of your real life.
-            </p>
-          </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              The bridge from beginner to intermediate. Past tense, future plans,
-              comparing things, and the questions that turn "yes/no" answers into
-              real conversation. By Unit 10, you tell your own story.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
-                <span>Past simple — regular and irregular verbs</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
-                <span>Going to + will, comparatives, quantifiers</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
-                <span>Capstone: a 60-second story about your life</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">
-                {elementaryAvailable > 0
-                  ? `${elementaryAvailable} of ${elementaryTotal} units available`
-                  : "Coming soon · building now"}
-              </span>
-              <span class="inline-flex items-center gap-1 text-sky-600 font-semibold text-sm group-hover:gap-2 transition-all">
-                {elementaryAvailable > 0 ? "Start course" : "Preview"}
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Intermediate -->
-        <a
-          href="/en/course/intermediate/"
-          class="group block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-amber-300 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-amber-500 to-amber-600 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-amber-100 text-xs font-bold uppercase tracking-wider mb-2">
-              <Puzzle class="w-3.5 h-3.5" />
-              Level B1–B2 — Intermediate
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {intermediateInfo.title}
-            </h2>
-            <p class="text-amber-50 text-sm leading-relaxed">
-              {intermediateInfo.tagline}
-            </p>
-          </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              You can hold a conversation — but every sentence still goes
-              through Spanish first. This course rewires that. Phrasal verbs,
-              conditionals, and the natural patterns natives actually use,
-              drilled until English comes out without translating.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span>Modals, conditionals & sentence construction</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span>Office, travel, and social English</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span>Fixes the exact mistakes Spanish speakers make</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">
-                {intermediateAvailable} units available
-              </span>
-              <span class="inline-flex items-center gap-1 text-amber-600 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start course
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Advanced -->
-        <a
-          href="/en/course/advanced/"
-          class="group block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-violet-300 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-violet-500 to-violet-600 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-violet-100 text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles class="w-3.5 h-3.5" />
-              Level B2–C1 — Advanced
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {advancedInfo.title}
-            </h2>
-            <p class="text-violet-50 text-sm leading-relaxed">
-              {advancedInfo.tagline}
-            </p>
-          </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              Your English is fluent. It's not polished. Even at C1, the wrong
-              article, the missed "fewer", and the soft TH give you away in
-              the first thirty seconds. Drills that fix the exact errors
-              haunting advanced Spanish speakers — no themes, no memorization.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-violet-500 shrink-0 mt-0.5" />
-                <span>Strong phrasing & precision vocabulary</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-violet-500 shrink-0 mt-0.5" />
-                <span>Articles, pronouns, word traps — the lifelong errors</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-violet-500 shrink-0 mt-0.5" />
-                <span>Pronunciation tells that give you away</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-violet-600 uppercase tracking-wider">
-                {advancedAvailable} units available
-              </span>
-              <span class="inline-flex items-center gap-1 text-violet-600 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start course
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Executive -->
-        <a
-          href="/en/course/executive/"
-          class="group block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-amber-400 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-amber-900 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Crown class="w-3.5 h-3.5" />
-              Level C1–C2 — Executive
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {executiveInfo.title}
-            </h2>
-            <p class="text-amber-100 text-sm leading-relaxed">
-              {executiveInfo.tagline}
-            </p>
-          </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              When the room expects a leader, fluent isn't enough. The
-              productized version of Robert's 1-on-1 executive coaching —
-              speaking-first drills, named frameworks, and the precision
-              language that signals command under pressure.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span>Word precision, structured responses & named frameworks</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span>C1 core with optional C2 Elite tier per drill</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span>Capstone: recorded exec presentation + personal feedback</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">
-                {executiveAvailable} units available
-              </span>
-              <span class="inline-flex items-center gap-1 text-amber-600 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start course
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Master Class — Past Tenses -->
-        <a
-          href="/en/course/past-tenses/"
-          class="group block bg-white rounded-2xl border-2 border-emerald-500/30 overflow-hidden hover:shadow-xl hover:border-emerald-400 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Target class="w-3.5 h-3.5" />
-              Master Class — B1 to C1
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              Master English Past Tenses
-            </h2>
-            <p class="text-emerald-100 text-sm leading-relaxed">
-              Feel the story. Don't think about the rules.
-            </p>
-          </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              The targeted master class. You know the rules but freeze in real meetings — defaulting to <em>"I did"</em> when it should be <em>"I have done."</em> This rewires the choice through visualization, not memorization.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span>The 4-tense method + the habitual past</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span>6 lessons + 6 bonuses (cheat sheet, 30-day plan)</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span>Built for Mexican corporate speakers</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">
-                6 lessons available
-              </span>
-              <span class="inline-flex items-center gap-1 text-emerald-700 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start master class
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Master Class — Drive the Decision -->
-        <a
-          href="/en/course/drive-the-decision/"
-          class="group block bg-white rounded-2xl border-2 border-amber-400/40 overflow-hidden hover:shadow-xl hover:border-amber-400 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-amber-900 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Zap class="w-3.5 h-3.5" />
-              Master Class — C1 to C2 Executive
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {driveInfo.title}
-            </h2>
-            <p class="text-amber-100 text-sm leading-relaxed">
-              {driveInfo.shortTagline}
-            </p>
-          </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              The applied capstone for senior leaders. Ten worked boardroom scenarios — investor pushback, missed quarters, layoffs, $2M deals you have to decline — with model replies and the decision psychology behind them.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span>10 boardroom scenarios with worked model replies</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span>12-item reflex drill (30-day installation cycle)</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span>Audio model replies to lock the cadence</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider">
-                {driveScenariosAvailable} scenarios + drill
-              </span>
-              <span class="inline-flex items-center gap-1 text-amber-700 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start master class
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Master Class — Executive Pushback & Objection Handling -->
-        <a
-          href="/en/course/executive-pushback/"
-          class="group block bg-white rounded-2xl border-2 border-indigo-400/40 overflow-hidden hover:shadow-xl hover:border-indigo-400 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-900 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Search class="w-3.5 h-3.5" />
-              Master Class — C1 to C2 Executive
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {pushbackInfo.title}
-            </h2>
-            <p class="text-indigo-100 text-sm leading-relaxed">
-              {pushbackInfo.shortTagline}
-            </p>
-          </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              The pushback-handling master class for directors, sales pros, and mid-managers under executive pressure. Read the real driver under the stated objection, hold composure while you do it, and respond with structure instead of defensiveness.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                <span>Six hidden drivers, three diagnostic questions</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                <span>Acknowledge → Clarify → Redirect framework</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                <span>Bonus: the three-sentence recovery script</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
-                {pushbackLessonsAvailable} lessons + bonus
-              </span>
-              <span class="inline-flex items-center gap-1 text-indigo-700 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start master class
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Master Class — Verb Pattern Mastery -->
-        <a
-          href="/en/course/verb-patterns/"
-          class="group block bg-white rounded-2xl border-2 border-indigo-500/40 overflow-hidden hover:shadow-xl hover:border-indigo-500 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Puzzle class="w-3.5 h-3.5" />
-              Master Class — B1 to C1
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              Verb Pattern Mastery
-            </h2>
-            <p class="text-indigo-100 text-sm leading-relaxed">
-              Know the verb, not just the meaning.
-            </p>
-          </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              The errors that survive years of study — <em>"I depend of my team," "explain me the problem," "enjoy to work"</em> — aren't vocabulary gaps. They're verb-pattern errors copied straight from Spanish. This master class fixes them, one family at a time.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                <span>3 levels · 10 lessons · interactive drills</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                <span>Prepositions, gerund vs infinitive, causatives, reporting verbs</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                <span>3 printable reference sheets + a diagnosis table</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
-                10 lessons + 3 exams
-              </span>
-              <span class="inline-flex items-center gap-1 text-indigo-700 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start master class
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Master Class — Conversation Briefings -->
-        <a
-          href="/en/course/conversation/"
-          class="group block bg-white rounded-2xl border-2 border-indigo-500/40 overflow-hidden hover:shadow-xl hover:border-indigo-500 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <MessagesSquare class="w-3.5 h-3.5" />
-              Master Class — B2 to C1
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {conversationUi.en.hub.h1}
-            </h2>
-            <p class="text-indigo-100 text-sm leading-relaxed">
-              The vocabulary for the conversations outside the meeting.
-            </p>
-          </div>
-          <div class="p-6">
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              Your English holds up in the meeting. Then the talk turns to the election, a colleague's church, the school district or who you should meet. Each briefing gives you the terms, the false friends and the phrases for one of those conversations.
-            </p>
-            <ul class="space-y-2 mb-6">
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                <span>American politics, Catholicism, Protestant churches</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                <span>Suburban life and professional networking</span>
-              </li>
-              <li class="flex items-start gap-2 text-sm text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                <span>False friends flagged, plus a ten-question check</span>
-              </li>
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
-                {conversationTopics.length} briefings
-              </span>
-              <span class="inline-flex items-center gap-1 text-indigo-700 font-semibold text-sm group-hover:gap-2 transition-all">
-                Open the briefings
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <a
-          href={mcRoute(masterclasses[0], "en")}
-          class="group block bg-white rounded-2xl border-2 border-indigo-500/40 overflow-hidden hover:shadow-xl hover:border-indigo-500 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-800 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Mic class="w-3.5 h-3.5" />
-              {mcPick(masterclasses[0].level, "en")}
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {mcPick(masterclasses[0].name, "en")}
-            </h2>
-            <p class="text-indigo-100 text-sm leading-relaxed">
-              {mcPick(masterclasses[0].tagline, "en")}
-            </p>
-          </div>
-          <div class="p-6">
-            <ul class="space-y-2 mb-6">
-              {masterclasses[0].outcomes.slice(0, 4).map((o) => (
-                <li class="flex items-start gap-2 text-sm text-slate-700">
-                  <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                  <span>{mcPick(o, "en")}</span>
-                </li>
-              ))}
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
-                {masterclasses[0].lessons.length} lessons
-              </span>
-              <span class="inline-flex items-center gap-1 text-indigo-700 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start master class
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <a
-          href={mcRoute(masterclasses[1], "en")}
-          class="group block bg-white rounded-2xl border-2 border-indigo-500/40 overflow-hidden hover:shadow-xl hover:border-indigo-500 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-800 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Scale class="w-3.5 h-3.5" />
-              {mcPick(masterclasses[1].level, "en")}
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {mcPick(masterclasses[1].name, "en")}
-            </h2>
-            <p class="text-indigo-100 text-sm leading-relaxed">
-              {mcPick(masterclasses[1].tagline, "en")}
-            </p>
-          </div>
-          <div class="p-6">
-            <ul class="space-y-2 mb-6">
-              {masterclasses[1].outcomes.slice(0, 4).map((o) => (
-                <li class="flex items-start gap-2 text-sm text-slate-700">
-                  <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                  <span>{mcPick(o, "en")}</span>
-                </li>
-              ))}
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
-                {masterclasses[1].lessons.length} lessons
-              </span>
-              <span class="inline-flex items-center gap-1 text-indigo-700 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start master class
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <a
-          href={mcRoute(masterclasses[2], "en")}
-          class="group block bg-white rounded-2xl border-2 border-indigo-500/40 overflow-hidden hover:shadow-xl hover:border-indigo-500 transition-all duration-200"
-        >
-          <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-800 p-6 text-white min-h-[180px] flex flex-col justify-end">
-            <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <PenLine class="w-3.5 h-3.5" />
-              {mcPick(masterclasses[2].level, "en")}
-            </div>
-            <h2 class="text-2xl md:text-3xl font-bold mb-2" style="font-family: 'Noto Sans KR', sans-serif;">
-              {mcPick(masterclasses[2].name, "en")}
-            </h2>
-            <p class="text-indigo-100 text-sm leading-relaxed">
-              {mcPick(masterclasses[2].tagline, "en")}
-            </p>
-          </div>
-          <div class="p-6">
-            <ul class="space-y-2 mb-6">
-              {masterclasses[2].outcomes.slice(0, 4).map((o) => (
-                <li class="flex items-start gap-2 text-sm text-slate-700">
-                  <CheckCircle2 class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                  <span>{mcPick(o, "en")}</span>
-                </li>
-              ))}
-            </ul>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
-                {masterclasses[2].lessons.length} lessons
-              </span>
-              <span class="inline-flex items-center gap-1 text-indigo-700 font-semibold text-sm group-hover:gap-2 transition-all">
-                Start master class
-                <ArrowRight class="w-4 h-4" />
-              </span>
-            </div>
-          </div>
-        </a>
+        <ol class="bk2-courses">
+          {
+            leveled.map((c) => (
+              <CourseRow
+                level={c.level}
+                code={c.code}
+                levelName={c.levelName}
+                title={c.title}
+                tagline={c.tagline}
+                href={c.href}
+                outcomes={c.outcomes}
+                meta={c.meta}
+                cta={c.cta}
+              >
+                {c.body}
+              </CourseRow>
+            ))
+          }
+        </ol>
       </div>
+    </section>
 
-      <!-- Which one? -->
-      <div class="max-w-3xl mx-auto mt-16 text-center">
-        <h3 class="text-2xl font-bold text-slate-900 mb-3">Not sure which one to start?</h3>
-        <p class="text-slate-600 mb-6">
-          If English still feels brand new, start with the <strong>beginner</strong> course. If you've finished the basics but can't yet talk about yesterday or make plans, take <strong>elementary</strong>. If you can already hold a conversation, jump to <strong>intermediate</strong>. If your English is fluent but not polished, go to <strong>advanced</strong>. If you're a senior leader who wants to <em>lead</em> in English, go straight to <strong>executive</strong> — and pair it with <strong>Drive the Decision</strong> for applied boardroom scenarios. If you're a director or sales pro who freezes under pushback, the <strong>Executive Pushback & Objection Handling</strong> master class is the diagnostic layer the others assume. If the wrong preposition or verb form keeps giving you away — <em>depend on, explain to, enjoy doing</em> — the <strong>Verb Pattern Mastery</strong> master class drills exactly those. If the small talk before the meeting is harder than the meeting, the <strong>Conversation Briefings</strong> give you the vocabulary. If presenting in English is what you dread, take <strong>Speak to Persuade</strong>. If a disagreement in English leaves you either silent or too blunt, take <strong>Disagree Without Damage</strong>. If your emails are correct but long and stiff, take <strong>Writing Better</strong>. If past tenses are your specific freeze point, the <strong>past tenses master class</strong> fits beside any of them. Your progress is saved separately for each course.
-        </p>
-        <Button href="/en/services/" variant="secondary" size="md">
-          Or work 1-on-1 with Robert
-          <ArrowRight class="w-4 h-4 ml-1" />
-        </Button>
-      </div>
-    </div>
-  </section>
+    <!-- Master classes -->
+    <section class="bk2-band bk2-band--tint" id="master-classes" aria-labelledby="mc-title">
+      <div class="bk2-wrap">
+        <div class="bk2-opener bk2-opener--split">
+          <div>
+            <p class="bk2-eyebrow" style="margin-bottom: var(--bk2-space-3)">
+              Professional master classes
+            </p>
+            <h2 class="bk2-h2" id="mc-title">One problem at a time.</h2>
+          </div>
+          <p class="bk2-lead">
+            {masterclassCount} short, focused classes for the moment your English is tested at work. Nothing
+            is locked and there is no set order: take one beside any level.
+          </p>
+        </div>
 
-  <!-- Real client proof — the coaching behind the courses -->
-  <section class="py-16 bg-white border-t border-slate-100">
-    <div class="site-container mx-auto px-4">
-      <div class="max-w-2xl mx-auto text-center mb-10">
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
-          The coaching behind the courses
-        </h2>
-        <p class="text-slate-600">
-          These free courses come from the same methods Robert uses to coach
-          executives and founders one-on-one. Here's what a few of them say.
-        </p>
-      </div>
-      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
-        {featuredTestimonials.map((t) => (
-          <TestimonialCard testimonial={t} showReadMore={false} />
-        ))}
-      </div>
-    </div>
-  </section>
+        <!-- Featured: Drive the Decision -->
+        <div class="bk2-feature">
+          <div class="bk2-feature__scene">
+            <div class="bk2-said">
+              <Persona name={sample.challenger} role={sample.setting} />
+              <blockquote class="bk2-said__quote">“{sample.challenge}”</blockquote>
+              <div class="bk2-excerpt">
+                <p class="bk2-excerpt__label">What would you say?</p>
+                <p class="bk2-excerpt__line">
+                  Most leaders start explaining. The model reply makes its point in {sampleMoves} moves.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="bk2-feature__body">
+            <p class="bk2-eyebrow">Master Class — C1 to C2 Executive</p>
+            <h3 class="bk2-h2">{driveInfo.title}</h3>
+            <p class="bk2-feature__tagline">{driveInfo.shortTagline}</p>
+            <p>
+              The applied capstone for senior leaders. Ten worked boardroom scenarios — investor
+              pushback, missed quarters, layoffs, $2M deals you have to decline — with model replies
+              and the decision psychology behind them.
+            </p>
+            <Outcomes
+              items={[
+                "10 boardroom scenarios with worked model replies",
+                "12-item reflex drill (30-day installation cycle)",
+                "Audio model replies to lock the cadence",
+              ]}
+            />
+            <ul class="bk2-meta">
+              {
+                meta(
+                  `${driveScenariosAvailable} scenarios + drill`,
+                  hours("/en/course/drive-the-decision/"),
+                  "Free",
+                ).map((m) => <li>{m}</li>)
+              }
+            </ul>
+            <a class="bk2-btn bk2-btn--gold" href="/en/course/drive-the-decision/">
+              Start master class<span class="bk2-visually-hidden">: {driveInfo.title}</span>
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
 
-  <!-- FAQ -->
-  <section class="py-16 bg-slate-50 border-t border-slate-100">
-    <div class="site-container mx-auto px-4 max-w-3xl">
-      <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-8 text-center">
-        Frequently asked questions
-      </h2>
-      <div class="space-y-3">
-        {faqs.map((f) => (
-          <details class="group bg-white rounded-xl border border-slate-200 p-5">
-            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-900 list-none">
-              <span>{f.q}</span>
-              <ArrowRight class="w-4 h-4 text-amber-500 shrink-0 ml-3 transition-transform group-open:rotate-90" />
-            </summary>
-            <p class="mt-3 text-slate-600 leading-relaxed">{f.a}</p>
-          </details>
-        ))}
+        <div class="bk2-classes">
+          <ClassCard
+            href="/en/course/executive-pushback/"
+            level="Master Class — C1 to C2 Executive"
+            title={pushbackInfo.title}
+            tagline={pushbackInfo.shortTagline}
+            outcomes={[
+              "Six hidden drivers, three diagnostic questions",
+              "Acknowledge → Clarify → Redirect framework",
+              "Bonus: the three-sentence recovery script",
+            ]}
+            meta={meta(
+              `${pushbackLessonsAvailable} lessons + bonus`,
+              hours("/en/course/executive-pushback/"),
+            )}
+            cta="Start master class"
+          >
+            <Fragment slot="specimen"
+              >Acknowledge <i>→</i> Clarify <i>→</i> <b>Redirect</b></Fragment
+            >
+            The pushback-handling master class for directors, sales pros, and mid-managers under executive
+            pressure. Read the real driver under the stated objection, hold composure while you do it,
+            and respond with structure instead of defensiveness.
+          </ClassCard>
+
+          <ClassCard
+            href={mcRoute(masterclasses[0], "en")}
+            level={mcPick(masterclasses[0].level, "en")}
+            title={mcPick(masterclasses[0].name, "en")}
+            tagline={mcPick(masterclasses[0].tagline, "en")}
+            outcomes={masterclasses[0].outcomes.slice(0, 4).map((o) => mcPick(o, "en"))}
+            meta={meta(
+              `${masterclasses[0].lessons.length} lessons`,
+              mcHours(masterclasses[0].workload),
+            )}
+            cta="Start master class"
+          >
+            <Fragment slot="specimen">Ethos <i>·</i> Logos <i>·</i> <b>Pathos</b></Fragment>
+          </ClassCard>
+
+          <ClassCard
+            href={mcRoute(masterclasses[1], "en")}
+            level={mcPick(masterclasses[1].level, "en")}
+            title={mcPick(masterclasses[1].name, "en")}
+            tagline={mcPick(masterclasses[1].tagline, "en")}
+            outcomes={masterclasses[1].outcomes.slice(0, 4).map((o) => mcPick(o, "en"))}
+            meta={meta(
+              `${masterclasses[1].lessons.length} lessons`,
+              mcHours(masterclasses[1].workload),
+            )}
+            cta="Start master class"
+          >
+            <Fragment slot="specimen">Disagree with <b>the idea,</b> not <s>the person</s></Fragment
+            >
+          </ClassCard>
+
+          <ClassCard
+            href={mcRoute(masterclasses[2], "en")}
+            level={mcPick(masterclasses[2].level, "en")}
+            title={mcPick(masterclasses[2].name, "en")}
+            tagline={mcPick(masterclasses[2].tagline, "en")}
+            outcomes={masterclasses[2].outcomes.slice(0, 4).map((o) => mcPick(o, "en"))}
+            meta={meta(
+              `${masterclasses[2].lessons.length} lessons`,
+              mcHours(masterclasses[2].workload),
+            )}
+            cta="Start master class"
+          >
+            <Fragment slot="specimen">Start with <b>the point.</b></Fragment>
+          </ClassCard>
+
+          <ClassCard
+            href="/en/course/past-tenses/"
+            level="Master Class — B1 to C1"
+            title="Master English Past Tenses"
+            tagline="Feel the story. Don't think about the rules."
+            outcomes={[
+              "The 4-tense method + the habitual past",
+              "6 lessons + 6 bonuses (cheat sheet, 30-day plan)",
+              "Built for Mexican corporate speakers",
+            ]}
+            meta={meta("6 lessons available", hours("/en/course/past-tenses/"))}
+            cta="Start master class"
+          >
+            <Fragment slot="specimen"><s>I did</s> <i>→</i> <b>I have done</b></Fragment>
+            The targeted master class. You know the rules but freeze in real meetings — defaulting to
+            <em>"I did"</em> when it should be <em>"I have done."</em> This rewires the choice through
+            visualization, not memorization.
+          </ClassCard>
+
+          <ClassCard
+            href="/en/course/verb-patterns/"
+            level="Master Class — B1 to C1"
+            title="Verb Pattern Mastery"
+            tagline="Know the verb, not just the meaning."
+            outcomes={[
+              "3 levels · 10 lessons · interactive drills",
+              "Prepositions, gerund vs infinitive, causatives, reporting verbs",
+              "3 printable reference sheets + a diagnosis table",
+            ]}
+            meta={meta("10 lessons + 3 exams", hours("/en/course/verb-patterns/"))}
+            cta="Start master class"
+          >
+            <Fragment slot="specimen">depend <s>of</s> <b>on</b></Fragment>
+            The errors that survive years of study — <em
+              >"I depend of my team," "explain me the problem," "enjoy to work"</em
+            > — aren't vocabulary gaps. They're verb-pattern errors copied straight from Spanish. This
+            master class fixes them, one family at a time.
+          </ClassCard>
+
+          <ClassCard
+            href="/en/course/conversation/"
+            level="Master Class — B2 to C1"
+            title={conversationUi.en.hub.h1}
+            tagline="The vocabulary for the conversations outside the meeting."
+            outcomes={[
+              "American politics, Catholicism, Protestant churches",
+              "Suburban life and professional networking",
+              "False friends flagged, plus a ten-question check",
+            ]}
+            meta={meta(`${conversationTopics.length} briefings`, hours("/en/course/conversation/"))}
+            cta="Open the briefings"
+          >
+            <Fragment slot="specimen">Politics <i>·</i> Church <i>·</i> <b>Small talk</b></Fragment>
+            Your English holds up in the meeting. Then the talk turns to the election, a colleague's church,
+            the school district or who you should meet. Each briefing gives you the terms, the false friends
+            and the phrases for one of those conversations.
+          </ClassCard>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Which one? -->
+    <section class="bk2-band" aria-labelledby="which">
+      <div class="bk2-wrap">
+        <div class="bk2-opener bk2-opener--split">
+          <h2 class="bk2-h2" id="which">Not sure which one to start?</h2>
+          <p class="bk2-lead">
+            Pick your level at the top of the page. For a master class, find the line that sounds
+            like you. Your progress is saved separately for each course.
+          </p>
+        </div>
+        <ul class="bk2-chooser" style={`--bk2-rows:${Math.ceil(chooser.length / 2)}`}>
+          {
+            chooser.map((row) => (
+              <li>
+                <a class="bk2-chooser__row" href={row.href}>
+                  <span>
+                    <span class="bk2-chooser__if">{row.when}</span>
+                    <span class="bk2-chooser__then">{row.take}</span>
+                  </span>
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="bk2-actions" style="margin-top: var(--bk2-space-6)">
+          <a class="bk2-btn bk2-btn--secondary" href="/en/services/">
+            Or work 1-on-1 with Robert
+            <ArrowRight aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real client proof — the coaching behind the courses -->
+    <section class="bk2-band bk2-band--lavender" aria-labelledby="coaching">
+      <div class="bk2-wrap bk2-teacher">
+        <figure class="bk2-photo bk2-teacher__photo">
+          <Image
+            src={robert}
+            alt="Robert Cushman, the New York English teacher who writes these courses."
+            widths={[320, 480, 704]}
+            sizes="(min-width: 900px) 352px, 80vw"
+            loading="lazy"
+          />
+        </figure>
+        <div>
+          <p class="bk2-eyebrow" style="margin-bottom: var(--bk2-space-3)">
+            Who makes these courses
+          </p>
+          <h2 class="bk2-h2" id="coaching" style="margin-bottom: var(--bk2-space-4)">
+            The coaching behind the courses
+          </h2>
+          <p class="bk2-lead">
+            These free courses come from the same methods Robert uses to coach executives and
+            founders one-on-one. Here's what a few of them say.
+          </p>
+          <Voices items={featuredTestimonials} />
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bk2-band" aria-labelledby="faq">
+      <div class="bk2-wrap bk2-editorial">
+        <div>
+          <h2 class="bk2-h2" id="faq">Frequently asked questions</h2>
+          <p class="bk2-aside-next">
+            Ready when you are.
+            <a class="bk2-btn bk2-btn--primary" href="#levels">
+              Find your level
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+        <Faq items={faqs} />
+      </div>
+    </section>
+    <ClosingBand lang={lang} title={closing[lang].title} text={closing[lang].text} />
+  </BrandScope>
 
   <script type="application/ld+json" set:html={JSON.stringify(courseItemList)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

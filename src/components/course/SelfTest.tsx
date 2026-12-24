@@ -66,8 +66,8 @@ export default function SelfTest({ vocabulary, lang }: Props) {
     const pct = Math.round((score.correct / score.total) * 100);
     return (
       <div className="text-center py-12 space-y-6">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-100">
-          <Trophy size={36} className="text-amber-500" />
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-100">
+          <Trophy size={36} className="text-blue-600" />
         </div>
         <div>
           <p className="text-4xl font-bold text-slate-900">{pct}%</p>
@@ -91,7 +91,7 @@ export default function SelfTest({ vocabulary, lang }: Props) {
         </p>
         <button
           onClick={restart}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors shadow-md"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-md"
         >
           <RotateCcw size={18} />
           {lang === "es" ? "Intentar de nuevo" : "Try again"}
@@ -140,7 +140,7 @@ export default function SelfTest({ vocabulary, lang }: Props) {
       {/* Progress bar */}
       <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{
             width: `${((currentIndex + 1) / shuffled.length) * 100}%`,
           }}
@@ -175,9 +175,9 @@ export default function SelfTest({ vocabulary, lang }: Props) {
                   : current.type === "phrase"
                     ? "bg-green-100 text-green-700"
                     : current.type === "phrasal-verb"
-                      ? "bg-orange-100 text-orange-700"
+                      ? "bg-amber-100 text-amber-800"
                       : current.type === "expression"
-                        ? "bg-teal-100 text-teal-700"
+                        ? "bg-slate-800 text-white"
                         : "bg-slate-100 text-slate-600"
             }`}
           >
@@ -198,7 +198,7 @@ export default function SelfTest({ vocabulary, lang }: Props) {
           ) : (
             <div className="space-y-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-amber-600">{answer}</p>
+                <p className="text-2xl font-bold text-blue-600">{answer}</p>
                 {mode === "en-to-es" && (
                   <div className="mt-2">
                     <AudioButton text={current.english} size="sm" />
@@ -214,7 +214,7 @@ export default function SelfTest({ vocabulary, lang }: Props) {
                 </button>
                 <button
                   onClick={handleKnew}
-                  className="flex-1 py-3 rounded-xl bg-emerald-500 text-white font-medium hover:bg-emerald-400 transition-colors"
+                  className="flex-1 py-3 rounded-xl bg-emerald-700 text-white font-medium hover:bg-emerald-800 transition-colors"
                 >
                   {lang === "es" ? "Lo sabía" : "Got it!"} ✓
                 </button>

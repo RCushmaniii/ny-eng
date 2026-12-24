@@ -1,0 +1,226 @@
+---
+// Homepage body, shared by /en/ and /es/ so both stay structurally identical.
+// Copy: src/data/homepage.ts and src/data/homepage-faqs.ts.
+import { Image } from "astro:assets";
+import Icon from "@components/brand-v2/Icon.astro";
+import ClosingBand from "@components/brand-v2/ClosingBand.astro";
+import FAQSchema from "@components/seo/FAQSchema.astro";
+import type { homepage } from "@data/homepage";
+import type { HomepageFAQ } from "@data/homepage-faqs";
+import { bookingCta } from "@data/brandChrome";
+import robertPhoto from "@assets/images/about/me-blue-shirt.jpg";
+import andres from "@assets/images/testimonials/andres-testimonial.jpg";
+import hugoL from "@assets/images/testimonials/hugo-l-testimonial.jpg";
+import karla from "@assets/images/testimonials/karla-testimonial.jpg";
+import andrea from "@assets/images/testimonials/andrea-testimonial.jpg";
+import "./home.css";
+
+interface Props {
+  lang: "en" | "es";
+  t: (typeof homepage)["en" | "es"];
+  faqs: HomepageFAQ[];
+}
+
+const { lang, t, faqs } = Astro.props;
+const cta = bookingCta[lang];
+const faces = { andres, "hugo-l": hugoL, karla, andrea };
+---
+
+<section class="hp-hero" data-place="hero">
+  <div class="bk2-page hp-hero__grid">
+    <div>
+      <p class="hp-eyebrow">{t.eyebrow}</p>
+      <h1 class="hp-h1"><span>{t.h1[0]}</span>{" "}<span>{t.h1[1]}</span></h1>
+      {t.sub.map((p) => <p class="hp-lead">{p}</p>)}
+      <p class="hp-hero__cta">
+        <a class="bk2-btn bk2-btn--primary" href={cta.href}>{cta.long}<Icon name="arrow" /></a>
+      </p>
+      <ul class="hp-micro">{t.micro.map((m) => <li>{m}</li>)}</ul>
+      <div class="hp-proof">
+        <div class="hp-faces">
+          {
+            Object.values(faces).map((src) => (
+              <Image src={src} alt="" width={88} height={88} loading="eager" />
+            ))
+          }
+        </div>
+        <p>
+          {t.proofLead}
+          <b>{t.proofCompanies}</b>.{" "}
+          <a href={t.proofLink.href}>{t.proofLink.text}</a>
+        </p>
+      </div>
+    </div>
+    <div class="hp-visual">
+      <figure class="hp-photo">
+        <Image
+          src={robertPhoto}
+          alt={t.photoAlt}
+          widths={[360, 480, 720, 900]}
+          sizes="(min-width: 960px) 460px, (min-width: 520px) 480px, 92vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption><b>{t.photoName}</b>{t.photoRole}</figcaption>
+      </figure>
+      <div class="hp-card">
+        <p class="hp-card__label">{t.card.label}</p>
+        <p class="hp-card__q">{t.card.title}</p>
+        <p class="hp-card__body">{t.card.body}</p>
+        <p class="hp-card__close">{t.card.close}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hp-band">
+  <div class="bk2-page">
+    <div class="hp-stack">
+      <p class="hp-eyebrow">{t.demo.eyebrow}</p>
+      <h2 class="hp-h2">{t.demo.title}</h2>
+      <p class="hp-lead">{t.demo.lead}</p>
+    </div>
+    <div class="hp-demo">
+      <div class="hp-say hp-say--weak">
+        <p class="hp-say__tag">{t.demo.weakTag}</p>
+        <p class="hp-say__text" lang="en">“{t.demo.weak}”</p>
+      </div>
+      <div class="hp-say hp-say--strong">
+        <p class="hp-say__tag">{t.demo.strongTag}</p>
+        <p class="hp-say__text" lang="en">“{t.demo.strong}”</p>
+      </div>
+    </div>
+    <p class="hp-demo__note">{t.demo.note}</p>
+  </div>
+</section>
+
+<section class="hp-band hp-band--tint">
+  <div class="bk2-page">
+    <div class="hp-stack">
+      <p class="hp-eyebrow">{t.how.eyebrow}</p>
+      <h2 class="hp-h2">{t.how.title}</h2>
+    </div>
+    <div class="hp-how">
+      <ol class="hp-steps">
+        {
+          t.how.steps.map((s) => (
+            <li>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="hp-who">
+        <h3>{t.who.title}</h3>
+        {t.who.paragraphs.map((p) => <p>{p}</p>)}
+        <a class="hp-more" href={t.who.link.href}
+          >{t.who.link.text}<Icon name="arrow" size={18} /></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hp-band">
+  <div class="bk2-page">
+    <div class="hp-stack">
+      <p class="hp-eyebrow">{t.voices.eyebrow}</p>
+      <h2 class="hp-h2">{t.voices.title}</h2>
+    </div>
+    <div class="hp-voices">
+      {
+        t.voices.items.map((v, i) => (
+          <figure class:list={["hp-voice", i === 0 && "hp-voice--lead"]}>
+            <blockquote>“{v.quote}”</blockquote>
+            <figcaption>
+              <Image src={faces[v.photo]} alt="" width={96} height={96} />
+              <div>
+                <b>{v.name}</b>
+                <span>{v.role}</span>
+              </div>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <p class="hp-row">
+      <a class="bk2-btn bk2-btn--primary" href={cta.href}>{cta.long}<Icon name="arrow" /></a>
+      <a class="hp-more" href={t.voices.link.href}>
+        {t.voices.link.text}<Icon name="arrow" size={18} />
+      </a>
+    </p>
+  </div>
+</section>
+
+<section class="hp-band hp-band--navy bk2-band--inverse" data-place="pricing">
+  <div class="bk2-page">
+    <div class="hp-offer">
+      <div class="hp-stack">
+        <p class="hp-eyebrow">{t.offer.eyebrow}</p>
+        <h2 class="hp-h2">{t.offer.title}</h2>
+        <p class="hp-lead">{t.offer.lead}</p>
+      </div>
+      <div class="hp-price">
+        <p class="hp-price__n">{t.offer.price}</p>
+        <p class="hp-price__u">{t.offer.unit}</p>
+        <p class="hp-price__plan"><b>{t.offer.plan}</b>{t.offer.planText}</p>
+        <ul>{t.offer.list.map((o) => <li>{o}</li>)}</ul>
+        <a class="bk2-btn bk2-btn--gold" href={cta.href}>{cta.long}</a>
+      </div>
+    </div>
+    <div class="hp-corp">
+      <div>
+        <p class="hp-eyebrow">{t.corporate.eyebrow}</p>
+        <h3>{t.corporate.title}</h3>
+        <p class="hp-corp__text">{t.corporate.text}</p>
+      </div>
+      <a class="hp-more" href={t.corporate.link.href}>
+        {t.corporate.link.text}<Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="hp-band hp-band--lav">
+  <div class="bk2-page hp-free">
+    <h2>{t.free.title}</h2>
+    <ul>
+      {
+        t.free.items.map((f) => (
+          <li>
+            <a href={f.href}>
+              <b>{f.title}</b>
+              <span>{f.text}</span>
+              <Icon name="arrow" size={18} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="hp-band">
+  <div class="bk2-page hp-faq">
+    <h2 class="hp-h2">{t.faqTitle}</h2>
+    <div>
+      {
+        faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.question}</summary>
+            <p>{f.answer}</p>
+          </details>
+        ))
+      }
+      <p class="hp-row">
+        <a class="hp-more" href={t.faqLink.href}>{t.faqLink.text}<Icon name="arrow" size={18} /></a>
+      </p>
+    </div>
+  </div>
+  <FAQSchema faqs={faqs} />
+</section>
+
+<ClosingBand lang={lang} title={t.final.title} text={t.final.text} />

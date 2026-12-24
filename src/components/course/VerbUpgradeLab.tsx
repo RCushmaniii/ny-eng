@@ -62,7 +62,7 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -71,7 +71,7 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / items.length) * 100}%` }}
         />
       </div>
@@ -98,7 +98,7 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
 
         {/* Options */}
         <div className="px-6 pt-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 mb-3 flex items-center gap-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-3 flex items-center gap-1">
             <Target size={12} />
             {lang === "es" ? "Opciones más fuertes:" : "Stronger options:"}
           </p>
@@ -106,9 +106,9 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
             {current.options.map((option, idx) => (
               <div
                 key={idx}
-                className="bg-amber-50/60 border border-amber-200 rounded-xl p-3 flex items-center gap-3"
+                className="bg-blue-50/60 border border-blue-200 rounded-xl p-3 flex items-center gap-3"
               >
-                <div className="shrink-0 w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center">
+                <div className="shrink-0 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">
                   {idx + 1}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -132,7 +132,7 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
 
         {/* Model reply */}
         <div className="px-6 pb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 mb-2 flex items-center gap-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 flex items-center gap-1">
             <Zap size={12} />
             {lang === "es"
               ? "Respuesta modelo integrada:"
@@ -142,7 +142,7 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
           {!revealed ? (
             <button
               onClick={handleReveal}
-              className="w-full py-4 rounded-xl border-2 border-dashed border-amber-300 text-amber-600 font-medium hover:bg-amber-50 transition-colors"
+              className="w-full py-4 rounded-xl border-2 border-dashed border-blue-300 text-blue-600 font-medium hover:bg-blue-50 transition-colors"
             >
               {lang === "es"
                 ? "Toca para revelar la respuesta modelo"
@@ -150,7 +150,7 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
             </button>
           ) : (
             <div className="space-y-3">
-              <div className="bg-gradient-to-br from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl p-4">
+              <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-base text-slate-900 font-medium leading-relaxed flex-1">
                     "{current.modelReply}"
@@ -160,9 +160,9 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
                   </div>
                 </div>
                 <p className="text-sm text-slate-500 mt-2">{current.modelReplyEs}</p>
-                <div className="mt-3 pt-3 border-t border-amber-200">
+                <div className="mt-3 pt-3 border-t border-blue-200">
                   <p className="text-sm text-slate-600 leading-relaxed flex items-start gap-1">
-                    <Sparkles size={12} className="text-amber-500 shrink-0 mt-0.5" />
+                    <Sparkles size={12} className="text-blue-600 shrink-0 mt-0.5" />
                     <span>{why}</span>
                   </p>
                 </div>
@@ -182,7 +182,7 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
                         : "Reveal the C2 Elite tier"}
                     </button>
                   ) : (
-                    <div className="bg-gradient-to-br from-violet-50 to-violet-100 border-2 border-violet-300 rounded-xl p-4">
+                    <div className="bg-violet-50 border-2 border-violet-300 rounded-xl p-4">
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-200 text-violet-800">
                           C2 Elite
@@ -223,7 +223,7 @@ export default function VerbUpgradeLab({ items, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-white font-medium hover:bg-amber-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente" : "Next"}
           </button>

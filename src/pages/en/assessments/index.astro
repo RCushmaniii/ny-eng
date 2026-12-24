@@ -7,7 +7,7 @@ import { Laptop, Briefcase, GraduationCap, Presentation } from "lucide-astro";
 
 const title = "Free Communication Assessment Quiz";
 const description =
-  "Take the free 90-second quiz. Get your personalized score and discover what's holding you back. 4 industry-specific assessments available.";
+  "Four free self-assessments for professionals who work in English. Answer six questions and get your score, two focus areas and practical advice.";
 ---
 
 <Base
@@ -17,42 +17,41 @@ const description =
   tkey="assessments"
 >
   <section
-    class="pt-28 md:pt-32 lg:pt-36 pb-16 bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-50"
+    class="pt-28 md:pt-32 lg:pt-36 pb-16 bk-opener"
   >
     <div class="max-w-5xl mx-auto px-4">
       <header class="mb-12 mt-12 text-center">
         <p
           class="text-sm font-semibold uppercase tracking-wide text-sky-600 mb-2"
         >
-          The 90-Second Communication Audit
+          Free Self-Assessments
         </p>
         <h1
           class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-6"
         >
-          Discover What's Holding Your English Back
+          Find Out What to Practice in English
         </h1>
         <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-4">
-          Gain instant insights into your clarity, confidence, and executive
-          presence—the factors that drive promotions and trust.
+          Answer six questions about how you communicate at work. Your results reflect your own answers and help you choose what to practice first.
         </p>
         <ul
           class="text-left text-base text-slate-700 max-w-xl mx-auto space-y-2 mb-8"
         >
           <li class="flex items-start gap-2">
-            <span class="text-green-600 font-bold mt-0.5">✔</span>
-            <span>4 industry-specific assessments</span>
+            <span class="text-blue-600 font-bold mt-0.5">✔</span>
+            <span>Four versions, by type of work</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-green-600 font-bold mt-0.5">✔</span>
-            <span>Personalized score (0–100)</span>
+            <span class="text-blue-600 font-bold mt-0.5">✔</span>
+            <span>A score from 0 to 100</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-green-600 font-bold mt-0.5">✔</span>
-            <span>Instant gap analysis & next steps</span>
+            <span class="text-blue-600 font-bold mt-0.5">✔</span>
+            <span>Two focus areas and practical suggestions</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-green-600 font-bold mt-0.5">✔</span>
-            <span>Designed for busy professionals (takes under 2 minutes)</span>
+            <span class="text-blue-600 font-bold mt-0.5">✔</span>
+            <span>Six short questions</span>
           </li>
         </ul>
       </header>
@@ -60,7 +59,7 @@ const description =
       <h2
         class="text-2xl md:text-3xl font-bold text-slate-900 text-center mb-8"
       >
-        Pick Your Industry — Get Your Score Instantly
+        Choose the One Closest to Your Work
       </h2>
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-2 mb-16">
@@ -69,30 +68,28 @@ const description =
         >
           <div class="flex justify-center mb-4">
             <div
-              class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center shadow-md"
+              class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center"
             >
               <Laptop size={36} class="text-blue-600" />
             </div>
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-2 text-center">
-            IT Communication Audit
+            IT Communication Assessment
           </h3>
-          <p class="text-sm font-medium text-sky-700 mb-4 text-center">
+          <p class="text-base font-medium text-sky-700 mb-4 text-center">
             For Senior Engineers, Tech Leads, and IT Managers
           </p>
-          <ul class="text-sm text-slate-600 space-y-2 mb-6 flex-grow">
+          <ul class="text-base text-slate-600 space-y-2 mb-6 flex-grow">
             <li class="flex items-start gap-2">
               <span class="text-slate-400">•</span>
               <span
-                ><strong>Focus:</strong> Translating complexity, processing speed,
-                and architecture discussions</span
+                ><strong>Focus:</strong> Explaining technical work, live calls, and client conversations</span
               >
             </li>
             <li class="flex items-start gap-2">
               <span class="text-slate-400">•</span>
               <span
-                ><strong>Outcome:</strong> Instant Communication Authority Score
-                to unblock your career path</span
+                ><strong>Outcome:</strong> Your score and the two areas to practice first</span
               >
             </li>
           </ul>
@@ -111,30 +108,28 @@ const description =
         >
           <div class="flex justify-center mb-4">
             <div
-              class="w-20 h-20 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center shadow-md"
+              class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center"
             >
-              <Briefcase size={36} class="text-purple-600" />
+              <Briefcase size={36} class="text-blue-600" />
             </div>
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-2 text-center">
-            Executive Communication Audit
+            Executive Communication Assessment
           </h3>
-          <p class="text-sm font-medium text-sky-700 mb-4 text-center">
+          <p class="text-base font-medium text-sky-700 mb-4 text-center">
             For Founders, C-Level Executives, and Senior Leaders
           </p>
-          <ul class="text-sm text-slate-600 space-y-2 mb-6 flex-grow">
+          <ul class="text-base text-slate-600 space-y-2 mb-6 flex-grow">
             <li class="flex items-start gap-2">
               <span class="text-slate-400">•</span>
               <span
-                ><strong>Focus:</strong> Executive presence, strategic clarity, and
-                high-stakes negotiation</span
+                ><strong>Focus:</strong> Presenting, leading meetings, and negotiating</span
               >
             </li>
             <li class="flex items-start gap-2">
               <span class="text-slate-400">•</span>
               <span
-                ><strong>Outcome:</strong> Personalized gap analysis and next steps
-                for C-Suite influence</span
+                ><strong>Outcome:</strong> Your score and the two areas to practice first</span
               >
             </li>
           </ul>
@@ -144,7 +139,7 @@ const description =
             size="lg"
             class="w-full"
           >
-            Start Executive Audit →
+            Start Executive Assessment →
           </Button>
         </article>
 
@@ -153,30 +148,28 @@ const description =
         >
           <div class="flex justify-center mb-4">
             <div
-              class="w-20 h-20 bg-gradient-to-br from-green-100 to-green-200 rounded-full flex items-center justify-center shadow-md"
+              class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center"
             >
-              <GraduationCap size={36} class="text-green-600" />
+              <GraduationCap size={36} class="text-blue-600" />
             </div>
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-2 text-center">
-            Professional Communication Audit
+            Professional Communication Assessment
           </h3>
-          <p class="text-sm font-medium text-sky-700 mb-4 text-center">
+          <p class="text-base font-medium text-sky-700 mb-4 text-center">
             For Doctors, Lawyers, and Financial Consultants
           </p>
-          <ul class="text-sm text-slate-600 space-y-2 mb-6 flex-grow">
+          <ul class="text-base text-slate-600 space-y-2 mb-6 flex-grow">
             <li class="flex items-start gap-2">
               <span class="text-slate-400">•</span>
               <span
-                ><strong>Focus:</strong> Precision, empathy, and building unbreakable
-                client/patient trust</span
+                ><strong>Focus:</strong> Explaining clearly, showing empathy, and answering questions</span
               >
             </li>
             <li class="flex items-start gap-2">
               <span class="text-slate-400">•</span>
               <span
-                ><strong>Outcome:</strong> Instant gap analysis and recommendations
-                for practice growth</span
+                ><strong>Outcome:</strong> Your score and the two areas to practice first</span
               >
             </li>
           </ul>
@@ -186,7 +179,7 @@ const description =
             size="lg"
             class="w-full"
           >
-            Start Professional Audit →
+            Start Professional Assessment →
           </Button>
         </article>
 
@@ -195,30 +188,28 @@ const description =
         >
           <div class="flex justify-center mb-4">
             <div
-              class="w-20 h-20 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center shadow-md"
+              class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center"
             >
-              <Presentation size={36} class="text-orange-600" />
+              <Presentation size={36} class="text-blue-600" />
             </div>
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-2 text-center">
-            High-Stakes Performance Diagnostic
+            High-Stakes Communication Assessment
           </h3>
-          <p class="text-sm font-medium text-sky-700 mb-4 text-center">
+          <p class="text-base font-medium text-sky-700 mb-4 text-center">
             For Presenters, Interviewees, and Public Speakers
           </p>
-          <ul class="text-sm text-slate-600 space-y-2 mb-6 flex-grow">
+          <ul class="text-base text-slate-600 space-y-2 mb-6 flex-grow">
             <li class="flex items-start gap-2">
               <span class="text-slate-400">•</span>
               <span
-                ><strong>Focus:</strong> Presence, processing speed, and persuasion
-                authority under pressure</span
+                ><strong>Focus:</strong> Interviews, presentations, and unexpected questions</span
               >
             </li>
             <li class="flex items-start gap-2">
               <span class="text-slate-400">•</span>
               <span
-                ><strong>Outcome:</strong> Discover your "Pressure Performance Score"
-                instantly</span
+                ><strong>Outcome:</strong> Your score and the two areas to practice first</span
               >
             </li>
           </ul>
@@ -228,10 +219,10 @@ const description =
             size="lg"
             class="w-full"
           >
-            Start Diagnostic →
+            Start High-Stakes Assessment →
           </Button>
           <p class="text-center text-xs text-slate-500 mt-2">
-            <a href="/en/quiz/high-stakes/" class="text-blue-600 hover:underline">About the Pressure Performance Score &rarr;</a>
+            <a href="/en/quiz/high-stakes/" class="text-blue-600 hover:underline">About this assessment &rarr;</a>
           </p>
         </article>
       </div>
@@ -239,7 +230,7 @@ const description =
       <!-- Trust & next steps -->
       <div class="text-center max-w-2xl mx-auto">
         <p class="text-slate-500 text-sm mb-6">
-          No email required. Your results appear instantly — with a personalized gap analysis and recommended next steps.
+          You'll enter your name and email at the end to see your results. I'll also send you a summary by email.
         </p>
         <div class="flex flex-wrap justify-center gap-4 text-sm">
           <a href="/en/testimonials/" class="text-primary hover:text-primary-dark underline">

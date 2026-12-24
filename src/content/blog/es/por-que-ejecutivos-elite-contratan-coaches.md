@@ -44,7 +44,7 @@ El autoestudio produce **información**. No produce **juicio**. Y en comunicaci�
 
 Puedes memorizar cada frase de persuasión en este blog y aun así congelarte cuando un miembro del consejo en Estados Unidos te interrumpe a mitad de tu presentación. Puedes saber la diferencia entre "I think we should" y "My recommendation is" y aun así caer en la versión más débil bajo presión. Puedes sacar 100 en una sección del TOEFL y aun así sonar junior en una llamada con cliente.
 
-La brecha no es información. La brecha es las mil microdecisiones que tienes que tomar en tiempo real — cuándo empujar de regreso, cuándo ceder, cuándo bajar el ritmo, cuándo interrumpir, cuándo sostener una pausa, cuándo llevar la junta a un lugar inesperado. Esa capa de habilidad no se transfiere desde un libro de texto. Se transfiere desde alguien que ha visto a cientos de ejecutivos tomar esas mismas decisiones — bien y mal — y puede mostrarte el patrón en tu propia comunicación antes de que hayas pasado años descubriéndolo tú mismo.
+La brecha no es información. La brecha es las mil microdecisiones que tienes que tomar en tiempo real — cuándo empujar de regreso, cuándo ceder, cuándo bajar el ritmo, cuándo interrumpir, cuándo sostener una pausa, cuándo llevar la junta a un lugar inesperado. Esa capa de habilidad no se transfiere desde un libro de texto. Se transfiere desde alguien que ha visto a muchos ejecutivos tomar esas mismas decisiones — bien y mal — y puede mostrarte el patrón en tu propia comunicación antes de que hayas pasado años descubriéndolo tú mismo.
 
 Eso es lo que la experiencia comprime. Y eso es lo que un coach realmente vende.
 
@@ -165,7 +165,7 @@ No tienes que esperar a que esa lección aterrice a la mala.
 
 ## Hacia dónde ir desde aquí
 
-Si quieres ver en dónde está tu inglés ejecutivo en este momento, [haz el Quiz de Confianza en Comunicación Ejecutiva](/es/quiz/executives/). Toma cinco minutos y te da una lectura personalizada sobre cuáles de los siete pilares de comunicación son tus fortalezas y cuáles te están frenando en silencio.
+Si quieres ver en dónde está tu inglés ejecutivo en este momento, [haz el Quiz de Confianza en Comunicación Ejecutiva](/es/quiz/executives/). Te da una lectura personalizada sobre cuáles de los siete pilares de comunicación son tus fortalezas y cuáles te están frenando en silencio.
 
 Si quieres los marcos antes de decidir sobre coaching, empieza con [El Manual de Comunicación Ejecutiva](/es/blog/manual-comunicacion-ejecutiva/) o [Por qué el Inglés Ejecutivo Acelera tu Carrera](/es/blog/por-que-ingles-ejecutivo-acelera-tu-carrera/).
 

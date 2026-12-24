@@ -24,7 +24,7 @@ Feeling hesitant or unsure when using English in professional settings? You’re
 
 The exciting news? Confidence isn't just something you _have_; it's something you can _build_. You can start strengthening your Business English poise today with practical, actionable steps.
 
-At New York English, I’ve partnered with hundreds of professionals across diverse industries like logistics, technology, finance, and [executive leadership](/en/services/executive-english/). Together, we focus on developing the clarity, fluency, and self-assurance needed to thrive. Based on that experience, here are five effective strategies you can implement right away:
+At New York English, I’ve coached 120 professionals across industries like logistics, technology, finance, and [executive leadership](/en/services/executive-english/). Together, we focus on developing the clarity, fluency, and self-assurance needed to thrive. Based on that experience, here are five effective strategies you can implement right away:
 
 ## 1. Practice "Power Phrases" for Meetings
 
@@ -59,7 +59,7 @@ It’s a common misconception that using complex, "impressive" vocabulary signal
 
 Communicating your ideas clearly and concisely demonstrates confidence and ensures your message is understood accurately the first time. For advanced techniques on executive-level communication, see [Executive Presence on Video Calls: 7 Habits that Build Trust in English](/en/blog/executive-video-call/).
 
-> **Client Spotlight:** Andres Guzman, COO of Driscoll’s Mexico, observed a significant boost in his logistics team's operational efficiency and reduced errors after coaching focused on adopting simpler, more direct English communication protocols.
+> **Client Spotlight:** Andrés Guzmán, COO of Driscoll’s Mexico, observed a significant boost in his logistics team's operational efficiency and reduced errors after coaching focused on adopting simpler, more direct English communication protocols.
 
 ## 4. Prepare Strategically for Executive-Level Moments
 

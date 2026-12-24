@@ -1,0 +1,158 @@
+/* Contact and thank-you pages, Brand Kit 2.1. */
+.cp {
+  background: linear-gradient(180deg, #fff 0, var(--bk2-ice) 100%);
+  padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(3rem, 6vw, 5.5rem);
+}
+.cp__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+}
+.cp-who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.bk2 .cp-who img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--bk2-line);
+}
+.cp-who p {
+  font-size: 0.875rem;
+  color: var(--bk2-slate);
+  line-height: 1.35;
+}
+.cp-who b {
+  display: block;
+  color: var(--bk2-navy-900);
+  font-size: 1rem;
+}
+.bk2 .cp .bk2-h1 {
+  margin-top: 1.5rem;
+  max-width: 14ch;
+}
+.bk2 .cp .bk2-lead {
+  margin-top: 1.1rem;
+  max-width: 30rem;
+}
+.cp-info {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--bk2-line-strong);
+  max-width: 30rem;
+}
+.bk2 .cp-info > p {
+  margin-top: 0.5rem;
+}
+.bk2 .cp-info .bk2-btn {
+  margin-top: 1.25rem;
+}
+.bk2 .cp-info .bk2-btn svg {
+  color: var(--bk2-green-700);
+}
+.bk2 .cp-info ul {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+  font-weight: 600;
+  color: var(--bk2-navy-900);
+  font-size: 0.9375rem;
+}
+.cp-info li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.cp-info li svg {
+  color: var(--bk2-blue-600);
+  flex: none;
+}
+.cp-card {
+  align-self: start;
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  box-shadow: 0 18px 50px rgb(16 28 56 / 0.08);
+}
+.cp-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+.bk2 .bk2-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+.cp-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+.cp-send p {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--bk2-blue-700);
+}
+@media (max-width: 619px) {
+  .bk2 :is(.cp-info, .cp-send) .bk2-btn {
+    width: 100%;
+  }
+}
+@media (min-width: 620px) {
+  .cp-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media (min-width: 960px) {
+  .cp__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 4.5rem;
+  }
+}
+
+/* ── Thank-you ────────────────────────────────────────────────────────────── */
+.ty {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+.bk2 .ty .bk2-h1 {
+  margin-top: 0;
+}
+.bk2 .ty .bk2-confirm .bk2-lead {
+  margin-top: 0.6rem;
+}
+.bk2 .ty h2 {
+  margin-top: 2.25rem;
+}
+.bk2 .ty ul {
+  margin-top: 1rem;
+}
+.bk2 .ty li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--bk2-line-strong);
+  color: var(--bk2-navy-900);
+  font-weight: 700;
+  text-decoration: none;
+}
+.bk2 .ty li a:hover {
+  color: var(--bk2-blue-700);
+}
+.ty li svg {
+  color: var(--bk2-blue-600);
+  flex: none;
+}
+.bk2 .ty > .bk2-btn {
+  margin-top: 1.5rem;
+}

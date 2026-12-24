@@ -1,0 +1,636 @@
+/* The eight role quiz landing pages: four roles, English and Spanish. One stylesheet, scoped by
+   the `ql` wrapper. Sections alternate white and ice; the closing section is the page's one navy
+   band. Green and red in the comparison table mean better and worse. */
+.ql .hero {
+  padding: 8.5rem 1.5rem 4.5rem;
+  background: linear-gradient(180deg, #fff 0%, #eff4ff 100%);
+}
+.ql .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+.ql .hero-content {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.ql .eyebrow {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1749d3;
+}
+.ql h1 {
+  font-size: clamp(2.1rem, 1.4rem + 3vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: #101c38;
+  margin: 0;
+}
+.ql h2 {
+  text-wrap: balance;
+}
+.ql .discover-label {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #33405a;
+  margin: 0;
+}
+.ql .benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+.ql .benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 1.0625rem;
+  color: #33405a;
+}
+.ql .benefit svg {
+  color: #1749d3;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+.ql .trust-line {
+  font-size: 0.9375rem;
+  color: #46536d;
+  margin: 0;
+}
+
+/* Shared Section Styles */
+.ql .section-intro {
+  font-size: 1.125rem;
+  color: #46536d;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+.ql .section-cta {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.ql .cta-center {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* SECTION 1: Business Case */
+.ql .business-case-section {
+  padding: 4rem 1.5rem;
+}
+
+.ql .business-case-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #101c38;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.ql .cost-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .ql .cost-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ql .cost-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ql .cost-item {
+  background: #f6f8fd;
+  border: 1px solid #dbe3f4;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.ql .cost-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  color: #1749d3;
+}
+
+.ql .cost-item h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1a2a52;
+  margin-bottom: 0.5rem;
+}
+
+.ql .cost-item p {
+  font-size: 0.9375rem;
+  color: #46536d;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.ql .monetary-reality {
+  background: #fff9ec;
+  border: 1px solid #ffe3ae;
+  border-radius: 1rem;
+  padding: 1.5rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ql .monetary-reality p {
+  font-size: 1.125rem;
+  color: #4d3300;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* SECTION 2: Gaps Section */
+.ql .gaps-section {
+  padding: 4rem 1.5rem;
+}
+
+.ql .gaps-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #101c38;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.ql .gap-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ql .gap-card {
+  background: white;
+  border: 1px solid #dbe3f4;
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.ql .gap-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #dbe3f4;
+}
+
+.ql .gap-header .gap-icon {
+  color: #3064f5;
+}
+
+.ql .gap-header h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #1a2a52;
+  margin: 0;
+}
+
+.ql .gap-subtitle {
+  font-size: 1rem;
+  color: #5b6781;
+  font-style: italic;
+}
+
+.ql .gap-description {
+  font-size: 1rem;
+  color: #46536d;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.ql .what-we-measure {
+  background: #f6f8fd;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.ql .what-we-measure h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1a2a52;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.ql .what-we-measure ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ql .what-we-measure li {
+  font-size: 0.9375rem;
+  color: #46536d;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.ql .what-we-measure li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #119b76;
+  font-weight: bold;
+}
+
+.ql .why-matters {
+  font-size: 0.9375rem;
+  color: #46536d;
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid #3064f5;
+}
+
+/* SECTION 3: Who Section */
+.ql .who-section {
+  padding: 4rem 1.5rem;
+}
+
+.ql .who-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #101c38;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.ql .who-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .ql .who-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ql .who-card {
+  background: #f6f8fd;
+  border: 1px solid #dbe3f4;
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.ql .who-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a2a52;
+  margin-bottom: 1.5rem;
+}
+
+.ql .who-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ql .who-card li {
+  font-size: 0.9375rem;
+  color: #46536d;
+  padding-left: 1.5rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.ql .designed-for li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #3064f5;
+  font-weight: bold;
+}
+
+.ql .checkmark-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #119b76;
+  font-weight: bold;
+}
+
+/* SECTION 4: Comparison Table */
+.ql .comparison-section {
+  padding: 4rem 1.5rem;
+}
+
+.ql .comparison-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #101c38;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.ql .comparison-table-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.ql .comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.ql .comparison-table th {
+  background: #1a2a52;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+}
+
+.ql .comparison-table th:first-child {
+  background: #1a2a52;
+}
+
+.ql .comparison-table th:last-child {
+  background: #0d8464;
+}
+
+.ql .comparison-table td {
+  padding: 1rem 1.5rem;
+  font-size: 0.9375rem;
+  color: #46536d;
+  border-bottom: 1px solid #dbe3f4;
+}
+
+.ql .comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ql .comparison-table td:first-child {
+  background: #f5f8ff;
+}
+
+.ql .comparison-table td:last-child {
+  background: #eefaf6;
+}
+
+.ql .comparison-conclusion {
+  font-size: 1.125rem;
+  color: #1a2a52;
+  text-align: center;
+  max-width: 700px;
+  margin: 2rem auto 0;
+}
+
+/* SECTION 5: Testimonials */
+.ql .testimonials-section {
+  padding: 4rem 1.5rem;
+}
+
+.ql .testimonials-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #101c38;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.ql .testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .ql .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ql .testimonial-card {
+  background: #f6f8fd;
+  border: 1px solid #dbe3f4;
+  border-radius: 1rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.ql .testimonial-card blockquote {
+  font-size: 1rem;
+  color: #46536d;
+  line-height: 1.7;
+  font-style: italic;
+  margin: 0 0 1.5rem 0;
+  flex: 1;
+}
+
+.ql .testimonial-author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dbe3f4;
+}
+
+.ql .testimonial-author strong {
+  font-size: 1rem;
+  color: #1a2a52;
+}
+
+.ql .testimonial-author span {
+  font-size: 0.875rem;
+  color: #5b6781;
+}
+
+.ql .testimonial-author .location {
+  font-size: 0.875rem;
+  color: #5b6781;
+}
+
+/* FAQ Section */
+.ql .faq-section {
+  padding: 4rem 1.5rem;
+}
+
+.ql .faq-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #101c38;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.ql .faq-item {
+  background: #f6f8fd;
+  border: 1px solid #dbe3f4;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.ql .faq-item summary {
+  padding: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  list-style: none;
+}
+
+.ql .faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ql .faq-item summary h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1a2a52;
+  margin: 0;
+  flex: 1;
+}
+
+.ql .faq-item summary .chevron {
+  color: #5b6781;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.ql .faq-item[open] summary .chevron {
+  transform: rotate(180deg);
+}
+
+.ql .faq-answer {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.ql .faq-answer p {
+  font-size: 1rem;
+  color: #46536d;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Final CTA Section (Dark Background) */
+.ql .final-cta-section {
+  padding: 5rem 1.5rem;
+  background: #101c38;
+  text-align: center;
+}
+
+.ql .final-cta-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.ql .final-cta-text {
+  font-size: 1.125rem;
+  color: #b9c6e3;
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.7;
+}
+
+.ql .final-cta-highlight {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffb93d;
+  margin-bottom: 2rem;
+}
+
+.ql .final-cta-section .cta-center {
+  margin-bottom: 1.5rem;
+}
+
+.ql .trust-final {
+  font-size: 0.9375rem;
+  color: #b9c6e3;
+  margin-top: 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .ql .hero {
+    padding: 6.75rem 1rem 3rem;
+  }
+
+  .ql .business-case-section,
+
+  .ql .gaps-section,
+
+  .ql .who-section,
+
+  .ql .comparison-section,
+
+  .ql .testimonials-section,
+
+  .ql .faq-section,
+
+  .ql .final-cta-section {
+    padding: 3rem 1rem;
+  }
+}
+
+.ql > section:nth-of-type(even) {
+  background: #fff;
+}
+.ql > section:nth-of-type(odd):not(.hero) {
+  background: #f6f8fd;
+}
+.ql > section.final-cta-section {
+  background: #101c38;
+}
+.ql > section:nth-of-type(odd):not(.hero) :is(.cost-item, .who-card, .testimonial-card, .faq-item) {
+  background: #fff;
+}

@@ -22,44 +22,44 @@ import {
   Users,
   AlertTriangle,
 } from "lucide-astro";
-import heroSkyline from "@assets/images/home/new-york-city-skyline.webp";
+import "../../../../styles/quiz-landing.css";
 
 // SEO metadata
-const title = "Puntaje de Confianza | Comunicación Profesional";
+const title = "Autoevaluación de Inglés Profesional | Quiz Gratis";
 const description =
-  "Tu experiencia clínica es impecable. Tu inglés crea distancia. Mide tu Puntaje de Confianza del Paciente en 90 segundos.";
+  "Seis preguntas para médicos, abogados y consultores que trabajan en inglés. Recibe tu puntaje, tus dos áreas prioritarias y consejos prácticos.";
 
 // FAQ data
 const faqs = [
   {
-    question: "¿Cuánto toma la evaluación de comunicación profesional?",
+    question: "¿Cuánto tiempo toma la evaluación?",
     answer:
-      "90 segundos. Responderás 6 preguntas basadas en escenarios y recibirás tu Puntaje de Confianza (0-100) más un análisis personalizado de brechas inmediatamente después.",
+      "Es corta: seis preguntas de opción múltiple. Al final escribes tu nombre y tu correo para ver de inmediato tu puntaje y tus dos áreas prioritarias.",
   },
   {
     question: "¿Es un examen de vocabulario médico o legal?",
     answer:
-      "No. Ya conoces la terminología. Esta evaluación mide los patrones de comunicación que determinan el cumplimiento del paciente, la retención de clientes y las tasas de referencia—cómo explicas información compleja, construyes rapport bajo presión y navegas expectativas culturales.",
+      "No. Eliges las respuestas que mejor describen cómo te comunicas en el trabajo. Es una autoevaluación: el resultado refleja tus propias respuestas y no es una evaluación formal de tu inglés hablado.",
   },
   {
-    question: "¿Qué recibiré después de completar la evaluación?",
+    question: "¿Qué recibo al terminar?",
     answer:
-      "Tu Puntaje de Confianza (0-100), análisis de tus fortalezas y brechas en tres dimensiones (Claridad Bajo Presión, Autoridad Empática y Calibración Cultural), más una hoja de ruta personalizada de 30 días con ejercicios específicos.",
+      "Tu puntaje de 0 a 100, las dos áreas en las que conviene enfocarte primero, una sugerencia práctica para cada una y un resumen por correo.",
   },
   {
-    question: "¿Quién debería tomar esta evaluación?",
+    question: "¿Para quién es esta evaluación?",
     answer:
-      "Médicos, abogados, dentistas, psicólogos y profesionales de finanzas internacionales que practican en mercados norteamericanos o atienden clientes de habla inglesa. Si tu experiencia es de clase mundial pero los pacientes asienten sin entender o los clientes dudan a pesar de tus credenciales, esta evaluación es para ti.",
+      "Para médicos, abogados, dentistas, psicólogos y profesionales de finanzas que atienden a pacientes o clientes en inglés.",
   },
   {
-    question: "¿Esto me ayudará a pasar exámenes como USMLE o de abogacía?",
+    question: "¿Me ayuda a pasar exámenes como el USMLE o el examen de abogacía?",
     answer:
-      "Esta evaluación complementa la preparación para exámenes. Los exámenes de licencia prueban tu conocimiento; esta evaluación prueba tu capacidad para comunicar ese conocimiento claramente bajo presión. Fuertes habilidades de comunicación mejoran el desempeño en exámenes orales, simulaciones con pacientes y entrevistas con clientes.",
+      "No es una preparación para exámenes. Esos exámenes evalúan tu conocimiento profesional. Esta autoevaluación solo te ayuda a elegir qué habilidades de comunicación practicar.",
   },
   {
-    question: "¿Qué pasa después de obtener mis resultados?",
+    question: "¿Qué sigue después de ver mis resultados?",
     answer:
-      "Recibirás un email con tu scorecard detallado y la opción de agendar una consulta gratuita de 30 minutos para discutir tu hoja de ruta personalizada hacia comunicación de asesor de confianza.",
+      "Recibes un resumen por correo. Si quieres platicarlo, puedes agendar una llamada gratuita de 30 minutos conmigo.",
   },
 ];
 
@@ -72,44 +72,32 @@ const testimonials = getQuizTestimonials("es", "professional-services");
   lang="es"
   tkey="quiz/professional-services"
   hideCta={true}
-  hideNav={true}
+  belowHeader={true}
 >
   <QuizSchema lang="es" slot="head" />
 
-  <!-- Hero Section -->
+  <div class="ql">
   <section class="hero">
-    <img
-      src={heroSkyline.src}
-      alt="Evaluación de Comunicación Profesional"
-      class="hero-bg-image"
-      loading="eager"
-    />
-    <div class="hero-overlay"></div>
     <div class="container">
       <div class="hero-content">
-        <span class="eyebrow">La Evaluación de 90 Segundos</span>
+        <span class="eyebrow">Evaluación Gratuita</span>
 
-        <h1>¿Tus Pacientes Confían en Ti, o Solo Asienten por Cortesía?</h1>
+        <h1>¿Con qué claridad te comunicas en inglés con pacientes y clientes?</h1>
 
-        <p class="discover-label">Tres cosas que vas a descubrir:</p>
+        <p class="discover-label">Lo que recibes:</p>
 
         <div class="benefits">
           <div class="benefit">
             <CheckCircle size={20} />
-            <span>Tu Puntaje de Confianza del Paciente (0-100)</span>
+            <span>Tu puntaje, de 0 a 100</span>
           </div>
           <div class="benefit">
             <CheckCircle size={20} />
-            <span
-              >Por qué los pacientes dudan en aceptar tus planes de tratamiento</span
-            >
+            <span>Las dos áreas en las que conviene enfocarte primero</span>
           </div>
           <div class="benefit">
             <CheckCircle size={20} />
-            <span
-              >Tu roadmap hacia un inglés cálido y autoritario que genera
-              cumplimiento</span
-            >
+            <span>Una sugerencia práctica para cada área</span>
           </div>
         </div>
 
@@ -117,13 +105,13 @@ const testimonials = getQuizTestimonials("es", "professional-services");
           href="/es/quiz/professional-services/question/1/"
           variant="primary"
           size="lg"
-          class="cta-button gold-cta"
+          class="cta-button"
         >
           Comenzar Evaluación Gratis →
         </Button>
 
         <p class="trust-line">
-          Breve. Práctico. Basada en el coaching de más de 150 profesionales.
+          Gratis. Seis preguntas. Escrita por Robert Cushman.
         </p>
       </div>
     </div>
@@ -132,58 +120,45 @@ const testimonials = getQuizTestimonials("es", "professional-services");
   <!-- SECTION 1: The Business Case -->
   <section class="business-case-section">
     <div class="container">
-      <h2>Tu Comunicación: El Activo de $200K que Nadie Te Enseñó</h2>
+      <h2>Dónde ayuda el inglés con pacientes y clientes</h2>
       <p class="section-intro">
-        Tu formación tomó una década. Tus credenciales son impecables. Pero los
-        profesionales que construyen prácticas prósperas no siempre son los más
-        hábiles—son los que generan confianza instintiva en pacientes y
-        clientes.
+        La formación y las credenciales ya las tienes. Un inglés claro ayuda a que las personas sigan tus consejos y se sientan escuchadas.
       </p>
 
       <div class="cost-grid">
         <div class="cost-item">
           <div class="cost-icon"><TrendingUp size={32} /></div>
-          <h3>Referencias Perdidas</h3>
+          <h3>Primeras conversaciones</h3>
           <p>
-            Pacientes satisfechos refieren 3-5 pacientes nuevos. Pacientes
-            confundidos o dudosos refieren cero—y buscan un proveedor que
-            "explica mejor las cosas."
+            Explica qué haces y qué sigue con palabras sencillas.
           </p>
         </div>
         <div class="cost-item">
           <div class="cost-icon"><AlertTriangle size={32} /></div>
-          <h3>Brechas de Cumplimiento</h3>
+          <h3>Instrucciones importantes</h3>
           <p>
-            40% de los pacientes malinterpretan instrucciones de alta. Mala
-            comunicación = malos resultados = exposición legal.
+            Da las instrucciones paso a paso y confirma que se entendieron.
           </p>
         </div>
         <div class="cost-item">
           <div class="cost-icon"><Users size={32} /></div>
-          <h3>Pérdida de Clientes</h3>
+          <h3>Noticias difíciles</h3>
           <p>
-            Los clientes dejan abogados no por perder casos, sino por sentirse
-            ignorados. "Nunca me explicó qué estaba pasando."
+            Habla con claridad y amabilidad cuando la respuesta no es fácil.
           </p>
         </div>
         <div class="cost-item">
           <div class="cost-icon"><Clock size={32} /></div>
-          <h3>Consultas Más Largas</h3>
+          <h3>Preguntas y seguimiento</h3>
           <p>
-            Poca claridad significa más preguntas de seguimiento, más llamadas,
-            más tiempo por paciente—y menos ingresos por hora.
+            Responde de forma directa, también cuando toca decir "lo voy a investigar".
           </p>
         </div>
       </div>
 
       <div class="monetary-reality">
         <p>
-          <strong>Haz las cuentas:</strong> Un médico que pierde solo 2 referencias
-          por semana pierde <strong>$150K-$300K al año</strong> en valor de vida
-          del paciente. ¿Un abogado cuyos clientes no refieren? <strong
-            >$200K+ en facturación perdida</strong
-          >
-          por año. Las brechas de comunicación se acumulan en silencio.
+          <strong>Sobre tu puntaje:</strong> Se basa en las respuestas que eliges sobre tu propia experiencia. Te puede ayudar a decidir qué practicar. No es una evaluación formal de tu inglés hablado.
         </p>
       </div>
 
@@ -192,9 +167,8 @@ const testimonials = getQuizTestimonials("es", "professional-services");
           href="/es/quiz/professional-services/question/1/"
           variant="primary"
           size="lg"
-          class="gold-cta"
         >
-          Descubre Tus Brechas de Comunicación en 90 Segundos →
+          Descubre tus áreas prioritarias →
         </Button>
       </div>
     </div>
@@ -203,107 +177,75 @@ const testimonials = getQuizTestimonials("es", "professional-services");
   <!-- SECTION 2: The 3 Gaps -->
   <section class="gaps-section">
     <div class="container">
-      <h2>
-        Las 3 Dimensiones de Comunicación que Separan a los Profesionales
-        Competentes de los Asesores de Confianza
-      </h2>
+      <h2>Tres habilidades para explicar y dar tranquilidad</h2>
       <p class="section-intro">
-        Esta evaluación mide las habilidades exactas que distinguen a los
-        profesionales que los pacientes toleran de los que recomiendan a todos
-        sus conocidos.
+        Son habilidades que se pueden practicar, sin importar tu nivel actual.
       </p>
 
       <div class="gap-cards">
         <div class="gap-card">
           <div class="gap-header">
             <Target size={40} class="gap-icon" />
-            <h3>Brecha #1: Claridad Bajo Presión</h3>
-            <span class="gap-subtitle">Complejo → Entendido en 60 Segundos</span
-            >
+            <h3>Claridad bajo presión</h3>
+            <span class="gap-subtitle">De lo complejo a lo comprensible</span>
           </div>
           <p class="gap-description">
-            Los asesores de confianza no solo saben la respuesta—traducen la
-            complejidad a un lenguaje que un paciente preocupado o cliente
-            estresado puede absorber y actuar.
+            Comunicar con claridad es convertir información compleja en palabras que le sirvan a un paciente o cliente preocupado.
           </p>
           <div class="what-we-measure">
-            <h4>Lo que medimos:</h4>
+            <h4>Qué incluye:</h4>
             <ul>
-              <li>
-                Capacidad de explicar un diagnóstico sin jerga (la prueba del
-                "padre preocupado")
-              </li>
-              <li>Resumir riesgo legal en 60 segundos</li>
-              <li>Confirmar comprensión sin ser condescendiente</li>
+              <li>Explicar un diagnóstico sin tecnicismos</li>
+              <li>Resumir un riesgo legal en 60 segundos</li>
+              <li>Confirmar que te entendieron</li>
             </ul>
           </div>
           <p class="why-matters">
-            <strong>Por qué importa:</strong> Tu paciente tiene 90 segundos de atención
-            después de que dices "diagnóstico." Si empiezas con fisiopatología en
-            vez de pronóstico y pasos a seguir, se van confundidos—y buscan a alguien
-            que "tenga sentido."
+            <strong>Por qué importa:</strong> Quien acaba de recibir una noticia difícil quizá no retenga muchos detalles. Empieza por lo que significa y lo que sigue.
           </p>
         </div>
 
         <div class="gap-card">
           <div class="gap-header">
             <Heart size={40} class="gap-icon" />
-            <h3>Brecha #2: Autoridad Empática</h3>
-            <span class="gap-subtitle">Cálido y Competente, No Uno u Otro</span>
+            <h3>Empatía con autoridad</h3>
+            <span class="gap-subtitle">Calidez y profesionalismo</span>
           </div>
           <p class="gap-description">
-            Los pacientes y clientes necesitan sentirse escuchados antes de
-            poder escucharte. Los profesionales que construyen prácticas basadas
-            en referencias dominan el arte de la empatía que no socava la
-            autoridad.
+            Muchas veces las personas necesitan sentirse escuchadas antes de recibir un consejo. Puedes mostrar empatía y seguir guiando la conversación.
           </p>
           <div class="what-we-measure">
-            <h4>Lo que medimos:</h4>
+            <h4>Qué incluye:</h4>
             <ul>
-              <li>Patrones de tono que señalan cuidado vs. frialdad clínica</li>
-              <li>
-                Reconocer miedo y ansiedad sin perder control de la conversación
-              </li>
-              <li>Dar noticias difíciles con compasión y claridad</li>
+              <li>Mostrar interés con tu tono</li>
+              <li>Reconocer una preocupación y guiar la conversación</li>
+              <li>Dar noticias difíciles con claridad y amabilidad</li>
             </ul>
           </div>
           <p class="why-matters">
-            <strong>Por qué importa:</strong> En encuestas de satisfacción del paciente,
-            "el doctor me escuchó" predice referencias mejor que los resultados clínicos.
-            La empatía no es blanda—es estratégica.
+            <strong>Por qué importa:</strong> Una frase corta que reconozca la preocupación puede facilitar el resto de la conversación.
           </p>
         </div>
 
         <div class="gap-card">
           <div class="gap-header">
             <Globe size={40} class="gap-icon" />
-            <h3>Brecha #3: Calibración Cultural</h3>
-            <span class="gap-subtitle"
-              >Navegando Expectativas Norteamericanas</span
-            >
+            <h3>Tono y cultura</h3>
+            <span class="gap-subtitle">Compartir la decisión</span>
           </div>
           <p class="gap-description">
-            Los pacientes norteamericanos esperan toma de decisiones compartida,
-            transparencia sobre incertidumbre y respuestas directas. Estas
-            normas culturales difieren significativamente de las tradiciones
-            médicas y legales latinoamericanas.
+            A muchos pacientes y clientes de Estados Unidos y Canadá les gusta hablar de sus opciones y recibir respuestas directas. Cada persona es distinta, así que ayuda preguntar.
           </p>
           <div class="what-we-measure">
-            <h4>Lo que medimos:</h4>
+            <h4>Qué incluye:</h4>
             <ul>
-              <li>
-                Comodidad con "aún no lo sé" (tolerancia a la incertidumbre)
-              </li>
-              <li>
-                Lenguaje de decisión compartida vs. patrones paternalistas
-              </li>
-              <li>Calibración de franqueza (muy directo vs. muy vago)</li>
+              <li>Decir "I don't know yet" con seguridad</li>
+              <li>Invitar a la persona a participar en la decisión</li>
+              <li>Encontrar el nivel adecuado de franqueza</li>
             </ul>
           </div>
           <p class="why-matters">
-            <strong>Por qué importa:</strong> Una recomendación técnicamente correcta
-            entregada con tono paternalista puede dañar la confianza con pacientes
-            americanos que esperan ser socios en su cuidado, no receptores pasivos.
+            <strong>Por qué importa:</strong> Explicar las razones de una recomendación invita a la persona a participar en la decisión.
           </p>
         </div>
       </div>
@@ -313,9 +255,8 @@ const testimonials = getQuizTestimonials("es", "professional-services");
           href="/es/quiz/professional-services/question/1/"
           variant="primary"
           size="lg"
-          class="gold-cta"
         >
-          Tomar la Evaluación de 90 Segundos →
+          Hacer la evaluación gratuita →
         </Button>
       </div>
     </div>
@@ -328,53 +269,22 @@ const testimonials = getQuizTestimonials("es", "professional-services");
 
       <div class="who-grid">
         <div class="who-card designed-for">
-          <h3>Esta evaluación está diseñada para:</h3>
+          <h3>Pensada para:</h3>
           <ul>
-            <li>
-              <strong>Médicos y cirujanos</strong> que practican en EE.UU. o atienden
-              pacientes de habla inglesa
-            </li>
-            <li>
-              <strong>Abogados</strong> en inmigración, corporativo o derecho familiar
-              con clientes norteamericanos
-            </li>
-            <li>
-              <strong>Dentistas, psicólogos y terapeutas</strong> construyendo prácticas
-              privadas en mercados de habla inglesa
-            </li>
-            <li>
-              <strong>Asesores financieros y contadores</strong> atendiendo clientes
-              de alto patrimonio de habla inglesa
-            </li>
-            <li>
-              <strong>Profesionales internacionales</strong> con credenciales de
-              clase mundial pero inglés como segundo idioma
-            </li>
+              <li><strong>Médicos, dentistas y terapeutas</strong> que atienden a pacientes de habla inglesa</li>
+              <li><strong>Abogados</strong> con clientes en Estados Unidos o Canadá</li>
+              <li><strong>Asesores financieros y contadores</strong> que explican decisiones complejas en inglés</li>
+              <li><strong>Consultores</strong> que presentan recomendaciones a clientes internacionales</li>
           </ul>
         </div>
 
         <div class="who-card ready-if">
-          <h3>Estás listo para esta evaluación si:</h3>
+          <h3>Te puede servir si:</h3>
           <ul class="checkmark-list">
-            <li>
-              Tu experiencia es incuestionable pero los pacientes parecen
-              dudosos o no siguen recomendaciones
-            </li>
-            <li>
-              Te han dicho que eres "técnicamente excelente pero frío" o
-              "difícil de entender"
-            </li>
-            <li>
-              Batallas con dar malas noticias, discutir honorarios o manejar
-              conversaciones difíciles
-            </li>
-            <li>
-              Tu práctica no crece por referencias a pesar de buenos resultados
-            </li>
-            <li>
-              Has invertido en cursos de inglés médico o legal pero sientes que
-              algo falta
-            </li>
+              <li>Dominas tu campo y quieres explicarlo de forma más sencilla en inglés</li>
+              <li>Te gustaría transmitir en inglés la misma calidez que en español</li>
+              <li>Hablar de honorarios o dar noticias difíciles te exige un esfuerzo extra</li>
+              <li>Ya estudiaste vocabulario técnico y ahora quieres practicar la conversación</li>
           </ul>
         </div>
       </div>
@@ -384,65 +294,46 @@ const testimonials = getQuizTestimonials("es", "professional-services");
   <!-- SECTION 4: Comparison Table -->
   <section class="comparison-section">
     <div class="container">
-      <h2>La Brecha de Comunicación Entre Expertos y Asesores de Confianza</h2>
+      <h2>Pequeños cambios que ayudan</h2>
       <p class="section-intro">
-        Los profesionales que construyen prácticas prósperas basadas en
-        referencias no solo tienen mejores resultados—se comunican con un
-        sistema operativo diferente.
+        Quizá reconozcas algunos de estos hábitos. Casi todos tenemos alguno, sobre todo bajo presión.
       </p>
 
-      <div class="comparison-table-wrapper">
+      <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Tabla">
         <table class="comparison-table">
           <thead>
             <tr>
-              <th>Patrones de Experto</th>
-              <th>Comunicación de Asesor de Confianza</th>
+              <th>Hábito común</th>
+              <th>Qué puedes probar</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Empezar con diagnóstico, fisiopatología o precedente legal</td
-              >
-              <td
-                >Empezar con pronóstico, pasos a seguir y qué significa para
-                ellos</td
-              >
+              <td>Empezar con el detalle técnico</td>
+              <td>Empezar con lo que significa para la persona</td>
             </tr>
             <tr>
-              <td>Usar jerga para señalar experiencia (intimida pacientes)</td>
-              <td>Traducir complejidad a lenguaje que reduce ansiedad</td>
+              <td>Usar términos especializados</td>
+              <td>Usar palabras sencillas y luego agregar el término</td>
             </tr>
             <tr>
-              <td
-                >Entregar información eficientemente pero perder señales
-                emocionales</td
-              >
-              <td>Reconocer el miedo primero, luego dar claridad</td>
+              <td>Ir directo a los datos</td>
+              <td>Reconocer primero la preocupación</td>
             </tr>
             <tr>
-              <td>Hacer recomendaciones paternalistamente ("deberías...")</td>
-              <td
-                >Enmarcar opciones como decisiones compartidas ("esto es lo que
-                recomiendo y por qué...")</td
-              >
+              <td>Dar una sola instrucción ("debería...")</td>
+              <td>Explicar las opciones y tu recomendación</td>
             </tr>
             <tr>
-              <td
-                >Pacientes cumplen a corto plazo pero no regresan ni refieren</td
-              >
-              <td
-                >Pacientes se vuelven promotores que refieren a todos sus
-                conocidos</td
-              >
+              <td>Preguntar "Do you understand?"</td>
+              <td>Preguntar "What questions do you have?"</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <p class="comparison-conclusion">
-        <strong>¿La diferencia?</strong> Los asesores de confianza aprendieron a
-        comunicarse como socios. Es una habilidad que se puede entrenar—si conoces
-        tus brechas.
+        <strong>La buena noticia:</strong> son hábitos, y los hábitos cambian con la práctica.
       </p>
 
       <div class="section-cta">
@@ -450,9 +341,8 @@ const testimonials = getQuizTestimonials("es", "professional-services");
           href="/es/quiz/professional-services/question/1/"
           variant="primary"
           size="lg"
-          class="gold-cta"
         >
-          Encuentra Tus Brechas. Arreglálas. Construye Confianza. →
+          Descubre tus áreas prioritarias →
         </Button>
       </div>
     </div>
@@ -461,7 +351,7 @@ const testimonials = getQuizTestimonials("es", "professional-services");
   <!-- SECTION 5: Testimonials -->
   <section class="testimonials-section">
     <div class="container">
-      <h2>Profesionales Que Ya Dieron el Paso</h2>
+      <h2>Lo que dicen quienes han trabajado con Robert</h2>
 
       <div class="testimonials-grid">
         {
@@ -503,750 +393,29 @@ const testimonials = getQuizTestimonials("es", "professional-services");
   <!-- SECTION 7: Final CTA -->
   <section class="final-cta-section">
     <div class="container">
-      <h2>Tu Experiencia Ya Merece Su Confianza</h2>
+      <h2>Haz que tu experiencia sea más fácil de entender</h2>
       <p class="final-cta-text">
-        Los profesionales que construyen prácticas prósperas basadas en
-        referencias no siempre son los más hábiles. Son los que aprendieron a
-        traducir experiencia en confianza. Los que sus pacientes no solo
-        cumplen—se convierten en promotores.
+        Seis preguntas te pueden ayudar a ver dónde te conviene practicar. Empieza por las situaciones más importantes de tu trabajo.
       </p>
       <p class="final-cta-highlight">
-        Tu evaluación de 90 segundos empieza ahora.
+        Tu evaluación empieza ahora.
       </p>
       <div class="cta-center">
         <Button
           href="/es/quiz/professional-services/question/1/"
-          variant="primary"
+          variant="gold"
           size="lg"
-          class="gold-cta"
         >
           Tomar la Evaluación →
         </Button>
       </div>
       <p class="trust-final">
-        90 segundos. Resultados instantáneos. Cero riesgo. Médicos de los
-        mejores hospitales de EE.UU. y abogados de firmas líderes confían en
-        nosotros.
+        Gratis. Seis preguntas. Ves tus resultados al terminar.
       </p>
       <QuizRoleLinks lang="es" current="professional-services" />
     </div>
   </section>
 
-  <style>
-    /* Hero Section with Background Image */
-    .hero {
-      position: relative;
-      padding: 10rem 1.5rem 6rem;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .hero-bg-image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 0;
-    }
-
-    @media (max-width: 767px) {
-      .hero-bg-image {
-        object-position: 75% center;
-      }
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(15, 23, 42, 0.5) 0%,
-        rgba(30, 41, 59, 0.4) 100%
-      );
-      z-index: 1;
-    }
-
-    @media (min-width: 768px) {
-      .hero-overlay {
-        background: linear-gradient(
-          to right,
-          rgba(15, 23, 42, 0.65) 0%,
-          rgba(15, 23, 42, 0.55) 50%,
-          rgba(30, 41, 59, 0.45) 100%
-        );
-      }
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-content {
-      max-width: 650px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 1024px) {
-      .hero-content {
-        max-width: 700px;
-      }
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: #0f172a;
-      background: rgba(251, 191, 36, 0.95);
-      padding: 0.625rem 1.25rem;
-      border-radius: 9999px;
-      width: fit-content;
-      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
-      letter-spacing: 0.025em;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 900;
-      line-height: 1.1;
-      color: #ffffff;
-      margin: 0;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    @media (min-width: 768px) {
-      h1 {
-        font-size: 3.5rem;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      h1 {
-        font-size: 4rem;
-      }
-    }
-
-    .discover-label {
-      font-size: 1.125rem;
-      color: #f1f5f9;
-      margin: 0 0 0.5rem 0;
-      font-weight: 500;
-      text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.8);
-    }
-
-    .benefits {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin: 1rem 0;
-    }
-
-    .benefit {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 1.0625rem;
-      color: #ffffff;
-      font-weight: 500;
-      text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.8);
-    }
-
-    .benefit :global(svg) {
-      color: #10b981;
-      flex-shrink: 0;
-      filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.5));
-    }
-
-    .trust-line {
-      font-size: 0.9375rem;
-      color: #cbd5e1;
-      text-align: center;
-      margin-top: 1rem;
-      font-weight: 500;
-      text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Gold CTA Button Override */
-    :global(.gold-cta) {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
-      color: #0f172a !important;
-      font-weight: 700 !important;
-      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.4) !important;
-      border: none !important;
-    }
-
-    :global(.gold-cta:hover) {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.5) !important;
-    }
-
-    /* Shared Section Styles */
-    .section-intro {
-      font-size: 1.125rem;
-      color: #475569;
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-    }
-
-    .section-cta {
-      text-align: center;
-      margin-top: 2.5rem;
-    }
-
-    .cta-center {
-      text-align: center;
-      margin-top: 2rem;
-    }
-
-    /* SECTION 1: Business Case */
-    .business-case-section {
-      padding: 4rem 1.5rem;
-      background: white;
-    }
-
-    .business-case-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .cost-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      max-width: 1000px;
-      margin: 0 auto 2.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .cost-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .cost-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .cost-item {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      text-align: center;
-    }
-
-    .cost-icon {
-      margin-bottom: 1rem;
-      color: #ef4444;
-    }
-
-    .cost-item h3 {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-
-    .cost-item p {
-      font-size: 0.9375rem;
-      color: #475569;
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .monetary-reality {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border: 2px solid #f59e0b;
-      border-radius: 1rem;
-      padding: 1.5rem 2rem;
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .monetary-reality p {
-      font-size: 1.125rem;
-      color: #78350f;
-      margin: 0;
-      line-height: 1.6;
-    }
-
-    /* SECTION 2: Gaps Section */
-    .gaps-section {
-      padding: 4rem 1.5rem;
-      background: #f8fafc;
-    }
-
-    .gaps-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .gap-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .gap-card {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 2rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .gap-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .gap-header :global(.gap-icon) {
-      color: #3b82f6;
-    }
-
-    .gap-header h3 {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0;
-    }
-
-    .gap-subtitle {
-      font-size: 1rem;
-      color: #64748b;
-      font-style: italic;
-    }
-
-    .gap-description {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-    }
-
-    .what-we-measure {
-      background: #f8fafc;
-      border-radius: 0.5rem;
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .what-we-measure h4 {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #1e293b;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.75rem;
-    }
-
-    .what-we-measure ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .what-we-measure li {
-      font-size: 0.9375rem;
-      color: #475569;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-
-    .what-we-measure li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #10b981;
-      font-weight: bold;
-    }
-
-    .why-matters {
-      font-size: 0.9375rem;
-      color: #475569;
-      line-height: 1.6;
-      margin: 0;
-      padding-left: 1rem;
-      border-left: 3px solid #3b82f6;
-    }
-
-    /* SECTION 3: Who Section */
-    .who-section {
-      padding: 4rem 1.5rem;
-      background: white;
-    }
-
-    .who-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .who-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 768px) {
-      .who-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .who-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 2rem;
-    }
-
-    .who-card h3 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 1.5rem;
-    }
-
-    .who-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .who-card li {
-      font-size: 0.9375rem;
-      color: #475569;
-      padding-left: 1.5rem;
-      position: relative;
-      line-height: 1.5;
-    }
-
-    .designed-for li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: #3b82f6;
-      font-weight: bold;
-    }
-
-    .checkmark-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #10b981;
-      font-weight: bold;
-    }
-
-    /* SECTION 4: Comparison Table */
-    .comparison-section {
-      padding: 4rem 1.5rem;
-      background: #f8fafc;
-    }
-
-    .comparison-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .comparison-table-wrapper {
-      max-width: 900px;
-      margin: 0 auto;
-      overflow-x: auto;
-    }
-
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: white;
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .comparison-table th {
-      background: #1e293b;
-      color: white;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 1.25rem 1.5rem;
-      text-align: left;
-    }
-
-    .comparison-table th:first-child {
-      background: #ef4444;
-    }
-
-    .comparison-table th:last-child {
-      background: #10b981;
-    }
-
-    .comparison-table td {
-      padding: 1rem 1.5rem;
-      font-size: 0.9375rem;
-      color: #475569;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .comparison-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .comparison-table td:first-child {
-      background: #fef2f2;
-    }
-
-    .comparison-table td:last-child {
-      background: #f0fdf4;
-    }
-
-    .comparison-conclusion {
-      font-size: 1.125rem;
-      color: #1e293b;
-      text-align: center;
-      max-width: 700px;
-      margin: 2rem auto 0;
-    }
-
-    /* SECTION 5: Testimonials */
-    .testimonials-section {
-      padding: 4rem 1.5rem;
-      background: white;
-    }
-
-    .testimonials-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 768px) {
-      .testimonials-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .testimonial-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .testimonial-card blockquote {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.7;
-      font-style: italic;
-      margin: 0 0 1.5rem 0;
-      flex: 1;
-    }
-
-    .testimonial-author {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .testimonial-author strong {
-      font-size: 1rem;
-      color: #1e293b;
-    }
-
-    .testimonial-author span {
-      font-size: 0.875rem;
-      color: #64748b;
-    }
-
-    .testimonial-author .location {
-      font-size: 0.8125rem;
-      color: #94a3b8;
-    }
-
-    /* FAQ Section */
-    .faq-section {
-      padding: 4rem 1.5rem;
-      background: #f8fafc;
-    }
-
-    .faq-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .faq-item {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      margin-bottom: 1rem;
-      overflow: hidden;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .faq-item summary {
-      padding: 1.5rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-      list-style: none;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary h3 {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin: 0;
-      flex: 1;
-    }
-
-    .faq-item summary :global(.chevron) {
-      color: #64748b;
-      transition: transform 0.2s;
-      flex-shrink: 0;
-    }
-
-    .faq-item[open] summary :global(.chevron) {
-      transform: rotate(180deg);
-    }
-
-    .faq-answer {
-      padding: 0 1.5rem 1.5rem;
-    }
-
-    .faq-answer p {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    /* Final CTA Section (Dark Background) */
-    .final-cta-section {
-      padding: 5rem 1.5rem;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      text-align: center;
-    }
-
-    .final-cta-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-    }
-
-    .final-cta-text {
-      font-size: 1.125rem;
-      color: #cbd5e1;
-      max-width: 700px;
-      margin: 0 auto 1.5rem;
-      line-height: 1.7;
-    }
-
-    .final-cta-highlight {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #fbbf24;
-      margin-bottom: 2rem;
-    }
-
-    .final-cta-section .cta-center {
-      margin-bottom: 0;
-    }
-
-    .trust-final {
-      font-size: 0.9375rem;
-      color: #94a3b8;
-      margin-top: 1.5rem;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 767px) {
-      .hero {
-        padding: 6rem 1rem 3rem;
-      }
-
-      h1 {
-        font-size: 1.875rem;
-      }
-
-      .business-case-section,
-      .gaps-section,
-      .who-section,
-      .comparison-section,
-      .testimonials-section,
-      .faq-section,
-      .final-cta-section {
-        padding: 3rem 1rem;
-      }
-    }
-  </style>
 
   <script>
     // Store quiz type when user clicks start button
@@ -1254,4 +423,5 @@ const testimonials = getQuizTestimonials("es", "professional-services");
       sessionStorage.setItem("quizType", "professional-services");
     });
   </script>
+  </div>
 </Base>

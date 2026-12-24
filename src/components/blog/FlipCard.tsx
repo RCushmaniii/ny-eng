@@ -54,7 +54,7 @@ export default function FlipCard({ question, answer }: FlipCardProps) {
 
         {/* Back face - Answer */}
         <div
-          className="absolute inset-0 rounded-xl shadow-md border border-blue-200 bg-gradient-to-br from-blue-50 to-slate-50 p-6 flex flex-col items-center justify-center text-center"
+          className="absolute inset-0 rounded-xl shadow-md border border-blue-200 bg-blue-50 p-6 flex flex-col items-center justify-center text-center"
           style={{
             backfaceVisibility: "hidden",
             transform: "rotateY(180deg)",

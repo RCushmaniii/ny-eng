@@ -22,44 +22,44 @@ import {
   GitPullRequest,
   Users,
 } from "lucide-astro";
-import heroSkyline from "@assets/images/home/new-york-city-skyline.webp";
+import "../../../../styles/quiz-landing.css";
 
 // SEO metadata - optimized for 50-60 characters title, 150-160 chars description
-const title = "Technical Authority Score | Senior Developer Assessment";
+const title = "Technical English Self-Assessment | Free Quiz for IT";
 const description =
-  "Your code is Senior-Level. Your English sounds Junior. Measure your Technical Authority Score in 90 seconds and close the gap.";
+  "Six questions about explaining technical work, live calls and client conversations in English. Get your score and the two areas to practice first.";
 
 // FAQ data for SEO content
 const faqs = [
   {
     question: "How long does the technical communication assessment take?",
     answer:
-      "90 seconds. You'll answer 6 targeted questions and receive your Technical Authority Score (0-100) plus a personalized gap analysis immediately after.",
+      "It's short: six multiple-choice questions. Enter your name and email at the end to see your score and your two focus areas right away.",
   },
   {
-    question: "Is this just another grammar or accent test?",
+    question: "Is this a grammar or accent test?",
     answer:
-      "No. This assessment measures the communication patterns that determine promotion velocity—how you explain architecture decisions, lead code reviews, and influence technical direction. Grammar and accent are irrelevant if your ideas consistently get deprioritized.",
+      "No. You choose the answers that best describe how you communicate at work. It's a self-assessment, so the result reflects your own answers. It isn't a formal evaluation of your spoken English.",
   },
   {
     question: "What will I receive after completing the assessment?",
     answer:
-      "Your Technical Authority Score (0-100), analysis of your strengths and gaps across three dimensions (Technical Translation, Processing Speed, and Cultural Calibration), plus a personalized 30-day roadmap with specific exercises to accelerate your communication mastery.",
+      "Your score from 0 to 100, the two areas to focus on first, a practical suggestion for each one and a summary by email.",
   },
   {
     question: "Who should take this assessment?",
     answer:
-      "Senior developers, software engineers, and tech leads working with North American teams—whether at FAANG, startups, or remote-first companies. If you're technically strong but your ideas don't get the traction they deserve, this assessment is for you.",
+      "Developers, engineers, tech leads and IT managers who work in English with clients or international teams, and want their ideas to come across more clearly.",
   },
   {
-    question: "Will this help me pass FAANG interviews?",
+    question: "Will this help me pass technical interviews?",
     answer:
-      "Yes. Big tech interviews aren't just about algorithms—they evaluate your ability to think out loud, explain trade-offs, and collaborate under pressure. This assessment identifies your 'processing speed' gaps and provides a roadmap to improve interview performance.",
+      "No quiz can promise that. It can help you notice which parts of a live technical conversation feel hardest, so you know what to practice before an interview.",
   },
   {
     question: "What happens after I get my results?",
     answer:
-      "You'll receive an email with your detailed scorecard and the option to book a free 30-minute consultation to discuss your personalized roadmap for technical leadership communication.",
+      "You'll receive a summary by email. If you'd like to talk it through, you can book a free 30-minute call with me.",
   },
 ];
 
@@ -72,41 +72,32 @@ const testimonials = getQuizTestimonials("en", "it-services");
   lang="en"
   tkey="quiz/it-services"
   hideCta={true}
-  hideNav={true}
+  belowHeader={true}
 >
   <QuizSchema lang="en" slot="head" />
 
-  <!-- Hero Section with NYC Skyline Background -->
+  <div class="ql">
   <section class="hero">
-    <img
-      src={heroSkyline.src}
-      alt="Technical Communication Assessment"
-      class="hero-bg-image"
-      loading="eager"
-    />
-    <div class="hero-overlay"></div>
     <div class="container">
       <div class="hero-content">
-        <span class="eyebrow">The 90-Second Assessment</span>
+        <span class="eyebrow">Free Assessment</span>
 
-        <h1>Is a Language Barrier Capping Your Growth to Staff Engineer?</h1>
+        <h1>How Clearly Do Your Technical Ideas Come Across in English?</h1>
 
-        <p class="discover-label">Three things you'll discover:</p>
+        <p class="discover-label">What you'll get:</p>
 
         <div class="benefits">
           <div class="benefit">
             <CheckCircle size={20} />
-            <span>Your Technical Persuasion Score (0-100)</span>
+            <span>Your score, from 0 to 100</span>
           </div>
           <div class="benefit">
             <CheckCircle size={20} />
-            <span>Why your architecture proposals die in translation</span>
+            <span>The two areas to focus on first</span>
           </div>
           <div class="benefit">
             <CheckCircle size={20} />
-            <span
-              >The roadmap to explaining complex tech to non-technical execs</span
-            >
+            <span>One practical suggestion for each area</span>
           </div>
         </div>
 
@@ -114,13 +105,13 @@ const testimonials = getQuizTestimonials("en", "it-services");
           href="/en/quiz/it-services/question/1/"
           variant="primary"
           size="lg"
-          class="cta-button gold-cta"
+          class="cta-button"
         >
           Start Free Assessment →
         </Button>
 
         <p class="trust-line">
-          Quick. Insightful. Built from coaching 150+ professionals.
+          Free. Six questions. Written by Robert Cushman.
         </p>
       </div>
     </div>
@@ -129,54 +120,45 @@ const testimonials = getQuizTestimonials("en", "it-services");
   <!-- SECTION 1: The Business Case -->
   <section class="business-case-section">
     <div class="container">
-      <h2>Why Technical Authority Is Your Hidden $150K Career Asset</h2>
+      <h2>Where English Makes a Difference in Technical Work</h2>
       <p class="section-intro">
-        Your LeetCode is sharp. Your system design is solid. But the engineers
-        who get promoted aren't always the best coders—they're the ones whose
-        ideas get heard.
+        Good ideas need a clear explanation. These are common moments when your English carries the technical work.
       </p>
 
       <div class="cost-grid">
         <div class="cost-item">
           <div class="cost-icon"><TrendingUp size={32} /></div>
-          <h3>Stuck at Senior</h3>
+          <h3>Business Conversations</h3>
           <p>
-            The IC5 → Staff promotion has a 70% fail rate at most companies.
-            Technical skill is table stakes—communication is the differentiator.
+            Explain why a technical decision matters to someone who isn't technical.
           </p>
         </div>
         <div class="cost-item">
           <div class="cost-icon"><GitPullRequest size={32} /></div>
-          <h3>Buried PRs</h3>
+          <h3>Code Reviews and Proposals</h3>
           <p>
-            Your pull requests get approved, but your RFCs and architecture
-            proposals get "deprioritized" or endlessly bikeshedded.
+            Write direct, respectful comments and proposals people can act on.
           </p>
         </div>
         <div class="cost-item">
           <div class="cost-icon"><Users size={32} /></div>
-          <h3>Invisible in Meetings</h3>
+          <h3>Live Meetings</h3>
           <p>
-            By the time you've formulated your point in English, someone else
-            has already said something similar—and gets the credit.
+            Share your point while the topic is still open.
           </p>
         </div>
         <div class="cost-item">
           <div class="cost-icon"><Clock size={32} /></div>
-          <h3>Interview Ceiling</h3>
+          <h3>Technical Interviews</h3>
           <p>
-            You ace the coding rounds but get dinged on "communication" in
-            system design and behavioral interviews.
+            Think out loud and explain your trade-offs.
           </p>
         </div>
       </div>
 
       <div class="monetary-reality">
         <p>
-          <strong>The math is simple:</strong> The gap between Senior Engineer and
-          Staff at a FAANG company? <strong>$150K-$300K annually</strong> in total
-          comp. If communication gaps delay your promotion by 2 years, that's a
-          <strong>$500K opportunity cost.</strong>
+          <strong>About your score:</strong> It's based on the answers you choose about your own experience. It can help you decide what to practice. It isn't a formal evaluation of your spoken English.
         </p>
       </div>
 
@@ -185,9 +167,8 @@ const testimonials = getQuizTestimonials("en", "it-services");
           href="/en/quiz/it-services/question/1/"
           variant="primary"
           size="lg"
-          class="gold-cta"
         >
-          Discover Your Communication Gaps in 90 Seconds →
+          Find Your Focus Areas →
         </Button>
       </div>
     </div>
@@ -196,99 +177,75 @@ const testimonials = getQuizTestimonials("en", "it-services");
   <!-- SECTION 2: The 3 Gaps -->
   <section class="gaps-section">
     <div class="container">
-      <h2>
-        The 3 Communication Dimensions That Separate Senior Devs from Staff
-        Engineers
-      </h2>
+      <h2>Three Skills That Help Technical Ideas Come Across</h2>
       <p class="section-intro">
-        This assessment measures the exact skills that distinguish engineers who
-        get promoted from engineers who get "more scope."
+        These skills can be practiced, whatever your level is today.
       </p>
 
       <div class="gap-cards">
         <div class="gap-card">
           <div class="gap-header">
             <MessageSquare size={40} class="gap-icon" />
-            <h3>Gap #1: Technical Translation</h3>
-            <span class="gap-subtitle">Complexity → Clarity in 60 Seconds</span>
+            <h3>Technical Translation</h3>
+            <span class="gap-subtitle">From Complex to Clear</span>
           </div>
           <p class="gap-description">
-            Staff engineers don't just understand systems—they translate
-            complexity for PMs, executives, and cross-functional stakeholders
-            without losing technical accuracy.
+            Part of the job is explaining complex systems to product managers, executives and other teams without losing accuracy.
           </p>
           <div class="what-we-measure">
-            <h4>What we measure:</h4>
+            <h4>What this includes:</h4>
             <ul>
-              <li>
-                Ability to explain technical debt to a CFO in business terms
-              </li>
-              <li>
-                Distilling architecture decisions into 60-second summaries
-              </li>
-              <li>
-                Writing RFCs that get approved, not endless comment threads
-              </li>
+              <li>Explaining technical debt in business terms</li>
+              <li>Summarizing an architecture decision in 60 seconds</li>
+              <li>Writing proposals that ask for a clear decision</li>
             </ul>
           </div>
           <p class="why-matters">
-            <strong>Why it matters:</strong> Your director has 5 minutes for your
-            quarterly review. If you start with implementation details instead of
-            business impact, you've already lost the promotion conversation.
+            <strong>Why it matters:</strong> Start with the business impact, and people can decide how much technical detail they need.
           </p>
         </div>
 
         <div class="gap-card">
           <div class="gap-header">
             <Zap size={40} class="gap-icon" />
-            <h3>Gap #2: Processing Speed</h3>
-            <span class="gap-subtitle">Real-Time Technical Authority</span>
+            <h3>Speaking in Real Time</h3>
+            <span class="gap-subtitle">Joining the Live Discussion</span>
           </div>
           <p class="gap-description">
-            In code reviews, incident response, and architecture discussions,
-            hesitation reads as uncertainty. Your "thinking-in-English" speed
-            directly impacts your perceived technical authority.
+            Code reviews, incidents and architecture discussions move fast. Having phrases ready helps you join in while you think.
           </p>
           <div class="what-we-measure">
-            <h4>What we measure:</h4>
+            <h4>What this includes:</h4>
             <ul>
-              <li>Response latency in high-pressure technical discussions</li>
-              <li>Ability to think out loud during system design interviews</li>
-              <li>Confidence patterns in real-time debugging sessions</li>
+              <li>Joining a fast technical discussion</li>
+              <li>Thinking out loud in a system design interview</li>
+              <li>Describing a problem while you're still debugging it</li>
             </ul>
           </div>
           <p class="why-matters">
-            <strong>Why it matters:</strong> In a production incident, the engineer
-            who speaks first shapes the response. If you're still translating while
-            others are deciding, you're not leading.
+            <strong>Why it matters:</strong> A useful idea shared early can shape the discussion, even if it isn't perfect yet.
           </p>
         </div>
 
         <div class="gap-card">
           <div class="gap-header">
             <Globe size={40} class="gap-icon" />
-            <h3>Gap #3: Cultural Calibration</h3>
-            <span class="gap-subtitle">Navigating the Unwritten Rules</span>
+            <h3>Tone and Culture</h3>
+            <span class="gap-subtitle">Direct and Respectful</span>
           </div>
           <p class="gap-description">
-            North American tech culture has unwritten rules: directness without
-            aggression, "disagree and commit," async-first communication. These
-            patterns aren't taught—they're absorbed.
+            Many teams in the US and Canada value direct comments and clear written updates. Every team is different, so it helps to know your options.
           </p>
           <div class="what-we-measure">
-            <h4>What we measure:</h4>
+            <h4>What this includes:</h4>
             <ul>
-              <li>
-                PR comment tone (constructive vs. perceived as harsh or passive)
-              </li>
-              <li>Ability to push back on senior engineers diplomatically</li>
-              <li>Slack/async communication patterns that build influence</li>
+              <li>Writing code review comments that are clear and respectful</li>
+              <li>Disagreeing politely with a senior colleague</li>
+              <li>Sending short, complete updates on Slack</li>
             </ul>
           </div>
           <p class="why-matters">
-            <strong>Why it matters:</strong> A technically correct code review comment
-            can still damage your reputation if the tone feels off. The engineers
-            who get promoted know how to be direct without being dismissed.
+            <strong>Why it matters:</strong> A correct comment can still land badly if the tone feels off. Small wording changes help.
           </p>
         </div>
       </div>
@@ -298,9 +255,8 @@ const testimonials = getQuizTestimonials("en", "it-services");
           href="/en/quiz/it-services/question/1/"
           variant="primary"
           size="lg"
-          class="gold-cta"
         >
-          Take the 90-Second Assessment →
+          Take the Free Assessment →
         </Button>
       </div>
     </div>
@@ -313,53 +269,22 @@ const testimonials = getQuizTestimonials("en", "it-services");
 
       <div class="who-grid">
         <div class="who-card designed-for">
-          <h3>This assessment is designed for:</h3>
+          <h3>Made for:</h3>
           <ul>
-            <li>
-              <strong>Senior developers (IC4-IC5)</strong> at FAANG, Big Tech, or
-              high-growth startups
-            </li>
-            <li>
-              <strong>Tech leads and engineering managers</strong> who lead distributed
-              or cross-cultural teams
-            </li>
-            <li>
-              <strong>Remote engineers</strong> working async-first with North American
-              companies
-            </li>
-            <li>
-              <strong>Engineers preparing for Big Tech interviews</strong> who want
-              to nail the communication bar
-            </li>
-            <li>
-              <strong>International developers</strong> with strong technical skills
-              but English as a second language
-            </li>
+              <li><strong>Developers and engineers</strong> who work with international teams</li>
+              <li><strong>Tech leads and engineering managers</strong> who lead distributed teams</li>
+              <li><strong>Remote professionals</strong> working with companies in the US or Canada</li>
+              <li><strong>Engineers</strong> preparing for technical interviews in English</li>
           </ul>
         </div>
 
         <div class="who-card ready-if">
-          <h3>You're ready for this assessment if:</h3>
+          <h3>It may help if:</h3>
           <ul class="checkmark-list">
-            <li>
-              You're technically strong but your ideas don't get the traction
-              they deserve
-            </li>
-            <li>
-              You've been told you're "too quiet" in meetings or need to "speak
-              up more"
-            </li>
-            <li>
-              You can debug anything but struggle to explain your approach in
-              real-time
-            </li>
-            <li>
-              Your written English is solid, but you freeze in live discussions
-            </li>
-            <li>
-              You've been passed over for Staff or Tech Lead despite strong
-              technical output
-            </li>
+              <li>Your written English feels easier than live calls</li>
+              <li>You'd like to share more of your ideas in meetings</li>
+              <li>You often explain technical topics to people who aren't technical</li>
+              <li>You have an interview or a bigger role in mind</li>
           </ul>
         </div>
       </div>
@@ -369,48 +294,46 @@ const testimonials = getQuizTestimonials("en", "it-services");
   <!-- SECTION 4: Comparison Table -->
   <section class="comparison-section">
     <div class="container">
-      <h2>The Communication Gap Between Senior Devs and Staff Engineers</h2>
+      <h2>Small Changes That Help</h2>
       <p class="section-intro">
-        The engineers who reach Staff+ don't just write better code—they
-        communicate with a different operating system.
+        You may recognize a few of these habits. Most people have some of them, especially under pressure.
       </p>
 
-      <div class="comparison-table-wrapper">
+      <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Table">
         <table class="comparison-table">
           <thead>
             <tr>
-              <th>Senior Developer Patterns</th>
-              <th>Staff Engineer Communication</th>
+              <th>Common habit</th>
+              <th>What to try</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Over-explain to prove technical depth</td>
-              <td>Lead with the "so what" and let others ask for details</td>
+              <td>Explain how it works first</td>
+              <td>Explain why it matters first</td>
             </tr>
             <tr>
-              <td>Wait for the "right moment" to speak (it never comes)</td>
-              <td>Interject early with structured, concise points</td>
+              <td>Wait until the idea is perfect</td>
+              <td>Share the main point early</td>
             </tr>
             <tr>
-              <td>Write RFCs that are technically exhaustive but ignored</td>
-              <td>Write RFCs that build consensus before they're published</td>
+              <td>Write a long proposal with no summary</td>
+              <td>Put the decision you need at the top</td>
             </tr>
             <tr>
-              <td>Get defensive when architecture is challenged</td>
-              <td>Disagree and commit with explicit trade-off framing</td>
+              <td>Defend every detail</td>
+              <td>Explain the trade-off and ask for input</td>
             </tr>
             <tr>
-              <td>Ace coding rounds but get dinged on "communication"</td>
-              <td>Think out loud in a way that demonstrates leadership</td>
+              <td>Solve the problem in silence</td>
+              <td>Say your reasoning out loud</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <p class="comparison-conclusion">
-        <strong>The difference?</strong> Staff engineers learned to communicate like
-        leaders. It's a skill that can be trained—if you know your gaps.
+        <strong>The good news:</strong> these are habits, and habits change with practice.
       </p>
 
       <div class="section-cta">
@@ -418,9 +341,8 @@ const testimonials = getQuizTestimonials("en", "it-services");
           href="/en/quiz/it-services/question/1/"
           variant="primary"
           size="lg"
-          class="gold-cta"
         >
-          Find Your Gaps. Fix Them. Get Promoted. →
+          Find Your Focus Areas →
         </Button>
       </div>
     </div>
@@ -429,7 +351,7 @@ const testimonials = getQuizTestimonials("en", "it-services");
   <!-- SECTION 5: Testimonials -->
   <section class="testimonials-section">
     <div class="container">
-      <h2>Trusted by Technology Leaders</h2>
+      <h2>What Professionals Say About Working With Robert</h2>
 
       <div class="testimonials-grid">
         {
@@ -471,749 +393,27 @@ const testimonials = getQuizTestimonials("en", "it-services");
   <!-- SECTION 7: Final CTA -->
   <section class="final-cta-section">
     <div class="container">
-      <h2>Your Code Is Already Good Enough for Staff</h2>
+      <h2>Help Your Technical Ideas Come Across</h2>
       <p class="final-cta-text">
-        The engineers who get promoted to Staff, Principal, and beyond aren't
-        always the best coders. They're the ones who learned to translate
-        technical excellence into organizational influence. The ones whose ideas
-        don't just ship—they shape direction.
+        Six questions can help you see where focused practice would be most useful. Start with the situations that matter most in your work.
       </p>
-      <p class="final-cta-highlight">Your 90-second assessment starts now.</p>
+      <p class="final-cta-highlight">Your assessment starts now.</p>
       <div class="cta-center">
         <Button
           href="/en/quiz/it-services/question/1/"
-          variant="primary"
+          variant="gold"
           size="lg"
-          class="gold-cta"
         >
           Take the Assessment →
         </Button>
       </div>
       <p class="trust-final">
-        90 seconds. Instant results. Zero risk. Built from coaching 150+
-        professionals.
+        Free. Six questions. Your results appear as soon as you finish.
       </p>
       <QuizRoleLinks lang="en" current="it-services" />
     </div>
   </section>
 
-  <style>
-    /* Hero Section with Background Image */
-    .hero {
-      position: relative;
-      padding: 10rem 1.5rem 6rem;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .hero-bg-image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 0;
-    }
-
-    /* Mobile: shift image right to show Empire State Building */
-    @media (max-width: 767px) {
-      .hero-bg-image {
-        object-position: 75% center;
-      }
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(15, 23, 42, 0.5) 0%,
-        rgba(30, 41, 59, 0.4) 100%
-      );
-      z-index: 1;
-    }
-
-    @media (min-width: 768px) {
-      .hero-overlay {
-        background: linear-gradient(
-          to right,
-          rgba(15, 23, 42, 0.65) 0%,
-          rgba(15, 23, 42, 0.55) 50%,
-          rgba(30, 41, 59, 0.45) 100%
-        );
-      }
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-content {
-      max-width: 650px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 1024px) {
-      .hero-content {
-        max-width: 700px;
-      }
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: #0f172a;
-      background: rgba(251, 191, 36, 0.95);
-      padding: 0.625rem 1.25rem;
-      border-radius: 9999px;
-      width: fit-content;
-      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
-      letter-spacing: 0.025em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 900;
-      line-height: 1.1;
-      color: #ffffff;
-      margin: 0;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    @media (min-width: 768px) {
-      h1 {
-        font-size: 3.5rem;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      h1 {
-        font-size: 4rem;
-      }
-    }
-
-    .discover-label {
-      font-size: 1.125rem;
-      color: #f1f5f9;
-      margin: 0 0 0.5rem 0;
-      font-weight: 500;
-      text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.8);
-    }
-
-    .benefits {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin: 1rem 0;
-    }
-
-    .benefit {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 1.0625rem;
-      color: #ffffff;
-      font-weight: 500;
-      text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.8);
-    }
-
-    .benefit :global(svg) {
-      color: #10b981;
-      flex-shrink: 0;
-      filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.5));
-    }
-
-    .trust-line {
-      font-size: 0.9375rem;
-      color: #cbd5e1;
-      text-align: center;
-      margin-top: 1rem;
-      font-weight: 500;
-      text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Gold CTA Button Override */
-    :global(.gold-cta) {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
-      color: #0f172a !important;
-      font-weight: 700 !important;
-      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.4) !important;
-      border: none !important;
-    }
-
-    :global(.gold-cta:hover) {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.5) !important;
-    }
-
-    /* Shared Section Styles */
-    .section-intro {
-      font-size: 1.125rem;
-      color: #475569;
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-    }
-
-    .section-cta {
-      text-align: center;
-      margin-top: 2.5rem;
-    }
-
-    .cta-center {
-      text-align: center;
-      margin-top: 2rem;
-    }
-
-    /* SECTION 1: Business Case */
-    .business-case-section {
-      padding: 4rem 1.5rem;
-      background: white;
-    }
-
-    .business-case-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .cost-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      max-width: 1000px;
-      margin: 0 auto 2.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .cost-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .cost-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .cost-item {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      text-align: center;
-    }
-
-    .cost-icon {
-      margin-bottom: 1rem;
-      color: #ef4444;
-    }
-
-    .cost-item h3 {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-
-    .cost-item p {
-      font-size: 0.9375rem;
-      color: #475569;
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .monetary-reality {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border: 2px solid #f59e0b;
-      border-radius: 1rem;
-      padding: 1.5rem 2rem;
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .monetary-reality p {
-      font-size: 1.125rem;
-      color: #78350f;
-      margin: 0;
-      line-height: 1.6;
-    }
-
-    /* SECTION 2: Gaps Section */
-    .gaps-section {
-      padding: 4rem 1.5rem;
-      background: #f8fafc;
-    }
-
-    .gaps-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .gap-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .gap-card {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 2rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .gap-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .gap-header :global(.gap-icon) {
-      color: #3b82f6;
-    }
-
-    .gap-header h3 {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0;
-    }
-
-    .gap-subtitle {
-      font-size: 1rem;
-      color: #64748b;
-      font-style: italic;
-    }
-
-    .gap-description {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-    }
-
-    .what-we-measure {
-      background: #f8fafc;
-      border-radius: 0.5rem;
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .what-we-measure h4 {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #1e293b;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.75rem;
-    }
-
-    .what-we-measure ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .what-we-measure li {
-      font-size: 0.9375rem;
-      color: #475569;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-
-    .what-we-measure li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #10b981;
-      font-weight: bold;
-    }
-
-    .why-matters {
-      font-size: 0.9375rem;
-      color: #475569;
-      line-height: 1.6;
-      margin: 0;
-      padding-left: 1rem;
-      border-left: 3px solid #3b82f6;
-    }
-
-    /* SECTION 3: Who Section */
-    .who-section {
-      padding: 4rem 1.5rem;
-      background: white;
-    }
-
-    .who-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .who-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 768px) {
-      .who-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .who-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 2rem;
-    }
-
-    .who-card h3 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 1.5rem;
-    }
-
-    .who-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .who-card li {
-      font-size: 0.9375rem;
-      color: #475569;
-      padding-left: 1.5rem;
-      position: relative;
-      line-height: 1.5;
-    }
-
-    .designed-for li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: #3b82f6;
-      font-weight: bold;
-    }
-
-    .checkmark-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #10b981;
-      font-weight: bold;
-    }
-
-    /* SECTION 4: Comparison Table */
-    .comparison-section {
-      padding: 4rem 1.5rem;
-      background: #f8fafc;
-    }
-
-    .comparison-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .comparison-table-wrapper {
-      max-width: 900px;
-      margin: 0 auto;
-      overflow-x: auto;
-    }
-
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: white;
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .comparison-table th {
-      background: #1e293b;
-      color: white;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 1.25rem 1.5rem;
-      text-align: left;
-    }
-
-    .comparison-table th:first-child {
-      background: #ef4444;
-    }
-
-    .comparison-table th:last-child {
-      background: #10b981;
-    }
-
-    .comparison-table td {
-      padding: 1rem 1.5rem;
-      font-size: 0.9375rem;
-      color: #475569;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .comparison-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .comparison-table td:first-child {
-      background: #fef2f2;
-    }
-
-    .comparison-table td:last-child {
-      background: #f0fdf4;
-    }
-
-    .comparison-conclusion {
-      font-size: 1.125rem;
-      color: #1e293b;
-      text-align: center;
-      max-width: 700px;
-      margin: 2rem auto 0;
-    }
-
-    /* SECTION 5: Testimonials */
-    .testimonials-section {
-      padding: 4rem 1.5rem;
-      background: white;
-    }
-
-    .testimonials-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 768px) {
-      .testimonials-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .testimonial-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .testimonial-card blockquote {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.7;
-      font-style: italic;
-      margin: 0 0 1.5rem 0;
-      flex: 1;
-    }
-
-    .testimonial-author {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .testimonial-author strong {
-      font-size: 1rem;
-      color: #1e293b;
-    }
-
-    .testimonial-author span {
-      font-size: 0.875rem;
-      color: #64748b;
-    }
-
-    .testimonial-author .location {
-      font-size: 0.8125rem;
-      color: #94a3b8;
-    }
-
-    /* FAQ Section */
-    .faq-section {
-      padding: 4rem 1.5rem;
-      background: #f8fafc;
-    }
-
-    .faq-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    .faq-item {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      margin-bottom: 1rem;
-      overflow: hidden;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .faq-item summary {
-      padding: 1.5rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-      list-style: none;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary h3 {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin: 0;
-      flex: 1;
-    }
-
-    .faq-item summary :global(.chevron) {
-      color: #64748b;
-      transition: transform 0.2s;
-      flex-shrink: 0;
-    }
-
-    .faq-item[open] summary :global(.chevron) {
-      transform: rotate(180deg);
-    }
-
-    .faq-answer {
-      padding: 0 1.5rem 1.5rem;
-    }
-
-    .faq-answer p {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    /* Final CTA Section (Dark Background) */
-    .final-cta-section {
-      padding: 5rem 1.5rem;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      text-align: center;
-    }
-
-    .final-cta-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-    }
-
-    .final-cta-text {
-      font-size: 1.125rem;
-      color: #cbd5e1;
-      max-width: 700px;
-      margin: 0 auto 1.5rem;
-      line-height: 1.7;
-    }
-
-    .final-cta-highlight {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #fbbf24;
-      margin-bottom: 2rem;
-    }
-
-    .final-cta-section .cta-center {
-      margin-bottom: 1.5rem;
-    }
-
-    .trust-final {
-      font-size: 0.9375rem;
-      color: #94a3b8;
-      margin-top: 1.5rem;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 767px) {
-      .hero {
-        padding: 6rem 1rem 3rem;
-      }
-
-      h1 {
-        font-size: 1.875rem;
-      }
-
-      .business-case-section,
-      .gaps-section,
-      .who-section,
-      .comparison-section,
-      .testimonials-section,
-      .faq-section,
-      .final-cta-section {
-        padding: 3rem 1rem;
-      }
-    }
-  </style>
 
   <script>
     // Store quiz type when user clicks start button
@@ -1221,4 +421,5 @@ const testimonials = getQuizTestimonials("en", "it-services");
       sessionStorage.setItem("quizType", "it-services");
     });
   </script>
+  </div>
 </Base>

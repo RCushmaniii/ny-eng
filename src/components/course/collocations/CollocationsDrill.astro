@@ -20,23 +20,23 @@ const routes = collocationsRoutes[lang];
 ---
 
 <!-- Hero -->
-<section class="bg-gradient-to-b from-slate-900 to-indigo-950 pt-28 pb-14 md:pt-36 md:pb-16">
-  <div class="site-container mx-auto px-4 text-white">
+<section class="bk-opener pt-28 pb-14 md:pt-36 md:pb-16">
+  <div class="site-container mx-auto px-4 text-slate-700">
     <div class="max-w-3xl">
-      <div class="flex items-center gap-2 text-indigo-300 text-sm font-semibold mb-3">
+      <div class="flex items-center gap-2 text-blue-600 text-sm font-semibold mb-3">
         <Target class="w-4 h-4" />
         {t.eyebrow}
       </div>
       <h1
-        class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight"
-        style="font-family: 'Noto Sans KR', sans-serif;"
+        class="text-3xl md:text-5xl font-bold text-slate-900 mb-4 leading-tight"
+        style="font-family: inherit;"
       >
         {t.h1}
       </h1>
       <a
         id="colx-back"
         href={routes.reference}
-        class="inline-flex items-center gap-2 text-sm text-indigo-300 hover:text-white underline underline-offset-2"
+        class="inline-flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 underline underline-offset-2"
       >
         <ArrowLeft class="w-4 h-4" />
         {t.back}

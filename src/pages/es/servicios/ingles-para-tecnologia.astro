@@ -81,7 +81,7 @@ const challengeContent = {
   icon: "😰",
   image: techService?.squareImage,
   quizCta: {
-    text: "Obtén tu Puntuación de Comunicación Técnica en 60 segundos.",
+    text: "Obtén tu Puntuación de Comunicación Técnica.",
     link: "/es/quiz/it-services/question/1/",
     linkLabel: "Iniciar la Evaluación →",
   },
@@ -92,10 +92,10 @@ const ctaContent = {
   eyebrow: "",
   title: "Ya lideras. Ahora suena así — en inglés.",
   description:
-    "Reserva una sesión estratégica privada. 30 minutos: identificaré las brechas entre tu inglés y el liderazgo técnico que tu rol exige.",
-  buttonText: "Reservar Mi Sesión Estratégica",
+    "Agenda tu llamada de 30 minutos sin costo: identificaré las brechas entre tu inglés y el liderazgo técnico que tu rol exige.",
+  buttonText: "Agenda tu llamada sin costo",
   buttonLink: "/es/reservar/",
-  whatToExpectTitle: "En Tu Sesión Gratuita, Haremos:",
+  whatToExpectTitle: "En tu llamada de 30 minutos sin costo vamos a:",
   whatToExpectList: [
     "Evaluar cómo tu inglés impacta discusiones técnicas y confianza con stakeholders",
     "Identificar los escenarios donde la comunicación te cuesta influencia",
@@ -107,6 +107,7 @@ const faqs = serviceFaqs["tech-english"]?.es || [];
 ---
 
 <Base
+  hideCta={true}
   title={title}
   description={seoDescription}
   lang="es"
@@ -146,8 +147,8 @@ const faqs = serviceFaqs["tech-english"]?.es || [];
   }
 
   <!-- More testimonials link -->
-  <div class="text-center py-4 -mt-8 bg-slate-900">
-    <a href="/es/testimonios/tech-english/" class="text-blue-400 hover:text-blue-300 font-medium transition-colors">
+  <div class="text-center pb-16 bg-white">
+    <a href="/es/testimonios/tech-english/" class="text-primary hover:underline font-medium transition-colors">
       Lee m&aacute;s historias de &eacute;xito de ingenieros y l&iacute;deres tech &rarr;
     </a>
   </div>

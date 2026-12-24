@@ -32,8 +32,8 @@ export default function ConnectorChallenge({ connectors, bossSentence, lang, uni
             onClick={() => setActiveConnector(activeConnector === i ? null : i)}
             className={`group relative px-5 py-2.5 rounded-xl font-semibold text-lg transition-all duration-200 ${
               activeConnector === i
-                ? "bg-amber-500 text-white shadow-lg scale-105"
-                : "bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 hover:text-amber-600"
+                ? "bg-blue-600 text-white shadow-lg scale-105"
+                : "bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 hover:text-blue-700"
             }`}
           >
             <span className="flex items-center gap-2">
@@ -42,7 +42,7 @@ export default function ConnectorChallenge({ connectors, bossSentence, lang, uni
             </span>
             <span
               className={`block text-xs font-normal mt-0.5 ${
-                activeConnector === i ? "text-white/70" : "text-slate-400"
+                activeConnector === i ? "text-white" : "text-slate-400"
               }`}
             >
               {c.wordEs}
@@ -53,7 +53,7 @@ export default function ConnectorChallenge({ connectors, bossSentence, lang, uni
 
       {/* Active example */}
       {activeConnector !== null && (
-        <div className="bg-white rounded-2xl border-2 border-amber-200 p-6 space-y-3 shadow-md shadow-amber-50">
+        <div className="bg-white rounded-2xl border-2 border-blue-200 p-6 space-y-3 shadow-md shadow-blue-600/20">
           <div className="flex items-start gap-3">
             <AudioButton text={connectors[activeConnector].example.english} size="md" />
             <div className="flex-1">
@@ -64,7 +64,7 @@ export default function ConnectorChallenge({ connectors, bossSentence, lang, uni
                     <span key={pi}>
                       {part}
                       {pi < arr.length - 1 && (
-                        <span className="font-bold text-amber-600 bg-amber-50 px-1 rounded">
+                        <span className="font-bold text-blue-600 bg-blue-50 px-1 rounded">
                           {connectors[activeConnector].word}
                         </span>
                       )}
@@ -81,9 +81,8 @@ export default function ConnectorChallenge({ connectors, bossSentence, lang, uni
 
       {/* Boss sentence */}
       <div className="mt-8 relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 rounded-2xl blur-sm opacity-30" />
-        <div className="relative bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-8 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+        <div className="relative bg-slate-900 rounded-2xl p-8 text-center space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500 text-slate-900 text-xs font-semibold uppercase tracking-wider">
             <Sparkles size={14} />
             {lang === "es"
               ? `La oración maestra de la Unidad ${unitNumber}`
@@ -93,7 +92,7 @@ export default function ConnectorChallenge({ connectors, bossSentence, lang, uni
           {!bossRevealed ? (
             <button
               onClick={() => setBossRevealed(true)}
-              className="block mx-auto px-8 py-4 rounded-xl bg-amber-500 text-white font-bold text-lg hover:bg-amber-400 transition-colors shadow-lg"
+              className="block mx-auto px-8 py-4 rounded-full bg-blue-600 text-white font-bold text-lg hover:bg-blue-700 transition-colors shadow-lg"
             >
               {lang === "es" ? "¿Puedes decir esta oración?" : "Can you say this sentence?"}
             </button>

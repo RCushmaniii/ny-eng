@@ -87,7 +87,7 @@ const challengeContent = {
   icon: "😰",
   image: technicalSalesService?.squareImage,
   quizCta: {
-    text: "Obtén tu Puntuación de Comunicación Técnica en 60 segundos.",
+    text: "Obtén tu Puntuación de Comunicación Técnica.",
     link: "/es/quiz/it-services/question/1/",
     linkLabel: "Iniciar la Evaluación →",
   },
@@ -99,9 +99,9 @@ const ctaContent = {
   title: "Domina las Ventas Técnicas en Inglés",
   description:
     "Una sesión de estrategia personalizada te mostrará exactamente cómo comunicar el valor de tus soluciones técnicas para cerrar más ventas.",
-  buttonText: "Reserva Mi Sesión de Estrategia de Ventas",
+  buttonText: "Agenda tu llamada sin costo",
   buttonLink: "/es/reservar/",
-  whatToExpectTitle: "En Tu Sesión Gratuita, Haremos:",
+  whatToExpectTitle: "En tu llamada de 30 minutos sin costo vamos a:",
   whatToExpectList: [
     "Evaluar tu estilo de comunicación actual en situaciones de ventas técnicas",
     "Identificar áreas clave donde mejorar tu comunicación técnica impulsará tus resultados",
@@ -114,6 +114,7 @@ const faqs = serviceFaqs["technical-sales-english"]?.es || [];
 ---
 
 <Base
+  hideCta={true}
   title={title}
   description={seoDescription}
   lang="es"

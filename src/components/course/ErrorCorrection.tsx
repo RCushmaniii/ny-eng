@@ -103,8 +103,8 @@ export default function ErrorCorrection({ data, lang }: Props) {
     const pct = Math.round((score.correct / score.total) * 100);
     return (
       <div className="text-center py-12 space-y-6">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-100">
-          <CheckCircle size={36} className="text-amber-500" />
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-100">
+          <CheckCircle size={36} className="text-blue-600" />
         </div>
         <div>
           <p className="text-4xl font-bold text-slate-900">{pct}%</p>
@@ -128,7 +128,7 @@ export default function ErrorCorrection({ data, lang }: Props) {
         </p>
         <button
           onClick={handleRestart}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors shadow-md"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-md"
         >
           <RotateCcw size={18} />
           {lang === "es" ? "Intentar de nuevo" : "Try again"}
@@ -151,7 +151,7 @@ export default function ErrorCorrection({ data, lang }: Props) {
 
       <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{
             width: `${((currentIndex + 1) / data.items.length) * 100}%`,
           }}
@@ -184,10 +184,10 @@ export default function ErrorCorrection({ data, lang }: Props) {
                 : current.errorType === "tense-confusion"
                   ? "bg-purple-100 text-purple-600"
                   : current.errorType === "phrasal-verb"
-                    ? "bg-orange-100 text-orange-600"
+                    ? "bg-amber-100 text-amber-800"
                     : current.errorType === "word-order"
                       ? "bg-blue-100 text-blue-600"
-                      : "bg-teal-100 text-teal-600"
+                      : "bg-slate-100 text-slate-700"
             }`}
           >
             {current.errorType.replace("-", " ")}
@@ -212,7 +212,7 @@ export default function ErrorCorrection({ data, lang }: Props) {
                     <span key={i}>
                       {part}
                       {i < arr.length - 1 && (
-                        <span className="text-rose-400 font-semibold">
+                        <span className="text-rose-600 font-semibold">
                           {current.incorrectHighlight}
                         </span>
                       )}
@@ -270,7 +270,7 @@ export default function ErrorCorrection({ data, lang }: Props) {
           ) : (
             <button
               onClick={handleNext}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-400 transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors"
             >
               {currentIndex < data.items.length - 1
                 ? lang === "es"

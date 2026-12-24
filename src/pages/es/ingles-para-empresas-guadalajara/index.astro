@@ -15,10 +15,12 @@ export const prerender = true;
  */
 
 import Base from "@layouts/Base.astro";
+import InnerHero from "@components/sections/InnerHero.astro";
 import CtaSection from "@components/sections/CtaSection.astro";
 import LeadMagnetForm from "@components/sections/LeadMagnetForm.astro";
 import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
 import ClientRoster from "@components/corporate/ClientRoster.astro";
+import { CORPORATE_ACCOUNTS } from "@data/corporateAccounts";
 import { testimonials as esTestimonials } from "@data/testimonials/es";
 
 const title = "Inglés para Empresas en Guadalajara | Capacitación";
@@ -34,7 +36,6 @@ const FEATURED_CLIENTS = [
   "Continental",
   "Sanmina Corporation",
   "CEVA Logistics",
-  "Terramar Brands",
   "Grupo Kopar",
   "Smarttie",
   "100 Ladrillos",
@@ -46,9 +47,9 @@ const ctaContent = {
   eyebrow: "Programas Corporativos",
   title: "¿Quieres que tu equipo trabaje en inglés con soltura?",
   description:
-    "Empezamos con una llamada corta para entender el tamaño del grupo, los horarios y qué necesita realmente cada persona en su puesto. Respondo en menos de 24 horas.",
+    "Empezamos con una llamada corta para entender el tamaño del grupo, los horarios y qué necesita realmente cada persona en su puesto. Te respondo personalmente lo antes posible.",
   buttonSubtext: "La llamada toma unos 30 minutos.",
-  buttonText: "Agenda una llamada",
+  buttonText: "Agenda tu llamada sin costo",
   buttonLink: "/es/reservar/",
   secondaryButtonText: "Escríbeme por WhatsApp",
   secondaryButtonLink: "https://wa.me/523315590572",
@@ -76,23 +77,17 @@ const ctaContent = {
   />
 
   <!-- Hero -->
-  <section class="bg-secondary text-white py-20 px-8">
-    <div class="site-container--small mx-auto max-w-3xl text-center">
-      <p class="text-sm font-semibold uppercase tracking-wide mb-4 opacity-80">
-        Capacitación de inglés empresarial
-      </p>
-      <h1 class="text-4xl md:text-5xl font-bold mb-6">
-        Clases de Inglés para Empresas en Guadalajara
-      </h1>
-      <p class="text-lg opacity-90">
-        Capacitación personalizada para gerentes, directores y equipos que necesitan trabajar en
-        inglés con clientes, proveedores y líderes internacionales. En línea o en tus oficinas, en
-        Guadalajara y Zapopan.
-      </p>
-    </div>
-  </section>
+  <InnerHero
+    content={{
+      eyebrow: "Capacitación de inglés empresarial",
+      title: "Clases de Inglés para Empresas en Guadalajara",
+      description:
+        "Capacitación personalizada para gerentes, directores y equipos que necesitan trabajar en inglés con clientes, proveedores y líderes internacionales. Todas las sesiones son en línea por Google Meet, incluso para equipos de Guadalajara y Zapopan.",
+    }}
+  />
 
   <!-- Roster -->
+  <ClientRoster clients={CORPORATE_ACCOUNTS} caption="Empresas que me contrataron para capacitar a su gente" />
   <ClientRoster clients={corporateClients} caption="Líderes de estas empresas han trabajado conmigo uno a uno" />
 
   <!-- Para quién es -->
@@ -211,12 +206,11 @@ const ctaContent = {
   <!-- Local -->
   <section class="bg-white py-16 px-8 border-t border-gray-100">
     <div class="site-container--small mx-auto max-w-3xl">
-      <h2 class="text-3xl font-bold mb-4 text-center">Guadalajara, Zapopan y en línea</h2>
+      <h2 class="text-3xl font-bold mb-4 text-center">Coaching en línea para empresas de Guadalajara y Zapopan</h2>
       <p class="text-gray-600 text-center">
-        Vivo en Guadalajara. Las sesiones se dan en línea, que es lo que la mayoría de los equipos
-        prefiere porque elimina traslados y se acomoda entre juntas, y también puedo ir a tus
-        oficinas en la zona metropolitana. Para empresas fuera de Jalisco o fuera de México,
-        trabajamos en línea con facturación en pesos o en dólares.
+        Vivo en Guadalajara y doy todas las sesiones en línea por Google Meet. Tu equipo puede
+        participar desde distintas oficinas o desde casa, sin perder tiempo en traslados.
+        Para empresas fuera de Jalisco o de México, facturo en pesos o dólares.
       </p>
     </div>
   </section>

@@ -1,0 +1,35 @@
+---
+// Contextual navigation: where the learner came from and where to go next.
+import { ArrowLeft, ArrowRight } from "lucide-astro";
+
+interface PagerLink {
+  href: string;
+  label: string;
+  title: string;
+}
+
+interface Props {
+  prev: PagerLink;
+  next: PagerLink;
+  navLabel: string;
+}
+
+const { prev, next, navLabel } = Astro.props;
+---
+
+<nav class="bk2-pager" aria-label={navLabel}>
+  <a class="bk2-pager__link" href={prev.href}>
+    <ArrowLeft aria-hidden="true" />
+    <span>
+      <span class="bk2-pager__label">{prev.label}</span>
+      <span class="bk2-pager__title">{prev.title}</span>
+    </span>
+  </a>
+  <a class="bk2-pager__link bk2-pager__link--next" href={next.href}>
+    <span>
+      <span class="bk2-pager__label">{next.label}</span>
+      <span class="bk2-pager__title">{next.title}</span>
+    </span>
+    <ArrowRight aria-hidden="true" />
+  </a>
+</nav>

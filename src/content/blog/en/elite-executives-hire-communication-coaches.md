@@ -44,7 +44,7 @@ Self-study produces **information**. It does not produce **judgment**. And in ex
 
 You can memorize every persuasion phrase in this blog and still freeze when a US board member interrupts you mid-presentation. You can know the difference between "I think we should" and "My recommendation is" and still default to the weaker version under pressure. You can score 100 on a TOEFL section and still sound junior on a client call.
 
-The gap is not information. The gap is the thousand micro-decisions you have to make in real time — when to push back, when to concede, when to slow down, when to interrupt, when to hold a pause, when to take the meeting somewhere unexpected. That layer of skill does not transfer from a textbook. It transfers from someone who has watched hundreds of executives make those same calls — well and badly — and can show you the pattern in your own communication before you have spent years discovering it yourself.
+The gap is not information. The gap is the thousand micro-decisions you have to make in real time — when to push back, when to concede, when to slow down, when to interrupt, when to hold a pause, when to take the meeting somewhere unexpected. That layer of skill does not transfer from a textbook. It transfers from someone who has watched many executives make those same calls — well and badly — and can show you the pattern in your own communication before you have spent years discovering it yourself.
 
 That is what experience compresses. And that is what a coach actually sells.
 
@@ -165,7 +165,7 @@ You do not need to wait for that lesson to land the hard way.
 
 ## Where to go from here
 
-If you want to see where your executive English currently stands, [take the Executive Communication Confidence Quiz](/en/quiz/executives/). It takes five minutes and gives you a personalized read on which of the seven communication pillars are your strengths and which are quietly holding you back.
+If you want to see where your executive English currently stands, [take the Executive Communication Confidence Quiz](/en/quiz/executives/). It gives you a personalized read on which of the seven communication pillars are your strengths and which are quietly holding you back.
 
 If you want the underlying frameworks before you decide on coaching, start with [The Executive Communication Playbook](/en/blog/executive-communication-playbook/) or [Why Executive English Accelerates Careers](/en/blog/why-executive-english-accelerates-careers/).
 

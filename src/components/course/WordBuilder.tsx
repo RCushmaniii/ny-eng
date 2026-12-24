@@ -81,8 +81,8 @@ function AzureAudioButton({ text, phoneme, className = "" }: { text: string; pho
       onClick={speak}
       className={`inline-flex items-center justify-center w-9 h-9 rounded-full transition-all duration-200 ${
         isPlaying
-          ? "bg-amber-500 text-white scale-110 shadow-lg shadow-amber-500/30"
-          : "bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-600 hover:scale-105"
+          ? "bg-blue-600 text-white scale-110 shadow-lg shadow-blue-600/20"
+          : "bg-slate-100 text-slate-600 hover:bg-blue-100 hover:text-blue-700 hover:scale-105"
       } ${className}`}
       aria-label={`Listen to: ${text}`}
       title={`Listen: "${text}"`}
@@ -126,7 +126,7 @@ export default function WordBuilder({ words, lang }: Props) {
               key={i}
               className={`w-2 h-2 rounded-full transition-colors ${
                 i < currentIndex
-                  ? "bg-violet-500"
+                  ? "bg-blue-600"
                   : i === currentIndex
                     ? "bg-amber-500"
                     : "bg-slate-200"
@@ -159,7 +159,7 @@ export default function WordBuilder({ words, lang }: Props) {
         {!isRevealed ? (
           <button
             onClick={handleReveal}
-            className="w-full py-4 flex items-center justify-center gap-2 text-violet-600 font-semibold hover:bg-violet-50 transition-colors"
+            className="w-full py-4 flex items-center justify-center gap-2 text-blue-600 font-semibold hover:bg-blue-50 transition-colors"
           >
             <ArrowDown size={18} />
             {lang === "es" ? "Mostrar descomposición" : "Show breakdown"}
@@ -231,7 +231,7 @@ export default function WordBuilder({ words, lang }: Props) {
               {isLast ? (
                 <button
                   onClick={handleRestart}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 text-white font-semibold hover:bg-violet-700 transition-colors text-sm"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-violet-600 text-white font-semibold hover:bg-violet-700 transition-colors text-sm"
                 >
                   <RotateCcw size={16} />
                   {lang === "es" ? "Empezar de nuevo" : "Start over"}
@@ -239,7 +239,7 @@ export default function WordBuilder({ words, lang }: Props) {
               ) : (
                 <button
                   onClick={handleNext}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 text-white font-semibold hover:bg-violet-700 transition-colors text-sm"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-violet-600 text-white font-semibold hover:bg-violet-700 transition-colors text-sm"
                 >
                   {lang === "es" ? "Siguiente palabra" : "Next word"}
                 </button>

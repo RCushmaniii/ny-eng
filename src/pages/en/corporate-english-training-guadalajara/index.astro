@@ -15,10 +15,12 @@ export const prerender = true;
  */
 
 import Base from "@layouts/Base.astro";
+import InnerHero from "@components/sections/InnerHero.astro";
 import CtaSection from "@components/sections/CtaSection.astro";
 import LeadMagnetForm from "@components/sections/LeadMagnetForm.astro";
 import BreadcrumbSchema from "@components/seo/BreadcrumbSchema.astro";
 import ClientRoster from "@components/corporate/ClientRoster.astro";
+import { CORPORATE_ACCOUNTS } from "@data/corporateAccounts";
 import { testimonials as enTestimonials } from "@data/testimonials/en";
 
 const title = "Corporate English Training in Guadalajara | For Teams";
@@ -31,7 +33,6 @@ const FEATURED_CLIENTS = [
   "Continental",
   "Sanmina Corporation",
   "CEVA Logistics",
-  "Terramar Brands",
   "Grupo Kopar",
   "Smarttie",
   "100 Ladrillos",
@@ -43,9 +44,9 @@ const ctaContent = {
   eyebrow: "Corporate Programs",
   title: "Want your team working comfortably in English?",
   description:
-    "We start with a short call to understand group size, schedules, and what each person actually needs in their role. I reply within 24 hours.",
+    "We start with a short call to understand group size, schedules, and what each person actually needs in their role. I'll reply personally as soon as I can.",
   buttonSubtext: "The call takes about 30 minutes.",
-  buttonText: "Schedule a call",
+  buttonText: "Book your free 30-minute call",
   buttonLink: "/en/book/",
   secondaryButtonText: "Message me on WhatsApp",
   secondaryButtonLink: "https://wa.me/523315590572",
@@ -76,23 +77,17 @@ const ctaContent = {
   />
 
   <!-- Hero -->
-  <section class="bg-secondary text-white py-20 px-8">
-    <div class="site-container--small mx-auto max-w-3xl text-center">
-      <p class="text-sm font-semibold uppercase tracking-wide mb-4 opacity-80">
-        Corporate English training
-      </p>
-      <h1 class="text-4xl md:text-5xl font-bold mb-6">
-        English Training for Companies in Guadalajara
-      </h1>
-      <p class="text-lg opacity-90">
-        Customized training for managers, directors and teams who need to work in English with
-        clients, suppliers and international leadership. Online or at your offices, across
-        Guadalajara and Zapopan.
-      </p>
-    </div>
-  </section>
+  <InnerHero
+    content={{
+      eyebrow: "Corporate English training",
+      title: "English Training for Companies in Guadalajara",
+      description:
+        "Customized training for managers, directors and teams who need to work in English with clients, suppliers and international leadership. All sessions take place online via Google Meet, including those for teams in Guadalajara and Zapopan.",
+    }}
+  />
 
   <!-- Roster -->
+  <ClientRoster clients={CORPORATE_ACCOUNTS} caption="Companies that hired me to train their people" />
   <ClientRoster clients={corporateClients} caption="Leaders at these companies have worked with me one to one" />
 
   <!-- Who it is for -->
@@ -210,12 +205,11 @@ const ctaContent = {
   <!-- Local -->
   <section class="bg-white py-16 px-8 border-t border-gray-100">
     <div class="site-container--small mx-auto max-w-3xl">
-      <h2 class="text-3xl font-bold mb-4 text-center">Guadalajara, Zapopan, and online</h2>
+      <h2 class="text-3xl font-bold mb-4 text-center">Online coaching for teams in Guadalajara and Zapopan</h2>
       <p class="text-gray-600 text-center">
-        I live in Guadalajara. Sessions run online, which is what most teams prefer because it
-        removes the commute and fits between meetings, and I can also come to your offices anywhere
-        in the metro area. For companies outside Jalisco or outside Mexico, we work online with
-        invoicing in pesos or dollars.
+        I’m based in Guadalajara and coach all teams online via Google Meet. Your team can
+        join from different offices or from home, with no travel time between meetings.
+        For companies outside Jalisco or Mexico, I invoice in pesos or dollars.
       </p>
     </div>
   </section>

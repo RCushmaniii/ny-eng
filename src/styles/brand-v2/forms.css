@@ -1,0 +1,112 @@
+/* Brand Kit 2.1: form controls, shared by the booking and contact pages. */
+
+/* ── Forms ────────────────────────────────────────────────────────────────── */
+.bk2 .bk2-form {
+  display: grid;
+  gap: 1.1rem;
+}
+.bk2 .bk2-field {
+  display: grid;
+  gap: 0.4rem;
+}
+.bk2 .bk2-field label {
+  font-weight: 700;
+  color: var(--bk2-navy-900);
+  font-size: 0.9375rem;
+}
+.bk2 .bk2-field :is(input:not([type="checkbox"]), select, textarea) {
+  font: inherit !important;
+  font-size: 1rem !important;
+  color: var(--bk2-navy-900);
+  background: #fff;
+  border: 1.5px solid #8493b3;
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  min-height: 3rem;
+  width: 100%;
+}
+.bk2 .bk2-field ::placeholder {
+  color: #66738d;
+  opacity: 1;
+}
+.bk2 .bk2-field :is(input:not([type="checkbox"]), select, textarea):hover {
+  border-color: var(--bk2-navy-700);
+}
+.bk2 .bk2-field :is(input:not([type="checkbox"]), select, textarea):focus-visible {
+  outline: 3px solid var(--bk2-focus);
+  outline-offset: 2px;
+  border-color: var(--bk2-blue-600);
+}
+.bk2 .bk2-field :is(input:not([type="checkbox"]), select, textarea)[disabled] {
+  background: #eef1f7;
+  border-color: #c5cde0;
+  color: #5b6781;
+  cursor: not-allowed;
+}
+.bk2 .bk2-field--error :is(input:not([type="checkbox"]), select, textarea) {
+  border-color: var(--bk2-red-600);
+  border-width: 2px;
+}
+.bk2 .bk2-field__msg {
+  margin: 0;
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  color: var(--bk2-red-600);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.bk2 .bk2-field__msg svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  margin-top: 0.15rem;
+}
+.bk2 .bk2-field__help {
+  margin: 0;
+  color: var(--bk2-slate);
+  font-size: 0.875rem;
+}
+.bk2 .bk2-error-summary {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  background: var(--bk2-red-100);
+  border: 1.5px solid var(--bk2-red-600);
+  color: #7d1d10;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+.bk2 .bk2-error-summary p {
+  margin: 0;
+  color: inherit;
+}
+.bk2 .bk2-check {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  color: var(--bk2-ink);
+  cursor: pointer;
+}
+.bk2 .bk2-check input {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--bk2-blue-600);
+  flex: none;
+}
+
+/* ── Confirmation panel ───────────────────────────────────────────────────── */
+.bk2 .bk2-confirm {
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  background: var(--bk2-green-100);
+  color: var(--bk2-ink);
+}
+.bk2 .bk2-confirm > svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--bk2-green-700);
+  margin-bottom: 0.4rem;
+}

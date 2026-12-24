@@ -60,7 +60,7 @@ const challengeContent = {
   icon: "😰",
   image: logisticsService?.squareImage,
   quizCta: {
-    text: "Discover your Logistics Communication Score in 60 seconds.",
+    text: "Discover your Logistics Communication Score.",
     link: "/en/quiz/executives/question/1/",
     linkLabel: "Start the Quiz →",
   },
@@ -71,10 +71,10 @@ const ctaContent = {
   eyebrow: "",
   title: "You already lead. Now sound like it — in English.",
   description:
-    "Book a private strategy session. 30 minutes: I'll spot the gaps between your English and the precision your logistics role demands.",
-  buttonText: "Book My Logistics Strategy Session",
+    "Book your free 30-minute call: I'll spot the gaps between your English and the precision your logistics role demands.",
+  buttonText: "Book your free 30-minute call",
   buttonLink: "/en/book/",
-  whatToExpectTitle: "In Your Free Session, We Will:",
+  whatToExpectTitle: "On your free 30-minute call, we will:",
   whatToExpectList: [
     "Assess how your English impacts broker, carrier, and client interactions",
     "Identify the communication gaps that slow down your operations",
@@ -87,6 +87,7 @@ const faqs = serviceFaqs["logistics-english"]?.en || [];
 ---
 
 <Base
+  hideCta={true}
   title={title}
   description={seoDescription}
   lang="en"

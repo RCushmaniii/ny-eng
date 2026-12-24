@@ -95,7 +95,7 @@ export default function ErrorSpotter({ items, lang, instruction, instructionEs }
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -104,7 +104,7 @@ export default function ErrorSpotter({ items, lang, instruction, instructionEs }
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / items.length) * 100}%` }}
         />
       </div>
@@ -133,7 +133,7 @@ export default function ErrorSpotter({ items, lang, instruction, instructionEs }
             } else if (wasWronglyPicked) {
               cls += " bg-rose-100 text-rose-700";
             } else if (!isResolved) {
-              cls += " hover:bg-amber-100 cursor-pointer";
+              cls += " hover:bg-blue-100 cursor-pointer";
             } else {
               cls += " text-slate-400";
             }
@@ -174,7 +174,7 @@ export default function ErrorSpotter({ items, lang, instruction, instructionEs }
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 border-2 border-emerald-300 rounded-xl p-4">
+            <div className="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-2">
                 {lang === "es" ? "Versión mejorada:" : "Improved version:"}
               </p>
@@ -190,7 +190,7 @@ export default function ErrorSpotter({ items, lang, instruction, instructionEs }
             </div>
 
             <div className="flex items-start gap-2">
-              <Sparkles size={12} className="text-amber-500 shrink-0 mt-1" />
+              <Sparkles size={12} className="text-blue-600 shrink-0 mt-1" />
               <p className="text-sm text-slate-600 leading-relaxed">
                 {lang === "es" ? current.explanationEs : current.explanation}
               </p>
@@ -204,7 +204,7 @@ export default function ErrorSpotter({ items, lang, instruction, instructionEs }
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-white font-medium hover:bg-amber-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente oración" : "Next sentence"}
           </button>

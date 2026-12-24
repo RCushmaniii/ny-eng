@@ -97,7 +97,7 @@ Here's what leaders from different industries say about working with me:
 
 > ★★★★★
 > "Robert's coaching made me feel natural speaking English, especially with U.S. clients. I'm now comfortable in conversations and ready for networking and international meetings."
-> **Andres Guzman Rubio**
+> **Andrés Guzmán Rubio**
 > _COO – Mexico, Driscoll's_
 
 ## Coaching for Teams and Companies

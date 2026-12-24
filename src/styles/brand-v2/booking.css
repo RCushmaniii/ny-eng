@@ -1,0 +1,411 @@
+/* Brand Kit 2.1: the booking page. bk2- is the kit's calendar and steps; bp- is this page's layout. */
+
+.bk2 .bk2-steps {
+  display: flex;
+  gap: 0.5rem 0.9rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--bk2-slate);
+}
+.bk2 .bk2-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+.bk2 .bk2-steps li span {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  border: 1.5px solid var(--bk2-line-strong);
+  font-size: 0.8125rem;
+}
+.bk2 .bk2-steps li[aria-current="step"] {
+  color: var(--bk2-navy-900);
+}
+.bk2 .bk2-steps li[aria-current="step"] span {
+  background: var(--bk2-blue-600);
+  border-color: var(--bk2-blue-600);
+  color: #fff;
+}
+.bk2 .bk2-steps li[data-done] span {
+  background: var(--bk2-green-100);
+  border-color: var(--bk2-green-700);
+  color: var(--bk2-green-700);
+}
+.bk2 .bk2-cal {
+  border: 1px solid var(--bk2-line);
+  border-radius: 1.25rem;
+  padding: 1rem;
+  background: #fff;
+}
+.bk2 .bk2-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.bk2 .bk2-cal__head h3 {
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 800;
+  color: var(--bk2-navy-900);
+}
+.bk2 .bk2-cal__head button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--bk2-line-strong);
+  background: #fff;
+  color: var(--bk2-navy-900);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.bk2 .bk2-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  text-align: center;
+}
+.bk2 .bk2-cal__grid b {
+  font-size: 0.75rem;
+  color: var(--bk2-slate);
+  padding: 0.3rem 0;
+}
+.bk2 .bk2-cal__grid button {
+  min-width: 0;
+  min-height: 2.5rem;
+  border: 1.5px solid transparent;
+  border-radius: 0.75rem;
+  background: var(--bk2-ice);
+  color: var(--bk2-navy-900);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  padding: 0;
+}
+.bk2 .bk2-cal__grid button:hover:not([disabled]) {
+  border-color: var(--bk2-blue-600);
+}
+.bk2 .bk2-cal button[disabled] {
+  background: transparent;
+  color: #7c88a1;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  text-decoration-color: #c5cde0;
+}
+.bk2 .bk2-cal__grid button[aria-pressed="true"],
+.bk2 .bk2-slots .time-slot-btn[aria-pressed="true"] {
+  background: var(--bk2-blue-600);
+  color: #fff;
+  border-color: var(--bk2-blue-600);
+}
+.bk2 .bk2-slots__title {
+  margin: 0 0 0.6rem;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--bk2-navy-900);
+}
+.bk2 .bk2-slots__grid {
+  display: grid;
+  /* Times carry AM / PM (a. m. / p. m.), so a button needs more room than three fixed columns. */
+  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+  gap: 0.5rem;
+}
+.bk2 .bk2-slots .time-slot-btn {
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--bk2-line-strong);
+  background: #fff;
+  color: var(--bk2-navy-900);
+  font-weight: 700;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  line-height: 1.15;
+}
+.bk2 .bk2-slots .time-slot-btn:hover {
+  border-color: var(--bk2-blue-600);
+}
+.bk2 .bk2-slots small {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+.bk2 .bk2-slots__tz {
+  margin: 0.6rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--bk2-slate);
+}
+.bk2 .bk2-skel,
+.bk2 .bk2-empty {
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  background: var(--bk2-ice);
+  color: var(--bk2-ink);
+}
+.bk2 .bk2-skel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--bk2-navy-900);
+  font-weight: 600;
+}
+.bk2 .bk2-empty p {
+  margin: 0 0 0.6rem;
+}
+
+/* ── Page ─────────────────────────────────────────────────────────────────── */
+.bp {
+  background: linear-gradient(180deg, #fff 0, var(--bk2-ice) 100%);
+  padding: clamp(1.25rem, 4vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
+}
+.bp__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.bp-intro,
+.bp-side {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.bp-who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.bk2 .bp-who img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--bk2-line);
+}
+.bp-who p {
+  font-size: 0.875rem;
+  color: var(--bk2-slate);
+  line-height: 1.35;
+}
+.bp-who b {
+  display: block;
+  color: var(--bk2-navy-900);
+  font-size: 1rem;
+}
+.bp-facts {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--bk2-navy-900);
+  font-size: 0.9375rem;
+}
+.bp-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.bp-facts svg,
+.bp-chosen svg {
+  color: var(--bk2-blue-600);
+  flex: none;
+}
+.bp-card {
+  background: #fff;
+  border: 1px solid var(--bk2-line);
+  border-radius: 1.25rem;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+.bp-side .bp-card > p,
+.bp-wa > p {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+}
+.bp-wa {
+  border-color: #bfe5d2;
+}
+.bk2 .bp-wa .bk2-btn {
+  margin-top: 0.9rem;
+}
+.bk2 .bp-wa .bk2-btn svg {
+  color: var(--bk2-green-700);
+}
+.bp-sched {
+  box-shadow: 0 18px 50px rgb(16 28 56 / 0.08);
+}
+.bp-sched__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+.bk2 .bk2-steps em {
+  font-style: normal;
+  white-space: nowrap;
+}
+.bk2 .step-content {
+  display: none;
+}
+.bk2 .step-content.active {
+  display: block;
+}
+.bk2 #form-error {
+  margin-bottom: 1.25rem;
+}
+.bk2 #form-error .bk2-go {
+  margin-top: 0.6rem;
+}
+.bk2 .bp-part {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--bk2-slate);
+}
+.bp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+.bp-actions--end {
+  justify-content: flex-end;
+}
+.bk2 .bp-cancel {
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--bk2-slate);
+  text-align: center;
+}
+.bp-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--bk2-ice);
+  border-radius: 0.75rem;
+}
+.bp-chosen p {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  color: var(--bk2-navy-900);
+  font-size: 0.9375rem;
+}
+.bp-chosen button {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--bk2-link);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.bk2 .step-content .bk2-form {
+  margin-top: 1rem;
+  max-width: 34rem;
+}
+.bk2 #whatsapp-optin-row {
+  font-weight: 500;
+  margin-top: 0.4rem;
+}
+.bk2 .step-content[data-step="3"] h3 {
+  margin-top: 1.5rem;
+}
+.bk2 .bp-when {
+  margin-top: 0.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--bk2-navy-900);
+}
+.bk2-slots__title::first-letter,
+.bp-chosen p::first-letter,
+.bp-when::first-letter {
+  text-transform: uppercase;
+}
+.bk2 .bk2-confirm p:last-child {
+  margin-top: 0.6rem;
+}
+.bk2 .bp-next {
+  list-style: decimal;
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+}
+.bp-next li + li {
+  margin-top: 0.35rem;
+}
+.bp-details {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+}
+.bp-details span {
+  display: block;
+}
+@media (max-width: 999px) {
+  /* Calendar first on a phone: the intro shrinks to who, what and the three facts. */
+  .bp-intro .bk2-lead,
+  .bp-intro .bp-wa p {
+    display: none;
+  }
+  .bp-intro .bp-wa {
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .bk2 .bp-intro .bp-wa .bk2-btn {
+    margin-top: 0;
+    min-height: 2.75rem;
+  }
+}
+@media (max-width: 480px) {
+  /* One line on a phone: only the current step keeps its label on screen. */
+  .bk2 .bk2-steps li:not([aria-current="step"]) em {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 720px) {
+  .bp-sched__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (min-width: 1000px) {
+  .bp__grid {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 1rem 3rem;
+    align-items: start;
+  }
+  .bp-sched {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .bp-intro,
+  .bp-side {
+    grid-column: 1;
+  }
+}

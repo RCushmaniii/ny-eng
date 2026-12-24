@@ -113,20 +113,20 @@ const groups = [
   description="Every verb pattern in one place — direct vs to, prepositions, gerund vs infinitive, causatives, reporting, and meaning-changers, each with a model sentence."
 >
   <!-- Hero -->
-  <section class="bg-gradient-to-b from-slate-900 to-indigo-950 pt-28 pb-16 md:pt-36 md:pb-20">
-    <div class="site-container mx-auto px-4 text-white">
+  <section class="bk-opener pt-28 pb-16 md:pt-36 md:pb-20">
+    <div class="site-container mx-auto px-4 text-slate-700">
       <div class="max-w-3xl">
-        <div class="flex items-center gap-2 text-indigo-300 text-sm font-semibold mb-3">
+        <div class="flex items-center gap-2 text-blue-600 text-sm font-semibold mb-3">
           <Table class="w-4 h-4" />
           Reference
         </div>
-        <h1 class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight" style="font-family: 'Noto Sans KR', sans-serif;">
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4 leading-tight" style="font-family: inherit;">
           The Pattern Diagnosis Table
         </h1>
-        <p class="text-2xl text-indigo-300 italic font-light mb-4">The whole course on one page.</p>
-        <p class="text-lg text-slate-300 max-w-2xl leading-relaxed">
+        <p class="text-2xl text-blue-600 italic font-light mb-4">The whole course on one page.</p>
+        <p class="text-lg text-slate-700 max-w-2xl leading-relaxed">
           Every verb grouped by its correct pattern, each with a
-          <strong class="text-white">model sentence you can copy</strong>. Bookmark it or print
+          <strong class="text-slate-900">model sentence you can copy</strong>. Bookmark it or print
           it, and check any verb the moment you're unsure which pattern it takes.
         </p>
       </div>
@@ -140,7 +140,7 @@ const groups = [
         {groups.map((group) => (
           <div>
             <h2 class="text-xl md:text-2xl font-bold text-indigo-700 mb-4">{group.heading}</h2>
-            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <div class="overflow-x-auto rounded-2xl border border-slate-200" tabindex="0" role="region" aria-label="Table">
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-900 text-white">

@@ -40,7 +40,7 @@ const challengeContent = {
   icon: "😰",
   image: serviceData?.squareImage,
   quizCta: {
-    text: "Discover your Founder Communication Score in 60 seconds.",
+    text: "Discover your Founder Communication Score.",
     link: "/en/quiz/executives/question/1/",
     linkLabel: "Start the Quiz →",
   },
@@ -53,10 +53,10 @@ const hugoTestimonial = testimonials.find(t => t.slug === "hugo-blum-100-ladrill
 const ctaContent = {
   eyebrow: "",
   title: "You already lead. Now sound like it — in English.",
-  description: "Book a private strategy session. 30 minutes: I'll spot the gaps between your English and the executive presence your role demands.",
-  buttonText: "Book My Founder Strategy Session",
+  description: "Book your free 30-minute call: I'll spot the gaps between your English and the executive presence your role demands.",
+  buttonText: "Book your free 30-minute call",
   buttonLink: "/en/book/",
-  whatToExpectTitle: "In Your Free Session, We Will:",
+  whatToExpectTitle: "On your free 30-minute call, we will:",
   whatToExpectList: [
     "Assess how your English impacts investor and partner conversations",
     "Identify the specific moments where your pitch loses power",
@@ -69,6 +69,7 @@ const faqs = serviceFaqs["startup-founders"]?.en || [];
 ---
 
 <Base
+  hideCta={true}
   title="Startup Founders English Coaching"
   description="English coaching for startup founders. Perfect your investor pitch, lead your team, and communicate your vision with confidence and clarity."
   lang="en"
@@ -95,11 +96,11 @@ const faqs = serviceFaqs["startup-founders"]?.en || [];
   )}
 
   <!-- More testimonials + topic links -->
-  <div class="text-center py-4 -mt-8 bg-slate-900 space-y-2">
-    <a href="/en/testimonials/startup-founders/" class="block text-blue-400 hover:text-blue-300 font-medium transition-colors">
+  <div class="text-center pb-16 bg-white space-y-2">
+    <a href="/en/testimonials/startup-founders/" class="block text-primary hover:underline font-medium transition-colors">
       Read more success stories from startup founders &rarr;
     </a>
-    <a href="/en/category/startup-founders/" class="block text-blue-400 hover:text-blue-300 font-medium transition-colors">
+    <a href="/en/category/startup-founders/" class="block text-primary hover:underline font-medium transition-colors">
       Browse all articles for startup founders &rarr;
     </a>
   </div>

@@ -20,46 +20,46 @@ import {
   Theater,
   Zap,
   Target,
-  XCircle,
+  Users,
 } from "lucide-astro";
-import heroSkyline from "@assets/images/home/new-york-city-skyline.webp";
+import "../../../../styles/quiz-landing.css";
 
 // SEO metadata
-const title = "Desempeño Bajo Presión | Alto Impacto";
+const title = "Autoevaluación: Inglés Bajo Presión | Quiz Gratis";
 const description =
-  "Eres brillante en tu idioma nativo. Te congelas en inglés. Mide tu Puntaje de Presión en Inglés de Negocios en 90 segundos.";
+  "Seis preguntas sobre entrevistas, presentaciones y momentos de presión en inglés. Recibe tu puntaje, tus dos áreas prioritarias y consejos prácticos.";
 
 // FAQ data
 const faqs = [
   {
     question: "¿Cuánto tiempo toma la evaluación?",
     answer:
-      "90 segundos. Responderás 6 preguntas basadas en escenarios y recibirás tu Puntaje de Desempeño Bajo Presión (0-100) junto con un análisis personalizado de tus brechas inmediatamente después.",
+      "Es corta: seis preguntas de opción múltiple. Al final escribes tu nombre y tu correo para ver de inmediato tu puntaje y tus dos áreas prioritarias.",
   },
   {
-    question: "¿Qué es el 'Language Gap' que mide esta evaluación?",
+    question: "¿Qué mide esta evaluación?",
     answer:
-      "El Language Gap es la diferencia entre tu inteligencia en tu idioma nativo y cómo te perciben en situaciones de alta presión en inglés. Puedes ser brillante en conversaciones casuales pero congelarte en entrevistas o presentaciones. Esta evaluación cuantifica esa brecha y te da un roadmap para cerrarla.",
+      "Cómo percibes tu propia comunicación en entrevistas, presentaciones y otros momentos de presión en inglés. Es una autoevaluación: el resultado refleja tus propias respuestas y no es una evaluación formal de tu inglés hablado.",
   },
   {
-    question: "¿Qué voy a recibir después de completar la evaluación?",
+    question: "¿Qué recibo al terminar?",
     answer:
-      "Tu Puntaje de Desempeño Bajo Presión (0-100), análisis de tus fortalezas y brechas en tres dimensiones (Presencia Escénica, Velocidad de Procesamiento, e Impacto Persuasivo), más un roadmap personalizado de 30 días con ejercicios específicos para construir confianza en momentos de alto impacto.",
+      "Tu puntaje de 0 a 100, las dos áreas en las que conviene enfocarte primero, una sugerencia práctica para cada una y un resumen por correo.",
   },
   {
     question: "¿Para quién es esta evaluación?",
     answer:
-      "Profesionales preparándose para entrevistas de trabajo, presentaciones keynote, pitches a inversionistas, o cualquier momento que defina tu carrera donde el desempeño en inglés importa. Si eres fluido en situaciones casuales pero tu mente se pone en blanco bajo presión, esta evaluación es para ti.",
+      "Para profesionales que se preparan para una entrevista de trabajo, una presentación, una reunión con inversionistas o cualquier otro momento importante en inglés.",
   },
   {
-    question: "¿Me va a ayudar con la ansiedad de hablar en público?",
+    question: "¿Me ayuda con la ansiedad de hablar en público?",
     answer:
-      "Sí. La mayoría de la ansiedad de hablar en público para hablantes no nativos viene de la incertidumbre con el idioma—el miedo a congelarse, olvidar palabras, o ser malinterpretado. Esta evaluación identifica la causa raíz (velocidad de procesamiento, brechas de vocabulario, o fluidez cultural) y te da estrategias específicas para construir confianza.",
+      "Te puede ayudar a ver qué situaciones te cuestan más y por dónde empezar a practicar. No diagnostica la ansiedad ni sus causas.",
   },
   {
-    question: "¿Qué pasa después de obtener mis resultados?",
+    question: "¿Qué sigue después de ver mis resultados?",
     answer:
-      "Recibirás un email con tu scorecard detallado y la opción de agendar una consulta gratuita de 30 minutos para discutir tu roadmap personalizado hacia el dominio de comunicación de alto impacto.",
+      "Recibes un resumen por correo. Si quieres platicarlo, puedes agendar una llamada gratuita de 30 minutos conmigo.",
   },
 ];
 
@@ -72,41 +72,32 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
   lang="es"
   tkey="quiz/high-stakes"
   hideCta={true}
-  hideNav={true}
+  belowHeader={true}
 >
   <QuizSchema lang="es" slot="head" />
 
-  <!-- Hero Section -->
+  <div class="ql">
   <section class="hero">
-    <img
-      src={heroSkyline.src}
-      alt="Evaluación de Comunicación de Alto Impacto"
-      class="hero-bg-image"
-      loading="eager"
-    />
-    <div class="hero-overlay"></div>
     <div class="container">
       <div class="hero-content">
-        <span class="eyebrow">La Evaluación de 90 Segundos</span>
+        <span class="eyebrow">Evaluación Gratuita</span>
 
-        <h1>Mide tu Puntaje de Presión en Inglés de Negocios</h1>
+        <h1>¿Cómo te comunicas en inglés bajo presión?</h1>
 
-        <p class="discover-label">Tres cosas que vas a descubrir:</p>
+        <p class="discover-label">Lo que recibes:</p>
 
         <div class="benefits">
           <div class="benefit">
             <CheckCircle size={20} />
-            <span>Tu Puntaje de Presión en Inglés (0-100)</span>
+            <span>Tu puntaje, de 0 a 100</span>
           </div>
           <div class="benefit">
             <CheckCircle size={20} />
-            <span>Por qué te congelas cuando el inglés está en juego</span>
+            <span>Las dos áreas en las que conviene enfocarte primero</span>
           </div>
           <div class="benefit">
             <CheckCircle size={20} />
-            <span
-              >Tu roadmap de 30 días hacia confianza fluida en momentos críticos</span
-            >
+            <span>Una sugerencia práctica para cada área</span>
           </div>
         </div>
 
@@ -114,13 +105,13 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
           href="/es/quiz/high-stakes/question/1/"
           variant="primary"
           size="lg"
-          class="cta-button gold-cta"
+          class="cta-button"
         >
           Comenzar Evaluación Gratis →
         </Button>
 
         <p class="trust-line">
-          Breve. Práctico. Basada en el coaching de más de 150 profesionales.
+          Gratis. Seis preguntas. Escrita por Robert Cushman.
         </p>
       </div>
     </div>
@@ -129,56 +120,45 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
   <!-- SECTION 1: The Business Case -->
   <section class="business-case-section">
     <div class="container">
-      <h2>Por Qué Tu "Yo de Entrevista" Te Está Costando Ofertas de $100K+</h2>
+      <h2>Momentos que vale la pena preparar</h2>
       <p class="section-intro">
-        Eres elocuente en juntas. Seguro con colegas. Pero cuando hay mucho en
-        juego—entrevistas de ronda final, pitches a inversionistas,
-        keynotes—algo se rompe. Esa brecha tiene un precio.
+        Quizá te sientes bien en las juntas de todos los días y aun así estos momentos te cuestan más en inglés.
       </p>
 
       <div class="cost-grid">
         <div class="cost-item">
-          <div class="cost-icon"><XCircle size={32} /></div>
-          <h3>Ofertas Perdidas</h3>
+          <div class="cost-icon"><Users size={32} /></div>
+          <h3>Entrevistas de trabajo</h3>
           <p>
-            Llegaste a la ronda final. Tus habilidades fueron suficientes para
-            llegar ahí. Pero la oferta se fue con alguien que "entrevistó
-            mejor."
+            Explica tu experiencia con ejemplos claros y específicos.
           </p>
         </div>
         <div class="cost-item">
           <div class="cost-icon"><TrendingUp size={32} /></div>
-          <h3>Menor Compensación</h3>
+          <h3>Pláticas sobre sueldo</h3>
           <p>
-            La duda en negociaciones salariales cuesta 10-20% de tu paquete. Eso
-            es $15K-$50K al año que estás dejando en la mesa.
+            Di qué estás pidiendo y por qué, sin explicar de más.
           </p>
         </div>
         <div class="cost-item">
           <div class="cost-icon"><Presentation size={32} /></div>
-          <h3>Oportunidades Evitadas</h3>
+          <h3>Presentaciones</h3>
           <p>
-            El keynote que rechazaste. La presentación al board que delegaste.
-            Cada "no" a visibilidad es un "no" a acelerar tu carrera.
+            Abre con un mensaje claro y haz que sea fácil de seguir.
           </p>
         </div>
         <div class="cost-item">
           <div class="cost-icon"><Clock size={32} /></div>
-          <h3>Búsquedas Extendidas</h3>
+          <h3>Preguntas inesperadas</h3>
           <p>
-            La ansiedad de entrevista extiende las búsquedas de trabajo 3-6
-            meses. Eso es $50K-$150K en ingresos perdidos mientras "te preparas
-            más."
+            Tómate un momento y luego responde sin guion.
           </p>
         </div>
       </div>
 
       <div class="monetary-reality">
         <p>
-          <strong>La verdad incómoda:</strong> La diferencia entre tú y el candidato
-          que consiguió la oferta no es habilidad—es desempeño bajo presión. Una
-          mala entrevista puede costarte <strong>$100K+ en compensación</strong>
-          y atrasar tu carrera años.
+          <strong>Sobre tu puntaje:</strong> Se basa en las respuestas que eliges sobre tu propia experiencia. Te puede ayudar a decidir qué practicar. No es una evaluación formal de tu inglés hablado.
         </p>
       </div>
 
@@ -187,9 +167,8 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
           href="/es/quiz/high-stakes/question/1/"
           variant="primary"
           size="lg"
-          class="gold-cta"
         >
-          Descubre Tus Brechas de Presión en 90 Segundos →
+          Descubre tus áreas prioritarias →
         </Button>
       </div>
     </div>
@@ -198,100 +177,75 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
   <!-- SECTION 2: The 3 Gaps -->
   <section class="gaps-section">
     <div class="container">
-      <h2>
-        Las 3 Dimensiones de Desempeño que Separan "Casi Contratado" de "Eres
-        Nuestra Primera Opción"
-      </h2>
+      <h2>Tres habilidades que ayudan bajo presión</h2>
       <p class="section-intro">
-        Esta evaluación mide las habilidades exactas que determinan si te
-        congelas o fluyes cuando llegan los momentos que definen tu carrera.
+        Son habilidades que se pueden practicar, sin importar tu nivel actual.
       </p>
 
       <div class="gap-cards">
         <div class="gap-card">
           <div class="gap-header">
             <Theater size={40} class="gap-icon" />
-            <h3>Brecha #1: Presencia Escénica</h3>
-            <span class="gap-subtitle"
-              >Comandar el Espacio o Pedir Perdón por Existir</span
-            >
+            <h3>Presencia</h3>
+            <span class="gap-subtitle">Empieza bien y mantén la calma</span>
           </div>
           <p class="gap-description">
-            Los primeros 30 segundos de una entrevista o presentación determinan
-            el 80% del resultado. La presencia no es carisma—es proyectar
-            autoridad aunque tu corazón esté acelerado.
+            Una apertura preparada te da un punto de partida firme, aunque tengas nervios.
           </p>
           <div class="what-we-measure">
-            <h4>Lo que medimos:</h4>
+            <h4>Qué incluye:</h4>
             <ul>
-              <li>
-                Fuerza de apertura (entrada segura vs. disculpas y rodeos)
-              </li>
-              <li>Autoridad vocal bajo presión (ritmo, pausas, proyección)</li>
-              <li>Patrones de recuperación cuando pierdes el hilo</li>
+              <li>Abrir con una primera frase clara</li>
+              <li>Usar el ritmo y las pausas</li>
+              <li>Retomar el hilo cuando lo pierdes</li>
             </ul>
           </div>
           <p class="why-matters">
-            <strong>Por qué importa:</strong> Los entrevistadores deciden "contratar"
-            o "pasar" en los primeros minutos. Si empiezas con "Perdón, estoy un
-            poco nervioso" o hablas muy rápido, ya perdiste terreno que nunca recuperarás.
+            <strong>Por qué importa:</strong> No tienes que disculparte por los nervios ni por tu acento. Una primera frase clara basta para arrancar.
           </p>
         </div>
 
         <div class="gap-card">
           <div class="gap-header">
             <Zap size={40} class="gap-icon" />
-            <h3>Brecha #2: Velocidad de Procesamiento</h3>
-            <span class="gap-subtitle">El Factor Congelado/Fluido</span>
+            <h3>Pensar en inglés</h3>
+            <span class="gap-subtitle">De bloquearte a fluir</span>
           </div>
           <p class="gap-description">
-            Cuando un entrevistador lanza una pregunta inesperada, tu cerebro
-            tiene 2 segundos para responder antes de que la pausa se vuelva
-            incómoda. Si todavía estás traduciendo de tu idioma nativo, ya
-            perdiste.
+            Una pregunta inesperada puede hacer que vuelvas a traducir mentalmente. Con práctica, puedes respirar y responder en inglés.
           </p>
           <div class="what-we-measure">
-            <h4>Lo que medimos:</h4>
+            <h4>Qué incluye:</h4>
             <ul>
-              <li>Latencia de respuesta en preguntas inesperadas</li>
-              <li>Capacidad de pensar en voz alta sin congelarte</li>
-              <li>Velocidad de recuperación después de un bloqueo mental</li>
+              <li>Empezar a responder una pregunta inesperada</li>
+              <li>Pensar en voz alta en inglés</li>
+              <li>Continuar después de quedarte en blanco</li>
             </ul>
           </div>
           <p class="why-matters">
-            <strong>Por qué importa:</strong> La velocidad de procesamiento es el
-            predictor #1 de éxito en entrevistas para hablantes no nativos. No se
-            trata de tener respuestas perfectas—se trata de tener <em>alguna</em
-            >
-            respuesta sin un silencio de 10 segundos.
+            <strong>Por qué importa:</strong> No necesitas una respuesta perfecta. Necesitas una forma de empezar, y unas cuantas frases útiles te la dan.
           </p>
         </div>
 
         <div class="gap-card">
           <div class="gap-header">
             <Target size={40} class="gap-icon" />
-            <h3>Brecha #3: Impacto Persuasivo</h3>
-            <span class="gap-subtitle">Información vs. Inspiración</span>
+            <h3>Persuasión</h3>
+            <span class="gap-subtitle">Información y una historia</span>
           </div>
           <p class="gap-description">
-            La mayoría de los candidatos responden preguntas. Los mejores
-            candidatos mueven al cuarto. El impacto persuasivo es la diferencia
-            entre "candidato sólido" y "tenemos que contratar a esta persona
-            antes de que alguien más lo haga."
+            Una buena respuesta da información. Una memorable también cuenta una historia corta y específica.
           </p>
           <div class="what-we-measure">
-            <h4>Lo que medimos:</h4>
+            <h4>Qué incluye:</h4>
             <ul>
-              <li>Estructura de storytelling (ejecución del método STAR)</li>
-              <li>Resonancia emocional y framing estratégico</li>
-              <li>Fuerza de cierre (aterrizar con impacto)</li>
+              <li>Contar una historia corta con contexto, acción y resultado</li>
+              <li>Conectar tu idea con lo que necesita quien te escucha</li>
+              <li>Terminar con una frase de cierre clara</li>
             </ul>
           </div>
           <p class="why-matters">
-            <strong>Por qué importa:</strong> En una ronda final con 3 candidatos
-            calificados, la oferta va para quien hace que los entrevistadores <em
-              >sientan</em
-            > algo. La información se olvida. Las historias se recuerdan.
+            <strong>Por qué importa:</strong> Un ejemplo concreto ayuda a que entiendan cómo trabajas.
           </p>
         </div>
       </div>
@@ -301,9 +255,8 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
           href="/es/quiz/high-stakes/question/1/"
           variant="primary"
           size="lg"
-          class="gold-cta"
         >
-          Tomar la Evaluación de 90 Segundos →
+          Hacer la evaluación gratuita →
         </Button>
       </div>
     </div>
@@ -316,53 +269,22 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
 
       <div class="who-grid">
         <div class="who-card designed-for">
-          <h3>Esta evaluación está diseñada para:</h3>
+          <h3>Pensada para:</h3>
           <ul>
-            <li>
-              <strong>Buscadores de empleo</strong> preparándose para entrevistas
-              de ronda final en empresas top
-            </li>
-            <li>
-              <strong>Ejecutivos y fundadores</strong> haciendo pitches a inversionistas,
-              boards, o clientes enterprise
-            </li>
-            <li>
-              <strong>Profesionales</strong> preparándose para keynotes, conferencias,
-              o presentaciones de alta visibilidad
-            </li>
-            <li>
-              <strong>Profesionales en transición</strong> entrando a mercados dominados
-              por inglés por primera vez
-            </li>
-            <li>
-              <strong>Cualquiera</strong> cuyo inglés está bien en situaciones casuales
-              pero se rompe bajo presión
-            </li>
+              <li><strong>Personas en búsqueda de empleo</strong> que se preparan para entrevistas en inglés</li>
+              <li><strong>Fundadores y ejecutivos</strong> que presentan ante inversionistas, consejos o clientes</li>
+              <li><strong>Conferencistas</strong> que preparan una plática o una presentación importante</li>
+              <li><strong>Profesionales</strong> que empiezan a trabajar en un mercado de habla inglesa</li>
           </ul>
         </div>
 
         <div class="who-card ready-if">
-          <h3>Estás listo para esta evaluación si:</h3>
+          <h3>Te puede servir si:</h3>
           <ul class="checkmark-list">
-            <li>
-              Has perdido ofertas de trabajo a pesar de estar calificado porque
-              "no entrevistaste bien"
-            </li>
-            <li>
-              Evitas oportunidades de alta visibilidad porque tienes miedo de
-              congelarte
-            </li>
-            <li>
-              Te sobre-preparas con guiones y luego suenas robótico e
-              inauténtico
-            </li>
-            <li>
-              Tu mente se pone en blanco cuando te hacen preguntas inesperadas
-            </li>
-            <li>
-              Sabes que eres más inteligente de cómo te perciben en inglés bajo
-              presión
-            </li>
+              <li>Tienes una entrevista o presentación próxima</li>
+              <li>Tu inglés de todos los días fluye bien, pero la presión lo cambia</li>
+              <li>Te gustaría depender menos de un guion memorizado</li>
+              <li>Lo que más quieres practicar son las preguntas inesperadas</li>
           </ul>
         </div>
       </div>
@@ -372,53 +294,46 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
   <!-- SECTION 4: Comparison Table -->
   <section class="comparison-section">
     <div class="container">
-      <h2>La Brecha de Desempeño Entre "Casi" y "Contratado"</h2>
+      <h2>Pequeños cambios que ayudan</h2>
       <p class="section-intro">
-        Los candidatos que consiguen ofertas no tienen mejores habilidades—se
-        desempeñan mejor cuando cuenta.
+        Quizá reconozcas algunos de estos hábitos. Casi todos tenemos alguno, sobre todo bajo presión.
       </p>
 
-      <div class="comparison-table-wrapper">
+      <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Tabla">
         <table class="comparison-table">
           <thead>
             <tr>
-              <th>Congelado Bajo Presión</th>
-              <th>Fluido Bajo Presión</th>
+              <th>Hábito común</th>
+              <th>Qué puedes probar</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Pausas largas mientras traduces internamente</td>
-              <td>Pensar en voz alta en inglés sin dudar</td>
+              <td>Memorizar un guion completo</td>
+              <td>Preparar tres ideas clave</td>
             </tr>
             <tr>
-              <td>Sobre-preparar guiones, sonar robótico</td>
-              <td>Preparar frameworks, sonar natural y adaptable</td>
+              <td>Contestar con prisa</td>
+              <td>Hacer una pausa y luego responder</td>
             </tr>
             <tr>
-              <td>Divagar cuando estás nervioso, perder el hilo</td>
-              <td
-                >Entregar historias estructuradas de 60 segundos con impacto</td
-              >
+              <td>Enumerar tus fortalezas</td>
+              <td>Contar una historia corta que las muestre</td>
             </tr>
             <tr>
-              <td>Disculparte por tu acento o nerviosismo</td>
-              <td>Proyectar autoridad desde la primera oración</td>
+              <td>Disculparte por tu inglés</td>
+              <td>Corregir rápido, o dejarlo pasar, y seguir</td>
             </tr>
             <tr>
-              <td
-                >Salir de entrevistas esperando que "vieron más allá" de los
-                nervios</td
-              >
-              <td>Salir de entrevistas sabiendo que comandaste el espacio</td>
+              <td>Dejar la respuesta en el aire</td>
+              <td>Terminar con una frase de cierre clara</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <p class="comparison-conclusion">
-        <strong>¿La diferencia?</strong> Los que se desempeñan bien bajo presión
-        entrenaron su respuesta a la presión. Es una habilidad—y se puede aprender.
+        <strong>La buena noticia:</strong> son hábitos, y los hábitos cambian con la práctica.
       </p>
 
       <div class="section-cta">
@@ -426,9 +341,8 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
           href="/es/quiz/high-stakes/question/1/"
           variant="primary"
           size="lg"
-          class="gold-cta"
         >
-          Encuentra Tus Brechas. Arreglálas. Desempeña. →
+          Descubre tus áreas prioritarias →
         </Button>
       </div>
     </div>
@@ -437,9 +351,7 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
   <!-- SECTION 5: Testimonials -->
   <section class="testimonials-section">
     <div class="container">
-      <h2>
-        Profesionales Que Dejaron de Congelarse
-      </h2>
+      <h2>Lo que dicen quienes han trabajado con Robert</h2>
 
       <div class="testimonials-grid">
         {
@@ -481,752 +393,29 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
   <!-- SECTION 7: Final CTA -->
   <section class="final-cta-section">
     <div class="container">
-      <h2>
-        Tu Próxima Entrevista No Tiene Que Sentirse Como Una Situación de Rehén
-      </h2>
+      <h2>Prepárate para tu próximo momento importante</h2>
       <p class="final-cta-text">
-        Los profesionales que consiguen trabajos soñados y comandas escenarios
-        de keynote no son más talentosos que tú. Entrenaron su respuesta a la
-        presión. Aprendieron a fluir en vez de congelarse. Dejaron de permitir
-        que la ansiedad les robara oportunidades que se habían ganado.
+        Seis preguntas te pueden ayudar a ver dónde te conviene practicar. Empieza por las situaciones más importantes de tu trabajo.
       </p>
       <p class="final-cta-highlight">
-        Tu evaluación de 90 segundos empieza ahora.
+        Tu evaluación empieza ahora.
       </p>
       <div class="cta-center">
         <Button
           href="/es/quiz/high-stakes/question/1/"
-          variant="primary"
+          variant="gold"
           size="lg"
-          class="gold-cta"
         >
           Tomar la Evaluación →
         </Button>
       </div>
       <p class="trust-final">
-        90 segundos. Resultados instantáneos. Cero riesgo.
+        Gratis. Seis preguntas. Ves tus resultados al terminar.
       </p>
       <QuizRoleLinks lang="es" current="high-stakes" />
     </div>
   </section>
 
-  <style>
-    /* Hero Section with Background Image */
-    .hero {
-      position: relative;
-      padding: 10rem 1.5rem 6rem;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .hero-bg-image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 0;
-    }
-
-    /* Mobile: shift image right to show Empire State Building */
-    @media (max-width: 767px) {
-      .hero-bg-image {
-        object-position: 75% center;
-      }
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(15, 23, 42, 0.5) 0%,
-        rgba(30, 41, 59, 0.4) 100%
-      );
-      z-index: 1;
-    }
-
-    @media (min-width: 768px) {
-      .hero-overlay {
-        background: linear-gradient(
-          to right,
-          rgba(15, 23, 42, 0.65) 0%,
-          rgba(15, 23, 42, 0.55) 50%,
-          rgba(30, 41, 59, 0.45) 100%
-        );
-      }
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-content {
-      max-width: 650px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 1024px) {
-      .hero-content {
-        max-width: 700px;
-      }
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: #0f172a;
-      background: rgba(251, 191, 36, 0.95);
-      padding: 0.625rem 1.25rem;
-      border-radius: 9999px;
-      width: fit-content;
-      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
-      letter-spacing: 0.025em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 900;
-      line-height: 1.1;
-      color: #ffffff;
-      margin: 0;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    @media (min-width: 768px) {
-      h1 {
-        font-size: 3.5rem;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      h1 {
-        font-size: 4rem;
-      }
-    }
-
-    .discover-label {
-      font-size: 1.125rem;
-      color: #f1f5f9;
-      margin: 0 0 0.5rem 0;
-      font-weight: 500;
-      text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.8);
-    }
-
-    .benefits {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin: 1rem 0;
-    }
-
-    .benefit {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 1.0625rem;
-      color: #ffffff;
-      font-weight: 500;
-      text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.8);
-    }
-
-    .benefit :global(svg) {
-      color: #10b981;
-      flex-shrink: 0;
-      filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.5));
-    }
-
-    .trust-line {
-      font-size: 0.9375rem;
-      color: #cbd5e1;
-      text-align: center;
-      margin-top: 1rem;
-      font-weight: 500;
-      text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Gold CTA Button Override */
-    :global(.gold-cta) {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
-      color: #0f172a !important;
-      font-weight: 700 !important;
-      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.4) !important;
-      border: none !important;
-    }
-
-    :global(.gold-cta:hover) {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.5) !important;
-    }
-
-    /* Shared Section Styles */
-    .section-intro {
-      font-size: 1.125rem;
-      color: #475569;
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-    }
-
-    .section-cta {
-      text-align: center;
-      margin-top: 2.5rem;
-    }
-
-    .cta-center {
-      text-align: center;
-      margin-top: 2rem;
-    }
-
-    /* SECTION 1: Business Case */
-    .business-case-section {
-      padding: 4rem 1.5rem;
-      background: white;
-    }
-
-    .business-case-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .cost-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      max-width: 1000px;
-      margin: 0 auto 2.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .cost-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .cost-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .cost-item {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      text-align: center;
-    }
-
-    .cost-icon {
-      margin-bottom: 1rem;
-      color: #ef4444;
-    }
-
-    .cost-item h3 {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 0.5rem;
-    }
-
-    .cost-item p {
-      font-size: 0.9375rem;
-      color: #475569;
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .monetary-reality {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border: 2px solid #f59e0b;
-      border-radius: 1rem;
-      padding: 1.5rem 2rem;
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .monetary-reality p {
-      font-size: 1.125rem;
-      color: #78350f;
-      margin: 0;
-      line-height: 1.6;
-    }
-
-    /* SECTION 2: Gaps Section */
-    .gaps-section {
-      padding: 4rem 1.5rem;
-      background: #f8fafc;
-    }
-
-    .gaps-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .gap-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .gap-card {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 2rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .gap-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .gap-header :global(.gap-icon) {
-      color: #3b82f6;
-    }
-
-    .gap-header h3 {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0;
-    }
-
-    .gap-subtitle {
-      font-size: 1rem;
-      color: #64748b;
-      font-style: italic;
-    }
-
-    .gap-description {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-    }
-
-    .what-we-measure {
-      background: #f8fafc;
-      border-radius: 0.5rem;
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .what-we-measure h4 {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #1e293b;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.75rem;
-    }
-
-    .what-we-measure ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .what-we-measure li {
-      font-size: 0.9375rem;
-      color: #475569;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-
-    .what-we-measure li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #10b981;
-      font-weight: bold;
-    }
-
-    .why-matters {
-      font-size: 0.9375rem;
-      color: #475569;
-      line-height: 1.6;
-      margin: 0;
-      padding-left: 1rem;
-      border-left: 3px solid #3b82f6;
-    }
-
-    /* SECTION 3: Who Section */
-    .who-section {
-      padding: 4rem 1.5rem;
-      background: white;
-    }
-
-    .who-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .who-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 768px) {
-      .who-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .who-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 2rem;
-    }
-
-    .who-card h3 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 1.5rem;
-    }
-
-    .who-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .who-card li {
-      font-size: 0.9375rem;
-      color: #475569;
-      padding-left: 1.5rem;
-      position: relative;
-      line-height: 1.5;
-    }
-
-    .designed-for li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: #3b82f6;
-      font-weight: bold;
-    }
-
-    .checkmark-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #10b981;
-      font-weight: bold;
-    }
-
-    /* SECTION 4: Comparison Table */
-    .comparison-section {
-      padding: 4rem 1.5rem;
-      background: #f8fafc;
-    }
-
-    .comparison-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .comparison-table-wrapper {
-      max-width: 900px;
-      margin: 0 auto;
-      overflow-x: auto;
-    }
-
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: white;
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .comparison-table th {
-      background: #1e293b;
-      color: white;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 1.25rem 1.5rem;
-      text-align: left;
-    }
-
-    .comparison-table th:first-child {
-      background: #ef4444;
-    }
-
-    .comparison-table th:last-child {
-      background: #10b981;
-    }
-
-    .comparison-table td {
-      padding: 1rem 1.5rem;
-      font-size: 0.9375rem;
-      color: #475569;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .comparison-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .comparison-table td:first-child {
-      background: #fef2f2;
-    }
-
-    .comparison-table td:last-child {
-      background: #f0fdf4;
-    }
-
-    .comparison-conclusion {
-      font-size: 1.125rem;
-      color: #1e293b;
-      text-align: center;
-      max-width: 700px;
-      margin: 2rem auto 0;
-    }
-
-    /* SECTION 5: Testimonials */
-    .testimonials-section {
-      padding: 4rem 1.5rem;
-      background: white;
-    }
-
-    .testimonials-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 768px) {
-      .testimonials-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .testimonial-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .testimonial-card blockquote {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.7;
-      font-style: italic;
-      margin: 0 0 1.5rem 0;
-      flex: 1;
-    }
-
-    .testimonial-author {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .testimonial-author strong {
-      font-size: 1rem;
-      color: #1e293b;
-    }
-
-    .testimonial-author span {
-      font-size: 0.875rem;
-      color: #64748b;
-    }
-
-    .testimonial-author .location {
-      font-size: 0.8125rem;
-      color: #94a3b8;
-    }
-
-    /* FAQ Section */
-    .faq-section {
-      padding: 4rem 1.5rem;
-      background: #f8fafc;
-    }
-
-    .faq-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    .faq-item {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      margin-bottom: 1rem;
-      overflow: hidden;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .faq-item summary {
-      padding: 1.5rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-      list-style: none;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary h3 {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin: 0;
-      flex: 1;
-    }
-
-    .faq-item summary :global(.chevron) {
-      color: #64748b;
-      transition: transform 0.2s;
-      flex-shrink: 0;
-    }
-
-    .faq-item[open] summary :global(.chevron) {
-      transform: rotate(180deg);
-    }
-
-    .faq-answer {
-      padding: 0 1.5rem 1.5rem;
-    }
-
-    .faq-answer p {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    /* Final CTA Section (Dark Background) */
-    .final-cta-section {
-      padding: 5rem 1.5rem;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      text-align: center;
-    }
-
-    .final-cta-section h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 1.5rem;
-    }
-
-    .final-cta-text {
-      font-size: 1.125rem;
-      color: #cbd5e1;
-      max-width: 700px;
-      margin: 0 auto 1.5rem;
-      line-height: 1.7;
-    }
-
-    .final-cta-highlight {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #fbbf24;
-      margin-bottom: 2rem;
-    }
-
-    .final-cta-section .cta-center {
-      margin-bottom: 1.5rem;
-    }
-
-    .trust-final {
-      font-size: 0.9375rem;
-      color: #94a3b8;
-      margin-top: 1.5rem;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 767px) {
-      .hero {
-        padding: 6rem 1rem 3rem;
-      }
-
-      h1 {
-        font-size: 1.875rem;
-      }
-
-      .business-case-section,
-      .gaps-section,
-      .who-section,
-      .comparison-section,
-      .testimonials-section,
-      .faq-section,
-      .final-cta-section {
-        padding: 3rem 1rem;
-      }
-    }
-  </style>
 
   <script>
     // Store quiz type when user clicks start button
@@ -1234,4 +423,5 @@ const testimonials = getQuizTestimonials("es", "high-stakes");
       sessionStorage.setItem("quizType", "high-stakes");
     });
   </script>
+  </div>
 </Base>

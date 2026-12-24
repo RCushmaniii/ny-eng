@@ -56,7 +56,7 @@ export default function SentenceTransformer({ transforms, lang }: Props) {
         </span>
         <button
           onClick={handleRestart}
-          className="text-xs text-slate-400 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-blue-700 inline-flex items-center gap-1 transition-colors"
         >
           <RotateCcw size={12} />
           {lang === "es" ? "Reiniciar" : "Restart"}
@@ -65,7 +65,7 @@ export default function SentenceTransformer({ transforms, lang }: Props) {
 
       <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
         <div
-          className="h-full bg-amber-500 rounded-full transition-all duration-300"
+          className="h-full bg-blue-600 rounded-full transition-all duration-300"
           style={{ width: `${((currentIndex + 1) / transforms.length) * 100}%` }}
         />
       </div>
@@ -97,7 +97,7 @@ export default function SentenceTransformer({ transforms, lang }: Props) {
 
         {/* Strong version */}
         <div className="px-6 pb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 mb-2 flex items-center gap-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 flex items-center gap-1">
             <Zap size={12} />
             {lang === "es" ? "La versión con impacto:" : "The version with impact:"}
           </p>
@@ -105,7 +105,7 @@ export default function SentenceTransformer({ transforms, lang }: Props) {
           {!isRevealed ? (
             <button
               onClick={handleReveal}
-              className="w-full py-4 rounded-xl border-2 border-dashed border-amber-300 text-amber-600 font-medium hover:bg-amber-50 transition-colors"
+              className="w-full py-4 rounded-xl border-2 border-dashed border-blue-300 text-blue-600 font-medium hover:bg-blue-50 transition-colors"
             >
               {lang === "es"
                 ? "Toca para revelar la versión mejorada"
@@ -113,7 +113,7 @@ export default function SentenceTransformer({ transforms, lang }: Props) {
             </button>
           ) : (
             <div className="space-y-3">
-              <div className="bg-gradient-to-br from-amber-50 to-amber-100 border-2 border-amber-300 rounded-xl p-4">
+              <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-base text-slate-900 font-medium leading-relaxed flex-1">
                     "{current.strong}"
@@ -125,12 +125,12 @@ export default function SentenceTransformer({ transforms, lang }: Props) {
                 <p className="text-sm text-slate-500 mt-2">{current.strongEs}</p>
 
                 {/* Technique badge + explanation */}
-                <div className="mt-3 pt-3 border-t border-amber-200 space-y-2">
+                <div className="mt-3 pt-3 border-t border-blue-200 space-y-2">
                   <span className="inline-flex items-center gap-1 text-xs font-mono px-2 py-0.5 rounded-full border bg-violet-100 text-violet-700 border-violet-200">
                     {lang === "es" ? current.techniqueEs : current.technique}
                   </span>
                   <p className="text-sm text-slate-600 leading-relaxed flex items-start gap-1">
-                    <Sparkles size={12} className="text-amber-500 shrink-0 mt-0.5" />
+                    <Sparkles size={12} className="text-blue-600 shrink-0 mt-0.5" />
                     <span>{lang === "es" ? current.whyEs : current.why}</span>
                   </p>
                 </div>
@@ -145,7 +145,7 @@ export default function SentenceTransformer({ transforms, lang }: Props) {
         <div className="flex justify-end">
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-white font-medium hover:bg-amber-400 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors shadow-sm"
           >
             {lang === "es" ? "Siguiente" : "Next"}
           </button>

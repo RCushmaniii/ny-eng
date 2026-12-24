@@ -1,0 +1,20 @@
+---
+// Questions and answers as native <details>. No script; keyboard and screen
+// reader behaviour is the browser's own.
+interface Props {
+  items: { q: string; a: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="bk2-faq">
+  {
+    items.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))
+  }
+</div>
