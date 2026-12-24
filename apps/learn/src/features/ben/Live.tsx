@@ -3,6 +3,8 @@ import { Icon, useVoice } from "../studio/Sound";
 import { task } from "../studio/practice";
 import { usePlayback } from "./usePlayback";
 import { Coaching, type Advice } from "./Coaching";
+import { welcome } from "./welcome";
+import { preference, remember } from "../home/drills";
 import { listen } from "./natural";
 import { recognitionConstructor } from "../lesson/speech";
 import { replyStream } from "./stream";
@@ -71,7 +73,13 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     playing = useRef(false);
   const autoTurn = useRef<(s: string, end: number) => void>(() => {});
   const [round, setRound] = useState(0);
-  const [video, setVideo] = useState(videoAvailable && natural),
+  const [spanish, setSpanish] = useState(false);
+  // Someone who has finished a call already knows how this works.
+  const [met] = useState(() => preference("ben-met"));
+  const [again, setAgain] = useState(false);
+  const [video, setVideo] = useState(
+      () => videoAvailable && natural && !preference("ben-voice-only"),
+    ),
     [draft, setDraft] = useState(""),
     [busy, setBusy] = useState(""),
     [error, setError] = useState("");
@@ -349,7 +357,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
             : e === 409
               ? "Your previous reply was received. Retry the same wording to recover it."
               : action === "start"
-                ? "The call didn’t connect. Press Start the call to try again."
+                ? "The call didn’t connect. Press Start conversation to try again."
                 : "Ben’s reply didn’t come through. Your words are saved below. Press Send reply.",
       );
     } finally {
@@ -371,6 +379,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     setPhase("intro");
   }
   function callAgain() {
+    setAgain(true);
     setStronger(feedback?.upgrade ?? feedback?.corrected ?? "");
     retry();
     void act("start", undefined, natural);
@@ -431,6 +440,9 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     return () => watch.disconnect();
   }, []);
   useEffect(() => {
+    if (phase === "review") remember("ben-met", true);
+  }, [phase]);
+  useEffect(() => {
     if (phase === "review" && !media.status && media.connected) media.disconnect();
   }, [phase, media.status, media.connected]);
   useEffect(() => {
@@ -461,314 +473,365 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         : micState
           ? ["you", "Your turn. Speak now."]
           : ["wait", "Opening the microphone…"];
+  const copy = welcome[spanish ? "es" : "en"],
+    lang = spanish ? "es-MX" : undefined,
+    greet = intro && !again;
+  const Name = greet ? "p" : "h1";
   return (
-    <section ref={room} className={media.connected ? "ben-room ben-call" : "ben-room"}>
-      <aside data-turn={talking ? turn : undefined}>
-        {!media.connected && portrait && (
-          <img className="ben-approved" src={portrait} alt="Ben Carter" />
-        )}
-        {!media.connected && idle && !still() && (
+    <>
+      {greet && (
+        <header className="ben-welcome" lang={lang}>
+          <h1>{copy.title}</h1>
+          <p>{copy.promise}</p>
+        </header>
+      )}
+      <section ref={room} className={media.connected ? "ben-room ben-call" : "ben-room"}>
+        <aside data-turn={talking ? turn : undefined}>
+          {!media.connected && portrait && (
+            <img className="ben-approved" src={portrait} alt="Ben Carter" />
+          )}
+          {!media.connected && idle && !still() && (
+            <video
+              className="ben-idle"
+              src={idle}
+              aria-hidden="true"
+              tabIndex={-1}
+              autoPlay
+              loop
+              muted
+              playsInline
+            />
+          )}
           <video
-            className="ben-idle"
-            src={idle}
-            aria-hidden="true"
-            tabIndex={-1}
+            ref={media.video}
+            className={media.connected ? "ben-live" : "ben-live ben-off"}
             autoPlay
-            loop
             muted
             playsInline
           />
-        )}
-        <video
-          ref={media.video}
-          className={media.connected ? "ben-live" : "ben-live ben-off"}
-          autoPlay
-          muted
-          playsInline
-        />
-        <audio ref={media.audio} autoPlay />
-        <div>
-          <small>Sales{!media.connected && talking && !quiet() ? " · Voice call" : ""}</small>
-          <h1>Ben Carter</h1>
-        </div>
-      </aside>
-      <div className={talking ? "ben-dialog ben-talk" : "ben-dialog"}>
-        {intro ? (
-          <>
-            <small>Practice call · About 2 minutes</small>
-            <h2>Ben wants to promise a Monday launch</h2>
-            <p>You run the tests. They end Thursday, so Monday isn’t certain yet.</p>
-            <div className="ben-goals">
-              <strong>Tell Ben two things:</strong>
-              <ol className="ben-steps">
-                <li>Is Monday certain?</li>
-                <li>When will he hear from you?</li>
-              </ol>
-            </div>
-            {videoAvailable && voice.available && (
-              <label>
-                <input
-                  type="checkbox"
-                  checked={video}
-                  onChange={(e) => setVideo(e.target.checked)}
-                  disabled={pending}
-                />{" "}
-                See Ben on live video
-              </label>
-            )}
-            <div className="ben-actions">
-              <button
-                className="main-cta"
-                onClick={() => act("start", undefined, voice.available)}
-                disabled={pending}
-              >
-                Start the call
-              </button>
-              {voice.available && (
+          <audio ref={media.audio} autoPlay />
+          <div>
+            <small lang={intro ? lang : undefined}>
+              {intro && spanish
+                ? "Tu colega de IA · Gerente de ventas"
+                : "Your AI colleague · Sales Manager"}
+              {!media.connected && talking && !quiet() ? " · Voice call" : ""}
+            </small>
+            <Name className="ben-name">Ben Carter</Name>
+          </div>
+        </aside>
+        <div className={talking ? "ben-dialog ben-talk" : "ben-dialog"}>
+          {intro ? (
+            <>
+              <div className="ben-top">
+                <span lang={lang}>
+                  {copy.kind} · {copy.time}
+                </span>
                 <button
                   className="ben-quiet"
-                  onClick={() => act("start", undefined, false)}
-                  disabled={pending}
+                  lang={spanish ? "en" : "es-MX"}
+                  onClick={() => setSpanish(!spanish)}
                 >
-                  I’d rather type
+                  {spanish ? "In English" : "En español"}
+                </button>
+              </div>
+              <div className="ben-brief" lang={lang}>
+                <h2>{copy.skill}</h2>
+                <div>
+                  <h3>{copy.situationTitle}</h3>
+                  <p>{copy.situation}</p>
+                </div>
+                <div className="ben-goals">
+                  <h3>{copy.missionTitle}</h3>
+                  <ol className="ben-steps">
+                    {copy.mission.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ol>
+                </div>
+                <p className="ben-ease">{copy.ease}</p>
+                <div className="ben-begin">
+                  <button
+                    className="main-cta"
+                    onClick={() => act("start", undefined, voice.available)}
+                    disabled={pending}
+                  >
+                    <Icon name={voice.available ? "mic" : "keyboard"} size={22} /> {copy.start}
+                  </button>
+                  {voice.available && (
+                    <button
+                      className="ben-alt"
+                      onClick={() => act("start", undefined, false)}
+                      disabled={pending}
+                    >
+                      {copy.type}
+                    </button>
+                  )}
+                </div>
+                {busy && (
+                  <div role="status" lang="en">
+                    {busy}
+                  </div>
+                )}
+                <small>{copy.consent}</small>
+                <details>
+                  <summary>{copy.settings}</summary>
+                  {videoAvailable && voice.available && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={video}
+                        onChange={(e) => {
+                          setVideo(e.target.checked);
+                          remember("ben-voice-only", !e.target.checked);
+                        }}
+                        disabled={pending}
+                      />{" "}
+                      {copy.video}
+                    </label>
+                  )}
+                  <small>
+                    {copy.privacy} {video && copy.simli} {copy.quiet}
+                  </small>
+                </details>
+              </div>
+              {blocked && channel.current && (
+                <button
+                  onClick={() => {
+                    channel.current?.postMessage("end-other-practice");
+                    setBlocked(false);
+                    setError(
+                      "The other call was asked to end. Press Start conversation to try again.",
+                    );
+                  }}
+                >
+                  End the call in the other tab
                 </button>
               )}
-            </div>
-            <small>
-              Headphones work best. Your words go to OpenAI to run the call and the coaching. Use
-              made-up details.
-            </small>
-            <div className="ben-more">
-              <details>
-                <summary lang="es-MX">En español</summary>
-                <p lang="es-MX">
-                  Ben quiere prometerle al cliente que lanzan el lunes. Tú llevas las pruebas y
-                  terminan el jueves. Dile si el lunes es seguro y cuándo le vas a avisar.
-                </p>
-              </details>
-              <details>
-                <summary>Privacy details</summary>
-                <small>
-                  OpenAI may keep safety logs for up to 30 days. Your browser may send your speech
-                  to its own recognition service.{" "}
-                  {video && "Video sends Ben’s generated voice to Simli. "}
-                  Quiet mode turns off sound and video.
-                </small>
-              </details>
-            </div>
-            {blocked && channel.current && (
-              <button
-                onClick={() => {
-                  channel.current?.postMessage("end-other-practice");
-                  setBlocked(false);
-                  setError("The other call was asked to end. Press Start the call to try again.");
-                }}
-              >
-                End the call in the other tab
-              </button>
-            )}
-          </>
-        ) : (
-          <>
-            {talking && (
-              <>
-                <div className="ben-cue" data-turn={turn} role="status">
-                  <Icon
-                    name={
-                      turn === "ben"
-                        ? "sound"
-                        : turn === "you" && !typing
-                          ? "mic"
-                          : typing && turn === "you"
-                            ? "keyboard"
-                            : "time"
-                    }
-                    size={24}
-                  />
-                  <span>{cue}</span>
-                  {turn !== "wait" && !typing && !(turn === "ben" && media.connected) && (
-                    <span className="ben-level" aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                    </span>
-                  )}
-                </div>
-                <p className="ben-goal">
-                  {stronger ? (
-                    <>
-                      <b>Your stronger line:</b> “{stronger}”
-                    </>
-                  ) : (
-                    <>
-                      <b>Tell Ben:</b> Is Monday certain? When will he hear from you?
-                    </>
-                  )}
-                </p>
-                <div className="ben-line">
-                  <small>Ben</small>
-                  <h2>{latest}</h2>
-                </div>
-                <div className="ben-line ben-mine">
-                  {typing ? (
-                    <label>
-                      Your reply
-                      <textarea
-                        ref={input}
-                        rows={2}
-                        readOnly={voice.busy || pending}
-                        value={draft}
-                        onChange={(e) => setDraft(e.target.value)}
-                      />
-                    </label>
-                  ) : (
-                    <>
-                      <small>You</small>
-                      <p>
-                        {draft ||
-                          (turn === "you"
-                            ? "Your words appear here as you speak. Pause when you finish."
-                            : turns.at(-1)?.text)}
-                      </p>
-                    </>
-                  )}
-                </div>
-                <div className="ben-actions ben-controls">
-                  {typing ? (
-                    <>
-                      <button
-                        className="main-cta"
-                        disabled={pending || voice.busy || !draft.trim() || draft.length > 800}
-                        onClick={() => act("turn")}
-                      >
-                        Send reply
-                      </button>
-                      {voice.available && !quiet() && (
-                        <button
-                          className="ben-quiet"
-                          disabled={pending}
-                          onClick={() => {
-                            setError("");
-                            setDraft("");
-                            setMuted(false);
-                            setNatural(true);
-                            setRound((n) => n + 1);
-                          }}
-                        >
-                          Use my voice
-                        </button>
-                      )}
-                    </>
-                  ) : (
-                    <button className="ben-quiet" onClick={mute}>
-                      Type instead
-                    </button>
-                  )}
-                  <button
-                    className="ben-quiet"
-                    disabled={pending || (!media.status && !media.last.current)}
-                    onClick={() => {
-                      if (media.status) return media.stop();
-                      media.unlock();
-                      void media.play();
-                    }}
-                  >
-                    {media.status === "Ben is speaking" ? "Stop Ben" : "Hear Ben again"}
-                  </button>
-                  <button
-                    className="ben-quiet"
-                    onClick={() => {
-                      mute();
-                      media.stop();
-                      if (lock.current) {
-                        leave();
-                        setPhase("review");
-                        setBusy("");
-                        setError("The call ended during a reply. Your transcript is below.");
-                      } else void act("finish");
-                    }}
-                  >
-                    End call
-                  </button>
-                </div>
-                {draft.length > 800 && <p>Shorten your reply to 800 characters.</p>}
-                <details>
-                  <summary>Help</summary>
-                  <p lang="es-MX">
-                    ¿Qué falta por confirmar? ¿Cuándo le puedes dar una actualización a Ben?
+            </>
+          ) : (
+            <>
+              {talking && (
+                <>
+                  <div className="ben-cue" data-turn={turn} role="status">
+                    <Icon
+                      name={
+                        turn === "ben"
+                          ? "sound"
+                          : turn === "you" && !typing
+                            ? "mic"
+                            : typing && turn === "you"
+                              ? "keyboard"
+                              : "time"
+                      }
+                      size={24}
+                    />
+                    <span>{cue}</span>
+                    {turn !== "wait" && !typing && !(turn === "ben" && media.connected) && (
+                      <span className="ben-level" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                    )}
+                  </div>
+                  <p className="ben-goal">
+                    {stronger ? (
+                      <>
+                        <b>Your stronger line:</b> “{stronger}”
+                      </>
+                    ) : (
+                      <>
+                        <b>Your mission:</b> Explain why Monday isn’t guaranteed. Tell Ben when
+                        you’ll give him an update.
+                      </>
+                    )}
                   </p>
-                  <div className="ben-actions">
+                  <div className="ben-line">
+                    <small>Ben</small>
+                    <h2>{latest}</h2>
+                  </div>
+                  <div className="ben-line ben-mine">
+                    {typing ? (
+                      <label>
+                        Your reply
+                        <textarea
+                          ref={input}
+                          rows={2}
+                          readOnly={voice.busy || pending}
+                          value={draft}
+                          onChange={(e) => setDraft(e.target.value)}
+                        />
+                      </label>
+                    ) : (
+                      <>
+                        <small>You</small>
+                        <p>
+                          {draft ||
+                            (turn === "you"
+                              ? "Your words appear here as you speak. Pause when you finish."
+                              : turns.at(-1)?.text)}
+                        </p>
+                      </>
+                    )}
+                  </div>
+                  <div className="ben-actions ben-controls">
+                    {typing ? (
+                      <>
+                        <button
+                          className="main-cta"
+                          disabled={pending || voice.busy || !draft.trim() || draft.length > 800}
+                          onClick={() => act("turn")}
+                        >
+                          Send reply
+                        </button>
+                        {voice.available && !quiet() && (
+                          <button
+                            className="ben-quiet"
+                            disabled={pending}
+                            onClick={() => {
+                              setError("");
+                              setDraft("");
+                              setMuted(false);
+                              setNatural(true);
+                              setRound((n) => n + 1);
+                            }}
+                          >
+                            Use my voice
+                          </button>
+                        )}
+                      </>
+                    ) : (
+                      <button className="ben-quiet" onClick={mute}>
+                        Type instead
+                      </button>
+                    )}
                     <button
                       className="ben-quiet"
-                      disabled={pending || !media.last.current}
+                      disabled={pending || (!media.status && !media.last.current)}
                       onClick={() => {
+                        if (media.status) return media.stop();
                         media.unlock();
-                        void media.play(null, true);
+                        void media.play();
                       }}
                     >
-                      Hear Ben slower
+                      {media.status === "Ben is speaking" ? "Stop Ben" : "Hear Ben again"}
                     </button>
-                    {media.connected &&
-                      (["Original", "Medium", "Close"] as const).map((name) => (
-                        <button key={name} className="ben-quiet" onClick={() => media.frame(name)}>
-                          {name} camera
-                        </button>
-                      ))}
+                    <button
+                      className="ben-quiet"
+                      onClick={() => {
+                        mute();
+                        media.stop();
+                        if (lock.current) {
+                          leave();
+                          setPhase("review");
+                          setBusy("");
+                          setError("The call ended during a reply. Your transcript is below.");
+                        } else void act("finish");
+                      }}
+                    >
+                      End call
+                    </button>
                   </div>
+                  {draft.length > 800 && <p>Shorten your reply to 800 characters.</p>}
+                  <details>
+                    <summary>Help</summary>
+                    <p lang="es-MX">
+                      ¿Qué falta por confirmar? ¿Cuándo le puedes dar una actualización a Ben?
+                    </p>
+                    <div className="ben-actions">
+                      <button
+                        className="ben-quiet"
+                        disabled={pending || !media.last.current}
+                        onClick={() => {
+                          media.unlock();
+                          void media.play(null, true);
+                        }}
+                      >
+                        Hear Ben slower
+                      </button>
+                      {media.connected &&
+                        (["Original", "Medium", "Close"] as const).map((name) => (
+                          <button
+                            key={name}
+                            className="ben-quiet"
+                            onClick={() => media.frame(name)}
+                          >
+                            {name} camera
+                          </button>
+                        ))}
+                    </div>
+                  </details>
+                </>
+              )}
+              {phase === "review" && (
+                <>
+                  <h2>{busy ? "Ben has your answer" : "Your coaching"}</h2>
+                  {feedback && !dispute && (
+                    <>
+                      <Coaching advice={feedback} heard={natural} />
+                    </>
+                  )}
+                  {!busy && (
+                    <button disabled={pending} className="main-cta" onClick={callAgain}>
+                      Call Ben again
+                    </button>
+                  )}
+                  {feedback && (
+                    <button
+                      className="ben-quiet"
+                      onClick={() => {
+                        voice.cancel();
+                        setDispute(!dispute);
+                      }}
+                    >
+                      {dispute ? "Show the coaching again" : "This isn’t what I meant"}
+                    </button>
+                  )}
+                </>
+              )}
+              {!talking && (
+                <details>
+                  <summary>What you and Ben said</summary>
+                  <p>Ben · {task.question}</p>
+                  {turns.map((t, i) => (
+                    <div key={i}>
+                      <p>You · {t.text}</p>
+                      <p>Ben · {t.reply}</p>
+                    </div>
+                  ))}
                 </details>
-              </>
-            )}
-            {phase === "review" && (
-              <>
-                <h2>{busy ? "Ben has your answer" : "Your coaching"}</h2>
-                {feedback && !dispute && (
-                  <>
-                    <Coaching advice={feedback} heard={natural} />
-                  </>
-                )}
-                {!busy && (
-                  <button disabled={pending} className="main-cta" onClick={callAgain}>
-                    Call Ben again
-                  </button>
-                )}
-                {feedback && (
-                  <button
-                    className="ben-quiet"
-                    onClick={() => {
-                      voice.cancel();
-                      setDispute(!dispute);
-                    }}
-                  >
-                    {dispute ? "Show the coaching again" : "This isn’t what I meant"}
-                  </button>
-                )}
-              </>
-            )}
-            {!talking && (
-              <details>
-                <summary>What you and Ben said</summary>
-                <p>Ben · {task.question}</p>
-                {turns.map((t, i) => (
-                  <div key={i}>
-                    <p>You · {t.text}</p>
-                    <p>Ben · {t.reply}</p>
-                  </div>
-                ))}
-              </details>
-            )}
-          </>
-        )}
-        {!talking && busy && <div role="status">{busy}</div>}
-        {talking && quiet() && (
-          <p className="ben-spoken" aria-live="polite">
-            {turns.at(-1)?.reply}
-          </p>
-        )}
-        {media.warning && !intro && <small>{media.warning}</small>}
-        {error && <p role="alert">{error}</p>}
-      </div>
-    </section>
+              )}
+            </>
+          )}
+          {phase === "review" && busy && <div role="status">{busy}</div>}
+          {talking && quiet() && (
+            <p className="ben-spoken" aria-live="polite">
+              {turns.at(-1)?.reply}
+            </p>
+          )}
+          {media.warning && !intro && <small>{media.warning}</small>}
+          {error && <p role="alert">{error}</p>}
+        </div>
+      </section>
+      {greet && (
+        <details className="ben-how" open={!met} lang={lang}>
+          <summary>{copy.how}</summary>
+          <ol>
+            {copy.steps.map(([name, detail], i) => (
+              <li key={name}>
+                <Icon name={(["sound", "mic", "hint"] as const)[i]!} size={26} />
+                <div>
+                  <strong>{name}</strong>
+                  <p>{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+    </>
   );
 }

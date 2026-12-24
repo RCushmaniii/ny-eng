@@ -88,7 +88,7 @@ try {
   const option = page.getByLabel(/Live video with Ben/);
   if (await option.count()) await option.setChecked(process.argv.includes("--video"));
   else if (process.argv.includes("--video")) throw Error("No video allowance available");
-  await click("Start the call");
+  await click("Start conversation");
   await page.waitForFunction(() => window.rec && window.peaks.length > 0);
   if (process.argv.includes("--video") && !await page.locator("video").isVisible())
     throw Error("Voice fallback is not a video pass");
