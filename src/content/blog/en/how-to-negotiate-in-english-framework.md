@@ -26,7 +26,7 @@ But in English, something changes.
 
 The words come slower. You second-guess your phrasing. You worry about sounding rude—or worse, weak. You accept terms you'd never accept in Spanish because finding the right pushback phrase feels impossible in the moment.
 
-I've coached hundreds of Latin American executives through high-stakes negotiations with US clients, investors, and employers. The pattern is always the same: it's not their negotiation skills that fail them—it's having the right English structures ready when the pressure hits. If this resonates, you're likely facing the same challenge in [meetings](/en/blog/lead-meeting-english-phrases/) and [impromptu speaking moments](/en/blog/4-secrets-executives-use/) as well.
+I've coached 120 professionals, helping them communicate more effectively in English in the workplace. When they negotiate with US clients, investors, or employers, I see the same pattern: it's not their negotiation skills that fail them—it's having the right English structures ready when the pressure hits. If this resonates, you're likely facing the same challenge in [meetings](/en/blog/lead-meeting-english-phrases/) and [impromptu speaking moments](/en/blog/4-secrets-executives-use/) as well.
 
 This framework gives you those structures.
 
