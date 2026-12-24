@@ -3,6 +3,7 @@ import { Link } from "../../router";
 import { useVoice } from "../studio/Sound";
 import { task } from "../studio/practice";
 import { usePlayback } from "./usePlayback";
+import { Practice } from "./Prepare";
 import { listen } from "./natural";
 import { recognitionConstructor } from "../lesson/speech";
 import { replyStream } from "./stream";
@@ -363,6 +364,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         </header>
         {intro ? (
           <>
+            {location.hash === "#cycle" && <small>3 of 3 · Live conversation</small>}
             <h2>What can Ben promise his customer?</h2>
             <p>{task.situation}</p>
             <div className="ben-modes" role="group" aria-label="Practice mode">
@@ -382,6 +384,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                 ? "Use headphones. The mic listens automatically, including while Ben speaks. Pause to think. Your words are sent after a pause. Mute to type or review."
                 : "Speak or type. Check your words before sending."}
             </p>
+            {!videoAvailable && <small>Live video is unavailable. You can still practice with Ben’s voice or text.</small>}
             {videoAvailable && <label>
               <input
                 type="checkbox"
@@ -586,7 +589,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                       </>
                     )}
                     <strong>
-                      {natural ? "Check what the mic heard" : "Your original expression"}
+                      {natural ? "Check your transcript" : "Your original expression"}
                     </strong>
                     <blockquote>“{feedback.evidence}”</blockquote>
                     {!feedback.limited && feedback.alternative !== feedback.evidence && (
@@ -617,22 +620,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                     >
                       {practice ? "Close practice" : "Practice this reply"}
                     </button>
-                    {practice && (
-                      <>
-                        <textarea
-                          aria-label="Practice your reply"
-                          value={draft}
-                          onChange={(e) => setDraft(e.target.value)}
-                          placeholder="Try again in your own words"
-                        />
-                        {voice.available && (
-                          <button onClick={() => (voice.busy ? voice.finish() : voice.start())}>
-                            {voice.busy ? "Finish speaking" : "Use mic"}
-                          </button>
-                        )}
-                        <small>Compare with the suggestion above. This retry is unscored.</small>
-                      </>
-                    )}
+                    {practice && <Practice previous={feedback.evidence} />}
                   </>
                 )}
                 {feedback && (

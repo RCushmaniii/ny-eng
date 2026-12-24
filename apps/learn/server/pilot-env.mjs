@@ -1,3 +1,4 @@
+import { casting } from "./casting.mjs";
 import { framing, readProfile } from "./avatar.mjs";
 import { parseEnv } from "node:util";
 import { readFileSync } from "node:fs";
@@ -10,6 +11,8 @@ export function settings() {
   const profile = readProfile();
   const configured = process.env.SIMLI_BEN_FACE_ID || keys.SIMLI_BEN_FACE_ID || profile?.faceId;
   return {
+    casting: casting(keys),
+    speech: { key: keys.AZURE_TTS_KEY, region: keys.AZURE_TTS_REGION },
     avatars: { ben: profile?.ready === true && configured === profile.faceId ? framing(profile) : null },
     EE_BEN_MODE: "live",
     EE_ALLOW_PAID: "yes",

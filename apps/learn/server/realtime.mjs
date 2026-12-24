@@ -1,3 +1,4 @@
+import { speechModel } from "./casting.mjs";
 import { reserveMedia } from "./media.mjs";
 export function streamVoice(env, lifetime, voice) {
   let socket,
@@ -7,7 +8,7 @@ export function streamVoice(env, lifetime, voice) {
     if (lifetime.aborted) throw Error("closed");
     if (socket && socket.readyState <= 1) return ready;
     const ws = (socket = new WebSocket(
-      "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini",
+      "wss://api.openai.com/v1/realtime?model=" + speechModel,
       { headers: { Authorization: "Bearer " + env.OPENAI_API_KEY } },
     ));
     ready = new Promise((resolve, reject) => {

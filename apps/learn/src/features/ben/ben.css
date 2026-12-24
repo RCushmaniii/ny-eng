@@ -246,3 +246,9 @@
   .ben-call .ben-controls [role="status"] { order: 1; flex-basis: 100%; }
   .sim .ben-call h2 { font-size: 1.21rem; }
 }
+.ben-room.ben-prepare {display:block; max-width:660px;}
+.ben-prepare audio {width:100%;max-width:100%;}
+.ben-prepare blockquote {font-size:1.25rem;line-height:1.45;}
+.ben-prepare [tabindex="-1"]:focus {outline:none;}
+.ben-prepare button {min-height:44px;}
+.ben-prepare section {display:grid;gap:10px;}

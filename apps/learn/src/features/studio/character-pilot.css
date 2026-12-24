@@ -1,0 +1,76 @@
+@import "./studio.css";
+
+/* The portrait files are 376 × 1016. Keep names, controls and faces separate. */
+.sim .team-grid figure {
+  height: auto;
+  background: #0b2530;
+}
+.sim .team-grid figure img {
+  display: block;
+  height: auto;
+  aspect-ratio: 1 / 1.18;
+  object-position: 50% 11%;
+}
+.sim .team-grid figcaption {
+  position: relative;
+  background: none;
+  padding-top: 1.7rem;
+}
+.sim .team-grid figcaption .soundbar {
+  position: absolute;
+  top: -1.6rem;
+}
+.sim .timeline img,
+.sim .speaker-crop {
+  object-position: 50% 17%;
+  background-position: 50% 17%;
+  background-size: cover;
+}
+
+/* Reuse the existing inline image at portrait scale instead of stretching it
+   across the entire scene. The text always has an opaque dark background. */
+.sim .cinema:is(.landing, .dana, .marco, .priya, .ben),
+.sim.route-simulate .cinema.intro {
+  background-size: 0 0;
+  background-color: var(--ink);
+}
+.sim .cinema:is(.landing, .dana, .marco, .priya, .ben)::after,
+.sim.route-simulate .cinema.intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background-image: inherit;
+  background-size: cover;
+  background-position: 50% 8%;
+  border-radius: 24px;
+  top: max(115px, 15svh);
+  right: var(--edge);
+  width: min(32vw, 45svh, 376px);
+  aspect-ratio: 1/1.45;
+}
+@media (max-width: 940px) {
+  .sim .cinema:is(.landing, .dana, .marco, .priya, .ben)::after,
+  .sim.route-simulate .cinema.intro::after {
+    width: min(160px, 42vw);
+    aspect-ratio: 1;
+    background-position: 50% 17%;
+    border-radius: 50%;
+    top: 82px;
+    right: auto;
+    left: var(--edge);
+  }
+  .sim .cinema.landing,
+  .sim.route-simulate .cinema.intro {
+    padding-top: calc(102px + min(160px, 42vw));
+  }
+  .sim .session.cinema:not(.office):not(.scored)::after {
+    top: 128px;
+  }
+  .sim .session.cinema:not(.office):not(.scored) {
+    padding-top: calc(146px + min(160px, 42vw));
+  }
+  .sim .session.cinema.scored::after {
+    display: none;
+  }
+}

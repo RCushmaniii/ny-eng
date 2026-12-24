@@ -85,9 +85,13 @@ try {
   await page.goto("http://127.0.0.1:5194/sample?ben" + (process.argv.includes("--video") ? "#speak" : ""));
   const click = (name) => page.getByRole("button", { name, exact: true }).click();
   await click("Natural conversation");
-  await page.getByLabel(/Live video with Ben/).setChecked(process.argv.includes("--video"));
+  const option = page.getByLabel(/Live video with Ben/);
+  if (await option.count()) await option.setChecked(process.argv.includes("--video"));
+  else if (process.argv.includes("--video")) throw Error("No video allowance available");
   await click("Start conversation");
   await page.waitForFunction(() => window.rec && window.peaks.length > 0);
+  if (process.argv.includes("--video") && !await page.locator("video").isVisible())
+    throw Error("Voice fallback is not a video pass");
   await page.waitForTimeout(450);
   const ask = async (line) => {
     start = Date.now();
@@ -126,7 +130,7 @@ try {
     "We cannot promise Monday yet. I'll send the results on Thursday afternoon and then we can decide.",
   );
   await page.waitForTimeout(2200);
-  if (await page.locator("textarea").count()) await click("End conversation");
+  if (await page.getByText("End conversation", {exact:true}).count()) await click("End conversation");
   await page.waitForFunction(
     () =>
       !document.body.innerText.includes("Reviewing your English") &&

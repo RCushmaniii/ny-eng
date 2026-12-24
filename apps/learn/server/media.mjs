@@ -1,3 +1,4 @@
+import { speechModel } from "./casting.mjs";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 export const journal = fileURLToPath(new URL("../ben.sqlite", import.meta.url));
@@ -41,13 +42,17 @@ export function recordMetrics(events) {
 db.exec(`CREATE TABLE IF NOT EXISTS pilot_media(id INTEGER PRIMARY KEY, kind TEXT, stamp INTEGER, micros INTEGER, ms INTEGER, first INTEGER, input INTEGER, output INTEGER, state TEXT);
 CREATE TABLE IF NOT EXISTS ben_usage (id INTEGER PRIMARY KEY, stamp INTEGER, input INTEGER, output INTEGER, micros INTEGER, ms INTEGER, state TEXT)`);
 // All text calls share $0.25. Other calls can consume at most $4.70, leaving a margin.
+const faceLimit = 15;
+export function videoAvailable() {
+  return db.prepare("SELECT count(*) AS n FROM pilot_media WHERE kind='face'").get().n < faceLimit;
+}
 export function reserveMedia(kind) {
   const started = Date.now();
   const row = db
     .prepare(
       `INSERT INTO pilot_media(kind,stamp,micros,state)
  SELECT ?,?,?,'pending' WHERE CASE WHEN ?='face' THEN
- (SELECT count(*) FROM pilot_media WHERE kind='face')<15 ELSE
+ (SELECT count(*) FROM pilot_media WHERE kind='face')<${faceLimit} ELSE
  (SELECT coalesce(sum(micros),0) FROM pilot_media)+50000<=4700000 END`,
     )
     .run(kind, started, kind === "face" ? 0 : 50000, kind);
@@ -111,7 +116,7 @@ export async function speak(env, text, signal, voice) {
       const data = [];
       let transcript = "",
         bytes = 0;
-      socket = new WebSocket("wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini", {
+      socket = new WebSocket("wss://api.openai.com/v1/realtime?model=" + speechModel, {
         headers: { Authorization: "Bearer " + env.OPENAI_API_KEY },
       });
       const stop = () => reject(Error("Speech unavailable"));

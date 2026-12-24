@@ -181,3 +181,32 @@ test("audit can retain a verified correction without praise from a different lin
   assert.deepEqual(verifiedFeedback(out, {...verdict,ignoresCorrection:true}), {withheld:true});
   assert.deepEqual(verifiedFeedback({...out,alternative:"Our test is running."}, verdict), {withheld:true});
 });
+
+import { replayHints, speechService } from "./drill.mjs";
+import { casting } from "./casting.mjs";
+test("transcripts and ambiguous alignments never become pronunciation feedback", () => {
+  const sample = {Word:"checked",ErrorType:"None",Offset:1000000,Duration:3000000,Phonemes:[{AccuracyScore:95}]};
+  for (const words of [[{Word:"checked"}],[{...sample,ErrorType:"Omission"}],[sample,sample],[{...sample,Offset:-1}],[{...sample,Duration:40000000}]])
+    assert.deepEqual(replayHints({Words:words},1000),[]);
+  assert.deepEqual(replayHints({Words:[sample]},1000),[{word:"checked",start:0.1,end:0.4}]);
+});
+test("clip limits precede provider access and failed attempts consume the reservation", async () => {
+  let calls=0;
+  const assess=speechService({key:"mock"},":memory:",async()=>{ calls++; throw Error("offline"); });
+  for (const n of [2,31998,32001,480002]) await assert.rejects(assess(Buffer.alloc(n)),{status:400});
+  assert.equal(calls,0);
+  for(let i=0;i<20;i++)await assert.rejects(assess(Buffer.alloc(32000)),/offline/);
+  await assert.rejects(assess(Buffer.alloc(32000)),{status:429});
+  assert.equal(calls,20);
+});
+test("practice needs consent and the local access secret before any spend",async()=>{
+  const api=createPilot(env,{generate:fake,reserve:()=>assert.fail()});
+  for(const data of [{},{consent:true},{access:env.EE_BEN_ACCESS}])
+    await assert.rejects(api(actor,{action:"practice",text:"Launch",...data}),{status:403});
+  await assert.rejects(api(actor,{...start,action:"practice",text:"  "}),{status:400});
+});
+test("voice selection is server-owned and unsupported values fail closed",()=>{
+  assert.equal(casting().ben.voice,"cedar");
+  assert.equal(casting({EE_BEN_VOICE:"ash"}).ben.voice,"ash");
+  assert.throws(()=>casting({EE_BEN_VOICE:"https://invalid.example"}));
+});

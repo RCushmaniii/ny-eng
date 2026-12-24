@@ -1,3 +1,4 @@
+import { textModel as model, casting } from "./casting.mjs";
 import OpenAI from "openai";
 import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
@@ -8,11 +9,10 @@ import { salesColleague } from "./character.ts";
 import { launchBrief } from "./launch.ts";
 import { coach } from "./coach.mjs";
 import { streamVoice } from "./realtime.mjs";
-import { journal, speak, avatarToken, recordMetrics } from "./media.mjs";
+import { journal, speak, avatarToken, videoAvailable, recordMetrics } from "./media.mjs";
 
 const scene = rubric("l1-can-we-launch");
 const limit = 6;
-const model = "gpt-6-luna";
 const person = salesColleague(LESSON_1.cast.ben);
 const instructions = launchBrief(person, scene);
 const samples = [
@@ -134,6 +134,7 @@ export function createPilot(env, deps = {}) {
   const generate = live ? (deps.generate ?? provider(env)) : null;
   const reserve = live ? (deps.reserve ?? ledger(journal, ceiling)) : null;
   const now = deps.now ?? Date.now;
+  const voice = (env.casting ?? casting())[person.id]?.voice;
   const avatar = live && env.SIMLI_API_KEY && env.avatars?.[person.avatarKey];
   const sessions = new Map();
   function expire() {
@@ -149,7 +150,12 @@ export function createPilot(env, deps = {}) {
   return async (actor, b, emit) => {
     expire();
     if (!b || typeof b !== "object") fail(400);
-    if (b.action === "mode") return { mode: env.EE_BEN_MODE, video: !!avatar };
+    if (b.action === "mode") return { mode: env.EE_BEN_MODE, video: !!avatar && videoAvailable() };
+    if (live && b.action === "practice") {
+      if (b.consent !== true || b.access !== env.EE_BEN_ACCESS) fail(403);
+      if (typeof b.text !== "string" || !b.text.trim() || b.text.length > 800) fail(400);
+      return coach(env, scene, [{role:"user",content:redact(b.text.trim())}], reserve, AbortSignal.timeout(19000));
+    }
     if (b.action === "start") {
       if (
         b.mode !== env.EE_BEN_MODE ||
@@ -164,13 +170,13 @@ export function createPilot(env, deps = {}) {
         history: [],
         next: 0,
         attempts: 0,
-        delivery: b.quiet === true || !person.voice.live ? "text"
+        delivery: b.quiet === true || !voice ? "text"
           : b.animated === true && avatar ? "video" : "voice",
         lifetime: new AbortController(),
       });
       if (live && b.natural === true && sessions.get(id).delivery !== "text") {
         const s = sessions.get(id);
-        s.voice = streamVoice(env, s.lifetime.signal, person.voice.live);
+        s.voice = streamVoice(env, s.lifetime.signal, voice);
         s.voice.warm();
       }
       return { id, examples: live ? [] : options([]).map((i) => samples[i][0]) };
@@ -191,7 +197,7 @@ export function createPilot(env, deps = {}) {
     if (live && b.action === "audio" && s.delivery !== "text" && !s.pending && b.index === s.next) {
       const message = s.history.at(-1)?.content ?? scene.question;
       if (!s.audio)
-        s.audio = speak(env, message, s.lifetime.signal, person.voice.live).then((result) => {
+        s.audio = speak(env, message, s.lifetime.signal, voice).then((result) => {
           if (!sameSpeech(message, result.transcript))
             throw Object.assign(Error("Validation"), { stage: "validation", status: 502 });
           return result;

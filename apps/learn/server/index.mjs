@@ -10,6 +10,7 @@ const pilotMode = process.argv.includes("--ben-demo")
     ? "live"
     : null;
 const localLive = pilotMode === "live" ? (await import("./pilot-env.mjs")).settings() : null;
+const drill = localLive && (await import("./drill.mjs")).speechService(localLive.speech);
 const pilot =
   pilotMode && (await import("./ben.mjs")).createPilot(localLive ?? { EE_BEN_MODE: pilotMode });
 const root = fileURLToPath(new URL(pilot ? "../dist-ben/" : "../dist/", import.meta.url));
@@ -55,6 +56,22 @@ createServer(async (req, res) => {
       const bucket = limits.get(actor.key) ?? { n: 0, until: now + 60000 };
       if (++bucket.n > (actor.signed ? 60 : 30) || limits.size > 5000) return json({}, 429);
       limits.set(actor.key, bucket);
+      if (drill && path === "/api/ben/speech") {
+        if (req.method !== "POST" || req.headers.origin !== origin ||
+            !req.headers.cookie?.split("; ").includes("ben_local=" + localLive.EE_BEN_ACCESS) ||
+            req.headers["content-type"] !== "application/octet-stream" ||
+            req.headers["x-assess-clip"] !== "yes") return json({},403);
+        const chunks = [];
+        let bytes = 0;
+        for await (const chunk of req) {
+          if ((bytes += chunk.length) > 480000) return json({},413);
+          chunks.push(chunk);
+        }
+        const cancel = new AbortController();
+        res.once("close", () => cancel.abort());
+        try { return json(await drill(Buffer.concat(chunks), cancel.signal)); }
+        catch (e) { return json({}, [400,429].includes(e.status) ? e.status : 502); }
+      }
       if (req.method === "GET" && path === "/api/mode")
         return json({
           mode: service.mode === "live" && !service.allowed(actor) ? "local" : service.mode,
@@ -78,7 +95,7 @@ createServer(async (req, res) => {
           if (localLive) {
             if (!req.headers.cookie?.split("; ").includes("ben_local=" + localLive.EE_BEN_ACCESS))
               return json({}, 403);
-            if (payload.action === "start") payload.access = localLive.EE_BEN_ACCESS;
+            if (["start","practice"].includes(payload.action)) payload.access = localLive.EE_BEN_ACCESS;
           }
           if (localLive && payload.action === "turn" && payload.stream === true) {
             res.writeHead(200, { "Content-Type": "application/x-ndjson" });
