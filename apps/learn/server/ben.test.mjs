@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createPilot, ledger, provider, known } from "./ben.mjs";
 import { nextLine, wrapsUp } from "./launch.ts";
+import { STEPS, countSteps, recordStep } from "./media.mjs";
+import { DatabaseSync } from "node:sqlite";
 
 const env = {
   EE_BEN_MODE: "live",
@@ -402,4 +404,31 @@ test("Ben is told what he already knows, so he never asks for it twice", () => {
     !wrapsUp([opening, both, asked, { role: "user", content: "Yes, Monday is confirmed." }], known),
   );
   assert.equal(nextLine([opening, { role: "user", content: "Hello Ben." }], known), "");
+});
+
+test("progress steps are counted by name only, and nothing else is accepted", async () => {
+  const seen = [];
+  const pilot = createPilot(env, {
+    generate: fake,
+    reserve: ledger(":memory:", 1),
+    note: (step) => STEPS.includes(step) && !!seen.push(step),
+  });
+  await pilot(actor, { action: "note", step: "visit", text: "never kept" });
+  assert.deepEqual(seen, ["visit"]);
+  for (const step of ["", undefined, "Hi Ben, my name is Ana"])
+    await assert.rejects(pilot(actor, { action: "note", step }), { status: 400 });
+
+  const store = new DatabaseSync(":memory:");
+  assert.equal(recordStep("visit", store), true);
+  assert.equal(recordStep("visit", store), true);
+  assert.equal(recordStep("anything else", store), false);
+  assert.deepEqual(
+    Object.values(countSteps(store)).map((day) => ({ ...day })),
+    [{ visit: 2 }],
+  );
+  const columns = store.prepare("PRAGMA table_info(steps)").all();
+  assert.deepEqual(
+    columns.map((c) => c.name),
+    ["stamp", "step"],
+  );
 });

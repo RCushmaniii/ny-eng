@@ -27,6 +27,38 @@ const metrics = new Set([
   "ben-no-signal",
   "ben-speech-recognition",
 ]);
+// Where people stop: visits, starts, microphone refusals, finishes. A step and a time, nothing else.
+export const STEPS = [
+  "visit",
+  "start-voice",
+  "start-typed",
+  "again",
+  "mic-blocked",
+  "start-failed",
+  "connected",
+  "completed",
+  "ended-early",
+  "ended-empty",
+  "coaching-shown",
+  "coaching-failed",
+];
+export function recordStep(step, store = db) {
+  if (!STEPS.includes(step)) return false;
+  store.exec("CREATE TABLE IF NOT EXISTS steps (stamp INTEGER, step TEXT)");
+  store.prepare("INSERT INTO steps VALUES (?,?)").run(Date.now(), step);
+  return true;
+}
+export function countSteps(store = db) {
+  store.exec("CREATE TABLE IF NOT EXISTS steps (stamp INTEGER, step TEXT)");
+  const days = {};
+  for (const { day, step, n } of store
+    .prepare(
+      "SELECT date(stamp/1000,'unixepoch','localtime') AS day, step, count(*) AS n FROM steps GROUP BY day, step ORDER BY day",
+    )
+    .all())
+    (days[day] ??= {})[step] = n;
+  return days;
+}
 export function recordMetrics(events) {
   if (!Array.isArray(events)) return;
   db.exec("CREATE TABLE IF NOT EXISTS playback (stamp INTEGER, stage TEXT, ms INTEGER)");

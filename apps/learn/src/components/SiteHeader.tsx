@@ -4,6 +4,7 @@ import { LESSON_1 } from "../features/lesson/lesson1";
 import { readDraft } from "../features/lesson/session";
 import { stopAudio } from "../features/studio/Sound";
 import { Link, type RouteId } from "../router";
+import { useSpanishHeader } from "../language";
 
 const DESTINATIONS = [
   { id: "dashboard", label: "Home", icon: "M3 11l9-7 9 7v9h-6v-6H9v6H3z" },
@@ -23,6 +24,34 @@ const PREFERENCES = [
   { key: "audio", label: "Reward sounds" },
   { key: "quiet", label: "Hide rewards" },
 ] as const;
+
+/** Mexican Spanish, used only while the page under the header is in Spanish. */
+const SPANISH: Record<string, string> = {
+  Home: "Inicio",
+  Learn: "Aprender",
+  Practice: "Practicar",
+  Simulate: "Simular",
+  Progress: "Progreso",
+  Menu: "Menú",
+  "Close menu": "Cerrar menú",
+  "Larger text": "Texto más grande",
+  "Reduce motion": "Menos movimiento",
+  "Reward sounds": "Sonidos de recompensa",
+  "Hide rewards": "Ocultar recompensas",
+  "You’re on a call with Ben": "Estás en una llamada con Ben",
+  "The call is still on. If you leave, it ends and you won’t get your coaching.":
+    "La llamada sigue activa. Si sales, se termina y no recibirás tu retroalimentación.",
+  "Return to the call": "Volver a la llamada",
+  "Leave and go to": "Salir e ir a",
+  "All pages": "Todas las páginas",
+  "Resume challenge": "Continuar el reto",
+  "Start Challenge 1": "Empezar el Reto 1",
+  "Talk with Ben": "Habla con Ben",
+  Settings: "Ajustes",
+  "Text size, motion, sounds": "Tamaño del texto, movimiento, sonidos",
+  "Progress is saved only in this browser. Clearing site data erases it.":
+    "Tu progreso se guarda solo en este navegador. Si borras los datos del sitio, se pierde.",
+};
 
 type Activity = "none" | "saved" | "unsaved" | "call";
 
@@ -126,6 +155,9 @@ export function SiteHeader({ route, place }: { route?: RouteId | null; place?: s
     if (key !== "audio") document.documentElement.classList.toggle(key, on);
   }
 
+  const spanish = useSpanishHeader();
+  const say = (text: string) => (spanish && SPANISH[text]) || text;
+  const lang = spanish ? "es-MX" : undefined;
   const notice = activity === "none" ? null : IN_PROGRESS[activity];
 
   return (
@@ -135,6 +167,7 @@ export function SiteHeader({ route, place }: { route?: RouteId | null; place?: s
         ref={dialog}
         className="menu"
         id="site-menu"
+        lang={lang}
         aria-labelledby="menu-title"
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
@@ -143,19 +176,24 @@ export function SiteHeader({ route, place }: { route?: RouteId | null; place?: s
         <div className="menu__inner">
           <div className="menu__head">
             <h2 className="menu__title" id="menu-title">
-              Menu
+              {say("Menu")}
             </h2>
-            <button type="button" className="menu__close" aria-label="Close menu" onClick={close}>
+            <button
+              type="button"
+              className="menu__close"
+              aria-label={say("Close menu")}
+              onClick={close}
+            >
               <Glyph path="M6 6l12 12M6 18L18 6" />
             </button>
           </div>
 
           {notice ? (
             <div className="menu__now">
-              <p className="menu__now-title">{notice.title}</p>
-              <p className="menu__now-detail">{notice.detail}</p>
+              <p className="menu__now-title">{say(notice.title)}</p>
+              <p className="menu__now-detail">{say(notice.detail)}</p>
               <button type="button" className="menu__back" onClick={close}>
-                {notice.back}
+                {say(notice.back)}
               </button>
             </div>
           ) : (
@@ -166,11 +204,11 @@ export function SiteHeader({ route, place }: { route?: RouteId | null; place?: s
                 onClick={close}
               >
                 <span>
-                  <b>{finished ? "Resume challenge" : "Start Challenge 1"}</b>
+                  <b>{say(finished ? "Resume challenge" : "Start Challenge 1")}</b>
                   <span className="menu__resume-detail">
                     {finished
-                      ? `${finished} of ${LESSON_1.exercises.length} done`
-                      : `About ${LESSON_1.minutes} minutes`}
+                      ? `${finished} ${spanish ? "de" : "of"} ${LESSON_1.exercises.length} ${spanish ? "listas" : "done"}`
+                      : `${spanish ? "Unos" : "About"} ${LESSON_1.minutes} ${spanish ? "minutos" : "minutes"}`}
                   </span>
                 </span>
                 <Glyph path="M4 12h16m-6-6 6 6-6 6" />
@@ -178,8 +216,8 @@ export function SiteHeader({ route, place }: { route?: RouteId | null; place?: s
             )
           )}
 
-          <nav className="menu__places" aria-label={notice ? "Leave and go to" : "All pages"}>
-            {notice && <p className="menu__leave">Leave and go to</p>}
+          <nav className="menu__places" aria-label={say(notice ? "Leave and go to" : "All pages")}>
+            {notice && <p className="menu__leave">{say("Leave and go to")}</p>}
             {DESTINATIONS.map(({ id, label, icon }) => (
               <Link
                 key={id}
@@ -188,7 +226,7 @@ export function SiteHeader({ route, place }: { route?: RouteId | null; place?: s
                 onClick={close}
               >
                 <Glyph path={icon} />
-                {label}
+                {say(label)}
               </Link>
             ))}
             {import.meta.env.MODE === "ben-pilot" && (
@@ -198,19 +236,19 @@ export function SiteHeader({ route, place }: { route?: RouteId | null; place?: s
                 onClick={close}
               >
                 <Glyph path="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3" />
-                Talk with Ben
+                {say("Talk with Ben")}
               </Link>
             )}
           </nav>
 
           <details className="menu__settings">
             <summary>
-              Settings
-              <span>Text size, motion, sounds</span>
+              {say("Settings")}
+              <span>{say("Text size, motion, sounds")}</span>
             </summary>
             {PREFERENCES.map(({ key, label }) => (
               <label key={key}>
-                {label}
+                {say(label)}
                 <input
                   type="checkbox"
                   role="switch"
@@ -219,7 +257,7 @@ export function SiteHeader({ route, place }: { route?: RouteId | null; place?: s
                 />
               </label>
             ))}
-            <p>Progress is saved only in this browser. Clearing site data erases it.</p>
+            <p>{say("Progress is saved only in this browser. Clearing site data erases it.")}</p>
           </details>
         </div>
       </dialog>
@@ -242,20 +280,21 @@ export function SiteHeader({ route, place }: { route?: RouteId | null; place?: s
         )}
         <div className="mast__end">
           {!tabs && (
-            <Link className="mast__home" to="/dashboard" onClick={guard}>
-              Home
+            <Link className="mast__home" to="/dashboard" onClick={guard} lang={lang}>
+              {say("Home")}
             </Link>
           )}
           <button
             ref={opener}
             type="button"
+            lang={lang}
             className="menu-open"
             aria-haspopup="dialog"
             aria-controls="site-menu"
             onClick={open}
           >
             <Glyph path="M4 8h16M4 16h16" />
-            Menu
+            {say("Menu")}
           </button>
         </div>
       </header>

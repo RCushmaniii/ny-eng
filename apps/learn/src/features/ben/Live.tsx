@@ -5,6 +5,7 @@ import { usePlayback } from "./usePlayback";
 import { Coaching, type Advice } from "./Coaching";
 import { welcome } from "./welcome";
 import { preference, remember } from "../home/drills";
+import { setSpanishHeader } from "../../language";
 import { listen } from "./natural";
 import { recognitionConstructor } from "../lesson/speech";
 import { replyStream } from "./stream";
@@ -30,7 +31,7 @@ const still = () =>
   document.documentElement.classList.contains("calm") ||
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-type Turn = { text: string; reply: string };
+type Turn = { text: string; reply: string; spoken: boolean };
 async function post(body: object, wait = 16000) {
   const res = await fetch("/api/ben", {
     method: "POST",
@@ -44,6 +45,10 @@ async function post(body: object, wait = 16000) {
     throw res.status;
   }
   return res.json();
+}
+/** Counts how far people get. No identity, no words. Automated browsers are not people. */
+function note(step: string) {
+  if (!navigator.webdriver) void post({ action: "note", step }).catch(() => {});
 }
 function release(id: string) {
   const since = performance.getEntriesByName("ben-session-start").at(-1)?.startTime ?? Infinity;
@@ -74,9 +79,8 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     playing = useRef(false);
   const autoTurn = useRef<(s: string, end: number) => void>(() => {});
   const [round, setRound] = useState(0);
-  const [spanish, setSpanish] = useState(false);
-  // Someone who has finished a call already knows how this works.
-  const [met] = useState(() => preference("ben-met"));
+  const [spanish, setSpanish] = useState(() => preference("ben-spanish"));
+  const counted = useRef(false);
   const [again, setAgain] = useState(false);
   const [video, setVideo] = useState(
       () => videoAvailable && natural && !preference("ben-voice-only"),
@@ -225,8 +229,9 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     if (!quiet() && !document.hidden)
       await media.play(post({ action: "audio", id: session.current, index }));
   }
-  async function review(count: number) {
+  async function review(count: number, done = false) {
     closeMic();
+    note(done ? "completed" : count ? "ended-early" : "ended-empty");
     setPhase("review");
     if (count) {
       setBusy("Reviewing your English…");
@@ -234,6 +239,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
       try {
         const result = await post({ action: "coach", id: session.current }, 25000);
         if (version === epoch.current) {
+          note(result.withheld ? "coaching-failed" : "coaching-shown");
           if (result.withheld)
             setError(
               "I couldn’t verify a reliable suggestion. Check the transcript and try again. No score was recorded.",
@@ -241,6 +247,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
           else setFeedback(result);
         }
       } catch {
+        note("coaching-failed");
         setError("Coaching unavailable. Your conversation is still here for review.");
       }
     }
@@ -265,6 +272,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
       if (!quiet()) media.unlock();
       if (action === "start") {
         performance.mark("ben-session-start");
+        note(byVoice && !quiet() ? "start-voice" : "start-typed");
         setNatural(byVoice);
         const animated = video && !quiet();
         const opened = post({
@@ -282,20 +290,22 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
           : Promise.resolve();
         // Ask for the microphone before Ben speaks, never over the top of him.
         if (byVoice && !quiet()) {
-          setBusy("Allow the microphone if your browser asks…");
+          setBusy(copy.allow);
           const allowed = await openMic();
           if (version === epoch.current && !allowed) {
+            note("mic-blocked");
             setMuted(true);
-            setError("The microphone is not available. You can type your replies.");
+            setError(copy.blocked);
           }
         }
-        setBusy("Calling Ben…");
+        setBusy(copy.calling);
         const { id } = await opened;
         if (version !== epoch.current) {
           release(id);
           return;
         }
         session.current = id;
+        note("connected");
         setPhase("talk");
         setBusy("");
         if (animated) {
@@ -330,7 +340,8 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         await player?.finish();
         if (version !== epoch.current) return;
         performance.measure("ben-turn", { start });
-        setTurns((t) => [...t, { text, reply: result.reply }]);
+        const spokenTurn = heard.current > 0;
+        setTurns((t) => [...t, { text, reply: result.reply, spoken: spokenTurn }]);
         setDraft("");
         setCaption("");
         setBusy("");
@@ -339,7 +350,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         if (version !== epoch.current) return;
         if (heard.current) performance.measure("ben-transcript-to-ready", { start: heard.current });
         heard.current = 0;
-        if (result.done || result.limited) await review(count);
+        if (result.done || result.limited) await review(count, !!result.done);
       }
     } catch (e) {
       if (version !== epoch.current) return;
@@ -347,18 +358,19 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
       mute();
       media.stop();
       setCaption("");
+      if (action === "start") note("start-failed");
       setBlocked(e === 429 && action === "start");
       setError(
         e === 429
           ? action === "start"
-            ? "Only one conversation can run at a time. End the other conversation or retry in a minute. An abandoned session expires five minutes after it started."
+            ? copy.taken
             : "This reply hit a request or usage limit. Your transcript is still here. You can end the conversation."
           : e === 410
             ? "Session expired. Your transcript is still available. End to restart."
             : e === 409
               ? "Your previous reply was received. Retry the same wording to recover it."
               : action === "start"
-                ? "The call didn’t connect. Press Start conversation to try again."
+                ? copy.failed
                 : "Ben’s reply didn’t come through. Your words are saved below. Press Send reply.",
       );
     } finally {
@@ -380,6 +392,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     setPhase("intro");
   }
   function callAgain() {
+    note("again");
     setAgain(true);
     setStronger(feedback?.upgrade ?? feedback?.corrected ?? "");
     retry();
@@ -441,8 +454,14 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     return () => watch.disconnect();
   }, []);
   useEffect(() => {
-    if (phase === "review") remember("ben-met", true);
-  }, [phase]);
+    if (counted.current) return;
+    counted.current = true;
+    note("visit");
+  }, []);
+  useEffect(() => {
+    setSpanishHeader(spanish);
+    return () => setSpanishHeader(false);
+  }, [spanish]);
   useEffect(() => {
     if (phase === "review" && !media.status && media.connected) media.disconnect();
   }, [phase, media.status, media.connected]);
@@ -487,6 +506,14 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         <header className="ben-welcome" lang={lang}>
           <h1>{copy.title}</h1>
           <p>{copy.promise}</p>
+          <ol className="ben-how" aria-label={copy.how}>
+            {copy.steps.map(([name, detail], i) => (
+              <li key={name}>
+                <Icon name={(["sound", "mic", "hint"] as const)[i]!} size={22} />
+                <strong>{name}</strong> <span>{detail}</span>
+              </li>
+            ))}
+          </ol>
         </header>
       )}
       <section className={media.connected ? "ben-room ben-call" : "ben-room"}>
@@ -518,7 +545,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
           <div>
             <small lang={intro ? lang : undefined}>
               {intro && spanish
-                ? "Tu colega de IA · Gerente de ventas"
+                ? "Tu colega virtual con IA · Gerente de ventas"
                 : "Your AI colleague · Sales Manager"}
               {!media.connected && talking && !quiet() ? " · Voice call" : ""}
             </small>
@@ -535,7 +562,10 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                 <button
                   className="ben-quiet"
                   lang={spanish ? "en" : "es-MX"}
-                  onClick={() => setSpanish(!spanish)}
+                  onClick={() => {
+                    setSpanish(!spanish);
+                    remember("ben-spanish", !spanish);
+                  }}
                 >
                   {spanish ? "In English" : "En español"}
                 </button>
@@ -573,11 +603,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                     </button>
                   )}
                 </div>
-                {busy && (
-                  <div role="status" lang="en">
-                    {busy}
-                  </div>
-                )}
+                {busy && <div role="status">{busy}</div>}
                 <small>{copy.consent}</small>
                 <details>
                   <summary>{copy.settings}</summary>
@@ -605,12 +631,10 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                   onClick={() => {
                     channel.current?.postMessage("end-other-practice");
                     setBlocked(false);
-                    setError(
-                      "The other call was asked to end. Press Start conversation to try again.",
-                    );
+                    setError(copy.freed);
                   }}
                 >
-                  End the call in the other tab
+                  {copy.free}
                 </button>
               )}
             </>
@@ -785,7 +809,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                   )}
                   {feedback && !dispute && (
                     <>
-                      <Coaching advice={feedback} heard={natural} />
+                      <Coaching advice={feedback} heard={turns.some((t) => t.spoken)} />
                     </>
                   )}
                   {!busy && (
@@ -827,24 +851,25 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
             </p>
           )}
           {media.warning && !intro && <small>{media.warning}</small>}
-          {error && <p role="alert">{error}</p>}
+          {error && (
+            <p role="alert" lang={intro || error === copy.blocked ? lang : undefined}>
+              {error}
+            </p>
+          )}
         </div>
       </section>
       {greet && (
-        <details className="ben-how" open={!met} lang={lang}>
-          <summary>{copy.how}</summary>
-          <ol>
-            {copy.steps.map(([name, detail], i) => (
+        <section className="ben-after" lang={lang}>
+          <h2>{copy.after}</h2>
+          <ul>
+            {copy.rewards.map(([name, detail]) => (
               <li key={name}>
-                <Icon name={(["sound", "mic", "hint"] as const)[i]!} size={26} />
-                <div>
-                  <strong>{name}</strong>
-                  <p>{detail}</p>
-                </div>
+                <strong>{name}</strong>
+                <p>{detail}</p>
               </li>
             ))}
-          </ol>
-        </details>
+          </ul>
+        </section>
       )}
     </>
   );

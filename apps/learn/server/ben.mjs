@@ -10,7 +10,7 @@ import { launchBrief, nextLine, wrapsUp } from "./launch.ts";
 import { gradeResponse } from "../src/features/lesson/grade.ts";
 import { coach } from "./coach.mjs";
 import { streamVoice } from "./realtime.mjs";
-import { journal, speak, avatarToken, videoAvailable, recordMetrics } from "./media.mjs";
+import { journal, speak, avatarToken, videoAvailable, recordMetrics, recordStep } from "./media.mjs";
 
 const scene = rubric("l1-can-we-launch");
 const limit = 6;
@@ -191,6 +191,10 @@ export function createPilot(env, deps = {}) {
     expire();
     if (!b || typeof b !== "object") fail(400);
     if (b.action === "mode") return { mode: env.EE_BEN_MODE, video: !!avatar && videoAvailable() };
+    if (b.action === "note") {
+      if (live && !(deps.note ?? recordStep)(b.step)) fail(400);
+      return {};
+    }
     if (live && b.action === "practice") {
       if (b.consent !== true || b.access !== env.EE_BEN_ACCESS) fail(403);
       if (typeof b.text !== "string" || !b.text.trim() || b.text.length > 800) fail(400);
