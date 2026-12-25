@@ -404,6 +404,30 @@ test("Ben is told what he already knows, so he never asks for it twice", () => {
     !wrapsUp([opening, both, asked, { role: "user", content: "Yes, Monday is confirmed." }], known),
   );
   assert.equal(nextLine([opening, { role: "user", content: "Hello Ben." }], known), "");
+  // One complete first answer gets a follow-up, not a goodbye.
+  const all = {
+    role: "user",
+    content: "I can't confirm Monday. I'll call you Thursday. Tell them it's our goal.",
+  };
+  assert(!wrapsUp([opening, all], known));
+  assert.match(nextLine([opening, all], known), /follow-up/);
+  // Being lost is not an answer. Ben says it again, simply.
+  const lost = { role: "user", content: "Sorry, can you repeat please?" };
+  assert.match(nextLine([opening, both, asked, lost], known), /did not understand/);
+  assert(!wrapsUp([opening, both, asked, lost], known));
+  // A question is answered before Ben goes back to his own.
+  const why = { role: "user", content: "Monday is not sure. Why is it important for them?" };
+  assert.match(nextLine([opening, why], known), /answer their question/);
+  for (const line of [
+    "They are waiting. But the tests finish on Thursday.",
+    "We need the results first.",
+    "The tests are not finish",
+  ])
+    assert.equal(known(line).uncertain, true, line);
+  assert.equal(known("The tests finish on Thursday.").when, false);
+  assert.equal(known("Testing wraps up Thursday, so I'll call you that afternoon.").when, true);
+  assert.equal(known("The tests end Thursday, and I'll know by Thursday afternoon.").when, true);
+  assert.equal(known("The tests finished yesterday. Monday is fine.").uncertain, false);
 });
 
 test("progress steps are counted by name only, and nothing else is accepted", async () => {

@@ -14,13 +14,16 @@ export type Advice = {
   retry?: string;
 };
 
+/** A line for Ben to repeat is a quotation inside a quotation, so it takes single marks. */
+const inner = (text: string) => text.replace(/[“"]([^“”"]*)[”"]/g, "‘$1’");
+
 export function Coaching({ advice, heard }: { advice: Advice; heard?: boolean }) {
   return (
     <section className="ben-coaching" aria-label="English coaching">
-      {!advice.clarification && (
+      {advice.english && (
         <div>
           <h3>Your English</h3>
-          {advice.english && <p>{advice.english}</p>}
+          <p>{advice.english}</p>
         </div>
       )}
       <div>
@@ -50,7 +53,7 @@ export function Coaching({ advice, heard }: { advice: Advice; heard?: boolean })
       {advice.upgrade && (
         <div className="ben-upgrade">
           <h3>Say it with more influence</h3>
-          <blockquote>“{advice.upgrade}”</blockquote>
+          <blockquote>“{inner(advice.upgrade)}”</blockquote>
           <p>{advice.upgradeWhy}</p>
         </div>
       )}

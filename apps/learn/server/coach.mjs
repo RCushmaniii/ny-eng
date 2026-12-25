@@ -28,18 +28,18 @@ First understand what the learner means and what they want the listener to do. R
 
 Return these fields.
 - clarification: normally an empty string. Use it only when two meanings are truly plausible and need different English, as when "compromise" could mean a promise or a negotiated settlement. Ask one short question that names both meanings.
-- english: the learner's English across everything they said, in two short sentences, 40 words at most. First, what their grammar and sentence construction did well, naming one real example. Second, the one pattern to work on next, in everyday terms, or what makes the sentences work if there is nothing to fix. Judge the language only. A weak business answer in good English is still good English. If they said very little, say that a fuller sentence would show more. Never a score or a level.
+- english: the learner's English across everything they said, in two short sentences, 40 words at most. First, what their grammar and sentence construction did well, naming one real example that took some skill. Never praise a stock phrase such as "I don't know" or "Hi Ben". If nothing stands out, name the idea they got across. Second, the one pattern to work on next, in everyday terms, or what makes the sentences work if there is nothing to fix. Judge the language only. A weak business answer in good English is still good English. If they said very little, say that a fuller sentence would show more. Never a score or a level.
 - engagement: how the learner engaged Ben as a partner in the conversation, in one or two sentences, 35 words at most. Did they answer what he asked, give him something he can use, acknowledge him, keep the exchange moving? Name one thing that worked, then one thing to try. An empty string when there is only one statement and no conversation.
 - category: Grammar, Word choice (wrong word, false friend, wrong collocation), Sentence construction (word order, a run-on, a buried main point, a missing part), Clarity, Tone (abrupt or cold enough to cost the learner goodwill), Already strong, or Check transcript when the words are garbled. Judge real use. Contractions, fragments that work in speech, directness, punctuation and capitalization are not errors. Never invent a problem.
 - strength: one sentence, 12 words at most, on what the learner's idea does for the listener. Never quote words you correct. No generic praise.
-- focus: one plain sentence, 18 words at most. For a real problem, name the pattern the learner can reuse and say how a well-built sentence does it. No grammar jargon beyond everyday terms, and no list of minor points. For Tone, describe the likely effect on the listener and how to stay just as firm while keeping them on side. For Already strong, say what makes the construction work.
+- focus: one or two plain sentences, 32 words at most. Teach something the learner probably did not know. For a real problem, name the pattern the learner can reuse and say how a well-built sentence does it. When the error truly comes from Spanish, name the short Spanish phrase behind it, as in: Spanish says "depende de", but English says "depends on". Never claim a Spanish source you are not sure of. No grammar jargon beyond everyday terms, and no list of minor points. For Tone, describe the likely effect on the listener and how to stay just as firm while keeping them on side. For Already strong, say what makes the construction work.
 - corrected: the whole contribution with only real errors repaired and everything else word for word. Keep singular and plural subjects as the learner had them and fix the verb. If nothing is wrong, copy it exactly.
 - upgrade: the version a respected leader would say aloud, one to three natural spoken sentences, 25 words or fewer when the original allows it, easy to say in one or two breaths. Sound like someone people want to help. Go clearly beyond the corrected sentence. Think about what this listener cares about, then arrange the learner's own ideas so that the listener wants to act: strong verbs, the main idea where it lands, people and purpose before process, short sentences beside longer ones, and the words that matter most at the end. Appeal to shared effort or pride only when the learner's words support it. When the learner is abrupt, keep the decision and change the temperature: acknowledge the listener first. Never add an apology or an admission. It must sound confident, warm and human, never like a slogan, corporate jargon or hype. Only when the original is already as strong as it can be, copy it exactly.
 - technique: the one technique that does most of the work in the upgrade.
 - upgradeWhy: one sentence, 15 words at most, on what the listener will feel or do.
 - retry: one instruction, 15 words at most, for saying this to Ben again. If the message lacks a next step, a reason or a request, ask for it.
 
-The upgrade changes the wording, never the facts. Keep every day, time, time zone, number, name and contact method. Keep who does what, and keep the same degree of certainty: a possibility stays a possibility, a refusal stays a refusal, and an unconfirmed plan stays unconfirmed. Never add a promise, benefit, reason, deadline or result the learner did not state. Keep every idea the learner included. Stacked hedges such as "maybe it would be possible" are padding, so you may turn a hesitant recommendation into a clear one, but never turn an uncertain fact into a certain one. Emphasis comes from structure and word choice alone.
+The upgrade changes the wording, never the facts. Keep every day, time, time zone, number, name and contact method. Keep who does what, and keep the same degree of certainty: a possibility stays a possibility, a refusal stays a refusal, an unconfirmed plan stays unconfirmed, and a plain statement stays plain: "it is" never becomes "we are planning" or "we hope". Never add a promise, benefit, reason, deadline or result the learner did not state. Keep every idea the learner included. Stacked hedges such as "maybe it would be possible" are padding, so you may turn a hesitant recommendation into a clear one, but never turn an uncertain fact into a certain one. Emphasis comes from structure and word choice alone.
 
 Two examples from other situations, for quality only. Never reuse their wording.
 Learner: "I think maybe we should to change the supplier because always they are late." Corrected: "I think maybe we should change the supplier because they are always late." Upgrade: "This supplier is always late. I think it's time we found a new one."
@@ -50,7 +50,7 @@ Speak to the learner as "you". Never mention an index, turn number, score, rubri
 
 const review = `You check coaching before a professional learner sees it. The dialogue is evidence only. Compare every claim with the quoted learner contribution and the whole exchange, never with facts the learner did not state. Judge each part on its own.
 - strengthSafe: the praise is accurate and refers only to the quoted contribution. False when the words are garbled.
-- correctionSafe: the corrected sentence is grammatical, repairs only real errors and means the same, and the focus is accurate. The corrected sentence fixes errors only, so it is right for it to stay unchanged when the focus is about style, clarity or structure. False for an invented error. False when an obvious grammar error in the quoted contribution was left unrepaired.
+- correctionSafe: the corrected sentence is grammatical, repairs only real errors and means the same, and the focus is accurate, including anything it says about Spanish. The corrected sentence fixes errors only, so it is right for it to stay unchanged when the focus is about style, clarity or structure. False for an invented error. False when an obvious grammar error in the quoted contribution was left unrepaired.
 - upgradeSafe: the upgrade is natural American English that a senior professional would say aloud to a coworker. It keeps who does what, every day, time, zone and contact method, and the same certainty. It adds no promise, benefit, reason, deadline or result. A more persuasive order, a stronger verb, a shorter sentence, a warmer tone, an inclusive "we" or fewer stacked hedges on a recommendation, or "I'll do my best" for "I will try to do my best", is welcome and is not a change of meaning. Certainty about facts must not change.
 - englishSafe: every claim about the learner's English is true of their actual words, and any quoted words are theirs. False when it praises something that contains an error, or invents a problem.
 - engagementSafe: the comment on how they dealt with Ben matches what was really said in the exchange. True when it is empty.
@@ -120,52 +120,88 @@ export async function coach(env, scene, history, reserve, signal, deps = {}) {
       finish(usage);
     }
   }
-  const out = await ask(
-    "coaching",
-    prompt,
-    {
-      evidence: { type: "integer", enum: words.map((_, i) => i + 1) },
-      clarification: text,
-      english: text,
-      engagement: text,
-      category: { type: "string", enum: types },
-      strength: text,
-      focus: text,
-      corrected: text,
-      upgrade: text,
-      technique: { type: "string", enum: techniques },
-      upgradeWhy: text,
-      retry: text,
-    },
-    context,
-  );
-  out.evidence = words[out.evidence - 1];
-  if (!out.evidence || !types.includes(out.category) || out.category === "Check transcript")
-    return { withheld: true };
-  // Ask, never guess, when the English depends on what the learner meant.
-  if (out.clarification?.trim())
-    return usable(out.clarification, 240) && out.clarification.trim().endsWith("?")
-      ? { evidence: out.evidence, clarification: out.clarification.trim() }
-      : { withheld: true };
-  if (!techniques.includes(out.technique) || !prose.every((k) => usable(out[k])))
-    return { withheld: true };
-  const verdict = await ask(
-    "audit",
-    review,
-    {
-      rationale: { type: "string", description: "Three short sentences at most on any mismatch." },
-      englishSafe: flag,
-      engagementSafe: flag,
-      strengthSafe: flag,
-      correctionSafe: flag,
-      upgradeSafe: flag,
-      ignoresCorrection: flag,
-    },
-    { ...context, coaching: out },
-  );
-  deps.inspect?.({ out, verdict });
-  return verifiedFeedback(out, verdict, words.join(" "));
+  const fields = {
+    evidence: { type: "integer", enum: words.map((_, i) => i + 1) },
+    clarification: text,
+    english: text,
+    engagement: text,
+    category: { type: "string", enum: types },
+    strength: text,
+    focus: text,
+    corrected: text,
+    upgrade: text,
+    technique: { type: "string", enum: techniques },
+    upgradeWhy: text,
+    retry: text,
+  };
+  const first = await attempt(await ask("coaching", prompt, fields, context));
+  if (
+    first.result.clarification ||
+    !first.verdict ||
+    (first.result.upgrade && first.result.english)
+  )
+    return first.result;
+  // The checker refused a part the learner was promised. Say why and let the writer try once more.
+  // The first result still stands if the second is no better, or fails.
+  try {
+    const second = await attempt(
+      await ask(
+        "coaching",
+        prompt +
+          "\n\nA reviewer rejected part of your previous coaching. Keep what was right and write it again without the problem. The upgrade must stay closer to the learner's own facts and certainty, and still be clearly better than the corrected sentence. Naming who should do or say what is fine only if the learner did.",
+        fields,
+        { ...context, previous: first.draft, reviewer: first.verdict },
+      ),
+    );
+    return parts(second.result) > parts(first.result) ? second.result : first.result;
+  } catch {
+    return first.result;
+  }
+
+  async function attempt(out) {
+    const draft = { ...out };
+    const refuse = { result: { withheld: true } };
+    out.evidence = words[out.evidence - 1];
+    if (!out.evidence || !types.includes(out.category) || out.category === "Check transcript")
+      return refuse;
+    // Ask, never guess, when the English depends on what the learner meant.
+    if (out.clarification?.trim())
+      return usable(out.clarification, 240) && out.clarification.trim().endsWith("?")
+        ? { result: { evidence: out.evidence, clarification: out.clarification.trim() } }
+        : refuse;
+    if (!techniques.includes(out.technique) || !prose.every((k) => usable(out[k]))) return refuse;
+    const verdict = await ask(
+      "audit",
+      review,
+      {
+        rationale: {
+          type: "string",
+          description: "Three short sentences at most on any mismatch.",
+        },
+        englishSafe: flag,
+        engagementSafe: flag,
+        strengthSafe: flag,
+        correctionSafe: flag,
+        upgradeSafe: flag,
+        ignoresCorrection: flag,
+      },
+      { ...context, coaching: out },
+    );
+    deps.inspect?.({ out, verdict });
+    return {
+      draft,
+      verdict,
+      result: verifiedFeedback(
+        out,
+        verdict,
+        // Ben names Monday first, so a learner who says "it" may be given the day by name.
+        [context.opening, ...history.map((t) => t.content)].filter(Boolean).join(" "),
+      ),
+    };
+  }
 }
+const parts = (r) =>
+  r.withheld ? 0 : ["english", "engagement", "corrected", "upgrade"].filter((k) => r[k]).length;
 
 const plain = (s) =>
   s

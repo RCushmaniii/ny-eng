@@ -39,6 +39,7 @@ export function usePlayback() {
     for (const v of samples.current) sum += v * v;
     return Math.min(1, Math.sqrt(sum / samples.current.length) * 5);
   }
+  const spokeAt = useRef(0);
   const remoteSpeaking = useRef<null | (() => void)>(null);
   function measureSignal(ctx: AudioContext, start: number, avatar: boolean) {
     monitor.current?.();
@@ -83,6 +84,35 @@ export function usePlayback() {
     }, 20);
     monitor.current = clear;
     return analyser;
+  }
+  // Simli rarely says when Ben stops, so the learner waited seconds for "Your turn". Listen to the
+  // sound itself: once it has gone quiet near the end of the clip, it is the learner's turn.
+  const ending = useRef(0);
+  function whenQuiet(length: number, done: () => void) {
+    clearInterval(ending.current);
+    const ctx = context.current,
+      stream = audio.current?.srcObject;
+    if (!ctx || !(stream instanceof MediaStream) || !stream.getAudioTracks().length) return;
+    const remote = ctx.createMediaStreamSource(stream),
+      analyser = ctx.createAnalyser(),
+      data = new Float32Array(analyser.fftSize),
+      began = performance.now(),
+      seq = generation.current;
+    remote.connect(analyser);
+    let loud = began;
+    const watch = (ending.current = window.setInterval(() => {
+      const now = performance.now();
+      analyser.getFloatTimeDomainData(data);
+      if (data.some((x) => Math.abs(x) > 0.02)) loud = now;
+      const over = now - began > length * 0.85 && now - loud > 450;
+      if (!over && seq === generation.current && now - began < 35000) return;
+      clearInterval(watch);
+      remote.disconnect();
+      if (over && seq === generation.current) {
+        performance.measure("ben-end-detected", { start: loud });
+        done();
+      }
+    }, 50));
   }
   const queued = useRef(new Set<AudioBufferSourceNode>());
   const streaming = useRef(false);
@@ -222,6 +252,14 @@ export function usePlayback() {
           },
           streaming.current ? 32000 : (last.current?.pcm.length ?? 0) / 64 + 2500,
         );
+        if (!streaming.current)
+          whenQuiet((last.current?.pcm.length ?? 0) / 64, () => {
+            clearTimeout(timer.current);
+            fallback.current = null;
+            silence();
+            setStatus("");
+          });
+        else spokeAt.current = performance.now();
       };
       remoteSpeaking.current = speaking;
       avatar.on("speaking", speaking);
@@ -469,6 +507,13 @@ export function usePlayback() {
               },
               all.length / 48 + 1700,
             );
+          if (!silent.current)
+            whenQuiet(all.length / 48 - (performance.now() - spokeAt.current), () => {
+              clearTimeout(timer.current);
+              fallbackRef.current = null;
+              silence();
+              setStatus("");
+            });
         }
       },
     };
