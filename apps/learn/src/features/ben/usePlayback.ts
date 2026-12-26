@@ -40,6 +40,19 @@ export function usePlayback() {
     return Math.min(1, Math.sqrt(sum / samples.current.length) * 5);
   }
   const spokeAt = useRef(0);
+  // The last moment the video was known to be alive.
+  const seenAt = useRef(0);
+  // The last moment his voice was heard on it.
+  const heardAt = useRef(0);
+  /** Seconds of the current clip already heard on video, so his voice carries on from there. */
+  function heardSoFar() {
+    if (!avatarStarted.current) return 0;
+    const until = Math.min(
+      performance.now(),
+      Math.max(seenAt.current, heardAt.current) || Infinity,
+    );
+    return Math.max(0, (until - spokeAt.current) / 1000 - 0.3);
+  }
   const remoteSpeaking = useRef<null | (() => void)>(null);
   function measureSignal(ctx: AudioContext, start: number, avatar: boolean) {
     monitor.current?.();
@@ -103,8 +116,9 @@ export function usePlayback() {
     const watch = (ending.current = window.setInterval(() => {
       const now = performance.now();
       analyser.getFloatTimeDomainData(data);
-      if (data.some((x) => Math.abs(x) > 0.02)) loud = now;
-      const over = now - began > length * 0.85 && now - loud > 450;
+      if (data.some((x) => Math.abs(x) > 0.02)) loud = heardAt.current = now;
+      // Silence with a frozen picture is a dropped call, not the end of his sentence.
+      const over = now - began > length * 0.85 && now - loud > 450 && now - seenAt.current < 400;
       if (!over && seq === generation.current && now - began < 35000) return;
       clearInterval(watch);
       remote.disconnect();
@@ -184,6 +198,8 @@ export function usePlayback() {
     report();
     remoteSpeaking.current = null;
     connection.current++;
+    // His voice may carry on without the video, so its silence no longer means he has finished.
+    clearInterval(ending.current);
     const old = face.current;
     face.current = null;
     ready.current = false;
@@ -234,6 +250,7 @@ export function usePlayback() {
         if (face.current !== avatar || !fallback.current) return;
         const m = meter.current;
         if (m && !m.speaking) m.speaking = performance.now();
+        if (!avatarStarted.current) spokeAt.current = performance.now();
         avatarStarted.current = true;
         silent.current = false;
         clearTimeout(timer.current);
@@ -259,7 +276,6 @@ export function usePlayback() {
             silence();
             setStatus("");
           });
-        else spokeAt.current = performance.now();
       };
       remoteSpeaking.current = speaking;
       avatar.on("speaking", speaking);
@@ -283,18 +299,29 @@ export function usePlayback() {
       // Watch for new frames and carry on by voice when they stop.
       const picture = video.current;
       if (picture && "requestVideoFrameCallback" in picture) {
-        let seen = performance.now();
+        seenAt.current = performance.now();
         const frame = () => {
-          seen = performance.now();
+          seenAt.current = performance.now();
           if (face.current === avatar) picture.requestVideoFrameCallback(frame);
         };
         picture.requestVideoFrameCallback(frame);
+        let still = false;
         const watch = window.setInterval(() => {
           if (face.current !== avatar) return clearInterval(watch);
-          if (document.hidden) seen = performance.now();
-          else if (performance.now() - seen > 2500) {
+          if (document.hidden) seenAt.current = performance.now();
+          else if (performance.now() - seenAt.current > 2500) {
+            if (!still) performance.mark("ben-video-frozen");
+            // Only the picture stopped. Show his portrait and never cut off a voice that still works.
+            if (performance.now() - heardAt.current < 1000) {
+              if (!still) setConnected(false);
+              still = true;
+              return;
+            }
             clearInterval(watch);
             dropped();
+          } else if (still) {
+            still = false;
+            setConnected(true);
           }
         }, 500);
       }
@@ -312,6 +339,7 @@ export function usePlayback() {
   async function play(request: Promise<AudioReply> | null = null, slow = false) {
     stop();
     if (ready.current || !request) setWarning("");
+    avatarStarted.current = false;
     const seq = generation.current;
     if (request) last.current = null;
     setStatus("Preparing Ben’s voice…");
@@ -329,6 +357,11 @@ export function usePlayback() {
         if (seq !== generation.current) return;
         fallback.current = null;
         clearTimeout(timer.current);
+        const from = avatar ? heardSoFar() : 0;
+        if (from >= buffer.duration - 0.7) {
+          setStatus("");
+          return;
+        }
         const player = ctx.createBufferSource();
         player.buffer = buffer;
         player.playbackRate.value = slow ? 0.8 : 1;
@@ -345,7 +378,7 @@ export function usePlayback() {
           setWarning("Press Repeat to enable sound.");
           return;
         }
-        player.start();
+        player.start(0, from);
         setStatus("Ben is speaking");
       };
       const avatar = ready.current ? face.current : null;
@@ -362,7 +395,7 @@ export function usePlayback() {
       const recover = () => {
         if (seq !== generation.current || !fallback.current) return;
         disconnect();
-        setWarning("Video interrupted. Replaying with voice.");
+        setWarning("Video interrupted. Continuing with voice.");
         direct();
       };
       timer.current = window.setTimeout(recover, 4500);
@@ -440,11 +473,17 @@ export function usePlayback() {
     }
     function fallback() {
       if (!using || seq !== generation.current) return;
+      const from = heardSoFar();
       disconnect();
       using = null;
       fallbackTimer();
       setWarning("Video interrupted. Continuing with audio.");
-      schedule(new Int16Array(Uint8Array.from(all, (c) => c.charCodeAt(0)).buffer));
+      // Carry on from where the picture stopped. Starting again made him repeat his whole answer.
+      const rest = new Int16Array(Uint8Array.from(all, (c) => c.charCodeAt(0)).buffer).subarray(
+        Math.round(from * 24000),
+      );
+      if (!complete || rest.length > 0.7 * 24000) schedule(rest);
+      else setStatus("");
     }
     function fallbackTimer() {
       clearTimeout(timer.current);

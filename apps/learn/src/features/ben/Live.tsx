@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Icon, useVoice } from "../studio/Sound";
-import { task } from "../studio/practice";
+import { scene } from "./scene";
 import { usePlayback } from "./usePlayback";
 import { Coaching, type Advice } from "./Coaching";
 import { welcome } from "./welcome";
@@ -75,8 +75,9 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     ring = useRef<HTMLSpanElement>(null),
     waiting = useRef(false),
     micEpoch = useRef(0),
-    refText = useRef(task.question),
-    playing = useRef(false);
+    refText = useRef(scene.question),
+    playing = useRef(false),
+    goodbye = useRef(false);
   const autoTurn = useRef<(s: string, end: number) => void>(() => {});
   const [round, setRound] = useState(0);
   const [spanish, setSpanish] = useState(() => preference("ben-spanish"));
@@ -106,7 +107,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
     setDraft((old) => [old, text].filter(Boolean).join(" "));
     input.current?.focus();
   });
-  const latest = caption || turns.at(-1)?.reply || task.question;
+  const latest = caption || turns.at(-1)?.reply || scene.question;
   playing.current = !!media.status;
   refText.current = latest;
   function stopMic() {
@@ -230,14 +231,28 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
       await media.play(post({ action: "audio", id: session.current, index }));
   }
   async function review(count: number, done = false) {
-    closeMic();
+    stopMic();
     note(done ? "completed" : count ? "ended-early" : "ended-empty");
+    const version = epoch.current;
+    const coaching = count ? post({ action: "coach", id: session.current }, 25000) : null;
+    void coaching?.catch(() => {});
+    // The coaching is prepared while Ben says goodbye, but the screen waits until he has finished.
+    // The microphone stays open until then too: closing it makes Windows and headsets switch audio
+    // modes, and Robert's picture froze during both goodbyes where it closed early.
+    if (playing.current) {
+      goodbye.current = true;
+      const limit = performance.now() + 20000;
+      while (playing.current && performance.now() < limit && version === epoch.current)
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      goodbye.current = false;
+      if (version !== epoch.current) return;
+    }
+    closeMic();
     setPhase("review");
-    if (count) {
+    if (coaching) {
       setBusy("Reviewing your English…");
-      const version = epoch.current;
       try {
-        const result = await post({ action: "coach", id: session.current }, 25000);
+        const result = await coaching;
         if (version === epoch.current) {
           note(result.withheld ? "coaching-failed" : "coaching-shown");
           if (result.withheld)
@@ -394,7 +409,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
   function callAgain() {
     note("again");
     setAgain(true);
-    setStronger(feedback?.upgrade ?? feedback?.corrected ?? "");
+    setStronger(dispute ? "" : (feedback?.better ?? ""));
     retry();
     void act("start", undefined, natural);
   }
@@ -516,7 +531,12 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
           </ol>
         </header>
       )}
-      <section className={media.connected ? "ben-room ben-call" : "ben-room"}>
+      <section
+        className={
+          (media.connected ? "ben-room ben-call" : "ben-room") +
+          (phase === "review" ? " ben-done" : "")
+        }
+      >
         <aside data-turn={talking ? turn : undefined}>
           <span ref={ring} className="ben-ring" aria-hidden="true" />
           {!media.connected && portrait && (
@@ -669,12 +689,12 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                   <p className="ben-goal">
                     {stronger ? (
                       <>
-                        <b>Your stronger line:</b> “{stronger}”
+                        <b>Try your new line:</b> “{stronger}”
                       </>
                     ) : (
                       <>
-                        <b>Your mission:</b> Explain why Monday isn’t guaranteed. Tell Ben when
-                        you’ll give him an update.
+                        <b>Your mission:</b> Tell Ben why you can’t meet at 10. Suggest another
+                        time.
                       </>
                     )}
                   </p>
@@ -753,6 +773,8 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                       onClick={() => {
                         mute();
                         media.stop();
+                        // He was only saying goodbye. Go straight to the coaching.
+                        if (goodbye.current) return;
                         if (lock.current) {
                           leave();
                           setPhase("review");
@@ -768,7 +790,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                   <details>
                     <summary>Help</summary>
                     <p lang="es-MX">
-                      ¿Qué falta por confirmar? ¿Cuándo le puedes dar una actualización a Ben?
+                      Tienes una cita con el doctor a las 10. ¿A qué hora sí puedes?
                     </p>
                     <div className="ben-actions">
                       <button
@@ -801,31 +823,23 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
                     {busy
                       ? "Ben has your answer"
                       : turns.length
-                        ? "Your coaching"
+                        ? "You finished the call"
                         : "The call ended"}
                   </h2>
                   {!turns.length && (
                     <p>Answer Ben at least once to get coaching on your English.</p>
                   )}
-                  {feedback && !dispute && (
-                    <>
-                      <Coaching advice={feedback} heard={turns.some((t) => t.spoken)} />
-                    </>
+                  {feedback && (
+                    <Coaching
+                      advice={feedback}
+                      heard={turns.some((t) => t.spoken)}
+                      disputed={dispute}
+                      onDispute={() => setDispute(true)}
+                    />
                   )}
                   {!busy && (
                     <button disabled={pending} className="main-cta" onClick={callAgain}>
                       Call Ben again
-                    </button>
-                  )}
-                  {feedback && (
-                    <button
-                      className="ben-quiet"
-                      onClick={() => {
-                        voice.cancel();
-                        setDispute(!dispute);
-                      }}
-                    >
-                      {dispute ? "Show the coaching again" : "This isn’t what I meant"}
                     </button>
                   )}
                 </>
@@ -833,7 +847,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
               {!talking && (
                 <details>
                   <summary>What you and Ben said</summary>
-                  <p>Ben · {task.question}</p>
+                  <p>Ben · {scene.question}</p>
                   {turns.map((t, i) => (
                     <div key={i}>
                       <p>You · {t.text}</p>
@@ -850,7 +864,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
               {turns.at(-1)?.reply}
             </p>
           )}
-          {media.warning && !intro && <small>{media.warning}</small>}
+          {media.warning && talking && <small>{media.warning}</small>}
           {error && (
             <p role="alert" lang={intro || error === copy.blocked ? lang : undefined}>
               {error}

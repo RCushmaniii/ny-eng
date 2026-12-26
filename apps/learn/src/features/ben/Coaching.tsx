@@ -1,84 +1,71 @@
-/** Coaching for one reply. The server leaves out any part it could not verify. */
+import { Icon } from "../studio/Sound";
+
+/** Coaching for one call. The server leaves out any part it could not verify. */
 export type Advice = {
-  evidence: string;
-  clarification?: string;
-  english?: string;
-  engagement?: string;
-  strength?: string;
-  category?: string;
-  focus?: string;
-  corrected?: string;
-  upgrade?: string;
-  technique?: string;
-  upgradeWhy?: string;
-  retry?: string;
+  success?: string;
+  /** The coach looked and found nothing to change. */
+  clean?: boolean;
+  kind?: "correction" | "natural" | "refinement";
+  quote?: string;
+  better?: string;
+  why?: string;
+  expression?: string;
+  examples?: string[];
 };
 
-/** A line for Ben to repeat is a quotation inside a quotation, so it takes single marks. */
-const inner = (text: string) => text.replace(/[“"]([^“”"]*)[”"]/g, "‘$1’");
+const heading = {
+  correction: "One thing to fix",
+  natural: "A more natural way to say it",
+  refinement: "Good English. This is even stronger.",
+};
 
-export function Coaching({ advice, heard }: { advice: Advice; heard?: boolean }) {
+/** What went well, one point at most, and one expression to keep. Nothing is said twice. */
+export function Coaching({
+  advice,
+  heard,
+  disputed,
+  onDispute,
+}: {
+  advice: Advice;
+  heard?: boolean;
+  disputed?: boolean;
+  onDispute: () => void;
+}) {
+  const point = advice.better && advice.kind && !disputed;
   return (
     <section className="ben-coaching" aria-label="English coaching">
-      {advice.english && (
-        <div>
-          <h3>Your English</h3>
-          <p>{advice.english}</p>
+      {advice.success && (
+        <div className="ben-success">
+          <Icon name="check" size={24} />
+          <p>{advice.success}</p>
         </div>
       )}
-      <div>
-        <strong>{heard ? "You said (as the mic heard it)" : "You said"}</strong>
-        <blockquote>“{advice.evidence}”</blockquote>
-      </div>
-      {advice.clarification && (
-        <div>
-          <strong>What did you mean?</strong>
-          <p>{advice.clarification}</p>
-          <p>Say it again so your meaning is clear.</p>
-        </div>
-      )}
-      {advice.focus && advice.corrected && (
-        <div>
-          <strong>Correct sentence</strong>
-          <blockquote>“{advice.corrected}”</blockquote>
-          <p>{advice.focus}</p>
-        </div>
-      )}
-      {advice.engagement && (
-        <div>
-          <h3>How you worked with Ben</h3>
-          <p>{advice.engagement}</p>
-        </div>
-      )}
-      {advice.upgrade && (
+      {point && (
         <div className="ben-upgrade">
-          <h3>Say it with more influence</h3>
-          <blockquote>“{inner(advice.upgrade)}”</blockquote>
-          <p>{advice.upgradeWhy}</p>
-        </div>
-      )}
-      {!advice.corrected && advice.focus && !advice.upgrade && (
-        <div>
-          <strong>{advice.category === "Already strong" ? "Why it works" : advice.category}</strong>
-          <p>{advice.focus}</p>
-        </div>
-      )}
-      {(advice.strength || (advice.upgrade && !advice.corrected && advice.focus)) && (
-        <details>
-          <summary>{advice.upgrade ? "Why it works" : "What worked"}</summary>
-          {advice.strength && <p>{advice.strength}</p>}
-          {advice.upgrade && !advice.corrected && <p>{advice.focus}</p>}
-          {advice.upgrade && (
-            <p>
-              <b>Technique:</b> {advice.technique}
-            </p>
+          <h3>{heading[advice.kind!]}</h3>
+          <p className="ben-quote">You said: “{advice.quote}”</p>
+          <blockquote>“{advice.better}”</blockquote>
+          <p>{advice.why}</p>
+          {heard && (
+            <button className="ben-quiet" onClick={onDispute}>
+              I didn’t say that
+            </button>
           )}
-        </details>
+        </div>
       )}
-      {advice.retry && (
+      {disputed && (
+        <p role="status">Thanks. The microphone sometimes mishears, so that point is removed.</p>
+      )}
+      {advice.clean && <p>There is nothing to correct in this call.</p>}
+      {advice.expression && (
         <div>
-          <strong>Your turn</strong>
-          <p>{advice.retry}</p>
+          <h3>{point ? "Keep this expression" : "An expression to add"}</h3>
+          <p className="ben-keep">{advice.expression}</p>
+          <ul>
+            {advice.examples?.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
         </div>
       )}
     </section>

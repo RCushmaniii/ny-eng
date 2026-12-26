@@ -9,6 +9,8 @@ const metrics = new Set([
   "ben-playback-cut",
   "ben-barge-in",
   "ben-avatar-transport-failure",
+  "ben-video-frozen",
+  "ben-end-detected",
   "ben-avatar-delay",
   "ben-video-start",
   "ben-connected",

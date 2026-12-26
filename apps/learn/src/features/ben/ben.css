@@ -726,3 +726,68 @@
     font-size: 1.5rem;
   }
 }
+
+/* After the call the coaching is the point, so Ben steps back. */
+.ben-room.ben-done {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+}
+.ben-room.ben-done aside {
+  min-height: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+}
+.ben-room.ben-done aside :is(img, img.ben-approved, video.ben-live) {
+  position: static;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  min-height: 0;
+  max-height: 72px;
+  margin-left: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  mask-image: none;
+}
+.ben-room.ben-done aside :is(video.ben-idle, video.ben-live.ben-off, .ben-ring) {
+  display: none;
+}
+.ben-room.ben-done aside div {
+  position: static;
+  height: auto;
+  padding: 0 16px;
+  justify-content: center;
+  background: none;
+}
+.ben-coaching .ben-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ben-coaching .ben-success svg {
+  flex: none;
+  color: var(--mint);
+}
+.ben-coaching .ben-success p {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: white;
+}
+.ben-coaching .ben-upgrade .ben-quote {
+  color: var(--muted);
+}
+.ben-coaching .ben-upgrade button {
+  justify-self: start;
+}
+.ben-coaching .ben-keep {
+  font-size: 1.15rem;
+  color: white;
+}
+.ben-coaching ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #dcebea;
+  line-height: 1.6;
+}
