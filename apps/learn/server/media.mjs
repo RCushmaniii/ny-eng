@@ -73,7 +73,7 @@ export function recordMetrics(events) {
 }
 db.exec(`CREATE TABLE IF NOT EXISTS pilot_media(id INTEGER PRIMARY KEY, kind TEXT, stamp INTEGER, micros INTEGER, ms INTEGER, first INTEGER, input INTEGER, output INTEGER, state TEXT);
 CREATE TABLE IF NOT EXISTS ben_usage (id INTEGER PRIMARY KEY, stamp INTEGER, input INTEGER, output INTEGER, micros INTEGER, ms INTEGER, state TEXT)`);
-// All text calls share $1.25. Other calls can consume at most $3.70. Together $4.95, as before.
+// All text calls share $3.00 (raised from $1.25 by Robert on 2026-12-25). Other calls can consume at most $3.70. Together $6.70.
 // Robert asked to see Ben talk on 2026-12-24: 10 more sessions, 15 to 25.
 const faceLimit = 25;
 export function videoAvailable() {

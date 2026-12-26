@@ -190,7 +190,7 @@ export function createPilot(env, deps = {}) {
       env.EE_ALLOW_PAID === "yes" &&
       env.OPENAI_API_KEY &&
       ceiling >= 0.01 &&
-      ceiling <= 1.25 &&
+      ceiling <= 3 &&
       env.EE_BEN_ACCESS?.length >= 32
     )
   )
