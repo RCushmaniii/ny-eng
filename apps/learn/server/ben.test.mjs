@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createPilot, ledger, provider } from "./ben.mjs";
+import { known, nextLine, wrapsUp } from "./meeting.ts";
+import { scene } from "../src/features/ben/scene.ts";
+import { STEPS, countSteps, recordStep } from "./media.mjs";
+import { DatabaseSync } from "node:sqlite";
 
 const env = {
   EE_BEN_MODE: "live",
@@ -64,7 +68,7 @@ test("context includes original question, imperfect English, paraphrase and prio
     seen.map((t) => t.role),
     ["assistant", "user", "assistant", "user"],
   );
-  assert.match(seen[0].content, /Monday/);
+  assert.equal(seen[0].content, scene.question);
   assert.doesNotMatch(seen[1].content, /@/);
   assert.match(seen[2].content, /What can/);
   assert.match(seen[3].content, /jury/);
@@ -110,25 +114,12 @@ test("Responses contract with injected SDK never requests storage or retries", a
   assert.equal((await gen([])).usage.output_tokens, 23);
 });
 import { sameSpeech } from "./ben.mjs";
-import { preserves } from "./coach.mjs";
 test("spoken hours allow formatting only", () => {
   assert(sameSpeech("Thursday at 11:00 a.m.", "Thursday at eleven AM."));
   assert(!sameSpeech("11 a.m.", "eleven p.m."));
   assert(!sameSpeech("Call at 11:30.", "Call at eleven."));
   assert(!sameSpeech("I cannot confirm.", "I can confirm."));
 });
-test("coach refuses rewritten dates, conditions, time zones or channels", () => {
-  assert(preserves("The results is due on Thursday", "The results are due on Thursday"));
-  for (const [a, b] of [
-    ["The results is due on Thursday", "The result is due on Thursday"],
-    ["11 their time", "11 Guadalajara time"],
-    ["I will text", "I will call"],
-    ["If tests pass", "Tests pass"],
-    ["Thursday", "Friday"],
-  ])
-    assert(!preserves(a, b));
-});
-
 import { framing, usage } from "./avatar.mjs";
 
 test("Ben uses one server-selected face and never accepts client framing or identity", async () => {
@@ -217,66 +208,96 @@ test("reconcile distinct connections including retries, separate renders and mis
   );
 });
 
-import { verifiedFeedback } from "./coach.mjs";
-import { coach, keepsFacts } from "./coach.mjs";
+import { bare, coach, keepsFacts, verified } from "./coach.mjs";
 import { coachModel, textRates } from "./casting.mjs";
+const line =
+  "Hi Ben thanks for the invitation I have a personal Conflict at 10:00 can we meet Preferably in the afternoon at 2:00 p.m.";
 const advice = {
-  evidence: "Our tests is running.",
-  category: "Grammar",
-  strength: "You kept it short.",
-  focus: "Match the verb to the plural.",
-  corrected: "Our tests are running.",
-  upgrade: "The tests are running right now.",
-  technique: "Be exact",
-  upgradeWhy: "It gives the status first.",
-  retry: "Say it again.",
+  success: "You explained why 10 does not work and offered 2 p.m.",
+  kind: "refinement",
+  quote: "can we meet Preferably in the afternoon at 2:00 p.m.",
+  better: "Would 2 p.m. work for you instead?",
+  why: "It makes it easy for Ben to say yes.",
+  expression: "Would [time] work for you?",
+  examples: ["Would Thursday work for you?", "Would noon work for you?"],
 };
 const sound = {
-  strengthSafe: true,
-  correctionSafe: true,
-  upgradeSafe: true,
-  ignoresCorrection: false,
+  successTrue: true,
+  realError: false,
+  alreadyDone: false,
+  sameMeaning: true,
+  improves: true,
+  whyTrue: true,
+  expressionGood: true,
 };
-test("each part of the coaching survives or falls on its own review", () => {
-  assert.deepEqual(verifiedFeedback(advice, sound), advice);
-  const noUpgrade = verifiedFeedback(advice, { ...sound, upgradeSafe: false });
-  assert.equal(noUpgrade.corrected, advice.corrected);
-  assert.equal(noUpgrade.upgrade, undefined);
-  assert.ok(noUpgrade.retry);
-  assert.equal(verifiedFeedback(advice, { ...sound, strengthSafe: false }).strength, undefined);
-  // A polished version never hides an error the review could not confirm.
-  assert.deepEqual(verifiedFeedback(advice, { ...sound, correctionSafe: false }), {
-    evidence: advice.evidence,
-    strength: advice.strength,
-  });
-  assert.deepEqual(verifiedFeedback(advice, { ...sound, ignoresCorrection: true }), {
-    withheld: true,
-  });
+test("the learner is never judged on what speech recognition added", () => {
+  // Chrome returned these capitals for one unbroken recording.
   assert.equal(
-    verifiedFeedback({ ...advice, corrected: "Our test is running." }, sound).corrected,
+    bare("I have a personal Conflict at 10:00. Can we meet, Preferably at 2 p.m.?"),
+    "i have a personal conflict at 10:00 can we meet preferably at 2 pm",
+  );
+  const same = { ...advice, better: "Can we meet, preferably in the afternoon, at 2 p.m.?" };
+  assert.equal(verified(same, sound, [line]).better, undefined);
+  for (const why of [
+    "You paused before the time.",
+    "Add a comma here.",
+    "This avoids hesitation.",
+    "Your accent is strong.",
+    "This was a run-on.",
+  ])
+    assert.equal(verified({ ...advice, why }, sound, [line]).better, undefined, why);
+  const { quote } = verified(advice, sound, [line]);
+  assert.equal(quote, "Can we meet preferably in the afternoon at 2:00 p.m.");
+});
+test("a point needs the learner's own words and every check, and style is never a mistake", () => {
+  assert.equal(verified(advice, sound, [line]).better, advice.better);
+  assert.equal(verified({ ...advice, quote: "can we reunite" }, sound, [line]).better, undefined);
+  for (const change of [
+    { alreadyDone: true },
+    { sameMeaning: false },
+    { improves: false },
+    { whyTrue: false },
+  ]) {
+    const result = verified(advice, { ...sound, ...change }, [line]);
+    assert.equal(result.better, undefined);
+    assert.equal(result.success, advice.success);
+    // A dropped point is not proof that there was nothing to correct.
+    assert.equal(result.clean, undefined);
+  }
+  const claimed = { ...advice, kind: "correction" };
+  assert.equal(verified(claimed, sound, [line]).kind, "natural");
+  assert.equal(verified(claimed, { ...sound, realError: true }, [line]).kind, "correction");
+  assert.equal(
+    verified({ ...advice, better: "Would предложed 2 work?" }, sound, [line]).better,
+    undefined,
+  );
+  const none = verified({ ...advice, kind: "none", quote: "", better: "", why: "" }, sound, [line]);
+  assert.equal(none.clean, true);
+  assert.equal(none.success, advice.success);
+  assert.deepEqual(
+    verified(advice, { ...sound, successTrue: false, improves: false }, [""]).better,
     undefined,
   );
 });
-test("a persuasive version may reorder but never adds facts or certainty", () => {
-  const line = "Monday is tentative. I'll email you Thursday afternoon.";
-  assert(keepsFacts(line, "I'll email you Thursday afternoon. Until then, Monday is tentative."));
+test("a better version never adds or loses a day, a time or certainty", () => {
+  const before = "I'll email you Thursday at 2, maybe";
+  assert(keepsFacts(before, "I might email you Thursday at two"));
   for (const changed of [
-    "I'll email you Friday.",
-    "Monday is tentative. I'll text you Thursday afternoon.",
-    "I'll email you Thursday afternoon.",
-    "Monday is guaranteed. I'll email you Thursday afternoon.",
+    "I'll email you Friday at 2",
+    "I'll text you Thursday at 2",
+    "I'll email you Thursday",
+    "I'll definitely email you Thursday at 2",
   ])
-    assert(!keepsFacts(line, changed), changed);
-  // Fixing a verb is not a change of number.
-  assert(preserves("I need that everybody stays late", "I need everybody to stay late"));
+    assert(!keepsFacts(before, changed), changed);
 });
-test("coaching asks what the learner meant and reserves the full price of the model", async () => {
-  const holds = [];
-  const run = (reply) =>
-    coach(
+test("coaching tries once more after a rejected point, and accepts that nothing is wrong", async () => {
+  const run = async (drafts, verdicts) => {
+    const holds = [];
+    let asked;
+    const result = await coach(
       env,
-      { situation: "", question: "" },
-      [{ role: "user", content: "We have a compromise." }],
+      scene,
+      [{ role: "user", content: line }],
       (hold, rates) => {
         holds.push(hold);
         assert.deepEqual(rates, textRates[coachModel]);
@@ -288,29 +309,29 @@ test("coaching asks what the learner meant and reserves the full price of the mo
           responses: {
             create: async (req) => {
               assert.equal(req.store, false);
-              assert.equal(req.model, coachModel);
-              const review = req.text.format.name === "audit";
-              return {
-                status: "completed",
-                output_text: JSON.stringify(review ? sound : { ...advice, evidence: 1, ...reply }),
-              };
+              asked ??= req.input;
+              const from = req.text.format.name === "audit" ? verdicts : drafts;
+              return { status: "completed", output_text: JSON.stringify(from.shift()) };
             },
           },
         },
       },
     );
-  assert.deepEqual(await run({ clarification: "A promise, or a settlement?" }), {
-    evidence: "We have a compromise.",
-    clarification: "A promise, or a settlement?",
-  });
-  assert.equal(holds.length, 1);
-  assert.deepEqual(await run({ clarification: "", category: "Check transcript" }), {
-    withheld: true,
-  });
-  assert.deepEqual(await run({ clarification: "", focus: "Your accent is strong." }), {
-    withheld: true,
-  });
-  assert.equal(holds[0], 4000 * textRates[coachModel].input + 1400 * textRates[coachModel].output);
+    return { result, holds, asked };
+  };
+  const none = { ...advice, kind: "none", quote: "", better: "", why: "" };
+  const clean = await run([none], [sound]);
+  assert.equal(clean.holds.length, 2);
+  assert.equal(clean.result.clean, true);
+  // The coach sees bare words only.
+  assert.match(clean.asked, /personal conflict at 10:00 can we meet preferably/);
+  const retried = await run([advice, none], [{ ...sound, improves: false }, sound]);
+  assert.equal(retried.holds.length, 4);
+  assert.equal(retried.result.clean, true);
+  assert.equal(
+    retried.holds[0],
+    4000 * textRates[coachModel].input + 1200 * textRates[coachModel].output,
+  );
 });
 
 import { replayHints, speechService } from "./drill.mjs";
@@ -357,7 +378,107 @@ test("practice needs consent and the local access secret before any spend", asyn
   await assert.rejects(api(actor, { ...start, action: "practice", text: "  " }), { status: 400 });
 });
 test("voice selection is server-owned and unsupported values fail closed", () => {
-  assert.equal(casting().ben.voice, "cedar");
+  assert.equal(casting().ben.voice, "ash");
   assert.equal(casting({ EE_BEN_VOICE: "ash" }).ben.voice, "ash");
   assert.throws(() => casting({ EE_BEN_VOICE: "https://invalid.example" }));
+});
+
+test("Ben understands imperfect refusals and new times", () => {
+  for (const [line, cannot, when] of [
+    ["I can't meet tomorrow at 10 because I have a doctor's appointment", true, false],
+    // Speech recognition gives no punctuation.
+    [
+      "I can't meet tomorrow at 10 because I have a doctor's appointment can we meet at 11",
+      true,
+      true,
+    ],
+    ["sorry I have doctor until 11", true, false],
+    ["My appointment finishes at 11", true, false],
+    ["I am busy at 10 but Wednesday works for me", true, true],
+    ["I can not at ten, I have an appointment. Is possible at 3 in the afternoon?", true, true],
+    ["I can't on Wednesday", true, false],
+    ["how about 3", false, true],
+    ["Can we meet at 10:30?", false, true],
+    ["I could do Wednesday at 10", false, true],
+    ["I'm free after 12", false, true],
+    ["at two o'clock is better for me", false, true],
+    // Ten o'clock was his idea, and the length of the meeting is not a time.
+    ["Yes 10 is fine", false, false],
+    ["I can meet you tomorrow at 10", false, false],
+    ["we need 30 minutes", false, false],
+  ]) {
+    const got = known(line);
+    assert.deepEqual([got.cannot, got.when], [cannot, when], line);
+  }
+  assert.equal(known("Yes, 10 is fine.").sure, true);
+  // A bare time is an answer only when Ben has just asked for one.
+  assert.equal(known("Wednesday at 3").when, false);
+  assert.equal(known("Wednesday at 3", true).when, true);
+});
+test("Ben asks for one missing thing, never twice, and does not hang up too soon", () => {
+  const ben = (content) => ({ role: "assistant", content });
+  const me = (content) => ({ role: "user", content });
+  const opening = ben(scene.question);
+  const no = me("Sorry, I can't. I have a doctor's appointment.");
+  const ask = ben("No problem. When works for you?");
+  const time = me("Wednesday at 3");
+  const place = ben("That works. At the office or on a video call?");
+  const office = me("At the office, please.");
+  assert.match(nextLine([opening, no]), /Ask only when they can meet/);
+  assert.match(nextLine([opening, no, ask, time]), /office or on a video call/);
+  assert(!wrapsUp([opening, no, ask, time]));
+  assert.match(nextLine([opening, no, ask, time, place, office]), /last line/);
+  assert(wrapsUp([opening, no, ask, time, place, office]));
+  // One complete first answer still gets a reply before the goodbye.
+  const all = me("I can't at 10, I have a doctor's appointment. Can we meet at 3?");
+  assert(!wrapsUp([opening, all]));
+  assert(wrapsUp([opening, all, place, office]));
+  assert.match(nextLine([opening, me("Yes, 10 is fine.")]), /sure they are free/);
+  // Too late for the presentation is not a new time.
+  const late = me("Can we meet next Monday?");
+  assert.match(nextLine([opening, no, ask, late]), /after the presentation/);
+  assert(!wrapsUp([opening, no, ask, late, ben("When before Friday?"), me("Hmm, let me see.")]));
+  // Being lost is not an answer. Ben says it again, simply.
+  const lost = me("Sorry, can you repeat please?");
+  assert.match(nextLine([opening, all, place, lost]), /did not understand/);
+  assert(!wrapsUp([opening, all, place, lost]));
+  assert.match(nextLine([opening, lost]), /meet tomorrow at 10/);
+  // Nor is a question back to him.
+  const what = me("What is office?");
+  assert.match(
+    nextLine([opening, all, place, what]),
+    /answer their question.*office or on a video/,
+  );
+  assert(!wrapsUp([opening, all, place, what]));
+  // Robert's own answer, which Ben once took for a question.
+  for (const line of ["why don't we meet at the office", "Is the office okay?", "how about video"])
+    assert(wrapsUp([opening, all, place, me(line)]), line);
+  assert.equal(nextLine([opening, me("Hello Ben.")]), "");
+});
+
+test("progress steps are counted by name only, and nothing else is accepted", async () => {
+  const seen = [];
+  const pilot = createPilot(env, {
+    generate: fake,
+    reserve: ledger(":memory:", 1),
+    note: (step) => STEPS.includes(step) && !!seen.push(step),
+  });
+  await pilot(actor, { action: "note", step: "visit", text: "never kept" });
+  assert.deepEqual(seen, ["visit"]);
+  for (const step of ["", undefined, "Hi Ben, my name is Ana"])
+    await assert.rejects(pilot(actor, { action: "note", step }), { status: 400 });
+
+  const store = new DatabaseSync(":memory:");
+  assert.equal(recordStep("visit", store), true);
+  assert.equal(recordStep("visit", store), true);
+  assert.equal(recordStep("anything else", store), false);
+  assert.deepEqual(
+    Object.values(countSteps(store)).map((day) => ({ ...day })),
+    [{ visit: 2 }],
+  );
+  const columns = store.prepare("PRAGMA table_info(steps)").all();
+  assert.deepEqual(
+    columns.map((c) => c.name),
+    ["stamp", "step"],
+  );
 });

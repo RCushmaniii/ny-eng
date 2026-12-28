@@ -23,8 +23,11 @@ export function echo(heard: string, ben: string) {
   );
 }
 
+// The caller owns the microphone and keeps it open for the whole call. Reopening it every turn
+// makes Windows and Bluetooth headsets switch audio modes, which breaks up Ben’s voice.
 export function listen(
   stream: MediaStream,
+  meter: AnalyserNode,
   hooks: {
     partial: (value: string) => void;
     submit: (value: string, end: number) => void;
@@ -33,6 +36,7 @@ export function listen(
     interrupt: () => void;
     speaking: () => boolean;
     reference: () => string;
+    level: (value: number) => void;
   },
 ) {
   const Recognition = recognitionConstructor();
@@ -48,10 +52,6 @@ export function listen(
     ready = false;
   let interrupted = false,
     ended = 0;
-  const ctx = new AudioContext();
-  const meter = ctx.createAnalyser();
-  meter.fftSize = 1024;
-  ctx.createMediaStreamSource(stream).connect(meter);
   const wave = new Float32Array(meter.fftSize);
   let lastSound = 0,
     changed = 0;
@@ -59,6 +59,7 @@ export function listen(
     meter.getFloatTimeDomainData(wave);
     let energy = 0;
     for (const v of wave) energy += v * v;
+    hooks.level(Math.min(1, Math.sqrt(energy / wave.length) * 7));
     if (energy / wave.length > 0.00025) lastSound = performance.now();
   }, 40);
   function stop() {
@@ -67,9 +68,9 @@ export function listen(
     clearTimeout(timer);
     clearTimeout(restart);
     clearInterval(polling);
-    void ctx.close();
+    hooks.level(0);
+    track.onended = null;
     rec?.abort();
-    stream.getTracks().forEach((t) => t.stop());
   }
   function fail(msg: string) {
     stop();
@@ -79,7 +80,12 @@ export function listen(
     if (!active || !current) return;
     const now = performance.now();
     const end = lastSound && Math.abs(lastSound - changed) < 4000 ? lastSound : changed;
-    const remaining = Math.max(pauseFor(current) - (now - end), 350 - (now - changed));
+    const pause = pauseFor(current);
+    // Background noise can look like speech. Once the words stop arriving, stop waiting.
+    const remaining = Math.min(
+      Math.max(pause - (now - end), 350 - (now - changed)),
+      pause + 700 - (now - changed),
+    );
     if (remaining > 0) {
       timer = window.setTimeout(check, Math.min(remaining, 200));
       return;
@@ -146,7 +152,7 @@ export function listen(
     };
     r.onend = () => {
       if (!active || rec !== r) return;
-      if (!ready && ++errors > 2) return fail("Couldn’t start listening. Try guided practice.");
+      if (!ready && ++errors > 2) return fail("Couldn’t start listening. Type your reply instead.");
       final = current;
       restart = window.setTimeout(begin, 220);
     };

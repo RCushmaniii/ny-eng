@@ -1,6 +1,6 @@
 # Executive English: status
 
-**EE-071 and EE-072 · Internal testing only · December 24, 2026.** The private Ben conversation is on `main`: practice, live voice, optional video and rewritten coaching. It runs on Robert's computer only. How to run it is in [BEN-PILOT.md](../../apps/learn/BEN-PILOT.md). Coaching was compared on 12 fictional lines and read by the author of the change, not by an independent English teacher. No real microphone, phone or learner has been tested.
+**EE-071 and EE-072 · Paused for independent review · December 28, 2026.** The private Ben conversation is on `main` with a simpler scenario, live video and rebuilt coaching. It runs on Robert's computer only. Robert has held real calls and found them awkward; no phone or student has been tested. He paused development on December 27 until independent product and education reviewers have read the coaching baseline (private, not in this repository). Two confirmed coaching faults wait for that decision. Start with [the handover](../SESSION_LOG.md#ben-carter-handover). How to run Ben is in [BEN-PILOT.md](../../apps/learn/BEN-PILOT.md).
 
 **On `main` since Sunday, December 20, 2026: the learning app and these documents only.** The app is still not deployed. Its approved address is `learn.nyenglishteacher.com` (EE-024); the access gate (EE-068) and the hosting terms (EE-069) are open. The public pages and the rejected CEO challenge stayed behind on the branch `feat/executive-english-foundation` and are not part of the website. Sections below that describe those pages describe that branch.
 

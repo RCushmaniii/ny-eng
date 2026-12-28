@@ -256,6 +256,7 @@ html.large {
 .cinema {
   isolation: isolate;
   position: relative;
+  background-image: var(--scene-wide);
   background-size: cover;
   background-position: 50% 28%;
   min-height: 100svh;
@@ -894,7 +895,7 @@ html.large {
 .sim .home .hero {
   background:
     linear-gradient(70deg, #03151afc 9%, #06161bc7 59%, #06161b2e),
-    url(./office.webp) center/cover;
+    url(./phone/office.webp) center/cover;
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -1025,6 +1026,7 @@ html.large {
   }
   .cinema {
     --photo: clamp(310px, 64vw, 560px);
+    background-image: var(--scene-phone);
     background-position: 70% top;
     background-repeat: no-repeat;
     background-size: auto var(--photo);
@@ -1287,7 +1289,7 @@ html.large {
   border-radius: 20px;
   background:
     linear-gradient(73deg, #03161bff, #071b21dd 50%, #07191f33 100%),
-    url(./office.webp) 66% center/cover;
+    url(./phone/office.webp) 66% center/cover;
   overflow: hidden;
 }
 .spotlight h2 {

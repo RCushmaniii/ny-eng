@@ -1,4 +1,4 @@
-import { speechModel } from "./casting.mjs";
+import { speechModel, voiceStyle } from "./casting.mjs";
 import { reserveMedia } from "./media.mjs";
 export function streamVoice(env, lifetime, voice) {
   let socket,
@@ -80,7 +80,11 @@ export function streamVoice(env, lifetime, voice) {
                 usage = e.response.usage;
                 model = e.response.model;
                 if (
-                  e.response.status !== "completed" ||
+                  !(
+                    e.response.status === "completed" ||
+                    // Cut short by the length limit after speech began: keep what was heard.
+                    e.response.status_details?.reason === "max_output_tokens"
+                  ) ||
                   !size ||
                   !reply.trim() ||
                   reply.length > 400
@@ -98,11 +102,16 @@ export function streamVoice(env, lifetime, voice) {
               response: {
                 conversation: "none",
                 output_modalities: ["audio"],
-                max_output_tokens: 680,
+                // Hidden reasoning delayed the first word by about a second and used up the
+                // length limit, which cut replies off mid-sentence (measured 2026-12-24).
+                reasoning: { effort: "minimal" },
+                max_output_tokens: 1400,
                 audio: { output: { voice, format: { type: "audio/pcm", rate: 24000 } } },
                 instructions:
                   brief +
-                  " The input is chronological dialogue. The assistant is you. The user is your coworker. Answer only the latest coworker message in spoken English, no labels or metadata, never mention completion flags. Use one complete, idiomatic sentence. Avoid clipped phrases and corporate jargon. Never guess a time zone, change a channel, or assume results are available in the morning.",
+                  "\n\n" +
+                  voiceStyle +
+                  " The input is chronological dialogue. The assistant is you. The user is your coworker. Answer only the latest coworker message in spoken English, with no labels or metadata.",
                 input: [
                   {
                     type: "message",

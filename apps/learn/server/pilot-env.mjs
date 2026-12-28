@@ -19,7 +19,7 @@ export function settings() {
     EE_BEN_MODE: "live",
     EE_ALLOW_PAID: "yes",
     EE_BEN_ACCESS: randomUUID(),
-    EE_BEN_USD: 1.25,
+    EE_BEN_USD: 3,
     OPENAI_API_KEY: keys.OPENAI_API_KEY,
     SIMLI_API_KEY: simli,
   };

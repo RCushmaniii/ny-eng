@@ -1,0 +1,376 @@
+/*
+ * The fly-out menu and its button. Import after studio.css (see main.tsx).
+ * Up to 800px the tabs give way to the menu. Above it, tabs stay and the menu holds the settings.
+ */
+
+/* ---------- The button and the bar ---------- */
+
+.mast__end {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex: none;
+  font-size: 0.95rem;
+}
+.mast .menu-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: none;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 1rem 0 0.85rem;
+  border: 1px solid #ffffff77;
+  border-radius: 999px;
+  background: #051318b3;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@media (max-width: 800px) {
+  .mast .destinations,
+  .mast .mast__home {
+    display: none;
+  }
+  .mast {
+    padding-inline: max(var(--edge, 5vw), env(safe-area-inset-left))
+      max(var(--edge, 5vw), env(safe-area-inset-right));
+    gap: 0.75rem;
+  }
+  /* On the five main pages the bar stays put, so the menu is there after a long scroll.
+     Inside an activity it scrolls away and leaves the screen to the exercise. */
+  .mast.with-tabs {
+    --bar: calc(68px + env(safe-area-inset-top));
+    position: fixed;
+    flex-wrap: nowrap;
+    height: var(--bar);
+    padding-top: env(safe-area-inset-top);
+  }
+  html:has(.mast.with-tabs) {
+    scroll-padding-top: calc(84px + env(safe-area-inset-top));
+  }
+  .with-tabs + .sim-main .wrap {
+    padding-top: calc(92px + env(safe-area-inset-top));
+  }
+  /* Simulate: start the portrait below the bar instead of hiding the face behind it. */
+  .sim .with-tabs + .sim-main .cinema.intro {
+    background-position-y: 68px;
+    padding-top: calc(68px + var(--photo) * 0.71);
+  }
+  .sim .with-tabs + .sim-main .cinema.intro::before {
+    background-position-y: 68px;
+  }
+}
+@media (max-width: 580px) {
+  .mast .signature small {
+    font-size: 0.72rem;
+  }
+}
+
+/* ---------- The panel ---------- */
+
+.menu {
+  --mint: #78efd0;
+  --muted: #bbced1;
+  --line: #b2d8df38;
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 20;
+  width: min(22rem, 100vw - 3rem);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: #0b262e;
+  color: #f2f9f9;
+  color-scheme: dark;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: -24px 0 70px #0008;
+  opacity: 0;
+  transform: translateX(100%);
+  /* Browsers without allow-discrete drop this rule: the menu then opens and closes at once. */
+  transition:
+    transform 230ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 230ms ease-out,
+    overlay 230ms allow-discrete,
+    display 230ms allow-discrete;
+}
+.menu[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .menu[open] {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+.menu::backdrop {
+  background: #020c10b8;
+  opacity: 0;
+  transition:
+    opacity 230ms ease-out,
+    overlay 230ms allow-discrete,
+    display 230ms allow-discrete;
+}
+.menu[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .menu[open]::backdrop {
+    opacity: 0;
+  }
+}
+html:has(.menu[open]) {
+  overflow: hidden;
+}
+html:has(.menu[open][data-gutter]) {
+  scrollbar-gutter: stable;
+}
+
+/* The links sit at the bottom of the panel, where a thumb already is. */
+.menu__inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 max(1.25rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom))
+    1.25rem;
+}
+.menu__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  min-height: calc(68px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  margin-bottom: auto;
+  background: #0b262e;
+}
+.menu .menu__title {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.menu .menu__close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: none;
+  color: white;
+  cursor: pointer;
+}
+
+.menu .menu__resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  margin: 0.75rem 0;
+  padding: 0.75rem 1.1rem;
+  border-radius: 16px;
+  background: var(--mint);
+  color: #052329;
+  text-decoration: none;
+}
+.menu .menu__resume:hover {
+  background: #a5ffe4;
+  color: #052329;
+}
+.menu .menu__resume svg {
+  flex: none;
+}
+.menu__resume-detail {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.menu .menu__now {
+  margin: 0.75rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #133640;
+}
+.menu .menu__now-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: white;
+}
+.menu .menu__now-detail {
+  margin: 0.25rem 0 0.9rem;
+  font-size: 0.95rem;
+  color: #d8e5e7;
+}
+.menu .menu__back {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mint);
+  color: #052329;
+  font-weight: 700;
+  cursor: pointer;
+}
+.menu .menu__back:hover {
+  background: #a5ffe4;
+  color: #052329;
+}
+
+.menu .menu__places {
+  display: grid;
+  gap: 2px;
+}
+.menu .menu__leave {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.menu .menu__places a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.9rem;
+  min-height: 52px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 14px;
+  color: #f2f9f9;
+  font-size: 1.08rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.menu .menu__places a svg {
+  flex: none;
+  color: var(--muted);
+}
+.menu .menu__places a:is(:hover, :active) {
+  background: #123640;
+}
+.menu .menu__places a[aria-current="page"] {
+  background: #194850;
+  box-shadow: inset 3px 0 var(--mint);
+  color: var(--mint);
+}
+.menu .menu__places a[aria-current="page"] svg {
+  color: var(--mint);
+}
+
+.menu .menu__settings {
+  max-width: none;
+  margin: 0.75rem 0 0;
+  border-top: 1px solid var(--line);
+  color: #f2f9f9;
+}
+.menu .menu__settings summary {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem;
+  color: #f2f9f9;
+  font-weight: 600;
+  cursor: pointer;
+}
+.menu__settings summary span {
+  display: block;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.menu__settings label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0 0.85rem;
+  cursor: pointer;
+}
+.menu .menu__settings p {
+  margin: 0.5rem 0 0;
+  padding: 0 0.85rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.menu__settings input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border: 1px solid #9bb8bc;
+  border-radius: 999px;
+  background: #071c23;
+  cursor: pointer;
+}
+.menu__settings input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #d8e5e7;
+  transition: transform 160ms ease-out;
+}
+.menu__settings input:checked {
+  border-color: var(--mint);
+  background: var(--mint);
+}
+.menu__settings input:checked::before {
+  background: #052329;
+  transform: translateX(20px);
+}
+.menu :focus-visible {
+  outline: 3px solid #ffd188;
+  outline-offset: 2px;
+}
+
+.calm .menu,
+.calm .menu::backdrop,
+.calm .menu__settings input::before {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu::backdrop,
+  .menu__settings input::before {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .menu {
+    border-left: 2px solid CanvasText;
+  }
+  .menu .menu__places a[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .menu__settings input {
+    appearance: auto;
+    width: 24px;
+    height: 24px;
+  }
+  .menu__settings input::before {
+    content: none;
+  }
+}
