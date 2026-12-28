@@ -81,6 +81,10 @@ const ALLOWED_VOICES = new Set([
   // the female voice must not sound like a downgrade from the male one.
   "en-US-Andrew:DragonHDLatestNeural",
   "en-US-Ava:DragonHDLatestNeural",
+  // DragonHD Omni child voice. Matching here is case-sensitive, so callers must
+  // send this exact lowercase form. Azure lists it as "en-US-Jelly:..." and
+  // accepts either casing.
+  "en-us-jelly:DragonHDOmniLatestNeural",
   // English GB — British accent practice pages.
   // Male: Thomas / Oliver / Alfie / Elliot / Ethan / Noah read younger than Ryan,
   // which is the flagship and the only male en-GB voice with prosody styles.
