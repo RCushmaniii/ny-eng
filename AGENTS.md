@@ -439,6 +439,8 @@ A second product is being built in this repo. Read `docs/executive-english/STATU
 
 - **Ben Carter pilot (on `main` since 2026-12-24, local only).** Read
   [the session handover](docs/SESSION_LOG.md#ben-carter-handover) and `apps/learn/BEN-PILOT.md` first.
+  **Paused by Robert on 2026-12-27** until independent reviewers read the coaching baseline: no coach,
+  avatar, video or UI work, no sending of recorded audio, and no asking him to test.
   Ben's avatar is finished: never submit, regenerate or replace it. Never reset `ben.sqlite` or raise
   a spending cap without Robert.
 - **Coaching on open answers teaches influence, not minutiae** (Robert, 2026-12-24). One real

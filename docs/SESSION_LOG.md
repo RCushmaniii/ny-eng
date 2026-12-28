@@ -49,11 +49,28 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
   fault, and fetches have no timeout, so a job that times out opens no issue at all. Nothing
   was changed, by instruction. **Next:** on Robert's word ("fix the live check"), add a fetch
   timeout and separate "checker failed" from "site failed".
-- [ ] **The Ben conversation has never been tried by a person speaking.** All evidence uses
-  synthetic or simulated speech in desktop browsers. Lip movement, turn-taking and the new coaching
-  need Robert's ear. **Closes when** Robert has held a full conversation with a real microphone and
-  judged the coaching, and at least one phone has been tried. The blockers for inviting students
-  are in the private readiness review of 2026-12-23.
+- [ ] **Ben: development is paused until the coaching reviewers answer.** On 2026-12-27 Robert paused
+  feature work and asked for a coaching baseline for independent product and educational review. It
+  is written, with five questions for the reviewers, at
+  `docs/executive-english/private/COACHING-EVALUATION-BASELINE.md` (ignored by Git, on Robert's
+  computer only). Paused: avatar and video work, the second listen (sending recorded audio is not
+  authorized), new speaking practice, UI redesign, new purchases, and any request for Robert to
+  test or record. Blocks: every coaching change, and any student using Ben. **Next:** Robert sends
+  the file to the reviewers. **Closes when** their answers are in and Robert has chosen the first
+  controlled experiment.
+- [ ] **Ben's coaching has two confirmed code faults, not fixed on purpose.** In
+  `apps/learn/server/coach.mjs`: (1) `loose()` strips the word "am" as if it were a time marker, so
+  "I am agree" to "I agree" looks unchanged and is always thrown away; (2) when the checker reports a
+  real error that the coach called style, the code ignores it, so a mistake is shown as a style
+  suggestion. A rejected correction can also end as "There is nothing to correct in this call".
+  Blocks: trusting any coaching result, because the faults distort every experiment. **Next:** on
+  Robert's word, fix both with a test for each before anyone changes the prompt. **Closes when**
+  "I am agree" reaches the learner as a correction in a real coaching run.
+- [ ] **Ben's live video and voice are not proven smooth.** Robert held real calls on 2026-12-24 and
+  2026-12-25 and found them jerky and awkward. The one call made with the latest code (2026-12-25,
+  20:27) finished with coaching and recorded no video freeze. One call is not proof, and no phone has
+  been tried. Do not ask Robert to test while the pause above holds. **Closes when** he has judged a
+  full call good and one phone has been tried.
 - [ ] **Executive English needs a spoken pilot of the selected Simulator.** On
   2026-12-16 Robert rejected the CEO challenge as not being language practice. The four public
   pages (`/en/executive-english/` ↔ `/es/ingles-ejecutivo/` and the challenge) stay unpublished
@@ -236,9 +253,55 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
       fit the free limits; server functions unmeasured. **Closes when** Vercel raises it (then run the
       contingency's feasibility stage) or Robert revisits it. Not a task to work unprompted.
 
-## Session: 2026-12-24 — Executive English: the Ben conversation reached `main`, with a stronger coach
+## Session: 2026-12-24 to 2026-12-28 — Ben steadied and simplified, then paused for an independent coaching review
 
 ### Ben Carter handover
+
+- **Where it stands.** Everything built is on `main` and runs only on Robert's computer. Nothing is
+  deployed. Development is **paused** (first Ben item in Open Items). Do not restart it unprompted.
+- **Read first:** the private baseline, `docs/executive-english/private/COACHING-EVALUATION-BASELINE.md`.
+  Its raw evidence is beside it in `coaching-baseline-evidence/`. Then `apps/learn/BEN-PILOT.md`.
+
+### Accomplished
+
+- Rebuilt the call as one simple flow: one start screen in English and Spanish, fly-out menu, Ben on
+  live video, an older voice, faster replies and lighter phone images.
+- Replaced the scenario with a simpler one: move a meeting to a better time.
+- The coach no longer judges what the microphone can get wrong: capitals, punctuation, pauses, fluency.
+- Wrote the coaching baseline: 18 cases and 11 repeats copied word for word, known faults, costs, and
+  what is missing. No paid request was made for it and no code changed.
+
+### Decisions Made
+
+- Limits raised by Robert on 2026-12-25: coaching to US$3.00 and video starts to 40. 25 video starts
+  are used and 15 remain. `ben.sqlite` is never reset.
+- Pause and review before more coaching work (Robert, 2026-12-27). The second listen stays an idea.
+- Merged without a specialist review. The app has no public address, and the baseline is the review.
+
+### Immediate Next Steps
+
+- [ ] Robert sends the baseline to the reviewers. It is first because it unblocks everything else.
+- [ ] When they answer, agree the first experiment. Recommendation: fix the two code faults first,
+      with a test for each, then repeat the same 18 cases before touching the prompt.
+- [ ] Get a teacher to write the expected answers. Today's were written by the AI developer.
+
+### Technical Debt
+
+- The benchmark reuses phrases that are in the coach's own instructions, and does not check whether
+  the learner reached the goal. In one case the learner accepted the wrong time and it still passed.
+- Run 1 and Run 2 are not a clean comparison: the checker changed between them.
+
+### Lessons
+
+- Chrome's recognition test had short silences (up to 0.78 s), so "unbroken" was too strong. The
+  stray capital still fell inside a phrase.
+- Claude Code stopped Ben's server twice for low memory. If the page is dead, check the server first.
+
+---
+
+## Session: 2026-12-24 — Executive English: the Ben conversation reached `main`, with a stronger coach
+
+### Ben Carter handover, first version (2026-12-24)
 
 - **What merged.** The private Ben conversation (live voice, optional video, interruption, coaching),
   a two-step practice before it, and new coaching. It is still only on Robert's computer: nothing is
