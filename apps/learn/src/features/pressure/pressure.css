@@ -1,0 +1,1058 @@
+@font-face {
+  font-family: Jakarta;
+  src: url(/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+.pressure {
+  --ink: #0b1834;
+  --blue: #073edc;
+  --ice: #eaf1ff;
+  --stroke: #b4c7ea;
+  --gap: clamp(20px, 3vw, 48px);
+  --pad: clamp(20px, 3vw, 48px);
+  font:
+    500 clamp(18px, 1.55vw, 23px)/1.38 Jakarta,
+    sans-serif;
+  color: var(--ink);
+  background: white;
+  min-height: 100dvh;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.pressure :is(h1, h2, h3, p, blockquote) {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  text-wrap: pretty;
+}
+.pressure h1,
+.pressure h2,
+.pressure h3,
+.pressure strong,
+.pressure button,
+.pressure summary {
+  font-weight: 800;
+}
+.pressure h1,
+.pressure h2,
+.pressure h3 {
+  letter-spacing: -0.046em;
+  line-height: 1.16;
+}
+.pressure h1 {
+  font-size: clamp(39px, 4vw, 58px);
+  margin: 14px 0 16px;
+}
+.pressure h2 {
+  font-size: clamp(28px, 2.65vw, 40px);
+}
+.pressure h3 {
+  font-size: clamp(22px, 2.1vw, 31px);
+}
+.pressure button,
+.pressure summary {
+  cursor: pointer;
+  letter-spacing: -0.025em;
+  color: var(--blue);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 44px;
+  line-height: 1.25;
+}
+.pressure :is(button, summary):disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.pressure button:focus-visible,
+.pressure summary:focus-visible,
+.pressure textarea:focus-visible {
+  outline: 3px solid #985600;
+  outline-offset: 4px;
+}
+.pressure button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.pressure svg {
+  flex: none;
+}
+.pressure .primary,
+.pressure .controls button {
+  font-size: clamp(17px, 1.62vw, 24px);
+  border-radius: 14px;
+  padding: 0.7em 1.25em;
+  min-height: clamp(52px, 4.3vw, 64px);
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+  transition: background 0.16s;
+}
+.pressure .primary:hover:not(:disabled) {
+  background: #062eac;
+  text-decoration: none;
+}
+.pressure button svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.pressure .brand {
+  height: clamp(72px, 5.9vw, 90px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--stroke);
+  padding: 0 var(--pad);
+}
+.pressure .brand button {
+  color: var(--ink);
+}
+.pressure .brand button:first-child {
+  font-size: clamp(23px, 2.1vw, 32px);
+  letter-spacing: -0.045em;
+}
+.pressure .brand img {
+  width: 1.43em;
+}
+.pressure .brand > span {
+  display: grid;
+  place-items: center;
+  background: #9af3de;
+  border-radius: 50%;
+  font-weight: 800;
+  width: 2.55em;
+  height: 2.55em;
+}
+.pressure main {
+  width: min(1440px, 94%);
+  margin: auto;
+  padding-bottom: 42px;
+  outline: none;
+}
+.pressure .dashboard,
+.pressure .session-results {
+  max-width: 1360px;
+  width: 96%;
+  margin: auto;
+  padding-top: clamp(30px, 4.5vh, 65px);
+}
+.pressure .dashboard h1 {
+  margin: 0 0 clamp(26px, 4vh, 48px) 0.16em;
+}
+.pressure .feature {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--ice);
+}
+.pressure .feature > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: clamp(18px, 2.55vh, 32px);
+  padding: clamp(30px, 3vw, 50px);
+}
+.pressure .eyebrow {
+  font-size: clamp(16px, 1.53vw, 22px);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.pressure .feature h2 {
+  font-size: clamp(32px, 3.45vw, 52px);
+}
+.pressure .feature p:not(.eyebrow) {
+  font-size: clamp(20px, 1.85vw, 28px);
+  max-width: 24em;
+}
+.pressure .feature .primary {
+  font-size: clamp(20px, 1.86vw, 28px);
+}
+.pressure .portrait {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 3%;
+  border-radius: 20px;
+}
+.pressure .feature > .portrait {
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 1.3;
+  object-position: 50% 4%;
+}
+.pressure .next {
+  display: flex;
+  align-items: center;
+  gap: 2.5%;
+  border: 1px solid var(--stroke);
+  padding: clamp(14px, 1.65vw, 26px) 3%;
+  border-radius: 22px;
+  margin-top: clamp(20px, 3.5vh, 38px);
+}
+.pressure .next svg {
+  height: 2.35em;
+  width: 2.35em;
+  stroke-width: 1.5;
+}
+.pressure .next strong {
+  border-left: 2px solid var(--stroke);
+  padding: 0.36em 0 0.36em 1.2em;
+}
+.pressure .link,
+.pressure summary {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.92em;
+}
+.pressure .next button {
+  margin-left: auto;
+  font-size: 1em;
+}
+.pressure .back {
+  margin: 1.35vh 0 2.3vh;
+  text-decoration: none;
+}
+.pressure .back svg {
+  margin-right: -0.3em;
+}
+.pressure .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(350px, 1fr);
+  align-items: start;
+  gap: var(--gap);
+}
+.pressure .brief > div h2 {
+  margin-top: clamp(22px, 3.8vh, 46px);
+  margin-bottom: 12px;
+}
+.pressure .brief > div > p + p {
+  margin-top: 10px;
+}
+.pressure hr {
+  margin: clamp(20px, 3.6vh, 36px) 0 clamp(16px, 2.7vh, 30px);
+  border: 0;
+  border-top: 1px solid var(--stroke);
+}
+.pressure .brief hr + h2 {
+  margin-top: 0;
+}
+.pressure .panel {
+  padding: clamp(22px, 2vw, 32px);
+  background: var(--ice);
+  border-radius: 24px;
+}
+.pressure .brief .panel {
+  text-align: center;
+}
+.pressure .panel .portrait {
+  aspect-ratio: 1.55;
+  object-position: center 4%;
+}
+.pressure .panel h2 {
+  margin: 0.5em 0 0.15em;
+}
+.pressure .panel .primary {
+  width: 100%;
+  margin: clamp(18px, 3vh, 32px) 0 14px;
+}
+.pressure small {
+  display: block;
+  font-size: clamp(15px, 1.22vw, 18px);
+  line-height: 1.4;
+}
+.pressure .shipment {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 35px 0 26px;
+  margin-top: 22px;
+  text-align: center;
+  font-size: 1.12em;
+}
+.pressure .shipment:before {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 14px;
+  height: 4px;
+  background: var(--blue);
+}
+.pressure .shipment div {
+  width: 30%;
+  position: relative;
+}
+.pressure .shipment div:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -30px;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+.pressure .shipment strong {
+  display: block;
+  font-size: 1.38em;
+  letter-spacing: -0.04em;
+}
+.pressure .numbers div {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--ice);
+  margin: 10px 0;
+}
+.pressure .board {
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 18px;
+  aspect-ratio: 1.65;
+}
+.pressure .board svg {
+  width: 56%;
+}
+.pressure .studio {
+  padding-top: clamp(22px, 4vh, 48px);
+}
+.pressure .studio h1 {
+  margin-top: 0;
+}
+.pressure .stage {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(280px, 1fr);
+  gap: clamp(18px, 2vw, 32px);
+}
+.pressure .camera {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 22px;
+  color: white;
+  background: #102141;
+  min-height: 330px;
+  height: clamp(350px, min(43vw, 65vh), 674px);
+}
+.pressure .studio:has(h1) .camera {
+  height: clamp(330px, min(40vw, 54vh), 600px);
+}
+.pressure .camera .portrait {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  height: 100%;
+  object-position: 50% 5%;
+}
+.pressure .camera:after {
+  content: "";
+  position: absolute;
+  inset: 54% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, #06112cf5);
+}
+.pressure .camera h2 {
+  color: white;
+  text-align: center;
+  max-width: 23em;
+  padding: 0 5% 4%;
+  font-size: clamp(24px, 2.22vw, 34px);
+  letter-spacing: -0.022em;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.pressure .status {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #09172fec;
+  color: white;
+  border-radius: 16px;
+  font-size: 0.86em;
+  font-weight: 700;
+}
+.pressure .status i {
+  width: 6px;
+  height: 22px;
+  background: #48ecc7;
+  border-radius: 4px;
+  box-shadow:
+    -9px 4px #48ecc7,
+    9px -3px #48ecc7;
+  margin: 0 9px;
+}
+.pressure .camera.director {
+  background: var(--ice);
+  color: var(--ink);
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.pressure .director:after {
+  display: none;
+}
+.pressure .director h2 {
+  color: var(--ink);
+}
+.pressure .director .board {
+  width: 44%;
+  margin-top: 50px;
+}
+.pressure .stage .panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.5vh, 26px);
+  font-size: 1.05em;
+}
+.pressure .stage h2,
+.pressure .stage hr {
+  margin: 0;
+}
+.pressure .stage h3 {
+  margin-top: 0.35em;
+}
+.pressure .fact,
+.pressure .toolbar,
+.pressure .actions,
+.pressure .controls,
+.pressure .finish,
+.pressure .colleague {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.pressure .fact,
+.pressure .toolbar,
+.pressure .finish {
+  justify-content: space-between;
+}
+.pressure .toolbar {
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.pressure .toolbar p {
+  font-size: 0.85em;
+  margin-top: 6px;
+}
+.pressure .controls {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pressure .controls button {
+  font-size: 0.86em;
+  padding: 0.7em 1em;
+  min-height: 52px;
+}
+.pressure .controls button:not(.primary) {
+  background: white;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.pressure .controls b {
+  border: 2px solid;
+  border-radius: 5px;
+  padding: 1px 3px;
+  font-size: 0.85em;
+}
+.pressure .controls button[aria-pressed="false"] {
+  opacity: 0.67;
+}
+.pressure textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #627daa;
+  background: white;
+  color: var(--ink);
+  margin: 10px 0 15px;
+  resize: vertical;
+}
+.pressure form,
+.pressure .heard,
+.pressure details {
+  margin-top: 16px;
+}
+.pressure [role="alert"] {
+  background: #fff3dd;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.pressure .confirm {
+  max-width: 880px;
+  margin: auto;
+}
+.pressure .confirm .panel,
+.pressure .strength {
+  margin: 18px 0;
+  padding: 20px;
+}
+.pressure .confirm p,
+.pressure .exchange p {
+  margin-top: 6px;
+}
+.pressure .exchange {
+  margin: 16px 0;
+}
+.pressure .coaching {
+  grid-template-columns: minmax(0, 1.8fr) minmax(310px, 1fr);
+}
+.pressure .coaching > div:nth-child(2) {
+  padding-top: 30px;
+}
+.pressure .coaching h2 {
+  margin: clamp(24px, 4vh, 44px) 0 22px;
+}
+.pressure .coaching h3 {
+  margin: 0.6em 0;
+}
+.pressure .why {
+  margin: 22px 0;
+  font-size: 0.94em;
+}
+.pressure .example {
+  background: #efedff;
+  border-radius: 20px;
+  padding: clamp(18px, 2vw, 32px);
+}
+.pressure .actions {
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.pressure .coaching .panel {
+  border: 1px solid var(--stroke);
+  border-radius: 19px;
+}
+.pressure .coaching .panel p {
+  margin-top: 6px;
+}
+.pressure .coaching .panel hr {
+  margin: 18px 0 0;
+}
+.pressure .coaching .onward {
+  margin: 22px 0 0 12px;
+}
+.pressure .strength {
+  border-left: 4px solid #18af90;
+  background: #eefbf8;
+}
+.pressure .pair,
+.pressure .return-grid,
+.pressure .results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: clamp(26px, 4.6vh, 52px);
+}
+.pressure article,
+.pressure .records {
+  padding: clamp(20px, 2.15vw, 34px);
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+}
+.pressure .pair h2 {
+  margin: 0.65em 0;
+  font-size: clamp(26px, 2.7vw, 42px);
+}
+.pressure .gained {
+  background: #e8fbf6;
+  border-color: #8de1cf;
+}
+.pressure .gained p,
+.pressure .records span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pressure :is(.gained, .records) svg {
+  color: #008568;
+}
+.pressure .compare > h2 {
+  margin: 16px 0 10px;
+}
+.pressure .session-results {
+  font-size: 0.94em;
+  max-width: 1240px;
+}
+.pressure .session-results h1 {
+  font-size: clamp(36px, 3.5vw, 52px);
+}
+.pressure .session-results h3 {
+  margin: 12px 0;
+  font-size: 1.32em;
+}
+.pressure .session-results .panel p,
+.pressure .records > div {
+  border-top: 1px solid var(--stroke);
+  padding: 18px 0;
+}
+.pressure .records > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 0.88em;
+}
+.pressure .session-results h2 {
+  font-size: 1.48em;
+  margin: 14px 0;
+}
+.pressure .results,
+.pressure .return-grid {
+  grid-template-columns: 1.35fr 1fr;
+}
+.pressure .return-grid .panel > div p {
+  border: 0;
+  padding: 0;
+}
+.pressure .return-grid .panel .primary {
+  width: auto;
+}
+.pressure .colleague .portrait {
+  width: 96px;
+  height: 88px;
+}
+.pressure .session-results > .link {
+  margin-top: 20px;
+}
+@media (max-width: 950px) {
+  .pressure .stage {
+    grid-template-columns: 1.9fr 1fr;
+  }
+  .pressure .controls {
+    gap: 5px;
+  }
+  .pressure .controls button {
+    padding: 8px;
+  }
+  .pressure .toolbar {
+    gap: 8px;
+  }
+  .pressure .feature h2 {
+    font-size: clamp(28px, 3.35vw, 40px);
+  }
+  .pressure .feature > div {
+    padding: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .pressure {
+    font-size: 17px;
+  }
+  .pressure main,
+  .pressure .dashboard,
+  .pressure .session-results {
+    width: 100%;
+    padding: 0 16px 32px;
+  }
+  .pressure .dashboard,
+  .pressure .session-results {
+    padding: 20px 0;
+  }
+  .pressure .brand {
+    height: 64px;
+    padding: 0 16px;
+  }
+  .pressure .brand button:first-child {
+    font-size: 19px;
+    gap: 7px;
+  }
+  .pressure .brand button:last-child {
+    font-size: 14px;
+  }
+  .pressure .brand span {
+    font-size: 14px;
+  }
+  .pressure .brand img {
+    width: 24px;
+  }
+  .pressure h1 {
+    font-size: 32px;
+    margin: 8px 0 20px;
+  }
+  .pressure h2 {
+    font-size: 25px;
+  }
+  .pressure h3 {
+    font-size: 21px;
+  }
+  .pressure .split,
+  .pressure .pair,
+  .pressure .feature,
+  .pressure .results,
+  .pressure .return-grid,
+  .pressure .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .pressure .feature {
+    gap: 0;
+    border-radius: 20px;
+  }
+  .pressure .feature > .portrait {
+    grid-row: 1;
+    aspect-ratio: 1.7;
+    height: auto;
+    border-radius: 0;
+  }
+  .pressure .feature > div {
+    padding: 20px;
+    gap: 14px;
+  }
+  .pressure .feature p:not(.eyebrow) {
+    font-size: 17px;
+  }
+  .pressure .feature .primary,
+  .pressure .actions .primary {
+    width: 100%;
+  }
+  .pressure .next {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 6px 12px;
+    padding: 14px;
+  }
+  .pressure .next strong {
+    padding: 0;
+    border: 0;
+    font-size: 15px;
+  }
+  .pressure .next svg {
+    grid-row: span 2;
+    width: 32px;
+  }
+  .pressure .next h3 {
+    grid-row: 2;
+    grid-column: 2/4;
+    font-size: 19px;
+  }
+  .pressure .back {
+    margin: 4px 0 10px;
+  }
+  .pressure .shipment div {
+    width: 36%;
+  }
+  .pressure .shipment:before {
+    left: 18%;
+    right: 18%;
+  }
+  .pressure .shipment {
+    font-size: 17px;
+    padding-bottom: 14px;
+    margin-top: 12px;
+  }
+  .pressure .brief > div h2 {
+    margin: 20px 0 8px;
+  }
+  .pressure .brief hr {
+    margin: 16px 0;
+  }
+  .pressure .panel {
+    padding: 18px;
+  }
+  .pressure .brief .panel .portrait {
+    width: 80px;
+    height: 80px;
+    float: left;
+    margin: 0 10px 12px 0;
+  }
+  .pressure .brief .panel h2 {
+    font-size: 21px;
+    margin-top: 10px;
+  }
+  .pressure .brief .panel p {
+    font-size: 15px;
+  }
+  .pressure .brief .panel .board {
+    width: 90px;
+    float: left;
+  }
+  .pressure .brief .panel .primary {
+    margin-top: 14px;
+  }
+  .pressure .numbers div {
+    padding: 12px;
+    gap: 6px;
+  }
+  .pressure .studio {
+    padding-top: 14px;
+  }
+  .pressure .camera,
+  .pressure .studio:has(h1) .camera {
+    height: clamp(240px, 72vw, 420px);
+    min-height: 0;
+  }
+  .pressure .camera h2 {
+    font-size: 21px;
+  }
+  .pressure .status {
+    font-size: 14px;
+    left: 10px;
+    top: 10px;
+    padding: 7px 12px;
+  }
+  .pressure .status i {
+    height: 15px;
+  }
+  .pressure .toolbar {
+    margin-top: 10px;
+  }
+  .pressure .controls {
+    width: 100%;
+  }
+  .pressure .controls button {
+    flex: auto;
+    min-height: 44px;
+    padding: 8px 5px;
+  }
+  .pressure .stage .panel {
+    font-size: 16px;
+    gap: 8px;
+  }
+  .pressure .stage .panel h3 {
+    margin: 0;
+  }
+  .pressure .toolbar h3 {
+    font-size: 18px;
+  }
+  .pressure .coaching > div:nth-child(2) {
+    padding-top: 0;
+  }
+  .pressure .coaching .panel .portrait {
+    display: none;
+  }
+  .pressure .finish,
+  .pressure .actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pressure .records > div {
+    grid-template-columns: 1fr;
+  }
+  .pressure .session-results h1 {
+    font-size: 32px;
+  }
+  .pressure .pair h2 {
+    font-size: 23px;
+  }
+}
+
+.pressure .shipment div {
+  display: block;
+}
+.pressure .session-results {
+  padding-top: 20px;
+}
+.pressure .records span {
+  font-size: 0.96em;
+}
+.pressure .records > div {
+  grid-template-columns: 44% 1fr;
+  padding: 13px 0;
+}
+.pressure .results {
+  grid-template-columns: 1.6fr 1fr;
+}
+.pressure .return-grid {
+  grid-template-columns: 1.25fr 1fr;
+}
+.pressure .return-grid .records > div {
+  display: block;
+  padding: 6px 0;
+}
+.pressure .return-grid .records span {
+  color: #465d7d;
+}
+.pressure .session-results .panel,
+.pressure .session-results article,
+.pressure .records {
+  padding: 22px 28px;
+}
+.pressure .stage .panel {
+  gap: 1.85vh;
+}
+.pressure .studio:has(h1) .panel {
+  gap: 1.15vh;
+  font-size: 1em;
+}
+.pressure .studio:has(h1) .panel h3 {
+  margin-top: 0;
+}
+.pressure .focus button {
+  min-height: 36px;
+}
+@media (min-width: 960px) {
+  .pressure main {
+    padding-bottom: 16px;
+  }
+  .pressure .compare .pair,
+  .pressure .results,
+  .pressure .return-grid {
+    margin-top: 2.6vh;
+  }
+  .pressure .pair h2 {
+    font-size: clamp(27px, 3.86vh, 37px);
+    margin: 0.46em 0;
+  }
+  .pressure .pair article {
+    padding: 2.15vh 2vw;
+  }
+  .pressure .compare hr,
+  .pressure .session-results hr {
+    margin: 2vh 0;
+  }
+  .pressure .compare .actions {
+    margin-top: 1.6vh;
+  }
+  .pressure .compare h1 {
+    margin: 7px 0 10px;
+  }
+  .pressure .coaching > div:nth-child(2) {
+    padding-top: 10px;
+  }
+  .pressure .coaching .panel {
+    padding: 20px;
+  }
+  .pressure .coaching .onward {
+    margin-top: 12px;
+  }
+  .pressure .back {
+    margin: 5px 0 12px;
+  }
+  .pressure .session-results {
+    font-size: 19px;
+  }
+  .pressure .session-results h3 {
+    margin: 6px 0;
+  }
+}
+@media (min-width: 960px) and (max-height: 810px) {
+  .pressure {
+    font-size: 19px;
+  }
+  .pressure .brand {
+    height: 65px;
+  }
+  .pressure h1 {
+    font-size: 48px;
+    margin: 10px 0;
+  }
+  .pressure h2 {
+    font-size: 31px;
+  }
+  .pressure h3 {
+    font-size: 25px;
+  }
+  .pressure .brief .panel .portrait {
+    max-height: 33vh;
+  }
+  .pressure .coaching .portrait {
+    max-height: 21vh;
+  }
+  .pressure .coaching h2,
+  .pressure .why {
+    margin: 14px 0;
+  }
+  .pressure .session-results {
+    padding-top: 0;
+    font-size: 18px;
+  }
+  .pressure .session-results .panel,
+  .pressure .session-results article,
+  .pressure .records {
+    padding: 16px 22px;
+  }
+  .pressure .dashboard {
+    padding-top: 24px;
+  }
+  .pressure .dashboard h1 {
+    margin: 0 0 24px;
+  }
+  .pressure .next {
+    padding: 12px 26px;
+  }
+  .pressure .stage .panel {
+    padding: 22px;
+  }
+  .pressure .feature > div {
+    padding: 32px;
+  }
+  .pressure .studio {
+    padding-top: 20px;
+  }
+  .pressure .studio:has(h1) .camera {
+    height: 52vh;
+  }
+}
+@media (max-width: 959px) {
+  .pressure .results,
+  .pressure .return-grid,
+  .pressure .records > div {
+    grid-template-columns: 1fr;
+  }
+  .pressure .session-results .panel,
+  .pressure .session-results article,
+  .pressure .records {
+    padding: 16px;
+  }
+  .pressure .shipment div {
+    width: 40%;
+  }
+  .pressure .shipment:before {
+    left: 20%;
+    right: 20%;
+  }
+}
+.pressure .video-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.pressure .video-choice input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+}
+.pressure .recovery .example {
+  margin-top: 24px;
+}
+.pressure .recovery .example p {
+  margin-top: 12px;
+}
+.pressure .recovery .actions {
+  gap: 16px 24px;
+}
+.pressure .placeholder {
+  display: grid;
+  place-content: center;
+  background: #172848;
+  color: white;
+  min-height: 130px;
+}
+.pressure .live-video {
+  object-fit: contain;
+  background: #101b32;
+}

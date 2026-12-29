@@ -15,7 +15,7 @@ const en = {
   skill: "Say no politely and suggest another time",
   situationTitle: "The situation",
   situation:
-    "Ben, your coworker, wants to meet tomorrow at 10. You have a doctor’s appointment at that time.",
+    "It’s Monday at 4:45 p.m. Ben wants to meet Tuesday at 10 a.m. to prepare for Friday’s presentation. You have a doctor’s appointment at that time.",
   missionTitle: "Your mission",
   mission: ["Tell Ben why you can’t meet at 10.", "Suggest another time."],
   ease: "Ben speaks first. You don’t need perfect English.",
@@ -58,7 +58,7 @@ const es: typeof en = {
   skill: "Di que no con amabilidad y propón otro horario",
   situationTitle: "La situación",
   situation:
-    "Ben, tu compañero de trabajo, quiere reunirse contigo mañana a las 10. Tú tienes una cita con el doctor a esa hora.",
+    "Es lunes y son las 4:45 p. m. Ben quiere reunirse contigo el martes a las 10 a. m. para preparar la presentación del viernes. Tú tienes una cita con el doctor a esa hora.",
   missionTitle: "Tu misión",
   mission: ["Dile a Ben por qué no puedes a las 10.", "Propón otro horario."],
   ease: "La conversación será en inglés. Ben habla primero y tu inglés no tiene que ser perfecto.",

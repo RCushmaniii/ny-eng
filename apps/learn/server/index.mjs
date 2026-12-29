@@ -12,10 +12,22 @@ const pilotMode = process.argv.includes("--ben-demo")
     ? "live"
     : null;
 const localLive = pilotMode === "live" ? (await import("./pilot-env.mjs")).settings() : null;
-const drill = localLive && (await import("./drill.mjs")).speechService(localLive.speech);
+if (localLive && process.argv.includes("--personal")) {
+  localLive.personalAllowance = Number(process.env.EE_PERSONAL_MICROS);
+  if (!localLive.personalAllowance) throw Error("Personal limit required");
+}
+const drill =
+  localLive &&
+  !localLive.personalAllowance &&
+  (await import("./drill.mjs")).speechService(localLive.speech);
 const pilot =
   pilotMode && (await import("./ben.mjs")).createPilot(localLive ?? { EE_BEN_MODE: pilotMode });
-const root = fileURLToPath(new URL(pilot ? "../dist-ben/" : "../dist/", import.meta.url));
+const root = fileURLToPath(
+  new URL(
+    localLive?.personalAllowance ? "../dist-personal/" : pilot ? "../dist-ben/" : "../dist/",
+    import.meta.url,
+  ),
+);
 const service = createService(pilot ? {} : process.env);
 const port = Number(process.env.EE_PORT || (localLive ? 5194 : 5182));
 const origin = pilot
@@ -26,6 +38,7 @@ const types = {
   ".js": "text/javascript",
   ".css": "text/css",
   ".woff2": "font/woff2",
+  ".png": "image/png",
   ".webp": "image/webp",
   ".wav": "audio/wav",
   ".mp3": "audio/mpeg",
@@ -70,6 +83,15 @@ createServer(async (req, res) => {
   try {
     if (localLive && req.headers.host !== "127.0.0.1:" + port) return json({}, 403);
     const path = new URL(req.url, "http://localhost").pathname;
+    if (
+      localLive?.personalAllowance &&
+      req.method === "GET" &&
+      !extname(path) &&
+      req.url !== "/sample?pressure"
+    ) {
+      res.writeHead(302, { Location: "/sample?pressure" });
+      return res.end();
+    }
     if (path.startsWith("/api/")) {
       if (req.headers.origin && req.headers.origin !== origin) return json({}, 403);
       const actor = identity(req, process.env);
