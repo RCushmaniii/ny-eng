@@ -44,7 +44,7 @@ function contentStems(text: string): Set<string> {
 }
 
 describe("lesson 1 content", () => {
-  it("balances the shipment options across dates and certainty", () => {
+  it("balances dates and distinguishes a reservation from a confirmed delivery", () => {
     const shipment = of("listen-choose").find((e) => e.id === "l1-wouldnt-promise")!;
     const choices = shipment.options.map((o) => o.text);
     const counts = choices.map((text) => tokens(text).length);
@@ -52,10 +52,10 @@ describe("lesson 1 content", () => {
     for (const day of ["Monday", "Wednesday"]) {
       const pair = choices.filter((text) => text.includes(day));
       expect(pair).toHaveLength(2);
-      expect(pair.some((text) => text.includes("confirmed"))).toBe(true);
-      expect(pair.some((text) => text.includes("earliest"))).toBe(true);
+      expect(pair.some((text) => text.includes("delivery"))).toBe(true);
+      expect(pair.some((text) => text.includes("truck reservation"))).toBe(true);
     }
-    expect(shipment.options.find((o) => o.correct)?.text).toMatch(/^Wednesday .*earliest/);
+    expect(shipment.options.find((o) => o.correct)?.text).toMatch(/Monday truck reservation/);
   });
 
   it("has unique ids and a mix of listening and speaking", () => {

@@ -10,7 +10,7 @@ import { matchRoute, ROUTES, useLocation } from "./router";
 
 import { Landing, Membership } from "./features/home/Landing";
 import { stopAudio } from "./features/studio/Sound";
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 // Short, unsaved review of the changed tasks. The regular challenge keeps its workday order.
 const quickPreview = ["l1-depends-on", "l1-follow-up", "l1-actually", "l1-get-back"].map(
   (id) => LESSON_1.exercises.find((item) => item.id === id)!,
@@ -21,6 +21,10 @@ function Arrive({ onArrive }: { onArrive: () => void }) {
   useEffect(onArrive);
   return null;
 }
+const Pressure =
+  import.meta.env.MODE === "ben-pilot"
+    ? lazy(() => import("./features/pressure/ExecutiveEnglish"))
+    : null;
 const SITE_TITLE = "New York English Executive Learning Course";
 
 export function App() {
@@ -56,6 +60,12 @@ export function App() {
       ?.focus({ preventScroll: true });
   }
 
+  if (Pressure && place === "/sample?pressure")
+    return (
+      <Suspense fallback={<p role="status">Opening Executive English…</p>}>
+        <Pressure />
+      </Suspense>
+    );
   return (
     <LiveRegionProvider>
       <a className="skip-link" href="#main">

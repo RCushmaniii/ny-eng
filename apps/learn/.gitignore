@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-ben/
+dist-personal/
 *.local
 *.tsbuildinfo
 .env

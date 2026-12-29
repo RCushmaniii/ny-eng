@@ -218,8 +218,6 @@ const advice = {
   quote: "can we meet Preferably in the afternoon at 2:00 p.m.",
   better: "Would 2 p.m. work for you instead?",
   why: "It makes it easy for Ben to say yes.",
-  expression: "Would [time] work for you?",
-  examples: ["Would Thursday work for you?", "Would noon work for you?"],
 };
 const sound = {
   successTrue: true,
@@ -228,14 +226,26 @@ const sound = {
   sameMeaning: true,
   improves: true,
   whyTrue: true,
-  expressionGood: true,
+  grounded: true,
+  evidence: advice.quote,
+  priority: "style",
+  objective: "unknown",
+  fidelity: "met",
+  certainty: "met",
+  option: "met",
+  action: "met",
+  grammar: "met",
+  naturalness: "met",
+  effectiveness: "met",
 };
+const strong = { ...sound, evidence: "", priority: "strong" };
 test("the learner is never judged on what speech recognition added", () => {
   // Chrome returned these capitals for one unbroken recording.
   assert.equal(
     bare("I have a personal Conflict at 10:00. Can we meet, Preferably at 2 p.m.?"),
     "i have a personal conflict at 10:00 can we meet preferably at 2 pm",
   );
+
   const same = { ...advice, better: "Can we meet, preferably in the afternoon, at 2 p.m.?" };
   assert.equal(verified(same, sound, [line]).better, undefined);
   for (const why of [
@@ -247,7 +257,7 @@ test("the learner is never judged on what speech recognition added", () => {
   ])
     assert.equal(verified({ ...advice, why }, sound, [line]).better, undefined, why);
   const { quote } = verified(advice, sound, [line]);
-  assert.equal(quote, "Can we meet preferably in the afternoon at 2:00 p.m.");
+  assert.equal(quote, "can we meet Preferably in the afternoon at 2:00 p.m.");
 });
 test("a point needs the learner's own words and every check, and style is never a mistake", () => {
   assert.equal(verified(advice, sound, [line]).better, advice.better);
@@ -260,18 +270,24 @@ test("a point needs the learner's own words and every check, and style is never 
   ]) {
     const result = verified(advice, { ...sound, ...change }, [line]);
     assert.equal(result.better, undefined);
-    assert.equal(result.success, advice.success);
+    assert.equal(result.withheld, true);
     // A dropped point is not proof that there was nothing to correct.
     assert.equal(result.clean, undefined);
   }
   const claimed = { ...advice, kind: "correction" };
-  assert.equal(verified(claimed, sound, [line]).kind, "natural");
-  assert.equal(verified(claimed, { ...sound, realError: true }, [line]).kind, "correction");
+  assert.equal(verified(claimed, sound, [line]).withheld, true);
+  assert.equal(
+    verified(claimed, { ...sound, realError: true, grammar: "missed", priority: "grammar" }, [line])
+      .kind,
+    "correction",
+  );
   assert.equal(
     verified({ ...advice, better: "Would предложed 2 work?" }, sound, [line]).better,
     undefined,
   );
-  const none = verified({ ...advice, kind: "none", quote: "", better: "", why: "" }, sound, [line]);
+  const none = verified({ ...advice, kind: "none", quote: "", better: "", why: "" }, strong, [
+    line,
+  ]);
   assert.equal(none.clean, true);
   assert.equal(none.success, advice.success);
   assert.deepEqual(
@@ -320,12 +336,12 @@ test("coaching tries once more after a rejected point, and accepts that nothing 
     return { result, holds, asked };
   };
   const none = { ...advice, kind: "none", quote: "", better: "", why: "" };
-  const clean = await run([none], [sound]);
+  const clean = await run([none], [strong]);
   assert.equal(clean.holds.length, 2);
   assert.equal(clean.result.clean, true);
-  // The coach sees bare words only.
-  assert.match(clean.asked, /personal conflict at 10:00 can we meet preferably/);
-  const retried = await run([advice, none], [{ ...sound, improves: false }, sound]);
+  // The coach sees the complete evidence verbatim.
+  assert.match(clean.asked, /personal Conflict at 10:00 can we meet Preferably/);
+  const retried = await run([advice, none], [{ ...sound, improves: false }, strong]);
   assert.equal(retried.holds.length, 4);
   assert.equal(retried.result.clean, true);
   assert.equal(

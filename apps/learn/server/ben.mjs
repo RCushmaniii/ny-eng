@@ -8,6 +8,8 @@ import { LESSON_1 } from "../src/features/lesson/lesson1.ts";
 import { salesColleague } from "./character.ts";
 import { brief, nextLine, wrapsUp } from "./meeting.ts";
 import { scene } from "../src/features/ben/scene.ts";
+import { lessonState, lessonAction } from "./pressure.mjs";
+import { personalCeiling, budgetClause } from "./media.mjs";
 import { coach } from "./coach.mjs";
 import { streamVoice } from "./realtime.mjs";
 import {
@@ -96,13 +98,14 @@ export function provider(env, client) {
 
 // Reserve before sending. Retain the reservation if completion or billing is uncertain.
 // Pilot-wide, persistent USD ceiling. No student content in the ledger.
-export function ledger(file, ceiling) {
+export function ledger(file, ceiling, personalLimit) {
   const db = new DatabaseSync(file);
   db.exec(
     "CREATE TABLE IF NOT EXISTS ben_usage (id INTEGER PRIMARY KEY, stamp INTEGER, input INTEGER, output INTEGER, micros INTEGER, ms INTEGER, state TEXT)",
   );
   const reserve = db.prepare(
-    "INSERT INTO ben_usage(stamp,micros,state) SELECT ?,?,'pending' WHERE (SELECT COALESCE(SUM(micros),0) FROM ben_usage)+?<=?",
+    "INSERT INTO ben_usage(stamp,micros,state) SELECT ?,?,'pending' WHERE (SELECT COALESCE(SUM(micros),0) FROM ben_usage)+?<=?" +
+      (personalLimit ? " AND " + budgetClause + "+?<=?" : ""),
   );
   const settle = db.prepare(
     "UPDATE ben_usage SET input=?, output=?, micros=?, ms=?, state=? WHERE id=?",
@@ -110,7 +113,13 @@ export function ledger(file, ceiling) {
   // hold: the most one call can cost, in millionths of a dollar. rates: dollars per million tokens.
   return (hold = 10000, rates = textRates[model]) => {
     const start = Date.now();
-    const row = reserve.run(start, hold, hold, Math.floor(ceiling * 1e6));
+    const row = reserve.run(
+      start,
+      hold,
+      hold,
+      Math.floor(ceiling * 1e6),
+      ...(personalLimit ? [hold, personalLimit] : []),
+    );
     if (!row.changes) fail(429);
     return (usage) => {
       const i = usage?.input_tokens,
@@ -144,7 +153,15 @@ export function createPilot(env, deps = {}) {
     throw Error("Missing live pilot safeguards");
   if (!live && env.EE_BEN_MODE !== "demo") throw Error("Choose demo or live");
   const generate = live ? (deps.generate ?? provider(env)) : null;
-  const reserve = live ? (deps.reserve ?? ledger(journal, ceiling)) : null;
+  if (env.personalAllowance && !deps.reserve) {
+    const db = new DatabaseSync(journal);
+    try {
+      env.personalLimit = personalCeiling(db, env.personalAllowance);
+    } finally {
+      db.close();
+    }
+  }
+  const reserve = live ? (deps.reserve ?? ledger(journal, ceiling, env.personalLimit)) : null;
   const now = deps.now ?? Date.now;
   const voice = (env.casting ?? casting())[person.id]?.voice;
   const avatar = live && env.SIMLI_API_KEY && env.avatars?.[person.avatarKey];
@@ -162,7 +179,16 @@ export function createPilot(env, deps = {}) {
   return async (actor, b, emit) => {
     expire();
     if (!b || typeof b !== "object") fail(400);
-    if (b.action === "mode") return { mode: env.EE_BEN_MODE, video: !!avatar && videoAvailable() };
+    if (b.action === "mode")
+      return {
+        mode: env.EE_BEN_MODE,
+        video: !!avatar && videoAvailable(),
+      };
+    if (
+      env.personalAllowance &&
+      !["start", "follow", "review", "end", "audio", "avatar"].includes(b.action)
+    )
+      fail(403);
     if (b.action === "note") {
       if (live && !(deps.note ?? recordStep)(b.step)) fail(400);
       return {};
@@ -185,18 +211,21 @@ export function createPilot(env, deps = {}) {
       )
         fail(403);
       if (sessions.size >= (live ? 1 : 12)) fail(429);
+      const lesson = env.personalAllowance ? lessonState(b.lesson) : null;
       const id = randomUUID();
       sessions.set(id, {
+        lesson,
         owner: actor.key,
-        until: now() + 300000,
+        until: now() + (lesson ? 900000 : 300000),
         history: [],
+        sources: [],
         next: 0,
         attempts: 0,
         delivery:
           b.quiet === true || !voice ? "text" : b.animated === true && avatar ? "video" : "voice",
         lifetime: new AbortController(),
       });
-      if (live && b.natural === true && sessions.get(id).delivery !== "text") {
+      if (!lesson && live && b.natural === true && sessions.get(id).delivery !== "text") {
         const s = sessions.get(id);
         s.voice = streamVoice(env, s.lifetime.signal, voice);
         s.voice.warm();
@@ -212,14 +241,30 @@ export function createPilot(env, deps = {}) {
       if (live) recordMetrics(b.metrics);
       return {};
     }
+    if (
+      s.lesson &&
+      b.action === "avatar" &&
+      (s.delivery !== "video" || s.lesson.task.id !== "delivery")
+    )
+      fail(403);
+    if (s.lesson && b.action !== "audio" && b.action !== "avatar")
+      return lessonAction(env, s, b, reserve, deps);
     if (live && b.action === "avatar" && s.delivery === "video" && !s.done) {
       s.token ??= (deps.token ?? avatarToken)(env, avatar, s.lifetime.signal);
       return s.token;
     }
     if (live && b.action === "audio" && s.delivery !== "text" && !s.pending && b.index === s.next) {
-      const message = s.history.at(-1)?.content ?? scene.question;
+      const message = s.lesson
+        ? (s.lesson.prompt ?? s.lesson.task.question)
+        : (s.history.at(-1)?.content ?? scene.question);
       if (!s.audio)
-        s.audio = speak(env, message, s.lifetime.signal, voice).then((result) => {
+        s.audio = speak(
+          env,
+          message,
+          s.lifetime.signal,
+          voice,
+          s.lesson?.task.id === "estimate",
+        ).then((result) => {
           if (!sameSpeech(message, result.transcript))
             throw Object.assign(Error("Validation"), { stage: "validation", status: 502 });
           return result;
@@ -227,8 +272,20 @@ export function createPilot(env, deps = {}) {
       return s.audio;
     }
     if (live && b.action === "coach" && !s.pending && s.next) {
+      const completed = s.completed;
       s.done = true;
-      s.feedback ??= coach(env, scene, s.history, reserve, s.lifetime.signal);
+      s.feedback ??= coach(
+        env,
+        scene,
+        s.history.map((turn, i) =>
+          turn.role === "user" ? { ...turn, source: s.sources[i / 2] } : turn,
+        ),
+        reserve,
+        s.lifetime.signal,
+        {
+          stage: completed ? "complete" : "partial",
+        },
+      );
       return s.feedback;
     }
     if (
@@ -307,6 +364,10 @@ export function createPilot(env, deps = {}) {
         s.history = [...input.slice(1), { role: "assistant", content: reply }];
         s.next++;
         s.audio = null;
+        s.sources.push(
+          b.spoken === true ? "recognition" : b.spoken === false ? "typed" : "unknown",
+        );
+        s.completed = done;
         s.done = done || s.next >= limit;
         return {
           reply,
@@ -374,6 +435,9 @@ export function sameSpeech(text, spoken) {
   ];
   const normalize = (t) =>
     t
+      .replace(/\bone hundred\b/gi, "100")
+      .replace(/\bsixty\b/gi, "60")
+      .replace(/\bforty\b/gi, "40")
       .toLowerCase()
       .replace(/\b(1[0-2]|[1-9]):00\b/g, "$1")
       .replace(/\b(1[0-2]|[1-9])\b/g, (n) => hours[Number(n)])

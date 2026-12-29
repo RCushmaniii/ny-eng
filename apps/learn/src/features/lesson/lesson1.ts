@@ -242,7 +242,7 @@ export const LESSON_1: Lesson = {
       focus: "Report a delay in your own words",
       scene: "11:30 a.m. Dana calls.",
       situation:
-        "The test samples arrived two days late. Your report was due at nine. You can finish it tomorrow morning.",
+        "It’s Wednesday. The samples arrived two days late. Your report was due at 9 a.m. today. You can finish it Thursday morning.",
       speaker: "dana",
       question: "Where are we with the test report?",
       goals: [
@@ -279,29 +279,29 @@ export const LESSON_1: Lesson = {
       speaker: "dana",
       audio:
         "The truck’s booked for Monday, but I wouldn’t promise the customer anything before Wednesday.",
-      question: "What can you safely tell the customer?",
+      question: "Which detail has Dana confirmed?",
       coaching:
         "“Booked” describes the truck. “I wouldn’t promise” is Dana’s advice about what you can tell the customer.",
       options: [
         {
-          text: "Delivery is confirmed for Monday.",
+          text: "The Monday delivery is confirmed.",
           correct: false,
           why: "The truck is booked for Monday. Delivery is still unconfirmed.",
         },
         {
-          text: "Delivery is confirmed for Wednesday.",
+          text: "The Wednesday delivery is confirmed.",
           correct: false,
-          why: "Dana gives a lower limit. She never guarantees Wednesday.",
+          why: "Dana never guarantees Wednesday.",
         },
         {
-          text: "Wednesday is the earliest possibility.",
+          text: "The Monday truck reservation is confirmed.",
           correct: true,
-          why: "Wednesday is possible, but Dana hasn’t guaranteed it.",
+          why: "The truck is reserved for Monday. The arrival date is still open.",
         },
         {
-          text: "Monday is the earliest possibility.",
+          text: "The Wednesday truck reservation is confirmed.",
           correct: false,
-          why: "Monday is the truck booking. Dana rules out promising anything that early.",
+          why: "The reservation is for Monday. Wednesday comes up when Dana discusses what to promise.",
         },
       ],
     },
@@ -429,7 +429,7 @@ export const LESSON_1: Lesson = {
       focus: "Answer without overpromising",
       scene: "3:00 p.m. Dana again, about sending a draft of the test report.",
       speaker: "dana",
-      context: "The draft is ready. The final version needs another day.",
+      context: "The workday ends at 5 p.m. The draft is ready. The final version needs another day.",
       audio: "Any chance you could get me that report by end of day?",
       question: "What can you realistically send Dana by her deadline?",
       options: [
@@ -462,7 +462,7 @@ export const LESSON_1: Lesson = {
       focus: "Say “not yet” without a flat “no”",
       scene: "4:45 p.m. Ben, from sales, catches you on the way out.",
       situation:
-        "The launch is planned for Monday. Testing ends on Thursday, and you will have the result on Thursday afternoon.",
+        "It’s Wednesday. Test results arrive Thursday afternoon. The launch is planned for the following Monday.",
       speaker: "ben",
       question: "So can I tell the customer we’re launching on Monday?",
       goals: [

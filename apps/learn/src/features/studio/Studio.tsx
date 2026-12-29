@@ -468,7 +468,7 @@ export function ExerciseView({
           <Player text={e.question} label="Play question" />
           <p className="cue">
             {isBen
-              ? "Test results arrive Thursday afternoon. Ben wants to promise a Monday launch."
+              ? "It’s Wednesday. Test results arrive Thursday afternoon. Ben wants to promise a Monday launch."
               : e.situation}
           </p>
           <ul className="goals-list">

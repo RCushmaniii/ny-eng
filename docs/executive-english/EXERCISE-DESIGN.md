@@ -44,13 +44,24 @@ These are design estimates for a first, unassisted pass with normal playback. Ti
 | 07 | Separate the delay from the promised update | Phrase-marked read-aloud | 10–18 | 1 + sentence | Keep slash and emphasis cues. Pause and stress are coached. Recognition checks the words only. |
 | 08 | Express current work naturally | Repair two highlighted words in a chat | 5–8 | 2 | Replace a mandatory full rewrite with two changes and Undo. A free spoken or typed rewrite remains available. |
 | 09 | Give a reason and revised report time | Unscripted response to Dana | 30–50 | 2 + reply | Remove unrelated shipment details. Retain late samples and the new deadline. Prompt audio is optional. |
-| 10 | Separate a safe estimate from a guarantee | Dana’s voice message and paired choices | 10–18 | 3 | Keep the reviewed shipment pilot with dates and certainty varied independently. |
+| 10 | Separate a truck reservation from a delivery guarantee | Dana’s voice message and paired choices | 10–18 | 3 | Vary the date and the event independently. The recording establishes no earliest arrival. |
 | 11 | Catch once I’ve heard in connected speech | Complete Marco’s message | 10–18 | 2 + text | Type only the missing phrase. The expanded contraction and full sentence also count. |
 | 12 | Choose the preposition after depends | One-tap completion | 3–5 | 1 | Replace 14 scattered tiles, 11 selections and Check. The original complex sentence and audio remain under coaching. |
 | 13 | Infer timing from eventually | Priya portal message and meaning choice | 10–16 | 3 | Remove a repeated context line and compare short interpretations of timing. |
 | 14 | Ask naturally for a process explanation | Spoken or typed rewrite for Marco | 12–25 | 2 + reply | One request replaces repeated directions. Accept talk me through, walk me through, take me through and direct requests using explain. |
 | 15 | Offer a feasible deliverable by a spoken deadline | Choose a reply to Dana | 10–18 | 3 | Use parallel draft/final and today/tomorrow alternatives. The recording supplies the deadline. |
 | 16 | Keep Monday tentative and commit to a diplomatic follow-up | Unscripted response to Ben | 35–60 | 2 + reply | Keep the independent transfer task. Learners can choose their wording, see the criteria, finish after a miss and revisit it later. |
+
+### EE-063 · Lesson learned from the delivery review, 2026-12-29
+
+A learner can choose how to respond under pressure. A fact that determines which answer is correct must be available before the answer. The delivery exercise originally used “today” and “Friday” without establishing the call day. Friday was a valid interpretation. The coach also confused the time of making a promise with the time of delivery. Discard that judgment.
+
+Before accepting a lesson, read only what a first-time learner can hear or see. Try a different plausible day, speaker, unit, time zone or meaning of the verb. If the verdict changes, supply the missing fact in the brief, conversation and evaluator evidence, or narrow the question. Preserve ambiguity when asking for clarification is itself the skill. Accept competing defensible interpretations. Withhold any conclusion that requires a guess. Never use an unsupported judgment for progress.
+
+- Delivery sets the call on Wednesday and asks about Friday delivery. The customer’s minimum remains open.
+- The board scenario starts Tuesday, one hour before the presentation. A range is available, but no amount is given. Assess how the learner describes its status and the Thursday update.
+- The simulator now repeats Wednesday for standalone launch and report replies. The draft task supplies the workday cutoff. The meeting and finance exercises expose the day used in their prompts.
+- Check a strong reply, a partial reply, a contradiction, a recognition correction and an unverified outcome at desktop and phone sizes. Include the failed path in the screenshots. Test audio and interruption separately. Simulated walkthroughs establish interface behavior only.
 
 Speaking action estimates assume the transcript arrives automatically. For free replies the learner still confirms the transcript. The two-action text estimate counts play and submit, plus one entry. The word set is one scored activity. Its five utterances share one initial microphone action when successive words match.
 

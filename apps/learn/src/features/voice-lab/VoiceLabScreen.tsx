@@ -243,7 +243,10 @@ function CaseCard() {
           </tr>
         </tbody>
       </table>
-      <p>Finance can deliver the overtime and expedited-freight breakdown by Friday.</p>
+      <p>
+        Today is Wednesday. Finance can deliver the overtime and expedited-freight breakdown by
+        Friday.
+      </p>
       <figure className="quote">
         <blockquote>
           <p>“What would you do first, and what do you need from me?”</p>
