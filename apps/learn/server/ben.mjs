@@ -190,6 +190,7 @@ export function createPilot(env, deps = {}) {
         owner: actor.key,
         until: now() + 300000,
         history: [],
+        sources: [],
         next: 0,
         attempts: 0,
         delivery:
@@ -227,8 +228,20 @@ export function createPilot(env, deps = {}) {
       return s.audio;
     }
     if (live && b.action === "coach" && !s.pending && s.next) {
+      const completed = s.completed;
       s.done = true;
-      s.feedback ??= coach(env, scene, s.history, reserve, s.lifetime.signal);
+      s.feedback ??= coach(
+        env,
+        scene,
+        s.history.map((turn, i) =>
+          turn.role === "user" ? { ...turn, source: s.sources[i / 2] } : turn,
+        ),
+        reserve,
+        s.lifetime.signal,
+        {
+          stage: completed ? "complete" : "partial",
+        },
+      );
       return s.feedback;
     }
     if (
@@ -307,6 +320,10 @@ export function createPilot(env, deps = {}) {
         s.history = [...input.slice(1), { role: "assistant", content: reply }];
         s.next++;
         s.audio = null;
+        s.sources.push(
+          b.spoken === true ? "recognition" : b.spoken === false ? "typed" : "unknown",
+        );
+        s.completed = done;
         s.done = done || s.next >= limit;
         return {
           reply,

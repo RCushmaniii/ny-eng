@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--ee-navy-900);
+  color: white;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+main {
+  width: min(100%, 720px);
+  margin: auto;
+  padding: clamp(14px, 4vw, 32px);
+  --muted: #cee3e6;
+  --mint: var(--ee-teal-300);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+header span,
+footer,
+.turn strong {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+article {
+  background: var(--ee-navy-800);
+  padding: clamp(16px, 4vw, 32px);
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+}
+.step,
+.question strong,
+.link {
+  color: var(--mint);
+}
+.step {
+  margin: 0;
+  font-weight: 600;
+}
+h1 {
+  font-size: clamp(1.35rem, 4vw, 1.85rem);
+  line-height: 1.22;
+  margin: 12px 0;
+}
+h1:focus {
+  outline: none;
+}
+p {
+  margin: 6px 0 14px;
+}
+.question {
+  padding: 16px;
+  background: #0c2935;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+.question p {
+  font-size: 1.16rem;
+  margin-bottom: 0;
+}
+textarea,
+button,
+select,
+summary {
+  font: inherit;
+  min-height: 46px;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+textarea {
+  width: 100%;
+  display: block;
+  resize: vertical;
+  cursor: text;
+  margin: 8px 0;
+  background: white;
+  color: #14293a;
+}
+button {
+  background: var(--mint);
+  color: #092d33;
+  font-weight: 650;
+  margin: 6px 8px 6px 0;
+  padding: 12px 16px;
+}
+button:disabled {
+  background: #9eb2bc;
+  cursor: default;
+}
+.link {
+  background: none;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+summary {
+  padding-inline: 0;
+}
+footer,
+.turn {
+  border-top: 1px solid #456675;
+  padding-top: 14px;
+  margin-top: 16px;
+}
+.turn p {
+  margin-bottom: 0;
+}
+label {
+  display: block;
+}
+select {
+  margin: 8px;
+}
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ffd588;
+  outline-offset: 3px;
+}
+.ben-coaching {
+  margin: 16px 0;
+}
+blockquote {
+  margin: 0;
+}
+.ben-success svg {
+  width: 24px;
+}

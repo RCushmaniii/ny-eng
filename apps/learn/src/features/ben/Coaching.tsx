@@ -5,21 +5,22 @@ export type Advice = {
   success?: string;
   /** The coach looked and found nothing to change. */
   clean?: boolean;
-  kind?: "correction" | "natural" | "refinement";
+  kind?: "correction" | "natural" | "refinement" | "communication";
   quote?: string;
   better?: string;
   why?: string;
-  expression?: string;
-  examples?: string[];
+  withheld?: boolean;
+  clarify?: boolean;
 };
 
 const heading = {
+  communication: "What to make clear",
   correction: "One thing to fix",
-  natural: "A more natural way to say it",
-  refinement: "Good English. This is even stronger.",
+  natural: "Optional wording",
+  refinement: "Optional wording",
 };
 
-/** What went well, one point at most, and one expression to keep. Nothing is said twice. */
+/** What went well, one point at most, and no forced wording. Nothing is said twice. */
 export function Coaching({
   advice,
   heard,
@@ -31,6 +32,10 @@ export function Coaching({
   disputed?: boolean;
   onDispute: () => void;
 }) {
+  if (disputed || advice.clarify)
+    return <p role="status">Check the wording before reviewing feedback. No result recorded.</p>;
+  if (advice.withheld)
+    return <p role="status">Feedback could not be verified. No result recorded.</p>;
   const point = advice.better && advice.kind && !disputed;
   return (
     <section className="ben-coaching" aria-label="English coaching">
@@ -43,30 +48,16 @@ export function Coaching({
       {point && (
         <div className="ben-upgrade">
           <h3>{heading[advice.kind!]}</h3>
-          <p className="ben-quote">You said: “{advice.quote}”</p>
+          <p className="ben-quote">Your wording: “{advice.quote}”</p>
           <blockquote>“{advice.better}”</blockquote>
           <p>{advice.why}</p>
-          {heard && (
-            <button className="ben-quiet" onClick={onDispute}>
-              I didn’t say that
-            </button>
-          )}
         </div>
       )}
-      {disputed && (
-        <p role="status">Thanks. The microphone sometimes mishears, so that point is removed.</p>
-      )}
-      {advice.clean && <p>There is nothing to correct in this call.</p>}
-      {advice.expression && (
-        <div>
-          <h3>{point ? "Keep this expression" : "An expression to add"}</h3>
-          <p className="ben-keep">{advice.expression}</p>
-          <ul>
-            {advice.examples?.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </div>
+      {advice.clean && <p>No correction needed for this answer.</p>}
+      {heard && (
+        <button className="ben-quiet" onClick={onDispute}>
+          I didn’t say that
+        </button>
       )}
     </section>
   );

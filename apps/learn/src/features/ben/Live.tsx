@@ -335,7 +335,7 @@ export default function Live({ videoAvailable }: { videoAvailable: boolean }) {
         if (!text || text.length > 800) return;
         setBusy("Ben is thinking…");
         const start = performance.now();
-        const payload = { action, id: session.current, index: turns.length, text };
+        const payload = { action, id: session.current, index: turns.length, text, spoken: byVoice };
         const streaming = natural && !quiet();
         const player = streaming ? media.stream(heard.current || start) : null;
         const result = player

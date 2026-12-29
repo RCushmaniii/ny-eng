@@ -27,7 +27,6 @@ const en = {
   rewards: [
     ["What you did well", "What you got done in the call, in English."],
     ["One improvement", "Only if there is something worth changing."],
-    ["An expression to keep", "Something you can use at work tomorrow."],
   ],
   settings: "Privacy and call settings",
   video: "Show Ben on video",
@@ -71,7 +70,6 @@ const es: typeof en = {
   rewards: [
     ["Lo que hiciste bien", "Lo que lograste en la llamada, en inglés."],
     ["Una mejora", "Solo si hay algo que valga la pena cambiar."],
-    ["Una expresión para ti", "Algo que puedes usar mañana en el trabajo."],
   ],
   settings: "Privacidad y ajustes de la llamada",
   video: "Ver a Ben en video",
