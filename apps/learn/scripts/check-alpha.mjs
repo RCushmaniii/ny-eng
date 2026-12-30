@@ -215,11 +215,31 @@ try {
       await click("Check answer");
       await p.getByText("That matches.").waitFor();
       for (const group of [/Read aloud Practice/, /Word practice Listen/]) {
-        await nav("Drills");
+        await nav("Speaking drills");
         await p.getByRole("button", { name: group }).click();
         await p.locator(".work audio").waitFor({ state: "attached" });
         await click("Continue");
       }
+      await nav("Speaking drills");
+      await capture("speaking-drills");
+      await p.reload();
+      await p.getByRole("button", { name: /Substitution Hear/ }).click();
+      await click("Play original sentence");
+      await p.waitForFunction(() => document.querySelector(".work audio")?.currentTime > 0);
+      await click("Speak");
+      await p.getByText("Listening · Finish").waitFor();
+      await say("We checked everything and updated the manager.");
+      await p.evaluate(() => window.rec.onend());
+      await p.getByText("The words were recognized.").waitFor();
+      await capture("substitution");
+      await nav("Speaking drills");
+      await p.getByRole("button", { name: /Transformations Change/ }).click();
+      await click("Speak");
+      await p.getByText("Listening · Finish").waitFor();
+      await say("We checked everything.");
+      await p.evaluate(() => window.rec.onend());
+      await p.getByText(/The transcript differs/).waitFor();
+      await capture("transformation");
       await nav("Drills");
       await p.getByRole("button", { name: /Natural English Rewrite/ }).click();
       await p.locator("textarea").fill("Right now we’re working on the new version.");

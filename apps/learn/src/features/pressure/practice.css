@@ -306,3 +306,31 @@
     object-position: 76% center;
   }
 }
+.pressure .practice-grid:has(> button:nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 1120px) {
+  .pressure .brand nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .pressure .practice-grid:has(> button:nth-child(4):last-child) {
+    grid-template-columns: 1fr;
+  }
+  .pressure .brand nav {
+    gap: 3px;
+  }
+  .pressure .brand nav button,
+  .pressure .brand nav button:first-child,
+  .pressure .brand nav button:last-child {
+    font-size: clamp(12px, 3.4vw, 16px);
+    max-width: 7em;
+  }
+  .pressure .brand nav button:nth-child(3) {
+    max-width: 5em;
+  }
+  .pressure .brand:has(nav) {
+    padding-inline: 10px;
+  }
+}

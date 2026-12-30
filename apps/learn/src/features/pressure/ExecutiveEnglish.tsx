@@ -22,17 +22,27 @@ import {
 import { ConversationStudio } from "./ConversationStudio";
 import "./pressure.css";
 
-import { Library, Drill, SpeakingList, Results, groupName, type Completions } from "./Practice";
+import {
+  isSpeaking,
+  Library,
+  Drill,
+  SpeakingList,
+  Results,
+  groupName,
+  type Completions,
+} from "./Practice";
 import { title, Icon } from "./Presentation";
 import { openingTarget } from "./evidence";
 const menu = {
   home: "Home",
   drills: "Drills",
+  "speaking-drills": "Speaking drills",
   speaking: "Impromptu Speaking",
   progress: "Progress",
 } as const;
 type Page =
   | "drills"
+  | "speaking-drills"
   | "drill"
   | "speaking"
   | "progress"
@@ -57,7 +67,10 @@ async function api<T>(payload: object): Promise<T> {
 }
 function entryPage(): Page {
   const hash = window.location.hash.slice(1);
-  return hash === "drills" || hash === "speaking" || hash === "progress"
+  return hash === "speaking-drills" ||
+    hash === "drills" ||
+    hash === "speaking" ||
+    hash === "progress"
     ? hash
     : recent()
       ? "return"
@@ -167,6 +180,7 @@ export default function ExecutiveEnglish() {
       page === "home" ||
       page === "progress" ||
       page === "speaking" ||
+      page === "speaking-drills" ||
       page === "drills"
     ) {
       const hash = page === "return" || page === "home" ? "" : "#" + page;
@@ -376,13 +390,15 @@ export default function ExecutiveEnglish() {
   }
   const studio = page === "studio";
   const section =
-    page === "drill" || page === "drills"
-      ? "drills"
-      : page === "home" || page === "return"
-        ? "home"
-        : page === "progress" || page === "summary"
-          ? "progress"
-          : "speaking";
+    page === "speaking-drills" || (page === "drill" && isSpeaking(drill))
+      ? "speaking-drills"
+      : page === "drill" || page === "drills"
+        ? "drills"
+        : page === "home" || page === "return"
+          ? "home"
+          : page === "progress" || page === "summary"
+            ? "progress"
+            : "speaking";
   const hasSpeech = !!(history.first || history.retry || history.transfer || history.transferRetry);
   const step =
     page === "brief"
@@ -451,8 +467,9 @@ export default function ExecutiveEnglish() {
             </button>
           </div>
         )}
-        {page === "drills" && (
+        {(page === "drills" || page === "speaking-drills") && (
           <Library
+            spoken={page === "speaking-drills"}
             done={done}
             choose={(n) => {
               choose(n);
@@ -463,7 +480,7 @@ export default function ExecutiveEnglish() {
         {page === "drill" && (
           <Drill
             index={drill}
-            back={() => navigate("drills")}
+            back={() => navigate(isSpeaking(drill) ? "speaking-drills" : "drills")}
             complete={() => {
               const n = groupName(drill)!;
               record((old) => ({ ...old, [n]: (old[n] ?? 0) + 1 }));

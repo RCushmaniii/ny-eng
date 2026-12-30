@@ -9,6 +9,9 @@ import "./practice.css";
 
 const all = LESSON_1.exercises;
 const words = all.find((e) => e.kind === "say-words")!.words;
+const pattern = all.find((e) => e.kind === "say" && e.id === "l1-checked-updated");
+if (!pattern || pattern.kind !== "say") throw Error("Missing drill recording");
+const baseLine = pattern.text;
 const groups = [
   {
     name: "Grammar & verb patterns",
@@ -46,7 +49,54 @@ const groups = [
     info: "Rewrite common Spanish-to-English expressions for work.",
     items: all.filter((e) => e.kind === "say-better"),
   },
+  {
+    name: "Substitution",
+    icon: "repeat",
+    info: "Hear a sentence. Change one detail and say the whole sentence.",
+    items: [
+      ["the client", "the manager"],
+      ["everything", "the figures"],
+      ["the client", "our supplier"],
+      ["everything", "the schedule"],
+    ].map(([from, to]) => ({
+      kind: "cue" as const,
+      model: baseLine,
+      cue: "Replace “" + from + "” with “" + to + "”.",
+      text: baseLine.replace(from!, to!),
+      tip: "Keep both verbs in the past. Change only the words in the cue.",
+    })),
+  },
+  {
+    name: "Transformations",
+    icon: "mic",
+    info: "Change a statement into a question, a negative or a future plan.",
+    items: [
+      {
+        cue: "Ask a yes-or-no question. Start with “Did we”.",
+        text: "Did we check everything and update the client?",
+        tip: "After “did”, use the base forms “check” and “update”.",
+      },
+      {
+        cue: "Deny both actions. Use “didn’t” and “or”.",
+        text: "We didn’t check everything or update the client.",
+        tip: "Use the base verbs after “didn’t”. Link the actions with “or”.",
+      },
+      {
+        cue: "Make it a future plan. Start with “We’ll”.",
+        text: "We’ll check everything and update the client.",
+        tip: "Use both base verbs after “will”.",
+      },
+      {
+        cue: "Ask for permission. Start with “Can we”.",
+        text: "Can we check everything and update the client?",
+        tip: "Put “can” before the subject. Use “check” and “update”.",
+      },
+    ].map((x) => ({ ...x, kind: "cue" as const, model: baseLine })),
+  },
 ] as const;
+export const isSpeaking = (i: number) =>
+  ["say", "word", "cue"].includes(groups[i]?.items[0]?.kind ?? "");
+
 type Item = (typeof groups)[number]["items"][number];
 export const groupName = (i: number) => groups[i]?.name;
 export type Completions = Record<string, number>;
@@ -92,26 +142,41 @@ export function SpeakingList({ open }: { open: (second: boolean) => void }) {
     </section>
   );
 }
-export function Library({ choose, done }: { choose: (n: number) => void; done: Completions }) {
+export function Library({
+  choose,
+  done,
+  spoken,
+}: {
+  spoken: boolean;
+  choose: (n: number) => void;
+  done: Completions;
+}) {
   return (
     <section className="library">
-      <h1>Drills</h1>
-      <p>Choose one skill for a short practice session.</p>
+      <h1>{spoken ? "Speaking drills" : "Drills"}</h1>
+      <p>
+        {spoken
+          ? "Listen, speak, then compare what the microphone heard."
+          : "Choose one skill for a short practice session."}
+      </p>
       <div className="practice-grid">
-        {groups.map((g, i) => (
-          <button key={g.name} onClick={() => choose(i)}>
-            <span className="tile-icon">
-              <Glyph name={g.icon} size={29} />
-            </span>
-            <strong>{g.name}</strong>
-            <span>{g.info}</span>
-            <span className="go">
-              {done[g.name] ? "Practice again" : "Start"} · {g.items.length}{" "}
-              {i === 4 ? "words" : "activities"}
-              <Icon name="arrow" />
-            </span>
-          </button>
-        ))}
+        {groups.map(
+          (g, i) =>
+            isSpeaking(i) === spoken && (
+              <button key={g.name} onClick={() => choose(i)}>
+                <span className="tile-icon">
+                  <Glyph name={g.icon} size={29} />
+                </span>
+                <strong>{g.name}</strong>
+                <span>{g.info}</span>
+                <span className="go">
+                  {done[g.name] ? "Practice again" : "Start"} · {g.items.length}{" "}
+                  {i === 4 ? "words" : "activities"}
+                  <Icon name="arrow" />
+                </span>
+              </button>
+            ),
+        )}
       </div>
     </section>
   );
@@ -121,7 +186,9 @@ function Activity({ item, finish }: { item: Item; finish: () => void }) {
   const [report, set] = useState<Report>(),
     [answer, type] = useState(""),
     [picks, pick] = useState<string[]>([]);
-  const read = item.kind === "word" ? item.word : item.kind === "say" ? item.text : "";
+  const read =
+    item.kind === "word" ? item.word : item.kind === "say" || item.kind === "cue" ? item.text : "";
+  const [reveal, show] = useState(false);
   const mic = useVoice((text) => type(text), item.kind === "word" ? ONE_WORD : READ_ALOUD);
   useEffect(() => () => stopAudio(), []);
   function fill(word: string) {
@@ -240,11 +307,22 @@ function Activity({ item, finish }: { item: Item; finish: () => void }) {
           )}
         </>
       )}
-      {(item.kind === "word" || item.kind === "say") && (
+      {(item.kind === "word" || item.kind === "say" || item.kind === "cue") && (
         <>
-          <h2>{read}</h2>
-          <Player text={read} />
-          <p>{item.kind === "word" ? item.tip : item.note}</p>
+          {item.kind === "cue" ? (
+            <>
+              <h2>{item.cue}</h2>
+              <p className="sentence">{item.model}</p>
+              <Player text={item.model} label="Play original sentence" />
+              <p>Say the whole sentence with the change.</p>
+            </>
+          ) : (
+            <>
+              <h2>{read}</h2>
+              <Player text={read} />
+              <p>{item.kind === "word" ? item.tip : item.note}</p>
+            </>
+          )}
           <small>
             Recognition checks words only. Your browser may send speech for recognition.
           </small>
@@ -257,6 +335,7 @@ function Activity({ item, finish }: { item: Item; finish: () => void }) {
                 else {
                   stopAudio();
                   type("");
+                  show(false);
                   mic.start();
                 }
               }}
@@ -275,6 +354,19 @@ function Activity({ item, finish }: { item: Item; finish: () => void }) {
                 : "The transcript differs. Replay the audio or try again."}
             </p>
           )}
+          {item.kind === "cue" &&
+            !mic.busy &&
+            (!answer && !reveal ? (
+              <button className="link" onClick={() => show(true)}>
+                Show practice version
+              </button>
+            ) : (
+              <div className="example">
+                <strong>Practice version</strong>
+                <h3>{item.text}</h3>
+                <p>{item.tip}</p>
+              </div>
+            ))}
           {!mic.busy && (
             <button className="link" onClick={finish}>
               Continue
@@ -282,7 +374,7 @@ function Activity({ item, finish }: { item: Item; finish: () => void }) {
           )}
         </>
       )}
-      {report && (
+      {report && item.kind !== "cue" && (
         <div className="example" role="status">
           <h3>{report.title}</h3>
           <p>{report.why}</p>
