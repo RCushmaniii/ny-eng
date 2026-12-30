@@ -13,6 +13,7 @@ describe("Natural English", () => {
       "review the process",
     ],
     ["Can you take me through the process?", "neutral"],
+    ["Would you mind taking me through the new process?", "step-by-step"],
   ])("recognizes %s", (answer, point) => {
     const r = check(answer);
     expect(r?.title).toBe("Correct and professional");

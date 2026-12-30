@@ -49,7 +49,9 @@ export function checkRewrite(id: string, answer: string): Review | undefined {
   const mind = /^(would you mind) (explaining|walking|taking|talking|going) (.+)$/i.exec(request);
   if (!modal && !mind) return;
   const opener = (mind || modal)![1]!;
-  const phrase = mind ? mind[2]!.slice(0, -3) + " " + mind[3] : modal![2]!;
+  const phrase = mind
+    ? mind[2]!.replace(/taking$/i, "take").replace(/ing$/i, "") + " " + mind[3]
+    : modal![2]!;
   const explain =
     /^explain( me)? (the (?:new )?process(?: to me)?|how the (?:new )?process works)$/i.exec(
       phrase,
