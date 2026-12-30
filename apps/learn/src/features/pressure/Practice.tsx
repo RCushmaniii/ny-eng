@@ -1,3 +1,4 @@
+import { checkRewrite, type Review } from "./rewrite";
 import { useEffect, useState } from "react";
 import { LESSON_1 } from "../lesson/lesson1";
 import { gradeMessage, gradeFill, normalize } from "../lesson/grade";
@@ -202,11 +203,33 @@ export function Library({
     </section>
   );
 }
-type Report = { title: string; why: string };
+type Report = Review;
 function Activity({ item, finish }: { item: Item; finish: () => void }) {
   const [report, set] = useState<Report>(),
     [answer, type] = useState(""),
     [picks, pick] = useState<string[]>([]);
+  const [pending, busy] = useState(false);
+  const [needsAI, offer] = useState(false);
+  const [failed, fail] = useState(false);
+  async function assess() {
+    if (item.kind !== "say-better" || pending) return;
+    busy(true);
+    try {
+      const response = await fetch("/api/ben", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "rewrite", id: item.id, text: answer, consent: true }),
+      });
+      if (!response.ok) throw Error();
+      const result = await response.json();
+      if (!result.title || !result.why) throw Error();
+      set(result);
+    } catch {
+      fail(true);
+    } finally {
+      busy(false);
+    }
+  }
   const read =
     item.kind === "word" ? item.word : item.kind === "say" || item.kind === "cue" ? item.text : "";
   const [reveal, show] = useState(false);
@@ -255,19 +278,50 @@ function Activity({ item, finish }: { item: Item; finish: () => void }) {
               maxLength={500}
               rows={2}
               value={answer}
-              onChange={(e) => type(e.target.value)}
-              readOnly={!!report}
+              onChange={(e) => {
+                type(e.target.value);
+                offer(false);
+                fail(false);
+              }}
+              readOnly={!!report || pending}
             />
           </label>
-          {!report && (
-            <button
-              className="primary"
-              disabled={!answer.trim()}
-              onClick={() => set({ title: "One natural version", why: item.model })}
-            >
-              Compare versions
-            </button>
-          )}
+          {!report &&
+            (!needsAI ? (
+              <button
+                className="primary"
+                disabled={!answer.trim()}
+                onClick={() => {
+                  const local = checkRewrite(item.id, answer);
+                  if (local) set(local);
+                  else offer(true);
+                }}
+              >
+                Check my answer
+              </button>
+            ) : (
+              <>
+                <p role="status">
+                  {pending
+                    ? "Reviewing your wording…"
+                    : failed
+                      ? "I couldn’t verify this answer. It’s unscored. Edit it or continue."
+                      : "This wording needs a closer look. AI review sends your answer to OpenAI and uses your testing allowance. Leave out private details."}
+                </p>
+                {!pending && (
+                  <div className="actions">
+                    {!failed && (
+                      <button className="primary" onClick={assess}>
+                        Send for AI review
+                      </button>
+                    )}
+                    <button className="link" onClick={finish}>
+                      Continue without review
+                    </button>
+                  </div>
+                )}
+              </>
+            ))}
         </>
       )}
       {(item.kind === "listen-choose" || item.kind === "listen-type") && (
@@ -401,7 +455,29 @@ function Activity({ item, finish }: { item: Item; finish: () => void }) {
           <p>{report.why}</p>
           {item.kind === "say-better" && (
             <>
-              <p>{item.why}</p>
+              {report.focus && (
+                <p>
+                  <strong>Try this</strong> {report.focus}
+                </p>
+              )}
+              {report.optional && (
+                <p>
+                  <strong>Optional alternative</strong> {report.optional}
+                </p>
+              )}
+              <details>
+                <summary>Explore the English</summary>
+                <p>
+                  {item.id === "l1-doubt"
+                    ? "Explain + topic + to someone. For example, “She explained the changes to our supplier.” “Walk me through” asks for the steps in order."
+                    : "“Actually” often introduces a correction. “Currently” means now. For example, “We’re currently working on the new release.”"}
+                </p>
+                {report.practice && (
+                  <p>
+                    <strong>Practice aloud</strong> {report.practice}
+                  </p>
+                )}
+              </details>
               <details>
                 <summary>En español</summary>
                 <p lang="es-MX">{item.spanish}</p>
@@ -415,6 +491,8 @@ function Activity({ item, finish }: { item: Item; finish: () => void }) {
             <button
               className="link"
               onClick={() => {
+                offer(false);
+                fail(false);
                 set(undefined);
                 pick([]);
                 type("");
@@ -450,7 +528,11 @@ export function Drill({
       <p className="eyebrow">
         {group.name} · {Math.min(pos + 1, group.items.length)} of {group.items.length}
       </p>
-      <progress aria-label="Activities completed" value={pos} max={group.items.length} />
+      <progress
+        aria-label="Current activity"
+        value={Math.min(pos + 1, group.items.length)}
+        max={group.items.length}
+      />
       {item ? (
         <Activity
           key={pos}

@@ -2,7 +2,7 @@ import { textModel as model, textRates, casting } from "./casting.mjs";
 import OpenAI from "openai";
 import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
-import { redact } from "./assessment.mjs";
+import { redact, modelRequest, validate, rubric } from "./assessment.mjs";
 import { LESSON_1 } from "../src/features/lesson/lesson1.ts";
 
 import { salesColleague } from "./character.ts";
@@ -179,6 +179,79 @@ export function createPilot(env, deps = {}) {
   return async (actor, b, emit) => {
     expire();
     if (!b || typeof b !== "object") fail(400);
+    if (b.action === "rewrite") {
+      if (!live || !env.personalAllowance || b.access !== env.EE_BEN_ACCESS || b.consent !== true)
+        fail(403);
+      if (
+        !["l1-actually", "l1-doubt"].includes(b.id) ||
+        typeof b.text !== "string" ||
+        !b.text.trim() ||
+        b.text.length > 500
+      )
+        fail(400);
+      const answer = redact(b.text);
+      const task = rubric(b.id);
+      task.pattern = LESSON_1.exercises.find((e) => e.id === b.id).focus;
+      task.goals.push({
+        id: "register",
+        label: "Appropriate tone for a professional colleague. Neutral requests are acceptable.",
+      });
+      const request = modelRequest(model, task, answer);
+      request.instructions +=
+        " Assess only the rewrite. Distinguish task, grammar, naturalness and professional tone. Never mistake original errors for learner errors. Recognize a successful choice and explain its effect. Do not prescribe optional vocabulary or demand an introduction. Give a fresh practice situation.";
+      request.reasoning = { effort: "none" };
+      if (Buffer.byteLength(JSON.stringify(request)) > 10000) fail(400);
+      const client =
+        deps.client ??
+        new OpenAI({
+          apiKey: env.OPENAI_API_KEY,
+          baseURL: "https://api.openai.com/v1",
+          maxRetries: 0,
+          timeout: 15000,
+        });
+      const rates = textRates[model];
+      const finish = reserve(
+        Math.ceil(15000 * rates.input + request.max_output_tokens * rates.output),
+        rates,
+      );
+      let usage;
+      try {
+        const result = await client.responses.create(request);
+        usage = result.usage;
+        if (
+          result.status !== "completed" ||
+          !Number.isSafeInteger(usage?.input_tokens) ||
+          !Number.isSafeInteger(usage?.output_tokens)
+        )
+          fail(502);
+        const review = validate(JSON.parse(result.output_text), task, answer);
+        const success = review.objectives.find(
+          (o) => o.status === "achieved" && o.id !== "register",
+        );
+        const gap = review.objectives.find((o) => o.status !== "achieved");
+        const error = review.errors[0];
+        if (review.objectives.slice(0, -1).every((o) => o.status === "missing"))
+          return { title: "Could you clarify your answer?", why: task.instruction };
+        return {
+          title:
+            review.overall === "achieved"
+              ? "Correct and professional"
+              : error
+                ? "Check the wording"
+                : gap?.id === "register"
+                  ? "Adjust the tone"
+                  : "Check the task",
+          why: (success ? "“" + success.evidence + "” — " : "") + review.coaching,
+          focus: error
+            ? "“" + error.evidence + "” → “" + error.correction + "”. " + error.reason
+            : gap?.advice,
+          optional: review.overall === "achieved" ? review.improvements[0] : undefined,
+          practice: review.practice,
+        };
+      } finally {
+        finish(usage);
+      }
+    }
     if (b.action === "mode")
       return {
         mode: env.EE_BEN_MODE,
