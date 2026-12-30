@@ -25,6 +25,8 @@ Robert pays for every agent, so the team is sized to the work, never run in full
 | `solution-architect`       | Are we building it the right way?                       | New structure, a dependency, a vendor, a route, anything cross-cutting               |
 | `security-specialist`      | Are we protecting people and the business?              | A form, `api/`, the booking worker, `vercel.json` headers, stored data, a credential |
 | `ux-designer`              | Will the person get what they came for?                 | Anything a person sees or does; any new copy                                         |
+| `mobile-specialist`        | Does it work in one hand on a real person's phone?      | Anything seen, tapped, typed, heard or spoken on a phone                             |
+| `marketing-specialist`     | Would the right person believe it and take the next step? | Marketing copy, a landing or service page, an email, a social post, an offer         |
 | `accessibility-specialist` | Can everyone use it?                                    | New or changed interface, audio, speaking or listening                               |
 | `language-specialist`      | Is the English right and the Spanish Mexican?           | Anything a person reads or hears, in either language                                 |
 | `assessment-specialist`    | Does it judge the learner fairly and tell the truth?    | Grading, scoring, feedback, progress, reports, exams, quizzes                        |
@@ -39,7 +41,7 @@ There is no database specialist: the stored data here is a few small tables writ
 Read enough of the code to know what the objective touches. Then decide two things and tell Robert both in a few lines before spending anything:
 
 1. **Is this large enough for the team?** A change of a few lines, a copy fix, a blog post or a dependency bump is not. If it is not, say so, and do it the ordinary way. That is a correct outcome of this command, not a failure of it.
-2. **Which specialists are relevant, and which are not, with a reason for each one left out.** State the count: "this will use 6 of the 10 specialists, about N agent runs in the first pass." Work only in `apps/learn` never needs the SEO specialist; a blog post never needs the assessment specialist.
+2. **Which specialists are relevant, and which are not, with a reason for each one left out.** State the count: "this will use 6 of the 12 specialists, about N agent runs in the first pass." Work only in `apps/learn` never needs the SEO specialist; a blog post never needs the assessment specialist; lesson content never needs the marketing specialist.
 
 If the objective is empty or too vague to scope, ask Robert one question and stop.
 
@@ -55,7 +57,7 @@ The criteria are now fixed. They are what the work is judged against at the end.
 
 ## Stage 3: specialist review of the plan
 
-Write the plan: what will change, in which files, in what order, and how it will be checked. Send the plan and the criteria to each relevant design-side specialist (architect, security, UX, accessibility, language, assessment, SEO), all in one message so they run in parallel. Each reviews only its own concern.
+Write the plan: what will change, in which files, in what order, and how it will be checked. Send the plan and the criteria to each relevant design-side specialist (architect, security, UX, mobile, marketing, accessibility, language, assessment, SEO), all in one message so they run in parallel. Each reviews only its own concern.
 
 Fold their findings into the plan. Where two specialists disagree, or you disagree with one, do not settle it quietly: record both positions for the delivery report and take the more cautious path unless it defeats the objective.
 

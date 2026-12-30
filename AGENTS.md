@@ -552,7 +552,7 @@ or why.
   plan review, implementation, a frozen commit, independent verification, at most three rounds,
   one delivery report led by the criteria table. Merging stays Robert's call.
 - **The specialists** are in `.claude/agents/`: `project-manager`, `solution-architect`,
-  `security-specialist`, `ux-designer`, `accessibility-specialist`, `language-specialist`,
+  `security-specialist`, `ux-designer`, `mobile-specialist`, `marketing-specialist`, `accessibility-specialist`, `language-specialist`,
   `assessment-specialist`, `seo-specialist`, `qa-engineer`, `code-auditor`. Each file carries this
   repository's facts (who uses it, what is decided, how to test, what a local pass does not
   prove). When one of those facts changes, change it in every agent file that states it.
