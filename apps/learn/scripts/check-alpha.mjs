@@ -243,8 +243,16 @@ try {
       await nav("Drills");
       await p.getByRole("button", { name: /Natural English Rewrite/ }).click();
       await p.locator("textarea").fill("Right now we’re working on the new version.");
-      await click("Compare versions");
-      await p.getByText("One natural version").waitFor();
+      await click("Check my answer");
+      await p.getByText("Correct and natural").waitFor();
+      await click("Continue");
+      await p
+        .locator("textarea")
+        .fill("I have a question. Would you please explain the new process to me?");
+      await click("Check my answer");
+      await p.getByText("Correct and professional").waitFor();
+      if (await p.locator("progress").evaluate((e) => e.value !== e.max))
+        throw Error("Last activity bar");
       await capture("natural");
       await nav("Impromptu Speaking");
       await capture("speaking");

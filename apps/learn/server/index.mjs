@@ -146,7 +146,7 @@ createServer(async (req, res) => {
           if (localLive) {
             if (!req.headers.cookie?.split("; ").includes("ben_local=" + localLive.EE_BEN_ACCESS))
               return json({}, 403);
-            if (["start", "practice"].includes(payload.action))
+            if (["start", "practice", "rewrite"].includes(payload.action))
               payload.access = localLive.EE_BEN_ACCESS;
           }
           if (localLive && payload.action === "turn" && payload.stream === true) {

@@ -79,3 +79,71 @@ test("a director can ask for a slide update without requiring an undisclosed amo
   assert.doesNotMatch(estimate.question, /what number|how much/i);
   assert.deepEqual(estimate.unresolved, ["The amount"]);
 });
+
+test("rewrite assessment requires scoped consent, reserves once and rejects invented evidence", async () => {
+  const access = "y".repeat(32);
+  const text = "Could we review the new process together?";
+  let calls = 0,
+    settled = 0;
+  const pilot = createPilot(
+    {
+      EE_BEN_ACCESS: access,
+      EE_ALLOW_PAID: "yes",
+      OPENAI_API_KEY: "unused",
+      EE_BEN_MODE: "live",
+      EE_BEN_USD: 1,
+      personalAllowance: 100,
+    },
+    {
+      reserve: (amount, rates) => {
+        assert.ok(amount >= rates.input * 15000 + rates.output * 1400);
+        return (usage) => {
+          assert.equal(usage.input_tokens, 1000);
+          settled++;
+        };
+      },
+      client: {
+        responses: {
+          create: async (request) => {
+            calls++;
+            assert.match(request.instructions, /explain me/);
+            assert.match(request.instructions, /verb pattern/);
+            assert.equal(JSON.parse(request.input[0].content).learnerText, text);
+            assert.equal(request.store, false);
+            return {
+              usage: { input_tokens: 1000, output_tokens: 300 },
+              status: "completed",
+              output_text: JSON.stringify({
+                overall: "achieved",
+                objectives: ["0", "1", "register"].map((id) => ({
+                  id,
+                  status: "achieved",
+                  evidence: calls === 1 ? text : "invented",
+                  advice: "",
+                })),
+                errors: [],
+                improvements: [],
+                modelResponse: "Can we go over this?",
+                coaching: "The invitation sounds collaborative.",
+                review: [],
+                practice: "Ask about a budget.",
+              }),
+            };
+          },
+        },
+      },
+    },
+  );
+  const body = { action: "rewrite", id: "l1-doubt", access, text, consent: true };
+  for (const change of [
+    { consent: false },
+    { access: "" },
+    { id: "l1-can-we-launch" },
+    { text: " ".repeat(550) },
+  ])
+    await assert.rejects(pilot({}, { ...body, ...change }));
+  assert.equal(calls, 0);
+  assert.ok((await pilot({}, body)).why.includes(text));
+  await assert.rejects(pilot({}, body), /Unverified/);
+  assert.equal(settled, 2);
+});
