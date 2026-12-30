@@ -387,24 +387,14 @@ export function AttemptComparison({
     </div>
   );
 }
-export function Progress({
+export function SkillRecord({
   history,
-  returning,
-  open,
-  finish,
-  reset,
-  children,
+  returning = false,
 }: {
   history: History;
-  returning: boolean;
-  open: (second: boolean) => void;
-  finish: () => void;
-  reset: () => void;
-  children?: ReactNode;
+  returning?: boolean;
 }) {
-  const second =
-    !!history.first && (!history.transfer || Object.values(history.transfer).includes("missed"));
-  const rows = (
+  return (
     <div className="records">
       <h3>{returning ? "Your recent progress" : "Communication skills"}</h3>
       {skills.map(([k, label]) => {
@@ -425,6 +415,25 @@ export function Progress({
       })}
     </div>
   );
+}
+export function Progress({
+  history,
+  returning,
+  open,
+  finish,
+  reset,
+  children,
+}: {
+  history: History;
+  returning: boolean;
+  open: (second: boolean) => void;
+  finish: () => void;
+  reset: () => void;
+  children?: ReactNode;
+}) {
+  const second =
+    !!history.first && (!history.transfer || Object.values(history.transfer).includes("missed"));
+  const rows = <SkillRecord history={history} returning={returning} />;
   const recommendation = (
     <div>
       <strong>

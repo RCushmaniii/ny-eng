@@ -190,6 +190,11 @@
 .pressure .wave:focus-within {
   outline: 2px solid var(--ink);
 }
+.pressure .clear-drills {
+  display: flex;
+  margin: 14px 0 24px;
+  font-size: 17px;
+}
 .pressure .practice-list,
 .pressure .library > .primary {
   margin-top: 28px;

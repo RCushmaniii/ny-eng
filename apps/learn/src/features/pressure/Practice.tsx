@@ -100,6 +100,27 @@ export const isSpeaking = (i: number) =>
 type Item = (typeof groups)[number]["items"][number];
 export const groupName = (i: number) => groups[i]?.name;
 export type Completions = Record<string, number>;
+const countKey = "ee.drills.tab.v1";
+export function readCounts(): Completions {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(countKey) ?? "{}");
+    return Object.fromEntries(
+      groups
+        .filter((g) => Number.isSafeInteger(saved?.[g.name]) && saved[g.name] > 0)
+        .map((g) => [g.name, saved[g.name]]),
+    );
+  } catch {
+    return {};
+  }
+}
+export function storeCounts(done: Completions) {
+  try {
+    if (Object.keys(done).length) sessionStorage.setItem(countKey, JSON.stringify(done));
+    else sessionStorage.removeItem(countKey);
+  } catch {
+    /* in-memory progress only */
+  }
+}
 export function Results({ done }: { done: Completions }) {
   return (
     <section className="practice-list">

@@ -23,6 +23,8 @@ import { ConversationStudio } from "./ConversationStudio";
 import "./pressure.css";
 
 import {
+  readCounts,
+  storeCounts,
   isSpeaking,
   Library,
   Drill,
@@ -31,7 +33,7 @@ import {
   groupName,
   type Completions,
 } from "./Practice";
-import { title, Icon } from "./Presentation";
+import { title, Icon, SkillRecord } from "./Presentation";
 import { openingTarget } from "./evidence";
 const menu = {
   home: "Home",
@@ -78,7 +80,8 @@ function entryPage(): Page {
 }
 export default function ExecutiveEnglish() {
   const [drill, choose] = useState(0),
-    [done, record] = useState<Completions>({});
+    [done, record] = useState<Completions>(readCounts);
+  useEffect(() => storeCounts(done), [done]);
   const [narrating, narrate] = useState(false);
   const [history, setHistory] = useState<History>(() => recent() ?? {});
   const [page, setPage] = useState<Page>(entryPage);
@@ -491,11 +494,23 @@ export default function ExecutiveEnglish() {
         {page === "progress" && (
           <section className="library">
             <h1>Progress</h1>
-            {Object.keys(done).length > 0 && <Results done={done} />}
+            {Object.keys(done).length > 0 && (
+              <>
+                <Results done={done} />
+                <button className="link clear-drills" onClick={() => record({})}>
+                  Clear drill history
+                </button>
+              </>
+            )}
             {hasSpeech ? (
-              <button className="primary" onClick={() => setPage("return")}>
-                Review speaking progress
-              </button>
+              <div className="session-results">
+                <SkillRecord history={history} />
+                <div className="actions">
+                  <button className="primary" onClick={() => navigate("speaking")}>
+                    Choose a challenge
+                  </button>
+                </div>
+              </div>
             ) : (
               <>
                 <p>
@@ -664,6 +679,7 @@ export default function ExecutiveEnglish() {
             finish={home}
             reset={() => {
               forget();
+              record({});
               setHistory({});
               setPage("home");
             }}
