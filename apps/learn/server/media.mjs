@@ -134,7 +134,7 @@ export function reserveMedia(kind, personalLimit) {
   };
 }
 export async function avatarToken(env, avatar, signal) {
-  const finish = reserveMedia("face");
+  const finish = reserveMedia("face", env.personalLimit);
   let ok = false;
   try {
     const res = await fetch("https://api.simli.ai/compose/token", {

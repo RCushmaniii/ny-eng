@@ -19,6 +19,12 @@ export type Turn = {
   source: "typed" | "recognition" | "edited" | "confirmed";
 };
 export type Attempt = { turns: Turn[]; review: Review; guided: boolean; question: string };
+export function openingTarget(a: Attempt) {
+  const q = a.review.quote;
+  return (
+    !!q && a.turns.length === 2 && !!a.turns[0]?.text.includes(q) && !a.turns[1]?.text.includes(q)
+  );
+}
 export const focus = {
   risk: "Be precise about what’s confirmed.",
   option: "Offer one option you can deliver.",
@@ -75,12 +81,16 @@ export type History = {
   first?: Marks;
   retry?: Marks;
   transfer?: Marks;
+  transferRetry?: Marks;
   point?: Review["priority"];
   edited?: boolean;
   typed?: boolean;
   revised?: boolean;
 };
 export function summary(h: History, k: Skill) {
+  if (h.transferRetry?.[k] === "met" && h.transfer?.[k] !== "met")
+    return "Shown with guidance in the new situation";
+  if (h.transferRetry?.[k] === "missed") return "Keep practicing";
   if (h.transfer?.[k] === "met")
     return h.edited
       ? "Shown with editing"
@@ -110,7 +120,7 @@ export function recent(): History | null {
   try {
     const v = JSON.parse(sessionStorage.getItem(key) ?? "null");
     return v &&
-      [v.first, v.retry, v.transfer].some((m) =>
+      [v.first, v.retry, v.transfer, v.transferRetry].some((m) =>
         skills.some(([k]) => m?.[k] === "met" || m?.[k] === "missed"),
       )
       ? v

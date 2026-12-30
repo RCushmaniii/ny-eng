@@ -279,11 +279,33 @@ test("a proposed fix cannot quote half a word or ignore the final change of mind
     better: "I will check.",
     why: "Avoid overpromising.",
   };
-  assert(verified(d, { ...audit, evidence: "can", priority: "risk" }, ["I can't"]).withheld);
   assert(
-    verified({ ...d, quote: promise }, { ...audit, evidence: promise, priority: "risk" }, [
-      promise,
-      split,
-    ]).withheld,
+    verified(d, { ...audit, evidence: "can", fidelity: "missed", priority: "risk" }, ["I can't"])
+      .withheld,
+  );
+  assert(
+    verified(
+      { ...d, quote: promise },
+      { ...audit, evidence: promise, fidelity: "missed", priority: "risk" },
+      [promise, split],
+    ).withheld,
+  );
+});
+test("a risk accusation needs evidence of a missed fact, commitment or objective", () => {
+  const quote = "We can guarantee 60 by Friday.";
+  const draft = {
+    kind: "communication",
+    quote,
+    success: "",
+    why: "That promise exceeds the confirmed quantity.",
+    better: "We can discuss a smaller shipment.",
+  };
+  assert(
+    verified(
+      draft,
+      { ...audit, objective: "met", evidence: quote, priority: "risk" },
+      [quote],
+      "complete",
+    ).withheld,
   );
 });

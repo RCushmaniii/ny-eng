@@ -18,12 +18,32 @@ import {
   AttemptComparison,
   Progress,
   tasks,
-  Icon,
 } from "./Presentation";
 import { ConversationStudio } from "./ConversationStudio";
 import "./pressure.css";
 
-type Page = "home" | "brief" | "studio" | "confirm" | "coach" | "compare" | "summary" | "return";
+import { Library, Drill, SpeakingList, Results, groupName, type Completions } from "./Practice";
+import { title, Icon } from "./Presentation";
+import { openingTarget } from "./evidence";
+const menu = {
+  home: "Home",
+  drills: "Drills",
+  speaking: "Impromptu Speaking",
+  progress: "Progress",
+} as const;
+type Page =
+  | "drills"
+  | "drill"
+  | "speaking"
+  | "progress"
+  | "home"
+  | "brief"
+  | "studio"
+  | "confirm"
+  | "coach"
+  | "compare"
+  | "summary"
+  | "return";
 async function api<T>(payload: object): Promise<T> {
   const r = await fetch("/api/ben", {
     method: "POST",
@@ -35,9 +55,20 @@ async function api<T>(payload: object): Promise<T> {
   if (!r.ok) throw r.status;
   return r.json();
 }
+function entryPage(): Page {
+  const hash = window.location.hash.slice(1);
+  return hash === "drills" || hash === "speaking" || hash === "progress"
+    ? hash
+    : recent()
+      ? "return"
+      : "home";
+}
 export default function ExecutiveEnglish() {
+  const [drill, choose] = useState(0),
+    [done, record] = useState<Completions>({});
+  const [narrating, narrate] = useState(false);
   const [history, setHistory] = useState<History>(() => recent() ?? {});
-  const [page, setPage] = useState<Page>(() => (recent() ? "return" : "home"));
+  const [page, setPage] = useState<Page>(entryPage);
   const [second, setSecond] = useState(false),
     [voice, setVoice] = useState(false),
     [busy, setBusy] = useState(false);
@@ -64,7 +95,7 @@ export default function ExecutiveEnglish() {
     const synth = window.speechSynthesis;
     if (!synth) return;
     synth.getVoices();
-    if (page === "coach" && voice && last) {
+    if (page === "coach" && voice && last && !document.hidden) {
       const r = last.review;
       const text = r.withheld
         ? second
@@ -74,7 +105,10 @@ export default function ExecutiveEnglish() {
       const v = synth.getVoices().find((v) => v.localService && v.lang === "en-US");
       if (v && text) hear(text);
     }
-    return () => synth.cancel();
+    return () => {
+      synth.cancel();
+      narrate(false);
+    };
   }, [page, last, voice, second]);
   const task = tasks[second ? 1 : 0];
   function leave() {
@@ -119,13 +153,51 @@ export default function ExecutiveEnglish() {
     setHistory(saved ?? {});
     setPage(saved ? "return" : "home");
   }
+  useEffect(() => {
+    function restore() {
+      home();
+      setPage(entryPage());
+    }
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+  useEffect(() => {
+    if (
+      page === "return" ||
+      page === "home" ||
+      page === "progress" ||
+      page === "speaking" ||
+      page === "drills"
+    ) {
+      const hash = page === "return" || page === "home" ? "" : "#" + page;
+      if (window.location.hash !== hash)
+        window.history.pushState(
+          null,
+          "",
+          window.location.pathname + window.location.search + hash,
+        );
+    }
+  }, [page]);
+  function navigate(to: keyof typeof menu) {
+    home();
+    if (to !== "home") setPage(to);
+  }
   function open(next: boolean, continueSession = false) {
     leave();
     clear();
     setSecond(next);
     setQuestion(tasks[next ? 1 : 0].question);
     if (!continueSession) {
-      setHistory({});
+      setHistory(
+        next
+          ? {
+              first: history.first,
+              retry: history.retry,
+              revised: history.revised,
+              point: history.point,
+            }
+          : {},
+      );
       setTips([]);
     }
     setPage("brief");
@@ -187,12 +259,14 @@ export default function ExecutiveEnglish() {
           void opening.catch(() => {});
           await media.connect(api({ action: "avatar", id }));
         }
-        if (epoch.current === ticket) void media.play(opening);
+        if (epoch.current === ticket && !document.hidden) void media.play(opening);
+        else void opening.catch(() => {});
       }
     });
   }
   function submit(t: Turn) {
     if (lock.current) return;
+    setVoice(voice && t.source === "recognition");
     media.stop();
     if (!second && !turns.length) {
       setTurns([t]);
@@ -210,7 +284,7 @@ export default function ExecutiveEnglish() {
       const result = await api<{ question: string }>({ action: "follow", id, text: t.text });
       if (epoch.current !== ticket) return;
       setQuestion(result.question);
-      if (voice && t.source === "recognition") void play(1, id);
+      if (voice && t.source === "recognition" && !document.hidden) void play(1, id);
     });
   }
   function assess() {
@@ -226,7 +300,7 @@ export default function ExecutiveEnglish() {
       if (ticket !== epoch.current) return;
       const attempt = { review, turns, question, guided: guided || adjusted };
       setLast(attempt);
-      if (!guided || first?.review.withheld) setFirst(attempt);
+      if (!guided) setFirst(attempt);
       setPage(guided && first && !first.review.withheld && !review.withheld ? "compare" : "coach");
     });
   }
@@ -241,6 +315,14 @@ export default function ExecutiveEnglish() {
     setPage("confirm");
   }
   function retry() {
+    if (first && openingTarget(first)) {
+      leave();
+      setGuided(true);
+      setTurns([]);
+      setQuestion(task.question);
+      setPage("brief");
+      return;
+    }
     setGuided(true);
     setTurns(turns.slice(0, -1));
     setPage("studio");
@@ -256,8 +338,9 @@ export default function ExecutiveEnglish() {
       ? {
           ...history,
           transfer: first?.review.assessment,
+          transferRetry: guided ? last.review.assessment : undefined,
           point: first?.review.priority ?? history.point,
-          edited: first?.guided,
+          edited: first?.turns.some((t) => t.source === "edited"),
           typed: first?.turns.at(-1)?.source === "typed",
         }
       : {
@@ -269,7 +352,7 @@ export default function ExecutiveEnglish() {
     setHistory(h);
     const example = last.review.better ?? first?.review.better;
     if (example) setTips((old) => [...old, example]);
-    if (h.first || h.retry || h.transfer) save(h);
+    if (h.first || h.retry || h.transfer || h.transferRetry) save(h);
     if (!second) open(true, true);
     else {
       leave();
@@ -287,9 +370,35 @@ export default function ExecutiveEnglish() {
     synth.cancel();
     const line = new SpeechSynthesisUtterance(text);
     line.voice = v;
+    line.onend = line.onerror = () => narrate(false);
+    narrate(true);
     synth.speak(line);
   }
   const studio = page === "studio";
+  const section =
+    page === "drill" || page === "drills"
+      ? "drills"
+      : page === "home" || page === "return"
+        ? "home"
+        : page === "progress" || page === "summary"
+          ? "progress"
+          : "speaking";
+  const hasSpeech = !!(history.first || history.retry || history.transfer || history.transferRetry);
+  const step =
+    page === "brief"
+      ? title(second)
+      : page === "confirm"
+        ? "Transcript"
+        : page === "coach"
+          ? "Coaching"
+          : page === "compare"
+            ? "Compare attempts"
+            : page === "summary"
+              ? "Session summary"
+              : page === "drill"
+                ? groupName(drill)
+                : undefined;
+
   return (
     <div className="pressure">
       <header className="brand">
@@ -302,15 +411,37 @@ export default function ExecutiveEnglish() {
             End conversation <Icon name="exit" />
           </button>
         ) : (
-          <span aria-label="Robert Cushman">RC</span>
+          <>
+            <nav aria-label="Main">
+              {(Object.keys(menu) as (keyof typeof menu)[]).map((k) => (
+                <button
+                  key={k}
+                  aria-current={section === k ? "page" : undefined}
+                  onClick={() => navigate(k)}
+                >
+                  {menu[k]}
+                </button>
+              ))}
+            </nav>
+            <span aria-label="Robert Cushman">RC</span>
+          </>
         )}
       </header>
       <main id="main" tabIndex={-1} className={studio ? "in-call" : ""}>
         {page !== "home" && page !== "return" && !studio && (
-          <button className="link back" onClick={home}>
-            <Icon name="back" />
-            Home
-          </button>
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <button onClick={home}>Home</button>
+            <span>›</span>
+            {step ? (
+              <>
+                <button onClick={() => navigate(section)}>{menu[section]}</button>
+                <span>›</span>
+                <strong>{step}</strong>
+              </>
+            ) : (
+              <strong>{menu[section]}</strong>
+            )}
+          </nav>
         )}
         {error && (
           <div role="alert">
@@ -319,6 +450,62 @@ export default function ExecutiveEnglish() {
               Restart challenge
             </button>
           </div>
+        )}
+        {page === "drills" && (
+          <Library
+            done={done}
+            choose={(n) => {
+              choose(n);
+              setPage("drill");
+            }}
+          />
+        )}
+        {page === "drill" && (
+          <Drill
+            index={drill}
+            back={() => navigate("drills")}
+            complete={() => {
+              const n = groupName(drill)!;
+              record((old) => ({ ...old, [n]: (old[n] ?? 0) + 1 }));
+            }}
+          />
+        )}
+        {page === "speaking" && <SpeakingList open={open} />}
+        {page === "progress" && (
+          <section className="library">
+            <h1>Progress</h1>
+            {Object.keys(done).length > 0 && <Results done={done} />}
+            {hasSpeech ? (
+              <button className="primary" onClick={() => setPage("return")}>
+                Review speaking progress
+              </button>
+            ) : (
+              <>
+                <p>
+                  Complete a speaking challenge to see feedback here. Drill practice stays separate.
+                </p>
+                <div className="actions">
+                  <button className="primary" onClick={() => navigate("drills")}>
+                    Choose a drill
+                  </button>
+                  <button className="link" onClick={() => navigate("speaking")}>
+                    Try a conversation
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+        )}
+        {narrating && (
+          <button
+            className="link"
+            onClick={() => {
+              window.speechSynthesis.cancel();
+              narrate(false);
+            }}
+          >
+            Stop coaching audio
+          </button>
         )}
         {page === "home" && <LearningDashboard open={open} />}
         {page === "brief" && (
@@ -351,13 +538,22 @@ export default function ExecutiveEnglish() {
             voice={voice}
             question={question}
             focus={guided && first ? target(first.review) : undefined}
-            review={() => {
-              media.stop();
-              setTurns(first!.turns);
-              setLast(first);
-              setGuided(false);
-              setPage("coach");
-            }}
+            review={
+              first && openingTarget(first)
+                ? undefined
+                : () => {
+                    if (first && openingTarget(first)) {
+                      home();
+                      return;
+                    }
+                    media.stop();
+                    setQuestion(first!.question);
+                    setTurns(first!.turns);
+                    setLast(first);
+                    setGuided(false);
+                    setPage("coach");
+                  }
+            }
             previous={turns[0]?.text}
             submit={submit}
             interrupt={media.stop}

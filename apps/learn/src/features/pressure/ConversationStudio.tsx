@@ -28,7 +28,7 @@ export function ConversationStudio({
   previous?: string;
   submit: (v: Turn) => void;
   interrupt: () => void;
-  review: () => void;
+  review?: () => void;
   busy: boolean;
   warning: string;
 }) {
@@ -54,12 +54,23 @@ export function ConversationStudio({
   const current = useRef({ speaking, submit, interrupt, question });
   current.current = { speaking, submit, interrupt, question };
   useEffect(() => {
+    function pause() {
+      if (document.hidden) {
+        setMuted(true);
+        current.current.interrupt();
+      }
+    }
+    pause();
+    document.addEventListener("visibilitychange", pause);
+    return () => document.removeEventListener("visibilitychange", pause);
+  }, []);
+  useEffect(() => {
     let cancelled = false,
       stop: (() => void) | undefined,
       stream: MediaStream | undefined,
       ctx: AudioContext | undefined;
     setListening(false);
-    if (typing || muted || busy || (!!status && !speaking)) return;
+    if (document.hidden || typing || muted || busy || (!!status && !speaking)) return;
     function fallback(message: string) {
       if (!cancelled) {
         setIssue(message);
@@ -77,7 +88,7 @@ export function ConversationStudio({
           audio: { echoCancellation: true, noiseSuppression: true },
           video: false,
         });
-        if (cancelled) {
+        if (cancelled || document.hidden) {
           release();
           return;
         }
@@ -110,17 +121,11 @@ export function ConversationStudio({
         );
       }
     }
-    function hide() {
-      if (document.hidden) {
-        setMuted(true);
-        current.current.interrupt();
-      }
-    }
-    document.addEventListener("visibilitychange", hide);
+
     void open();
     return () => {
       cancelled = true;
-      document.removeEventListener("visibilitychange", hide);
+
       release();
     };
   }, [typing, muted, busy, question, !!status && !speaking]);
@@ -154,7 +159,15 @@ export function ConversationStudio({
   }
   return (
     <div className="studio">
-      {focus && <h1>Try again</h1>}
+      {focus && (
+        <div className="retry-heading">
+          <h1>Try again</h1>
+          {show && <p>{focus}</p>}
+          <button className="link" onClick={() => setShow(!show)}>
+            {show ? "Hide focus" : "Show focus"}
+          </button>
+        </div>
+      )}
       <div className="stage">
         <div>
           <div className="camera">
@@ -281,23 +294,10 @@ export function ConversationStudio({
           )}
           <hr />
           <strong>Agree on a next step.</strong>
-          {focus && (
-            <div className="focus">
-              {show && (
-                <p>
-                  <strong>Your focus</strong>
-                  <br />
-                  {focus}
-                </p>
-              )}
-              <button className="link" onClick={() => setShow(!show)}>
-                {show ? "Hide focus" : "Show focus"}
-              </button>
-              <br />
-              <button className="link" onClick={review}>
-                Review coaching
-              </button>
-            </div>
+          {focus && review && (
+            <button className="link" onClick={review}>
+              Review coaching
+            </button>
           )}
         </aside>
       </div>

@@ -1,3 +1,4 @@
+import { openingTarget } from "./evidence";
 import dana from "../studio/dana.webp";
 import { useState, type ReactNode } from "react";
 import { delivery, estimate } from "../../../server/scenarios.mjs";
@@ -138,7 +139,7 @@ export function ChallengeBriefing({
         </p>
       </div>
       <aside className="panel">
-        {second ? <img src={dana} className="portrait" alt="Dana Mitchell" /> : <Ben />}
+        {second ? <img src={dana} className="portrait dana" alt="Dana Mitchell" /> : <Ben />}
         <h2>{second ? "Dana Mitchell" : "Ben Carter"}</h2>
         <p>{second ? "Director of Operations" : "Sales · Account manager"}</p>
         <button
@@ -233,6 +234,10 @@ export function CoachingReview({
                 </button>
               </div>
             </div>
+            <button className="link" onClick={next}>
+              {second ? "See today’s progress" : "Continue to the next challenge"}{" "}
+              <Icon name="arrow" />
+            </button>
           </div>
         )}
         {r.quote && (
@@ -281,7 +286,7 @@ export function CoachingReview({
       </div>
       <div>
         <aside className="panel">
-          {second ? <img src={dana} className="portrait" alt="Dana Mitchell" /> : <Ben />}
+          {second ? <img src={dana} className="portrait dana" alt="Dana Mitchell" /> : <Ben />}
           <h3>{second ? "Dana Mitchell" : "Ben Carter · Sales"}</h3>
           <strong>{second ? "What the director asked" : "What Ben asked"}</strong>
           <p>“{attempt.question}”</p>
@@ -293,7 +298,7 @@ export function CoachingReview({
             </button>
           )}
         </aside>
-        {!r.clean && (
+        {!r.clean && !r.withheld && (
           <button className="link onward" onClick={next}>
             {second ? "See today’s progress" : "Continue to the next challenge"}
             <Icon name="arrow" />
@@ -335,7 +340,7 @@ export function AttemptComparison({
         {[first, last].map((a, i) => (
           <article className={i && outcome.gain ? "gained" : ""} key={i}>
             <h3>{i ? "Second" : "First"} response</h3>
-            <h2>“{a.turns.at(-1)?.text}”</h2>
+            <h2>“{a.turns.at(openingTarget(first) ? 0 : -1)?.text}”</h2>
             {(!i || !outcome.gain) && (
               <p>{a.review.why ?? a.review.success ?? "Check the wording before comparing."}</p>
             )}
