@@ -213,6 +213,8 @@ export function verified(d, v, said, stage = "partial") {
   )
     return withheld;
   if (communication) {
+    if (issue === "risk" && ![v.fidelity, v.certainty, v.objective].includes("missed"))
+      return withheld;
     if (
       (issue === "option" && v.option !== "missed") ||
       (issue === "action" && v.action !== "missed")

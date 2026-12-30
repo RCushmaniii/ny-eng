@@ -18,6 +18,21 @@ EE_REVIEW_ONLY=yes node scripts/check-alpha.mjs
 
 PowerShell users can set $env:EE_REVIEW_ONLY="yes" before running the Node command. The browser test intercepts API requests and supplies synthetic speech, coaching and progress. It writes screenshots to the ignored docs/executive-english/private/ux-alpha directory. The static preview alone cannot run a live lesson. The approved Ben assets are private. A clean checkout uses a labeled placeholder.
 
+## Navigation and drill coverage
+
+Append #drills, #speaking-drills, #speaking or #progress to /sample?pressure. Speaking drills use speech recognition and existing audio. Their transcripts are ephemeral. Recognition checks wording only. Finishing a set records a count in session storage even if the learner practices without a microphone. A count is no evidence of mastery.
+
+| Set | English decision | Format | Target per item | Actions |
+| --- | --- | --- | --- | --- |
+| Read aloud | Produce the sentence | Listen and repeat | 15–25 s | Play, speak, compare |
+| Word practice | Produce one target word | Listen and repeat | 8–12 s | Play, speak, compare |
+| Substitution | Replace the specified part | Spoken cue drill | 15–25 s | Listen, substitute, compare |
+| Transformations | Change the structure | Spoken cue drill | 15–30 s | Listen, transform, compare |
+| Listening | Interpret an update | Audio and choice | 10–20 s | Listen, select, review |
+| Dictation | Recover reduced speech | Transcription | 15–30 s | Listen, type, compare |
+| Grammar | Pair a verb and preposition | Gap selection | 8–15 s | Choose, undo or continue |
+| Natural English | Repair a misleading expression | Free rewrite | 20–40 s | Write, compare, revise |
+
 ## Review priorities
 
 - Follow the /sample?pressure route from src/App.tsx through src/features/pressure. Check the visible dates against server/scenarios.mjs. Compare the exact question with the evidence sent through server/pressure.mjs and server/coach-core.mjs.

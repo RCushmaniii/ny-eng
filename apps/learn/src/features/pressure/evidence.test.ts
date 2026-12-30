@@ -24,3 +24,10 @@ test("a comparison needs verified improvement on the coached skill without a new
     "Shown with editing",
   );
 });
+test("guided transfer stays separate from edited and independent work", () => {
+  expect(
+    summary({ transfer: { action: "missed" }, transferRetry: { action: "met" } }, "action"),
+  ).toContain("guidance");
+  expect(summary({ transferRetry: { action: "met" } }, "action")).toContain("guidance");
+  expect(summary({ transfer: { action: "met" } }, "action")).toBe("Shown in the new situation");
+});

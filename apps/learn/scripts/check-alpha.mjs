@@ -6,7 +6,8 @@ import { mkdirSync } from "node:fs";
 import { followUp } from "../server/scenarios.mjs";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || "playwright");
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
-const origin = process.env.EE_REVIEW_ONLY==="yes"?"http://127.0.0.1:5296":"http://127.0.0.1:5295";
+const origin =
+  process.env.EE_REVIEW_ONLY === "yes" ? "http://127.0.0.1:5296" : "http://127.0.0.1:5295";
 const dir = fileURLToPath(
   new URL("../../../docs/executive-english/private/ux-alpha/", import.meta.url),
 );
@@ -118,10 +119,13 @@ try {
       await p.getByText("Ben is speaking").waitFor();
       await p.getByText(/Today is Wednesday/).waitFor();
       await shot(3);
-      await click("Type");
-      await fill("We can ship some on Friday.");
+      const say = async (text) =>
+        p.evaluate((text) => window.rec.onresult({ results: [[{ transcript: text }]] }), text);
+      await p.getByText("Ben is listening").waitFor();
+      await say("We can ship some on Friday.");
       await p.getByText(followUp({})).waitFor();
-      await fill(quote);
+      await p.getByText("Ben is listening").waitFor();
+      await say(quote);
       await click("Confirm and get coaching");
       await p.locator(".example").waitFor();
       await shot(4);
@@ -159,6 +163,11 @@ try {
         .evaluateAll((buttons) => buttons.map((btn) => btn.getBoundingClientRect().toJSON()));
       assert(a.right + 8 <= b.left || a.bottom + 8 <= b.top);
       await p.screenshot({ path: dir + name + "-recovery.png", fullPage: true });
+      await click("Try again");
+      await p.locator("textarea").waitFor();
+      await fill("I can share an estimate.");
+      await click("Confirm and get coaching");
+      await p.getByText("Review transcript").click();
       await click("Check what I said");
       await p
         .locator("textarea")
@@ -166,7 +175,82 @@ try {
       withheld = false;
       await click("Confirm and get coaching");
       await click("See today’s progress");
-      await p.getByText("Shown with editing").first().waitFor();
+      await p.getByText("Shown with guidance in the new situation").first().waitFor();
+      await click("Drills");
+      await p.getByRole("heading", { name: "Drills" }).waitFor();
+      const capture = async (id) => {
+        assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await p.screenshot({ path: dir + name + "-" + id + ".png", fullPage: true });
+      };
+      await capture("drills");
+      assert.equal(new URL(p.url()).hash, "#drills");
+      await p.reload();
+      await p.getByRole("heading", { name: "Drills" }).waitFor();
+      await p.getByRole("button", { name: /Grammar & verb patterns/ }).click();
+      await click("with");
+      await click("Undo");
+      await click("with");
+      await click("on");
+      await capture("grammar");
+      await click("Continue");
+      await click("of");
+      await click("Try again");
+      await click("on");
+      await click("Continue");
+      await click("Choose another drill");
+      await p.getByRole("button", { name: /Listening Catch/ }).click();
+      await click("Play audio");
+      await p.waitForFunction(() => document.querySelector(".work audio")?.currentTime > 0);
+      await capture("listening");
+      await click("Their delivery was postponed.");
+      await click("Continue");
+      const nav = async (name) =>
+        p
+          .getByRole("navigation", { name: "Main" })
+          .getByRole("button", { name, exact: true })
+          .click();
+      await nav("Drills");
+      await p.getByRole("button", { name: /Dictation Hear/ }).click();
+      await p.locator("textarea").fill("We should have flagged it sooner.");
+      await click("Check answer");
+      await p.getByText("That matches.").waitFor();
+      for (const group of [/Read aloud Practice/, /Word practice Listen/]) {
+        await nav("Speaking drills");
+        await p.getByRole("button", { name: group }).click();
+        await p.locator(".work audio").waitFor({ state: "attached" });
+        await click("Continue");
+      }
+      await nav("Speaking drills");
+      await capture("speaking-drills");
+      await p.reload();
+      await p.getByRole("button", { name: /Substitution Hear/ }).click();
+      await click("Play original sentence");
+      await p.waitForFunction(() => document.querySelector(".work audio")?.currentTime > 0);
+      await click("Speak");
+      await p.getByText("Listening · Finish").waitFor();
+      await say("We checked everything and updated the manager.");
+      await p.evaluate(() => window.rec.onend());
+      await p.getByText("The words were recognized.").waitFor();
+      await capture("substitution");
+      await nav("Speaking drills");
+      await p.getByRole("button", { name: /Transformations Change/ }).click();
+      await click("Speak");
+      await p.getByText("Listening · Finish").waitFor();
+      await say("We checked everything.");
+      await p.evaluate(() => window.rec.onend());
+      await p.getByText(/The transcript differs/).waitFor();
+      await capture("transformation");
+      await nav("Drills");
+      await p.getByRole("button", { name: /Natural English Rewrite/ }).click();
+      await p.locator("textarea").fill("Right now we’re working on the new version.");
+      await click("Compare versions");
+      await p.getByText("One natural version").waitFor();
+      await capture("natural");
+      await nav("Impromptu Speaking");
+      await capture("speaking");
+      await nav("Progress");
+      await p.getByText("1 set completed").waitFor();
+      await capture("progress");
     } catch (e) {
       console.log(await p.locator("body").innerText());
       throw e;
