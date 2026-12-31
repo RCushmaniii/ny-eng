@@ -17,9 +17,7 @@ const C = {
     phoneHelp: "Optional, include country code for WhatsApp",
     message: "Message",
     messageHelp: "Tell me about your communication goals and needs",
-    agree: "I agree to the",
-    terms: "Terms of Use",
-    and: "and",
+    privacyNote: "I’ll only use your details to reply to you. See the",
     privacy: "Privacy Policy",
     submit: "Submit",
     js: {
@@ -27,7 +25,6 @@ const C = {
         name: "Please enter a valid name (minimum 2 characters)",
         email: "Please enter a valid email address",
         message: "Please enter a message (minimum 10 characters)",
-        terms: "Please agree to the terms of use and privacy policy",
       },
       problem: "There is 1 problem with your message.",
       problems: "There are {n} problems with your message.",
@@ -47,9 +44,7 @@ const C = {
     phoneHelp: "Opcional, incluye código de país para WhatsApp",
     message: "Mensaje",
     messageHelp: "Cuéntame sobre tus objetivos y necesidades de comunicación",
-    agree: "Acepto los",
-    terms: "Términos de Uso",
-    and: "y la",
+    privacyNote: "Usaré tus datos solo para responderte. Consulta la",
     privacy: "Política de Privacidad",
     submit: "Enviar",
     js: {
@@ -57,7 +52,6 @@ const C = {
         name: "Ingresa un nombre válido (mínimo 2 caracteres)",
         email: "Ingresa una dirección de correo válida",
         message: "Ingresa un mensaje (mínimo 10 caracteres)",
-        terms: "Acepta los términos de uso y la política de privacidad",
       },
       problem: "Hay 1 problema con tu mensaje.",
       problems: "Hay {n} problemas con tu mensaje.",
@@ -119,17 +113,12 @@ const thankYou = `/${lang}/thank-you/`;
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
   <input type="hidden" name="language" value={lang} />
 
-  <div>
-    <div class="bk2-check">
-      <input type="checkbox" id="terms" name="terms" required />
-      <label for="terms">
-        {C.agree}
-        <a href={`/${lang}/legal/terms-of-service/`}>{C.terms}</a>
-        {C.and}
-        <a href={`/${lang}/legal/privacy-policy/`}>{C.privacy}</a>
-      </label>
-    </div>
-  </div>
+  <!-- A notice, not a consent box: this form asks for no sensitive data. Using these details for
+       anything but a reply (a newsletter, for example) needs its own optional checkbox. -->
+  <p class="bk2-field__help">
+    {C.privacyNote}
+    <a href={`/${lang}/legal/privacy-policy/`}>{C.privacy}</a>.
+  </p>
 
   <div class="cp-send">
     <button type="submit" class="bk2-btn bk2-btn--primary">{C.submit}</button>
@@ -147,9 +136,8 @@ const thankYou = `/${lang}/thank-you/`;
     // Local part, domain and a top-level domain of two letters or more.
     const EMAIL =
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
-    const fields = ["name", "email", "message", "terms"].map((id) => document.getElementById(id));
+    const fields = ["name", "email", "message"].map((id) => document.getElementById(id));
     const isValid = (el) => {
-      if (el.id === "terms") return el.checked;
       const value = el.value.trim();
       if (el.id === "email") return EMAIL.test(value);
       return value.length >= (el.id === "name" ? 2 : 10);
@@ -166,7 +154,7 @@ const thankYou = `/${lang}/thank-you/`;
         p.className = "bk2-field__msg";
         p.id = id;
         p.textContent = message;
-        (el.closest(".bk2-check") || el).after(p);
+        el.after(p);
         el.setAttribute("aria-invalid", "true");
       } else {
         el.removeAttribute("aria-invalid");
