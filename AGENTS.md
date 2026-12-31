@@ -99,7 +99,7 @@ The site's hreflang is already `es-MX` (`src/lib/i18n.ts` `getHreflangCode`). Th
 - **Styling**: Tailwind CSS 3.4
 - **Language**: TypeScript 5.9 (strict)
 - **Database**: Neon PostgreSQL (via Vercel integration)
-- **APIs**: Google Calendar, Formspree, Resend
+- **APIs**: Google Calendar, Resend, Brevo (booking confirmations only)
 - **Hosting**: Vercel (static + serverless functions) + Cloudflare Workers (booking API)
 - **Content**: Markdown via Astro Content Collections
 
@@ -112,7 +112,7 @@ src/
 │   └── es/             # Spanish pages (mirror structure)
 ├── components/
 │   ├── sections/       # Hero, Features, Testimonials, etc.
-│   ├── forms/          # Contact form (Formspree)
+│   ├── forms/          # Contact form (posts to api/contact/submit.ts)
 │   ├── booking/        # 3-step booking wizard
 │   ├── chat/           # AI chatbot embed
 │   └── seo/            # Structured data components
@@ -384,7 +384,7 @@ prose is incomplete and will be overlooked.
 
 When adding ANY new external service or API endpoint that the browser calls via fetch/XHR:
 - Add the domain to `connect-src` in `vercel.json` (the single source of security headers)
-- Current allowed domains: `formspree.io`, `plain-mode-42c4.rcushmaniii.workers.dev`, `ny-ai-chatbot.vercel.app`, `ny-eng-api.netlify.app`, `ny-eng.vercel.app`, `www.google-analytics.com`
+- Current allowed domains: `plain-mode-42c4.rcushmaniii.workers.dev`, `ny-ai-chatbot.vercel.app`, `ny-eng-api.netlify.app`, `ny-eng.vercel.app`, `www.google-analytics.com`
 
 ### SEO Scripts Reference
 
@@ -531,6 +531,14 @@ See **[docs/SEO-MARKETING-PLAN.md](./docs/SEO-MARKETING-PLAN.md)** for the full 
 - **`docs/PROJECT-CONTEXT.md`** — standing context that never gets checked off: why organic traffic collapsed and how it was fixed, cross-repo infrastructure facts that have already produced three false conclusions, what the search data says, settled decisions not to re-litigate, reusable audit commands, and the environment gotchas that have cost real time.
 
 Replaces the former `docs/HANDOFF.md` (retired 2026-08-06).
+
+## Website email
+
+Every email from `api/` goes through `sendEmail()` in `api/_lib/send-email.ts`. Never call the Resend
+client directly: it does not throw when Resend refuses a message, so failures pass unseen. Await it
+before responding. A failure raises a Sentry alert that emails Robert. The contact form
+(`api/contact/submit.ts`) saves each message to Neon `contact_messages` first; a row with
+`notified_at` NULL was saved but not emailed. Resend's free plan allows 100 emails a day.
 
 ## Booking confirmations
 

@@ -230,6 +230,14 @@ export const RATE_LIMITS = {
       { windowSeconds: 3600, max: 20 },
     ],
   },
+  /** Resend email + a DB write per call. */
+  contactSubmit: {
+    bucket: "contact-submit",
+    windows: [
+      { windowSeconds: 60, max: 5 },
+      { windowSeconds: 3600, max: 15 },
+    ],
+  },
   /** Mints a Vercel Blob upload token — storage spend, so tighter. */
   capstoneUpload: {
     bucket: "capstone-upload",

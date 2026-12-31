@@ -36,6 +36,16 @@ export function cleanText(value: unknown, max: number): string {
     .slice(0, max);
 }
 
+/** Like cleanText, but keeps the line breaks a person typed in a message. */
+export function cleanMultiline(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/\r\n?/g, "\n")
+    .replace(/[^\P{Cc}\n\t]+/gu, " ")
+    .trim()
+    .slice(0, max);
+}
+
 // One address, no display name, no list separators, no angle brackets, no
 // whitespace. Deliberately stricter than RFC 5322: this decides who the site
 // emails, so "accepts every legal address" is the wrong goal.

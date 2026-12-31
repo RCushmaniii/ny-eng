@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-lastUpdated: "2026-10-12"
+lastUpdated: "2026-12-30"
 translations:
   es: "/es/legal/privacy-policy/"
 seo:
@@ -10,7 +10,7 @@ seo:
 
 ## Privacy Policy
 
-**Last Updated: October 12, 2026**
+**Last Updated: December 30, 2026**
 
 ## Introduction
 
@@ -25,6 +25,7 @@ If you have questions, contact us at **privacy@newyorkenglish.com**.
 When you use nyenglishteacher.com, we may collect:
 
 - **Contact Information**: Name, email address, phone number (submitted via forms)
+- **Messages and Answers**: What you write in our contact form, and your quiz answers and results
 - **Technical Information**: IP address, browser type, device details, and cookie data
 - **Usage Information**: Pages visited, time spent on site, interactions with content
 
@@ -120,6 +121,13 @@ We do **not** sell or rent your personal data. Your data may be shared only when
 
 - With trusted service providers who help operate our website and services
 - When required by law or valid legal process
+
+For the **contact form, quizzes, and guide downloads** on our website, your information is processed by:
+
+- **Vercel Inc.** — hosts the website and processes the forms. [Privacy Policy](https://vercel.com/legal/privacy-policy)
+- **Neon** — hosts the database that stores what you submit. [Privacy Policy](https://neon.com/privacy-policy)
+- **Resend** — delivers the emails these forms send to you and to us. [Privacy Policy](https://resend.com/legal/privacy-policy)
+- **Anthropic, PBC** — writes the personalized note in your quiz results. It receives your result and focus areas, not your name or contact details. [Privacy Policy](https://www.anthropic.com/legal/privacy)
 
 For the Messenger Assistant specifically, your messages are transmitted to the following processors:
 

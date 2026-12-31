@@ -1,6 +1,6 @@
 ---
 title: "Política de Privacidad"
-lastUpdated: "2026-10-12"
+lastUpdated: "2026-12-30"
 translations:
   en: "/en/legal/privacy-policy/"
 seo:
@@ -10,7 +10,7 @@ seo:
 
 ## Política de Privacidad
 
-**Última Actualización: 12 de octubre de 2026**
+**Última Actualización: 30 de diciembre de 2026**
 
 ## Introducción
 
@@ -25,6 +25,7 @@ Si tienes preguntas, contáctanos en **privacy@newyorkenglish.com**.
 Cuando utilizas nyenglishteacher.com, podemos recopilar:
 
 - **Información de Contacto**: Nombre, dirección de correo electrónico, número de teléfono (enviados mediante formularios)
+- **Mensajes y Respuestas**: Lo que escribes en nuestro formulario de contacto, y tus respuestas y resultados de los cuestionarios
 - **Información Técnica**: Dirección IP, tipo de navegador, detalles del dispositivo y datos de cookies
 - **Información de Uso**: Páginas visitadas, tiempo empleado en el sitio e interacciones con el contenido
 
@@ -120,6 +121,13 @@ No mantenemos almacenamiento a largo plazo de conversaciones de Messenger.
 
 - Con proveedores de servicios de confianza que nos ayudan a operar nuestro sitio web y servicios
 - Cuando lo requiera la ley o un proceso legal válido
+
+Para el **formulario de contacto, los cuestionarios y las descargas de guías** de nuestro sitio web, tu información es procesada por:
+
+- **Vercel Inc.** — aloja el sitio web y procesa los formularios. [Política de Privacidad](https://vercel.com/legal/privacy-policy)
+- **Neon** — aloja la base de datos donde se guarda lo que envías. [Política de Privacidad](https://neon.com/privacy-policy)
+- **Resend** — entrega los correos que estos formularios te envían a ti y a nosotros. [Política de Privacidad](https://resend.com/legal/privacy-policy)
+- **Anthropic, PBC** — redacta la nota personalizada de tus resultados del cuestionario. Recibe tu resultado y tus áreas de enfoque, no tu nombre ni tus datos de contacto. [Política de Privacidad](https://www.anthropic.com/legal/privacy)
 
 Específicamente para el Asistente de Messenger, tus mensajes son transmitidos a los siguientes procesadores:
 

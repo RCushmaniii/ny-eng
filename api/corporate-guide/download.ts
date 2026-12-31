@@ -15,12 +15,10 @@
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { neon } from "@neondatabase/serverless";
-import { Resend } from "resend";
 import { enforceRateLimit, RATE_LIMITS } from "../_lib/rate-limit.js";
+import { sendEmail } from "../_lib/send-email.js";
 
 const sql = neon(process.env.POSTGRES_URL || "");
-
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 const allowedOrigins = [
   "https://www.nyenglishteacher.com",
@@ -387,7 +385,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     const company = String(body.company || "").trim();
     const language: Lang = body.language === "es" ? "es" : "en";
     // Unknown values fall back to the corporate audit, the original behaviour.
-    const guide: Guide = body.guide === "connected-english" ? "connected-english" : "corporate-audit";
+    const guide: Guide =
+      body.guide === "connected-english" ? "connected-english" : "corporate-audit";
 
     if (!name || name.length < 2) {
       res.status(400).json({ success: false, error: "Invalid name" });
@@ -430,54 +429,45 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     const leadId = rows[0].id;
 
     // Send emails — MUST await before responding. Vercel serverless functions
-    // terminate the moment res.json() returns, killing in-flight Promise.all
-    // calls. Fire-and-forget here results in delivered_at staying null forever.
-    if (resend) {
-      const fromAddress =
-        process.env.RESEND_FROM_EMAIL || "NY English Teacher <onboarding@resend.dev>";
-      const emailPromises: Promise<unknown>[] = [];
+    // terminate the moment res.json() returns, killing in-flight sends.
+    // sendEmail() never throws, and delivered_at is set only when it returns
+    // true. Rows marked before 2026-12-30 may include emails Resend refused.
+    const from = process.env.RESEND_FROM_EMAIL || "NY English Teacher <onboarding@resend.dev>";
+    const firstName = name.split(" ")[0];
+    const [delivered] = await Promise.all([
+      sendEmail({
+        kind: "guide to the visitor",
+        recordId: leadId,
+        from,
+        to: email,
+        subject: deliveryCopy(guide, firstName, language === "es").subject(firstName),
+        html: buildDeliveryEmailHtml({ name, language, guide }),
+      }),
+      process.env.NOTIFICATION_EMAIL
+        ? sendEmail({
+            kind: "guide lead to Robert",
+            recordId: leadId,
+            from,
+            to: process.env.NOTIFICATION_EMAIL,
+            subject: `New ${GUIDE_NAME[guide]} lead: ${name}${company ? ` — ${company}` : ""}`,
+            html: buildAdminEmailHtml({
+              name,
+              email,
+              company,
+              language,
+              guide,
+              sourcePage: sourcePage || undefined,
+            }),
+          })
+        : false,
+    ]);
 
-      if (process.env.NOTIFICATION_EMAIL) {
-        emailPromises.push(
-          resend.emails
-            .send({
-              from: fromAddress,
-              to: process.env.NOTIFICATION_EMAIL,
-              subject: `New ${GUIDE_NAME[guide]} lead: ${name}${company ? ` — ${company}` : ""}`,
-              html: buildAdminEmailHtml({
-                name,
-                email,
-                company,
-                language,
-                guide,
-                sourcePage: sourcePage || undefined,
-              }),
-            })
-            .catch((err: Error) => console.error("Admin email error:", err.message)),
-        );
+    if (delivered) {
+      try {
+        await sql`UPDATE corporate_guide_leads SET delivered_at = NOW() WHERE id = ${leadId}`;
+      } catch (e) {
+        console.error("Delivery timestamp update failed:", e);
       }
-
-      emailPromises.push(
-        resend.emails
-          .send({
-            from: fromAddress,
-            to: email,
-            subject: deliveryCopy(guide, name.split(" ")[0], language === "es").subject(
-              name.split(" ")[0],
-            ),
-            html: buildDeliveryEmailHtml({ name, language, guide }),
-          })
-          .then(async () => {
-            try {
-              await sql`UPDATE corporate_guide_leads SET delivered_at = NOW() WHERE id = ${leadId}`;
-            } catch (e) {
-              console.error("Delivery timestamp update failed:", e);
-            }
-          })
-          .catch((err: Error) => console.error("Delivery email error:", err.message)),
-      );
-
-      await Promise.all(emailPromises);
     }
 
     res.status(200).json({

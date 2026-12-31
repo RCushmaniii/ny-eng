@@ -77,7 +77,7 @@ Solo professional service providers (coaches, consultants, trainers, advisors) f
 | Booking API | Cloudflare Workers + Google Calendar OAuth | Free tier |
 | Lead database | Neon PostgreSQL (serverless) | Free tier |
 | Quiz submission API | Vercel serverless functions | Free tier |
-| Contact form | Formspree | Free tier |
+| Contact form | Resend + Neon | Free tier |
 | Email (future) | Resend | Free tier |
 
 **Total monthly infrastructure cost: ~$0** (within free tiers for a solo operation)
