@@ -10,7 +10,6 @@
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { neon } from "@neondatabase/serverless";
-import { Resend } from "resend";
 import Anthropic from "@anthropic-ai/sdk";
 import { enforceRateLimit, RATE_LIMITS } from "../_lib/rate-limit.js";
 import {
@@ -20,12 +19,10 @@ import {
   tierColors,
 } from "../_lib/quiz-copy.js";
 import { cleanText, normalizeEmail, toQuizEmailFields } from "../_lib/sanitize.js";
+import { sendEmail } from "../_lib/send-email.js";
 
 // Initialize Neon SQL client
 const sql = neon(process.env.POSTGRES_URL || "");
-
-// Initialize Resend for email notifications
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 // Initialize Anthropic for AI assessment
 const anthropic = process.env.ANTHROPIC_API_KEY
@@ -325,6 +322,41 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
     const submissionId = rows[0].id;
 
+    // Send both emails while the AI assessment is generated, so waiting for them
+    // adds no time for the visitor. `emailsSent` is awaited before responding:
+    // Vercel can stop the function once the response is out, and until
+    // 2026-12-30 these sends were not awaited. sendEmail() never throws.
+    // The templates render from this escaped copy and never from `body`.
+    // Subjects are plain text, so they use the cleaned (not escaped) name.
+    const emailFields = toQuizEmailFields(body, { email, totalScore, scoreTier });
+    const from = process.env.RESEND_FROM_EMAIL || "NY English Teacher <onboarding@resend.dev>";
+    const emails = [
+      sendEmail({
+        kind: "quiz results to the visitor",
+        recordId: submissionId,
+        from,
+        to: email,
+        subject:
+          body.language === "es"
+            ? `${name}, tu Puntaje de Comunicaci\u00F3n: ${totalScore}/100`
+            : `${name}, Your Communication Score: ${totalScore}/100`,
+        html: buildQuizTakerEmailHtml(emailFields),
+      }),
+    ];
+    if (process.env.NOTIFICATION_EMAIL) {
+      emails.push(
+        sendEmail({
+          kind: "quiz lead to Robert",
+          recordId: submissionId,
+          from,
+          to: process.env.NOTIFICATION_EMAIL,
+          subject: `New Quiz Lead: ${name} \u2014 ${totalScore}/100, ${tierLabel(scoreTier, "en")}`,
+          html: buildAdminEmailHtml(emailFields),
+        }),
+      );
+    }
+    const emailsSent = Promise.all(emails);
+
     // Generate AI assessment (with timeout so it doesn't block too long),
     // then write it back to the row we just created.
     let aiAssessment: string | null = null;
@@ -351,47 +383,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       }
     }
 
-    // Send emails (don't block the response)
-    if (resend) {
-      const emailPromises: Promise<unknown>[] = [];
-      // The templates render from this escaped copy and never from `body`.
-      // Subjects are plain text, so they use the cleaned (not escaped) name.
-      const emailFields = toQuizEmailFields(body, { email, totalScore, scoreTier });
-
-      // Admin notification email
-      if (process.env.NOTIFICATION_EMAIL) {
-        emailPromises.push(
-          resend.emails
-            .send({
-              from: process.env.RESEND_FROM_EMAIL || "NY English Quiz <onboarding@resend.dev>",
-              to: process.env.NOTIFICATION_EMAIL,
-              subject: `New Quiz Lead: ${name} \u2014 ${totalScore}/100, ${tierLabel(scoreTier, "en")}`,
-              html: buildAdminEmailHtml(emailFields),
-            })
-            .catch((err: Error) => console.error("Admin email error:", err)),
-        );
-      }
-
-      // Quiz taker email
-      {
-        const isSpanish = body.language === "es";
-        emailPromises.push(
-          resend.emails
-            .send({
-              from: process.env.RESEND_FROM_EMAIL || "NY English Teacher <onboarding@resend.dev>",
-              to: email,
-              subject: isSpanish
-                ? `${name}, tu Puntaje de Comunicaci\u00F3n: ${totalScore}/100`
-                : `${name}, Your Communication Score: ${totalScore}/100`,
-              html: buildQuizTakerEmailHtml(emailFields),
-            })
-            .catch((err: Error) => console.error("Quiz taker email error:", err)),
-        );
-      }
-
-      // Fire and forget
-      Promise.all(emailPromises).catch(() => {});
-    }
+    await emailsSent;
 
     res.status(200).json({
       success: true,

@@ -19,12 +19,10 @@
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
-import { Resend } from "resend";
 import { enforceRateLimit, RATE_LIMITS } from "../_lib/rate-limit.js";
+import { sendEmail } from "../_lib/send-email.js";
 
 const SITE = "https://www.nyenglishteacher.com";
-
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 const ALLOWED_ORIGINS = [
   "https://www.nyenglishteacher.com",
@@ -48,8 +46,6 @@ async function sendCapstoneEmail(params: {
   recordingUrl: string;
   lang: string;
 }) {
-  if (!resend) return;
-
   const { name, email, recordingUrl, lang } = params;
   const submittedAt = new Date().toLocaleString("en-US", {
     timeZone: "America/Mexico_City",
@@ -57,7 +53,8 @@ async function sendCapstoneEmail(params: {
     timeStyle: "short",
   });
 
-  await resend.emails.send({
+  await sendEmail({
+    kind: "capstone recording to Robert",
     from: "NY English Teacher <noreply@nyenglishteacher.com>",
     to: "robert@nyenglishteacher.com",
     subject: `🎤 Capstone Recording — ${name}`,

@@ -170,7 +170,7 @@ In the Guadalajara market specifically, the local English tutoring market is sat
 - **Serverless lead capture:** Quiz submissions hit a Vercel serverless function that writes to Neon PostgreSQL (pooled connection). Schema captures raw scores, category breakdowns, gap analysis, UTM params, referrer, and device metadata.
 - **Type-safe bilingual routing:** A central `TKey` system maps every page to its EN/ES path. Adding a new page requires one TKey entry — hreflang tags, sitemap entries, and navigation links generate automatically.
 - **Build-time meme status detection:** The 80-meme portfolio uses a detection module that scans image directories at build time and auto-classifies each entry as planned, prompt-ready, image-uploaded, or published based on which language images exist on disk.
-- **$0 infrastructure:** Astro on Vercel (static + serverless), Cloudflare Workers (free tier), Neon PostgreSQL (free tier), Formspree (free tier). Every dollar of revenue is profit minus delivery time.
+- **$0 infrastructure:** Astro on Vercel (static + serverless), Cloudflare Workers (free tier), Neon PostgreSQL (free tier), Resend (free tier). Every dollar of revenue is profit minus delivery time.
 
 ## Results
 

@@ -1,5 +1,5 @@
 ---
-// Contact form, sent to Formspree. Used by src/components/contact/ContactPage.astro.
+// Contact form, sent to api/contact/submit.ts. Used by src/components/contact/ContactPage.astro.
 import Icon from "@components/brand-v2/Icon.astro";
 
 export interface Props {
@@ -22,7 +22,6 @@ const C = {
     and: "and",
     privacy: "Privacy Policy",
     submit: "Submit",
-    subject: "New Contact Message from New York English Teacher Website (English)",
     js: {
       errors: {
         name: "Please enter a valid name (minimum 2 characters)",
@@ -53,7 +52,6 @@ const C = {
     and: "y la",
     privacy: "Política de Privacidad",
     submit: "Enviar",
-    subject: "New Contact Message from New York English Teacher Website (Spanish)",
     js: {
       errors: {
         name: "Ingresa un nombre válido (mínimo 2 caracteres)",
@@ -78,7 +76,7 @@ const thankYou = `/${lang}/thank-you/`;
 
 <form
   id="contact-form"
-  action="https://formspree.io/f/xldjandr"
+  action="/api/contact/submit"
   method="POST"
   class="bk2-form"
   aria-label={C.form}
@@ -112,17 +110,14 @@ const thankYou = `/${lang}/thank-you/`;
       rows="5"
       required
       minlength="10"
+      maxlength="10000"
       aria-describedby="message-help"></textarea>
     <p class="bk2-field__help" id="message-help">{C.messageHelp}</p>
   </div>
 
   <!-- Honeypot field for spam prevention -->
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
-  <!-- Used only when the script does not run -->
-  <input type="hidden" name="_next" value={thankYou} />
-  <input type="hidden" name="_redirect" value={thankYou} />
-  <input type="hidden" name="_subject" value={C.subject} />
-  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="language" value={lang} />
 
   <div>
     <div class="bk2-check">
@@ -228,8 +223,8 @@ const thankYou = `/${lang}/thank-you/`;
       try {
         const response = await fetch(form.action, {
           method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          headers: { Accept: "application/json", "Content-Type": "application/json" },
         });
         if (!response.ok) return failed(text.refused);
         window.nyetCount?.("contact_sent");

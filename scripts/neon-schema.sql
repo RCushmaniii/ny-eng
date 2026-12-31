@@ -175,6 +175,25 @@ CREATE TRIGGER update_corporate_guide_leads_updated_at
   EXECUTE FUNCTION update_updated_at_column();
 
 -- ============================================================================
+-- contact_messages table
+-- Every contact form message, saved before its email is sent. notified_at IS
+-- NULL means the message was saved but the email did not go out.
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT,
+  message TEXT NOT NULL,
+  language TEXT NOT NULL DEFAULT 'en',
+  suspected_spam BOOLEAN NOT NULL DEFAULT FALSE,
+  notified_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_contact_messages_created_at ON contact_messages(created_at DESC);
+
+-- ============================================================================
 -- Migrations
 -- ============================================================================
 -- Add ai_assessment column (safe to run multiple times)
