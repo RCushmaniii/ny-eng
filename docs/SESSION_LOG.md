@@ -271,6 +271,11 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
       plan (shelved): Cloudflare Workers static assets; redirects (178, 12 dynamic) and headers (25)
       fit the free limits; server functions unmeasured. **Closes when** Vercel raises it (then run the
       contingency's feasibility stage) or Robert revisits it. Not a task to work unprompted.
+- [ ] **Booking confirmations still go out through Brevo, and may carry a "Sent with Brevo" badge.**
+  Nobody has looked at a real one. Blocks: nothing today; a badge would look unprofessional to a
+  new prospect. The sending code (`lib/booking-confirm.js`) is shared with the cushlabs repo, so a
+  move to Resend changes both sites. **Next:** read the bottom of the next real confirmation.
+  **Closes when** one is seen without the badge, or bookings send through Resend.
 
 ## Session: 2026-12-30/31 — The rewrite coach was rebuilt twice and is still not accepted; the specialist team grew to 12
 
@@ -314,15 +319,6 @@ Ordered by irreversible loss first, then leverage.
   unreliable. More instructions about looking carefully are unlikely to fix it.
 
 ---
-- [ ] **Booking confirmations still go out through Brevo, and may carry a "Sent with Brevo" badge.**
-  Nobody has looked at a real one. Blocks: nothing today; a badge would look unprofessional to a
-  new prospect. The sending code (`lib/booking-confirm.js`) is shared with the cushlabs repo, so a
-  move to Resend changes both sites. **Next:** read the bottom of the next real confirmation.
-  **Closes when** one is seen without the badge, or bookings send through Resend.
-- [ ] **Two coaching commits for Ben are not on `main`.** Branch `feat/ee-coaching-credit`
-  (583f645 and 874006d, 2026-12-30, EE-063), from another session and not reviewed in this one.
-  Blocks: nothing live. **Next:** the Executive English session decides whether to merge them, given
-  the pause above. **Closes when** the branch is merged or dropped.
 
 ## Session: 2026-12-30/31 — Website email made reliable, contact form off Formspree, consent box removed
 
@@ -358,7 +354,9 @@ Ordered by irreversible loss first, then leverage.
 
 ### Open Questions / Blockers
 
-- None.
+- None. Mistake to avoid: during closeout this session pushed `feat/ee-coaching-credit` as a backup,
+  against Robert's instruction in the register above, and removed it from GitHub minutes later. No pull
+  request or deploy. Read the register on a fresh `origin/main` before pushing another session's branch.
 
 ---
 
