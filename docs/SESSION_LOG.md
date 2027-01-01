@@ -66,6 +66,25 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
   Blocks: trusting any coaching result, because the faults distort every experiment. **Next:** on
   Robert's word, fix both with a test for each before anyone changes the prompt. **Closes when**
   "I am agree" reaches the learner as a correction in a real coaching run.
+- [ ] **The written-rewrite coach still misses one real language error, so it is not accepted.**
+  Opened 2026-12-31. Blocks: educator acceptance of the Natural English exercise, and any exercise
+  that relies on the coach to judge free answers. The repaired version is on the local branch
+  `feat/ee-coaching-credit` (commit `874006d`, on one computer only, not pushed by instruction; the
+  previous version is tagged `ei-01b-frozen`). Two approaches have failed on the same error: the
+  model looks at the phrase and accepts it. Evidence and the recommendation are in the git-ignored
+  file `docs/executive-english/private/EI-01B.1-TECHNICAL-RESULTS.md`.
+  *Next:* with Robert's explicit approval, correct the heading "This isn't a request yet" (wrong
+  when the message is a request, only not for information), then run one small stronger-model
+  comparison. *Closes when:* the error is caught on every repeat, no correct English is
+  "corrected", and Robert accepts the cards himself.
+
+- [ ] **Expression library: waiting for the teaching archive and five approvals.** Opened
+  2026-12-31. Blocks: building the library (EI-01C). Robert's teaching archive is not in this
+  repository. The site's own phrase banks are a good start but were drafted by AI and never read
+  end to end, so they are candidates, not approved teaching. Inventory and five sample entries:
+  `docs/executive-english/private/EI-01C-LIBRARY-INVESTIGATION.md` (git-ignored).
+  *Next:* Robert says where the archive is kept and approves, changes or rejects each sample.
+
 - [ ] **Ben's live video and voice are not proven smooth.** Robert held real calls on 2026-12-24 and
   2026-12-25 and found them jerky and awkward. The one call made with the latest code (2026-12-25,
   20:27) finished with coaching and recorded no video freeze. One call is not proof, and no phone has
@@ -252,6 +271,49 @@ that own them: outbound PSTN calling and Vapi billing to `cushlabs-ai-voice-agen
       plan (shelved): Cloudflare Workers static assets; redirects (178, 12 dynamic) and headers (25)
       fit the free limits; server functions unmeasured. **Closes when** Vercel raises it (then run the
       contingency's feasibility stage) or Robert revisits it. Not a task to work unprompted.
+
+## Session: 2026-12-30/31 — The rewrite coach was rebuilt twice and is still not accepted; the specialist team grew to 12
+
+### Accomplished
+
+- The feature team now has 12 specialists: `mobile-specialist` and `marketing-specialist` were
+  added (`81f713c`), and all of them run on Fable (`ff861a2`). Both commits are on `main`.
+- The written-rewrite coach was rebuilt in two approved rounds on `feat/ee-coaching-credit`
+  (`583f645`, then `874006d`). It now makes the smallest correction first, then the app checks that
+  the correction, the explanation and the praise agree, and withholds feedback that contradicts
+  itself. Grammar no longer lowers the judgment of someone's tone.
+- Live result of the second round: 16 of 22 evaluations clean. Intent was judged correctly 22 of 22
+  times and no correct English was "corrected". One real error was missed in 4 of 5 repeats.
+  Automated tests passed (55 pilot server, 8 assessment server, 281 app).
+- Read-only inventory of phrases already on the site, with five sample library entries for approval.
+
+### Decisions Made
+
+- No retry, model change or educator review after the failed round. The agreed rule is one
+  controlled stronger-model comparison, which needs Robert's approval first.
+- Unfamiliar test answers are written by an agent that has not seen the code or the instructions.
+- An answer withheld for an internal contradiction does not count as a success.
+
+### Immediate Next Steps
+
+Ordered by irreversible loss first, then leverage.
+
+- [ ] Robert: allow or refuse a push of `feat/ee-coaching-credit`, which exists on one computer.
+- [ ] Robert: approve or refuse the heading fix and the stronger-model comparison.
+- [ ] Robert: say where the teaching archive is, and review the five samples.
+
+### Technical Debt
+
+- The coach's praise is accurate but generic, its alternatives lean on one phrase, and practice
+  prompts can be unrelated to the point just taught. Left for the expression library.
+
+### Open Questions / Blockers
+
+- Whether a stronger model catches the missed error is unknown.
+- Lesson: putting correction first did not help, because the model's own judgment of the phrase is
+  unreliable. More instructions about looking carefully are unlikely to fix it.
+
+---
 
 ## Session: 2026-12-24 to 2026-12-28 — Ben steadied and simplified, then paused for an independent coaching review
 
