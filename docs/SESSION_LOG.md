@@ -314,6 +314,53 @@ Ordered by irreversible loss first, then leverage.
   unreliable. More instructions about looking carefully are unlikely to fix it.
 
 ---
+- [ ] **Booking confirmations still go out through Brevo, and may carry a "Sent with Brevo" badge.**
+  Nobody has looked at a real one. Blocks: nothing today; a badge would look unprofessional to a
+  new prospect. The sending code (`lib/booking-confirm.js`) is shared with the cushlabs repo, so a
+  move to Resend changes both sites. **Next:** read the bottom of the next real confirmation.
+  **Closes when** one is seen without the badge, or bookings send through Resend.
+- [ ] **Two coaching commits for Ben are not on `main`.** Branch `feat/ee-coaching-credit`
+  (583f645 and 874006d, 2026-12-30, EE-063), from another session and not reviewed in this one.
+  Blocks: nothing live. **Next:** the Executive English session decides whether to merge them, given
+  the pause above. **Closes when** the branch is merged or dropped.
+
+## Session: 2026-12-30/31 — Website email made reliable, contact form off Formspree, consent box removed
+
+### Accomplished
+
+- PR #377: quiz, guide, capstone and contact emails now use `api/_lib/send-email.ts`, which waits for
+  Resend's answer and raises a Sentry alert when an email is refused. Rules: "Website email" in `AGENTS.md`.
+- PR #377: the contact form moved from Formspree to `api/contact/submit.ts`. It saves to Neon
+  (`contact_messages`) first, then emails Robert with reply-to set to the visitor. Privacy policy updated, EN + ES.
+- PR #378: the required terms and privacy checkbox became a one-line privacy notice, EN + ES. The
+  Spanish corporate audit email now uses "tú" throughout.
+- Seen working live: contact form, quiz lead email, English audit guide email (Robert) and the failure
+  alert. `live-check.mjs` passed after both deploys.
+
+### Decisions Made
+
+- No new paid email platform until there is serious client revenue (Robert). Resend free tier for website
+  email (100 a day, 3,000 a month); Brevo stays for bookings so one outage cannot stop both.
+- No consent checkbox on the contact form: it asks for no sensitive data. The notice promises the details
+  are used only to reply, so any newsletter use needs its own optional checkbox.
+
+### Immediate Next Steps
+
+- [ ] Check the next real booking confirmation for a Brevo badge (Open Items). First because the booking
+  path is what pays; nothing else from this session is waiting.
+
+### Technical Debt
+
+- `delivered_at` on guide downloads before 2026-12-30 may be wrong: refused emails were marked delivered.
+- Not seen live: the corrected Spanish guide email, the capstone email, and a visitor's own quiz copy
+  in a real inbox.
+- The old Formspree account and form still exist, unused.
+
+### Open Questions / Blockers
+
+- None.
+
+---
 
 ## Session: 2026-12-24 to 2026-12-28 — Ben steadied and simplified, then paused for an independent coaching review
 
